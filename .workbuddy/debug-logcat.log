@@ -1,0 +1,642 @@
+11-23 23:42:55.080 D/V19DIAG ( 2743): SDK → open()
+11-23 23:42:55.095 D/V19DIAG ( 2743): SDK ✓ open 成功
+11-23 23:42:55.096 D/V19DIAG ( 2743): SDK → scan(30000 ms)
+11-23 23:42:55.105 D/V19DIAG ( 2743): SDK [状态] scanning
+11-23 23:42:55.107 D/V19DIAG ( 2743): SDK ✓ 扫描已启动（设备通过 onDevice 持续回传）
+11-23 23:43:27.912 D/V19DIAG ( 2743): SDK → open()
+11-23 23:43:27.918 D/V19DIAG ( 2743): SDK ✓ open 成功
+11-23 23:43:29.194 D/V19DIAG ( 2743): SDK ✓ 扫描已停止
+11-23 23:43:30.918 D/V19DIAG ( 2743): SDK → open()
+11-23 23:43:30.922 D/V19DIAG ( 2743): SDK ✓ open 成功
+11-23 23:43:30.923 D/V19DIAG ( 2743): SDK → scan(30000 ms)
+11-23 23:43:30.936 D/V19DIAG ( 2743): SDK [状态] scanning
+11-23 23:43:30.937 D/V19DIAG ( 2743): SDK ✓ 扫描已启动（设备通过 onDevice 持续回传）
+11-23 23:44:02.821 D/V19DIAG ( 2743): SDK → open()
+11-23 23:44:02.825 D/V19DIAG ( 2743): SDK ✓ open 成功
+11-23 23:44:02.826 D/V19DIAG ( 2743): SDK → scan(30000 ms)
+11-23 23:44:02.834 D/V19DIAG ( 2743): SDK [状态] scanning
+11-23 23:44:02.835 D/V19DIAG ( 2743): SDK ✓ 扫描已启动（设备通过 onDevice 持续回传）
+11-23 23:44:30.289 D/V19DIAG ( 2743): SDK → open()
+11-23 23:44:30.293 D/V19DIAG ( 2743): SDK ✓ open 成功
+11-23 23:44:30.294 D/V19DIAG ( 2743): SDK → scan(30000 ms)
+11-23 23:44:30.298 D/V19DIAG ( 2743): SDK ✗ 扫描失败: BLE_BUSY
+11-23 23:44:40.934 D/V19DIAG ( 2744): SDK → open()
+11-23 23:44:40.944 D/V19DIAG ( 2744): SDK ✓ open 成功
+11-23 23:44:41.832 D/V19DIAG ( 2744): SDK → open()
+11-23 23:44:41.837 D/V19DIAG ( 2744): SDK ✓ open 成功
+11-23 23:44:41.838 D/V19DIAG ( 2744): SDK → scan(30000 ms)
+11-23 23:44:41.852 D/V19DIAG ( 2744): SDK [状态] scanning
+11-23 23:44:41.854 D/V19DIAG ( 2744): SDK ✓ 扫描已启动（设备通过 onDevice 持续回传）
+11-23 23:45:29.648 D/V19DIAG ( 2744): SDK → open()
+11-23 23:45:29.653 D/V19DIAG ( 2744): SDK ✓ open 成功
+11-23 23:45:29.654 D/V19DIAG ( 2744): SDK → scan(30000 ms)
+11-23 23:45:29.664 D/V19DIAG ( 2744): SDK [状态] scanning
+11-23 23:45:29.664 D/V19DIAG ( 2744): SDK ✓ 扫描已启动（设备通过 onDevice 持续回传）
+11-23 23:45:54.408 D/V19DIAG ( 2744): SDK [设备] MATEYOU_3B410007  DF:1D:22:39:6B:0B  RSSI=-65
+11-23 23:45:54.409 D/V19DIAG ( 2744): SDK_DEVICE MATEYOU_3B410007 [DF:1D:22:39:6B:0B] -65dBm
+11-23 23:45:54.409 D/V19DIAG ( 2744): ADD_BUTTON MATEYOU_3B410007 [DF:1D:22:39:6B:0B] 当前设备数=1 容器子View=0
+11-23 23:45:55.620 D/V19DIAG ( 2744): SDK → connect(DF:1D:22:39:6B:0B)
+11-23 23:45:58.559 D/V19DIAG ( 2744): SDK [状态] ready
+11-23 23:45:58.574 D/V19DIAG ( 2744): SDK ✓ 已连接并订阅通知（ready）
+11-23 23:46:03.837 D/V19DIAG ( 2744): SDK → 心率 getHeartRate  AA5900
+11-23 23:46:04.298 D/V19DIAG ( 2744): SDK [包] confidence=0  measurementStatus=249
+11-23 23:46:11.117 D/V19DIAG ( 2744): SDK ← 心率 getHeartRate [测量中-进度] bpm=88  confidence=2
+11-23 23:46:11.127 D/V19DIAG ( 2744): SDK [包] bpm=88  confidence=2
+11-23 23:46:12.107 D/V19DIAG ( 2744): SDK [包] bpm=88  confidence=2
+11-23 23:46:13.098 D/V19DIAG ( 2744): SDK [包] bpm=88  confidence=2
+11-23 23:46:13.805 D/V19DIAG ( 2744): SDK → 血氧 getSpO2  AA5A00
+11-23 23:46:14.095 D/V19DIAG ( 2744): SDK [包] bpm=88  confidence=2
+11-23 23:46:14.292 D/V19DIAG ( 2744): SDK [包] confidence=0  measurementStatus=249
+11-23 23:46:20.770 D/V19DIAG (15129): 开始【无过滤】扫描 15000ms —— 将列出周围所有 BLE 设备
+11-23 23:46:20.974 D/V19DIAG (15129): DEVICE (未知设备) [15:86:F0:5A:F5:4F] -35dBm  广播UUID=[无ServiceUUID]
+11-23 23:46:20.975 D/V19DIAG (15129): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -75dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:46:21.275 D/V19DIAG (15129): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -76dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:46:21.311 D/V19DIAG (15129): DEVICE (未知设备) [6D:15:BB:81:1E:CC] -70dBm  广播UUID=[无ServiceUUID]
+11-23 23:46:21.691 D/V19DIAG (15129): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -72dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:46:21.706 D/V19DIAG (15129): DEVICE JVC HA-NP1T-GFP [53:A4:6A:41:B5:95] -49dBm  广播UUID=[无ServiceUUID]
+11-23 23:46:21.880 D/V19DIAG (15129): DEVICE (未知设备) [F9:60:83:60:CA:2D] -62dBm  广播UUID=[无ServiceUUID]
+11-23 23:46:22.101 D/V19DIAG (15129): DEVICE JVC NP1T R[V1.0.0.1] [C4:A9:B8:7F:55:CC] -53dBm  广播UUID=[无ServiceUUID]
+11-23 23:46:22.320 D/V19DIAG (15129): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -78dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:46:22.530 D/V19DIAG (15129): DEVICE MATEYOU_3B410007 [DF:1D:22:39:6B:0B] -56dBm  广播UUID=[8ec9000a-f315-4f60-9fb8-838830daea50]
+11-23 23:46:22.729 D/V19DIAG (15129): DEVICE Instinct 2X Solar [CE:3B:F2:A7:F3:D3] -46dBm  广播UUID=[无ServiceUUID]
+11-23 23:46:24.362 D/V19DIAG (15129): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -82dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:46:24.557 D/V19DIAG (15129): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -79dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:46:25.586 D/V19DIAG (15129): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -77dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:46:26.200 D/V19DIAG (15129): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -80dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:46:27.216 D/V19DIAG (15129): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -77dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:46:27.835 D/V19DIAG (15129): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -76dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:46:28.035 D/V19DIAG (15129): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -69dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:46:28.250 D/V19DIAG (15129): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -76dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:46:29.472 D/V19DIAG (15129): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -75dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:46:29.692 D/V19DIAG (15129): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -71dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:46:30.300 D/V19DIAG (15129): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -75dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:46:30.903 D/V19DIAG (15129): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -78dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:46:31.325 D/V19DIAG (15129): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -80dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:46:31.955 D/V19DIAG (15129): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -80dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:46:32.558 D/V19DIAG (15129): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -74dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:46:32.768 D/V19DIAG (15129): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -79dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:46:32.969 D/V19DIAG (15129): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -78dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:46:33.380 D/V19DIAG (15129): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -75dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:46:33.534 D/V19DIAG (15129): DEVICE (未知设备) [D4:35:38:14:65:BC] -69dBm  广播UUID=[无ServiceUUID]
+11-23 23:46:33.588 D/V19DIAG (15129): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -78dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:46:33.787 D/V19DIAG (15129): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -77dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:46:34.402 D/V19DIAG (15129): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -79dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:46:34.805 D/V19DIAG (15129): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -73dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:46:35.432 D/V19DIAG (15129): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -77dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:46:35.657 D/V19DIAG (15129): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -76dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:46:35.772 D/V19DIAG (15129): DEVICE isa.switch.kg01hl [B4:60:ED:96:D9:78] -95dBm  广播UUID=[无ServiceUUID]
+11-23 23:46:35.805 D/V19DIAG (15129): 扫描结束，共发现 10 个 BLE 设备
+11-23 23:46:35.805 D/V19DIAG (15129): DONE OK
+11-23 23:46:48.399 D/V19DIAG (15131): SDK → open()
+11-23 23:46:48.543 D/V19DIAG (15131): SDK ✓ open 成功
+11-23 23:46:48.544 D/V19DIAG (15131): SDK → scan(30000 ms)
+11-23 23:46:48.598 D/V19DIAG (15131): SDK [状态] scanning
+11-23 23:46:48.600 D/V19DIAG (15131): SDK ✓ 扫描已启动（设备通过 onDevice 持续回传）
+11-23 23:47:05.529 D/V19DIAG (15131): SDK → open()
+11-23 23:47:05.534 D/V19DIAG (15131): SDK ✓ open 成功
+11-23 23:47:05.534 D/V19DIAG (15131): SDK → scan(30000 ms)
+11-23 23:47:05.539 D/V19DIAG (15131): SDK ✗ 扫描失败: BLE_BUSY
+11-23 23:47:15.560 D/V19DIAG (15131): SDK → open()
+11-23 23:47:15.564 D/V19DIAG (15131): SDK ✓ open 成功
+11-23 23:47:16.831 D/V19DIAG (15131): SDK → open()
+11-23 23:47:16.835 D/V19DIAG (15131): SDK ✓ open 成功
+11-23 23:47:16.836 D/V19DIAG (15131): SDK → scan(30000 ms)
+11-23 23:47:16.842 D/V19DIAG (15131): SDK ✗ 扫描失败: BLE_BUSY
+11-23 23:47:17.673 D/V19DIAG (15131): SDK ✓ 扫描已停止
+11-23 23:47:19.345 D/V19DIAG (15131): SDK → open()
+11-23 23:47:19.348 D/V19DIAG (15131): SDK ✓ open 成功
+11-23 23:47:19.349 D/V19DIAG (15131): SDK → scan(30000 ms)
+11-23 23:47:19.360 D/V19DIAG (15131): SDK [状态] scanning
+11-23 23:47:19.361 D/V19DIAG (15131): SDK ✓ 扫描已启动（设备通过 onDevice 持续回传）
+11-23 23:50:19.573 D/V19DIAG (15131): SDK → open()
+11-23 23:50:19.579 D/V19DIAG (15131): SDK ✓ open 成功
+11-23 23:50:19.580 D/V19DIAG (15131): SDK → scan(30000 ms)
+11-23 23:50:19.587 D/V19DIAG (15131): SDK [状态] scanning
+11-23 23:50:19.588 D/V19DIAG (15131): SDK ✓ 扫描已启动（设备通过 onDevice 持续回传）
+11-23 23:50:51.118 D/V19DIAG (15132): SDK → open()
+11-23 23:50:51.123 D/V19DIAG (15132): SDK ✓ open 成功
+11-23 23:50:52.260 D/V19DIAG (15132): SDK → open()
+11-23 23:50:52.270 D/V19DIAG (15132): SDK ✓ open 成功
+11-23 23:50:52.271 D/V19DIAG (15132): SDK → scan(30000 ms)
+11-23 23:50:52.281 D/V19DIAG (15132): SDK [状态] scanning
+11-23 23:50:52.282 D/V19DIAG (15132): SDK ✓ 扫描已启动（设备通过 onDevice 持续回传）
+11-23 23:52:40.201 D/V19DIAG (15132): SDK → open()
+11-23 23:52:40.205 D/V19DIAG (15132): SDK ✓ open 成功
+11-23 23:52:40.206 D/V19DIAG (15132): SDK → scan(30000 ms)
+11-23 23:52:40.214 D/V19DIAG (15132): SDK [状态] scanning
+11-23 23:52:40.215 D/V19DIAG (15132): SDK ✓ 扫描已启动（设备通过 onDevice 持续回传）
+11-23 23:53:25.780 D/V19DIAG (15133): SDK → open()
+11-23 23:53:25.952 D/V19DIAG (15133): SDK ✓ open 成功
+11-23 23:53:25.953 D/V19DIAG (15133): SDK → scan(30000 ms)
+11-23 23:53:26.013 D/V19DIAG (15133): SDK [状态] scanning
+11-23 23:53:26.014 D/V19DIAG (15133): SDK ✓ 扫描已启动（设备通过 onDevice 持续回传）
+11-23 23:53:31.071 D/V19DIAG (15133): SDK → open()
+11-23 23:53:31.087 D/V19DIAG (15133): SDK ✓ open 成功
+11-23 23:53:31.088 D/V19DIAG (15133): SDK → scan(30000 ms)
+11-23 23:53:31.092 D/V19DIAG (15133): SDK ✗ 扫描失败: BLE_BUSY
+11-23 23:53:42.931 D/V19DIAG (15133): SDK → open()
+11-23 23:53:42.944 D/V19DIAG (15133): SDK ✓ open 成功
+11-23 23:53:42.945 D/V19DIAG (15133): SDK → scan(30000 ms)
+11-23 23:53:42.960 D/V19DIAG (15133): SDK ✗ 扫描失败: BLE_BUSY
+11-23 23:53:43.305 D/V19DIAG (15133): SDK [设备] MATEYOU_3B410007  DF:1D:22:39:6B:0B  RSSI=-89
+11-23 23:53:43.305 D/V19DIAG (15133): SDK_DEVICE MATEYOU_3B410007 [DF:1D:22:39:6B:0B] -89dBm
+11-23 23:53:43.305 D/V19DIAG (15133): ADD_BUTTON MATEYOU_3B410007 [DF:1D:22:39:6B:0B] 当前设备数=1 容器子View=0
+11-23 23:53:44.646 D/V19DIAG (15133): SDK → connect(DF:1D:22:39:6B:0B)
+11-23 23:53:46.572 D/V19DIAG (15133): SDK [状态] ready
+11-23 23:53:46.574 D/V19DIAG (15133): SDK ✓ 已连接并订阅通知（ready）
+11-23 23:53:48.579 D/V19DIAG (15133): SDK → 电量 getBattery  AA0D00
+11-23 23:53:48.669 D/V19DIAG (15133): SDK ← 电量 getBattery [OK] percent=67  voltageMv=3841  chargeState=0
+11-23 23:53:48.671 D/V19DIAG (15133): SDK [包] percent=67  voltageMv=3841  chargeState=0
+11-23 23:53:49.322 D/V19DIAG (15133): SDK [包] ack/success cmd=01
+11-23 23:53:50.877 D/V19DIAG (15133): SDK [包] percent=67  voltageMv=3841  chargeState=0
+11-23 23:53:59.801 D/V19DIAG (15133): SDK → 版本 getVersion  AA7300
+11-23 23:54:00.016 D/V19DIAG (15133): SDK [包] 注意:Undocumented command; raw retained.
+11-23 23:54:00.819 D/V19DIAG (15133): SDK [包] percent=67  voltageMv=3841  chargeState=0
+11-23 23:54:09.817 D/V19DIAG (15133): SDK ✗ 版本 getVersion 失败: COMMAND_TIMEOUT: reconnect required
+11-23 23:54:09.825 D/V19DIAG (15133): SDK [会话错误] COMMAND_TIMEOUT: reconnect required
+11-23 23:54:09.841 D/V19DIAG (15133): SDK [状态] disconnected
+11-23 23:54:16.248 D/V19DIAG (15133): SDK → 设备信息 getDeviceInfo  AA6400
+11-23 23:54:16.253 D/V19DIAG (15133): SDK ✗ 设备信息 getDeviceInfo 失败: NOT_READY_OR_GREEN_STREAM_ACTIVE
+11-23 23:54:29.960 D/V19DIAG (28932): SDK → open()
+11-23 23:54:29.965 D/V19DIAG (28932): SDK ✓ open 成功
+11-23 23:54:29.965 D/V19DIAG (28932): SDK → scan(30000 ms)
+11-23 23:54:29.973 D/V19DIAG (28932): SDK [状态] scanning
+11-23 23:54:29.974 D/V19DIAG (28932): SDK ✓ 扫描已启动（设备通过 onDevice 持续回传）
+11-23 23:55:19.092 D/V19DIAG (28933): 开始【无过滤】扫描 15000ms —— 将列出周围所有 BLE 设备
+11-23 23:55:19.297 D/V19DIAG (28933): DEVICE JVC HA-NP1T-GFP [6E:2C:1E:9B:9E:E1] -64dBm  广播UUID=[无ServiceUUID]
+11-23 23:55:19.322 D/V19DIAG (28933): DEVICE (未知设备) [1B:AF:B7:C6:E1:7D] -40dBm  广播UUID=[无ServiceUUID]
+11-23 23:55:19.367 D/V19DIAG (28933): DEVICE (未知设备) [44:4F:51:DA:04:3C] -69dBm  广播UUID=[无ServiceUUID]
+11-23 23:55:19.744 D/V19DIAG (28933): DEVICE Instinct 2X Solar [CE:3B:F2:A7:F3:D3] -50dBm  广播UUID=[无ServiceUUID]
+11-23 23:55:20.294 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -75dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:20.501 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -77dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:20.519 D/V19DIAG (28933): DEVICE JVC NP1T R[V1.0.0.1] [C4:A9:B8:7F:55:CC] -67dBm  广播UUID=[无ServiceUUID]
+11-23 23:55:21.345 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -74dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:21.639 D/V19DIAG (28933): DEVICE isa.switch.kg01hl [B4:60:ED:96:D9:78] -88dBm  广播UUID=[无ServiceUUID]
+11-23 23:55:21.743 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -78dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:21.948 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -75dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:23.012 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -78dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:23.607 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -77dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:23.807 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -77dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:24.001 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -73dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:24.415 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -90dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:24.832 D/V19DIAG (28933): DEVICE (未知设备) [5E:60:BA:AF:6D:C7] -97dBm  广播UUID=[0000fe78-0000-1000-8000-00805f9b34fb]
+11-23 23:55:25.828 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -78dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:25.912 D/V19DIAG (28933): DEVICE (未知设备) [F8:EA:6D:54:15:6F] -54dBm  广播UUID=[无ServiceUUID]
+11-23 23:55:26.042 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -87dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:26.262 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -79dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:26.473 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -76dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:26.659 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -85dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:26.862 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -80dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:27.132 D/V19DIAG (28933): DEVICE (未知设备) [5E:60:BA:AF:6D:C7] -98dBm  广播UUID=[0000fe78-0000-1000-8000-00805f9b34fb]
+11-23 23:55:27.288 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -76dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:27.487 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -78dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:27.694 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -75dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:27.880 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -91dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:28.725 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -77dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:29.328 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -69dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:29.533 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -78dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:29.768 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -87dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:29.945 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -83dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:30.753 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -78dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:31.388 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -77dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:33.029 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -69dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:33.446 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -72dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:33.857 D/V19DIAG (28933): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -82dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:55:34.140 D/V19DIAG (28933): 扫描结束，共发现 9 个 BLE 设备
+11-23 23:55:34.140 D/V19DIAG (28933): DONE OK
+11-23 23:56:03.950 E/AndroidRuntime( 5097): FATAL EXCEPTION: main
+11-23 23:56:03.950 E/AndroidRuntime( 5097): java.lang.NullPointerException
+11-23 23:56:03.950 E/AndroidRuntime( 5097): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:2471)
+11-23 23:56:03.950 E/AndroidRuntime( 5097): 	at android.os.Parcel.createException(Parcel.java:2449)
+11-23 23:56:03.950 E/AndroidRuntime( 5097): 	at android.os.Parcel.readException(Parcel.java:2432)
+11-23 23:56:03.950 E/AndroidRuntime( 5097): 	at android.os.Parcel.readException(Parcel.java:2374)
+11-23 23:56:03.950 E/AndroidRuntime( 5097): 	at android.os.Parcel.readExceptionCode(Parcel.java:2396)
+11-23 23:56:03.950 E/AndroidRuntime( 5097): 	at android.os.Parcel.readException(Parcel.java:2371)
+11-23 23:56:03.950 E/AndroidRuntime( 5097): Caused by: android.os.RemoteException: Remote stack trace:
+11-23 23:56:03.950 E/AndroidRuntime( 5097): java.lang.RuntimeException: Bad file descriptor
+11-23 23:56:03.950 E/AndroidRuntime( 5097): 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:193)
+11-23 23:56:03.950 E/AndroidRuntime( 5097): 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1073)
+11-23 23:56:03.950 E/AndroidRuntime( 5097): 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1068)
+11-23 23:56:03.950 E/AndroidRuntime( 5097): 	at java.lang.Thread.dispatchUncaughtException(Thread.java:2214)
+11-23 23:56:06.997 E/AndroidRuntime( 5622): FATAL EXCEPTION: main
+11-23 23:56:06.997 E/AndroidRuntime( 5622): java.lang.NullPointerException
+11-23 23:56:06.997 E/AndroidRuntime( 5622): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:2471)
+11-23 23:56:06.997 E/AndroidRuntime( 5622): 	at android.os.Parcel.createException(Parcel.java:2449)
+11-23 23:56:06.997 E/AndroidRuntime( 5622): 	at android.os.Parcel.readException(Parcel.java:2432)
+11-23 23:56:06.997 E/AndroidRuntime( 5622): 	at android.os.Parcel.readException(Parcel.java:2374)
+11-23 23:56:06.997 E/AndroidRuntime( 5622): 	at android.os.Parcel.readExceptionCode(Parcel.java:2396)
+11-23 23:56:06.997 E/AndroidRuntime( 5622): 	at android.os.Parcel.readException(Parcel.java:2371)
+11-23 23:56:06.997 E/AndroidRuntime( 5622): Caused by: android.os.RemoteException: Remote stack trace:
+11-23 23:56:06.997 E/AndroidRuntime( 5622): java.lang.RuntimeException: Bad file descriptor
+11-23 23:56:06.997 E/AndroidRuntime( 5622): 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:193)
+11-23 23:56:06.997 E/AndroidRuntime( 5622): 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1073)
+11-23 23:56:06.997 E/AndroidRuntime( 5622): 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1068)
+11-23 23:56:06.997 E/AndroidRuntime( 5622): 	at java.lang.Thread.dispatchUncaughtException(Thread.java:2214)
+11-23 23:56:17.480 D/V19DIAG (28934): 开始【无过滤】扫描 15000ms —— 将列出周围所有 BLE 设备
+11-23 23:56:17.696 D/V19DIAG (28934): DEVICE JVC HA-NP1T-GFP [6E:2C:1E:9B:9E:E1] -64dBm  广播UUID=[无ServiceUUID]
+11-23 23:56:17.720 D/V19DIAG (28934): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -83dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:56:17.722 D/V19DIAG (28934): DEVICE (未知设备) [1B:AF:B7:C6:E1:7D] -41dBm  广播UUID=[无ServiceUUID]
+11-23 23:56:17.746 D/V19DIAG (28934): DEVICE (未知设备) [44:4F:51:DA:04:3C] -65dBm  广播UUID=[无ServiceUUID]
+11-23 23:56:18.009 D/V19DIAG (28934): DEVICE (未知设备) [F8:EA:6D:54:15:6F] -93dBm  广播UUID=[无ServiceUUID]
+11-23 23:56:18.807 D/V19DIAG (28934): DEVICE isa.switch.kg01hl [B4:60:ED:96:D9:78] -93dBm  广播UUID=[无ServiceUUID]
+11-23 23:56:18.947 D/V19DIAG (28934): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -70dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:56:19.364 D/V19DIAG (28934): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -82dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:56:19.567 D/V19DIAG (28934): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -82dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:56:19.964 D/V19DIAG (28934): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -82dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:56:20.626 D/V19DIAG (28934): DEVICE (未知设备) [5E:60:BA:AF:6D:C7] -97dBm  广播UUID=[0000fe78-0000-1000-8000-00805f9b34fb]
+11-23 23:56:20.792 D/V19DIAG (28934): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -71dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:56:21.117 D/V19DIAG (28934): DEVICE (未知设备) [48:6E:70:25:79:CA] -97dBm  广播UUID=[无ServiceUUID]
+11-23 23:56:21.623 D/V19DIAG (28934): DEVICE Instinct 2X Solar [CE:3B:F2:A7:F3:D3] -44dBm  广播UUID=[无ServiceUUID]
+11-23 23:56:21.805 D/V19DIAG (28934): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -77dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:56:22.226 D/V19DIAG (28934): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -72dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:56:22.596 D/V19DIAG (28934): DEVICE JVC NP1T R[V1.0.0.1] [C4:A9:B8:7F:55:CC] -65dBm  广播UUID=[无ServiceUUID]
+11-23 23:56:23.656 D/V19DIAG (28934): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -81dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:56:23.860 D/V19DIAG (28934): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -67dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:56:24.895 D/V19DIAG (28934): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -72dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:56:25.307 D/V19DIAG (28934): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -70dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:56:25.508 D/V19DIAG (28934): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -65dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:56:27.114 D/V19DIAG (28934): DEVICE (未知设备) [5E:60:BA:AF:6D:C7] -91dBm  广播UUID=[0000fe78-0000-1000-8000-00805f9b34fb]
+11-23 23:56:27.150 D/V19DIAG (28934): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -81dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:56:27.577 D/V19DIAG (28934): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -71dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:56:28.791 D/V19DIAG (28934): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -73dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:56:28.973 D/V19DIAG (28934): DEVICE (未知设备) [5E:60:BA:AF:6D:C7] -97dBm  广播UUID=[0000fe78-0000-1000-8000-00805f9b34fb]
+11-23 23:56:29.614 D/V19DIAG (28934): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -67dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:56:29.813 D/V19DIAG (28934): DEVICE DingTalk A1 [34:E0:28:65:3A:D4] -71dBm  广播UUID=[0000fe3c-0000-1000-8000-00805f9b34fb]
+11-23 23:56:32.521 D/V19DIAG (28934): 扫描结束，共发现 10 个 BLE 设备
+11-23 23:56:32.521 D/V19DIAG (28934): DONE OK
+11-23 23:56:33.978 D/V19DIAG (28934): SDK → open()
+11-23 23:56:33.983 D/V19DIAG (28934): SDK ✓ open 成功
+11-23 23:56:33.984 D/V19DIAG (28934): SDK → scan(30000 ms)
+11-23 23:56:33.994 D/V19DIAG (28934): SDK [状态] scanning
+11-23 23:56:33.995 D/V19DIAG (28934): SDK ✓ 扫描已启动（设备通过 onDevice 持续回传）
+11-23 23:56:42.897 D/V19DIAG (28934): SDK [设备] MATEYOU_3B410007  DF:1D:22:39:6B:0B  RSSI=-79
+11-23 23:56:42.897 D/V19DIAG (28934): SDK_DEVICE MATEYOU_3B410007 [DF:1D:22:39:6B:0B] -79dBm
+11-23 23:56:42.897 D/V19DIAG (28934): ADD_BUTTON MATEYOU_3B410007 [DF:1D:22:39:6B:0B] 当前设备数=1 容器子View=0
+11-23 23:56:46.322 D/V19DIAG (28934): SDK → connect(DF:1D:22:39:6B:0B)
+11-23 23:56:53.961 D/V19DIAG (28934): SDK → connect(DF:1D:22:39:6B:0B)
+11-23 23:56:53.979 D/V19DIAG (28934): SDK ✗ 连接失败: BLE_BUSY
+11-23 23:56:56.313 D/V19DIAG (28934): SDK → connect(DF:1D:22:39:6B:0B)
+11-23 23:56:56.320 D/V19DIAG (28934): SDK ✗ 连接失败: BLE_BUSY
+11-23 23:56:56.346 D/V19DIAG (28934): SDK ✗ 连接失败: GATT_TIMEOUT
+11-23 23:56:56.349 D/V19DIAG (28934): SDK [状态] disconnected
+11-23 23:56:58.442 D/V19DIAG (28934): SDK → connect(DF:1D:22:39:6B:0B)
+11-23 23:56:58.538 D/V19DIAG (28934): SDK [状态] ready
+11-23 23:56:58.540 D/V19DIAG (28934): SDK ✓ 已连接并订阅通知（ready）
+11-23 23:57:06.034 D/V19DIAG (28934): SDK → 心率 getHeartRate  AA5900
+11-23 23:57:06.525 D/V19DIAG (28934): SDK [包] confidence=0  measurementStatus=249
+11-23 23:57:13.041 D/V19DIAG (28934): SDK ← 心率 getHeartRate [测量中-进度] bpm=94  confidence=2
+11-23 23:57:13.051 D/V19DIAG (28934): SDK [包] bpm=94  confidence=2
+11-23 23:57:14.276 D/V19DIAG (28934): SDK [包] bpm=94  confidence=2
+11-23 23:57:15.034 D/V19DIAG (28934): SDK [包] bpm=88  confidence=2
+11-23 23:57:16.161 D/V19DIAG (28934): SDK [包] bpm=88  confidence=2
+11-23 23:57:17.037 D/V19DIAG (28934): SDK [包] bpm=88  confidence=2
+11-23 23:57:18.036 D/V19DIAG (28934): SDK [包] bpm=89  confidence=2
+11-23 23:57:19.038 D/V19DIAG (28934): SDK [包] bpm=89  confidence=3
+11-23 23:57:20.034 D/V19DIAG (28934): SDK [包] bpm=89  confidence=3
+11-23 23:57:21.026 D/V19DIAG (28934): SDK [包] bpm=89  confidence=2
+11-23 23:57:22.036 D/V19DIAG (28934): SDK [包] bpm=89  confidence=3
+11-23 23:57:23.037 D/V19DIAG (28934): SDK [包] bpm=89  confidence=2
+11-23 23:57:24.036 D/V19DIAG (28934): SDK [包] bpm=89  confidence=2
+11-23 23:57:25.056 D/V19DIAG (28934): SDK [包] bpm=89  confidence=2
+11-23 23:57:26.044 D/V19DIAG (28934): SDK [包] bpm=89  confidence=2
+11-23 23:57:27.034 D/V19DIAG (28934): SDK [包] bpm=89  confidence=2
+11-23 23:57:28.037 D/V19DIAG (28934): SDK [包] bpm=89  confidence=2
+11-23 23:57:29.054 D/V19DIAG (28934): SDK [包] bpm=89  confidence=2
+11-23 23:57:30.034 D/V19DIAG (28934): SDK [包] bpm=89  confidence=2
+11-23 23:57:31.033 D/V19DIAG (28934): SDK [包] bpm=89  confidence=2
+11-23 23:57:32.033 D/V19DIAG (28934): SDK [包] bpm=89  confidence=2
+11-23 23:57:33.035 D/V19DIAG (28934): SDK [包] bpm=89  confidence=1
+11-23 23:57:34.034 D/V19DIAG (28934): SDK [包] bpm=87  confidence=1
+11-23 23:57:35.034 D/V19DIAG (28934): SDK [包] bpm=87  confidence=1
+11-23 23:57:36.032 D/V19DIAG (28934): SDK [包] bpm=87  confidence=1
+11-23 23:57:37.034 D/V19DIAG (28934): SDK [包] bpm=86  confidence=1
+11-23 23:58:16.386 D/V19DIAG (28934): SDK → 电量 getBattery  AA0D00
+11-23 23:58:16.775 D/V19DIAG (28934): SDK ← 电量 getBattery [OK] percent=66  voltageMv=3838  chargeState=0
+11-23 23:58:16.777 D/V19DIAG (28934): SDK [包] percent=66  voltageMv=3838  chargeState=0
+11-23 23:58:25.807 D/V19DIAG (28934): SDK → 心率 getHeartRate  AA5900
+11-23 23:58:26.270 D/V19DIAG (28934): SDK [包] confidence=0  measurementStatus=249
+11-23 23:58:33.034 D/V19DIAG (28934): SDK ← 心率 getHeartRate [测量中-进度] bpm=86  confidence=1
+11-23 23:58:33.047 D/V19DIAG (28934): SDK [包] bpm=86  confidence=1
+11-23 23:58:34.161 D/V19DIAG (28934): SDK [包] bpm=86  confidence=1
+11-23 23:58:35.023 D/V19DIAG (28934): SDK [包] bpm=86  confidence=1
+11-23 23:58:35.062 D/V19DIAG (28934): SDK → 血氧 getSpO2  AA5A00
+11-23 23:58:35.272 D/V19DIAG (28934): SDK [包] confidence=0  measurementStatus=249
+11-23 23:58:46.161 D/V19DIAG (28934): SDK ← 血氧 getSpO2 [测量中-进度] percent=98  confidence=1
+11-23 23:58:46.172 D/V19DIAG (28934): SDK [包] percent=98  confidence=1
+11-23 23:58:47.159 D/V19DIAG (28934): SDK [包] percent=98  confidence=1
+11-23 23:58:48.403 D/V19DIAG (28934): SDK [包] percent=97  confidence=1
+11-23 23:58:48.814 D/V19DIAG (28934): SDK → 呼吸率 getRespiration  AA5C00
+11-23 23:58:49.274 D/V19DIAG (28934): SDK ✗ 呼吸率 getRespiration 失败: PROTOCOL_ERROR:INVALID_PACKET_LENGTH
+11-23 23:58:49.278 D/V19DIAG (28934): SDK [会话错误] PROTOCOL_ERROR:INVALID_PACKET_LENGTH
+11-23 23:58:49.306 D/V19DIAG (28934): SDK [状态] disconnected
+11-23 23:58:51.540 D/V19DIAG (28934): SDK → HRV getHrv  AA5300
+11-23 23:58:51.566 D/V19DIAG (28934): SDK ✗ HRV getHrv 失败: NOT_READY_OR_GREEN_STREAM_ACTIVE
+11-23 23:58:53.362 D/V19DIAG (28934): SDK → 加速度 getAcceleration  AA5800
+11-23 23:58:53.393 D/V19DIAG (28934): SDK ✗ 加速度 getAcceleration 失败: NOT_READY_OR_GREEN_STREAM_ACTIVE
+11-23 23:58:56.185 D/V19DIAG (28934): SDK → 触摸 getTouch  AA5700
+11-23 23:58:56.214 D/V19DIAG (28934): SDK ✗ 触摸 getTouch 失败: NOT_READY_OR_GREEN_STREAM_ACTIVE
+11-23 23:58:58.458 D/V19DIAG (28934): SDK → 体温 getTemperature  AA5100
+11-23 23:58:58.501 D/V19DIAG (28934): SDK ✗ 体温 getTemperature 失败: NOT_READY_OR_GREEN_STREAM_ACTIVE
+11-23 23:59:00.062 D/V19DIAG (28934): SDK → 快检 quickCheck  AAD600
+11-23 23:59:00.091 D/V19DIAG (28934): SDK ✗ 快检 quickCheck 失败: NOT_READY_OR_GREEN_STREAM_ACTIVE
+11-23 23:59:05.846 D/V19DIAG (28934): SDK → 读取测量模式  AA6600
+11-23 23:59:05.864 D/V19DIAG (28934): SDK ✗ 读取测量模式 失败: NOT_READY_OR_GREEN_STREAM_ACTIVE
+11-23 23:59:18.931 D/V19DIAG (28934): SDK → 开启实时流 startRealtime  AA8501
+11-23 23:59:18.945 D/V19DIAG (28934): SDK ✗ 开启实时流 startRealtime 失败: NOT_READY_OR_GREEN_STREAM_ACTIVE
+11-23 23:59:27.989 D/V19DIAG (28934): SDK → 进入OSA enterOsahs  AAEE00
+11-23 23:59:28.005 D/V19DIAG (28934): SDK ✗ 进入OSA enterOsahs 失败: NOT_READY_OR_GREEN_STREAM_ACTIVE
+11-24 00:08:35.400 E/AndroidRuntime(11382): FATAL EXCEPTION: main
+11-24 00:08:35.400 E/AndroidRuntime(11382): java.lang.NullPointerException
+11-24 00:08:35.400 E/AndroidRuntime(11382): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:2471)
+11-24 00:08:35.400 E/AndroidRuntime(11382): 	at android.os.Parcel.createException(Parcel.java:2449)
+11-24 00:08:35.400 E/AndroidRuntime(11382): 	at android.os.Parcel.readException(Parcel.java:2432)
+11-24 00:08:35.400 E/AndroidRuntime(11382): 	at android.os.Parcel.readException(Parcel.java:2374)
+11-24 00:08:35.400 E/AndroidRuntime(11382): 	at android.os.Parcel.readExceptionCode(Parcel.java:2396)
+11-24 00:08:35.400 E/AndroidRuntime(11382): 	at android.os.Parcel.readException(Parcel.java:2371)
+11-24 00:08:35.400 E/AndroidRuntime(11382): Caused by: android.os.RemoteException: Remote stack trace:
+11-24 00:08:35.400 E/AndroidRuntime(11382): java.lang.RuntimeException: Bad file descriptor
+11-24 00:08:35.400 E/AndroidRuntime(11382): 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:193)
+11-24 00:08:35.400 E/AndroidRuntime(11382): 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1073)
+11-24 00:08:35.400 E/AndroidRuntime(11382): 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1068)
+11-24 00:08:35.400 E/AndroidRuntime(11382): 	at java.lang.Thread.dispatchUncaughtException(Thread.java:2214)
+11-24 00:08:38.384 E/AndroidRuntime(12056): FATAL EXCEPTION: main
+11-24 00:08:38.384 E/AndroidRuntime(12056): java.lang.NullPointerException
+11-24 00:08:38.384 E/AndroidRuntime(12056): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:2471)
+11-24 00:08:38.384 E/AndroidRuntime(12056): 	at android.os.Parcel.createException(Parcel.java:2449)
+11-24 00:08:38.384 E/AndroidRuntime(12056): 	at android.os.Parcel.readException(Parcel.java:2432)
+11-24 00:08:38.384 E/AndroidRuntime(12056): 	at android.os.Parcel.readException(Parcel.java:2374)
+11-24 00:08:38.384 E/AndroidRuntime(12056): 	at android.os.Parcel.readExceptionCode(Parcel.java:2396)
+11-24 00:08:38.384 E/AndroidRuntime(12056): 	at android.os.Parcel.readException(Parcel.java:2371)
+11-24 00:08:38.384 E/AndroidRuntime(12056): Caused by: android.os.RemoteException: Remote stack trace:
+11-24 00:08:38.385 E/AndroidRuntime(12056): java.lang.RuntimeException: Bad file descriptor
+11-24 00:08:38.385 E/AndroidRuntime(12056): 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:193)
+11-24 00:08:38.385 E/AndroidRuntime(12056): 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1073)
+11-24 00:08:38.385 E/AndroidRuntime(12056): 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1068)
+11-24 00:08:38.385 E/AndroidRuntime(12056): 	at java.lang.Thread.dispatchUncaughtException(Thread.java:2214)
+11-24 00:08:47.492 D/V19DIAG (28935): SDK → open()
+11-24 00:08:47.675 D/V19DIAG (28935): SDK ✓ open 成功
+11-24 00:08:47.676 D/V19DIAG (28935): SDK → scan(30000 ms)
+11-24 00:08:47.767 D/V19DIAG (28935): SDK [状态] scanning
+11-24 00:08:47.769 D/V19DIAG (28935): SDK ✓ 扫描已启动（设备通过 onDevice 持续回传）
+11-24 00:10:37.214 D/V19DIAG (28935): SDK [状态] disconnected
+11-24 00:10:37.216 D/V19DIAG (28935): SDK ✓ 已断开
+11-24 00:10:39.843 E/AndroidRuntime(13862): FATAL EXCEPTION: main
+11-24 00:10:39.843 E/AndroidRuntime(13862): java.lang.NullPointerException
+11-24 00:10:39.843 E/AndroidRuntime(13862): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:2471)
+11-24 00:10:39.843 E/AndroidRuntime(13862): 	at android.os.Parcel.createException(Parcel.java:2449)
+11-24 00:10:39.843 E/AndroidRuntime(13862): 	at android.os.Parcel.readException(Parcel.java:2432)
+11-24 00:10:39.843 E/AndroidRuntime(13862): 	at android.os.Parcel.readException(Parcel.java:2374)
+11-24 00:10:39.843 E/AndroidRuntime(13862): 	at android.os.Parcel.readExceptionCode(Parcel.java:2396)
+11-24 00:10:39.843 E/AndroidRuntime(13862): 	at android.os.Parcel.readException(Parcel.java:2371)
+11-24 00:10:39.843 E/AndroidRuntime(13862): Caused by: android.os.RemoteException: Remote stack trace:
+11-24 00:10:39.844 E/AndroidRuntime(13862): java.lang.RuntimeException: Bad file descriptor
+11-24 00:10:39.844 E/AndroidRuntime(13862): 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:193)
+11-24 00:10:39.844 E/AndroidRuntime(13862): 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1073)
+11-24 00:10:39.844 E/AndroidRuntime(13862): 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1068)
+11-24 00:10:39.844 E/AndroidRuntime(13862): 	at java.lang.Thread.dispatchUncaughtException(Thread.java:2214)
+11-24 00:10:42.819 E/AndroidRuntime(14273): FATAL EXCEPTION: main
+11-24 00:10:42.819 E/AndroidRuntime(14273): java.lang.NullPointerException
+11-24 00:10:42.819 E/AndroidRuntime(14273): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:2471)
+11-24 00:10:42.819 E/AndroidRuntime(14273): 	at android.os.Parcel.createException(Parcel.java:2449)
+11-24 00:10:42.819 E/AndroidRuntime(14273): 	at android.os.Parcel.readException(Parcel.java:2432)
+11-24 00:10:42.819 E/AndroidRuntime(14273): 	at android.os.Parcel.readException(Parcel.java:2374)
+11-24 00:10:42.819 E/AndroidRuntime(14273): 	at android.os.Parcel.readExceptionCode(Parcel.java:2396)
+11-24 00:10:42.819 E/AndroidRuntime(14273): 	at android.os.Parcel.readException(Parcel.java:2371)
+11-24 00:10:42.819 E/AndroidRuntime(14273): Caused by: android.os.RemoteException: Remote stack trace:
+11-24 00:10:42.819 E/AndroidRuntime(14273): java.lang.RuntimeException: Bad file descriptor
+11-24 00:10:42.819 E/AndroidRuntime(14273): 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:193)
+11-24 00:10:42.819 E/AndroidRuntime(14273): 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1073)
+11-24 00:10:42.819 E/AndroidRuntime(14273): 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1068)
+11-24 00:10:42.819 E/AndroidRuntime(14273): 	at java.lang.Thread.dispatchUncaughtException(Thread.java:2214)
+11-24 00:10:46.207 D/V19DIAG ( 2993): SDK → open()
+11-24 00:10:46.385 D/V19DIAG ( 2993): SDK ✓ open 成功
+11-24 00:10:46.386 D/V19DIAG ( 2993): SDK → connect(DF:1D:22:39:6B:0B)
+11-24 00:10:46.435 D/V19DIAG ( 2993): SDK [状态] CONNECTING
+11-24 00:10:46.436 D/V19DIAG ( 2993): SDK [状态] CONNECTING
+11-24 00:10:47.414 D/V19DIAG ( 2993): SDK [状态] DISCOVERING_SERVICES
+11-24 00:10:47.448 D/V19DIAG ( 2993): SDK [状态] SUBSCRIBING
+11-24 00:10:48.653 D/V19DIAG ( 2993): SDK [状态] READY
+11-24 00:10:48.655 D/V19DIAG ( 2993): SDK [状态] ready
+11-24 00:10:48.656 D/V19DIAG ( 2993): SDK ✓ 已连接并订阅通知（ready）
+11-24 00:10:49.434 D/V19DIAG ( 2993): SDK [包] percent=97  confidence=1
+11-24 00:10:49.508 D/V19DIAG ( 2993): SDK [包] percent=97  confidence=1
+11-24 00:10:49.608 D/V19DIAG ( 2993): SDK [包] percent=96  confidence=1
+11-24 00:10:50.012 D/V19DIAG ( 2993): SDK [包] percent=96  confidence=1
+11-24 00:10:50.422 D/V19DIAG ( 2993): SDK [包] percent=96  confidence=1
+11-24 00:10:50.619 D/V19DIAG ( 2993): SDK [包] percent=96  confidence=1
+11-24 00:10:51.026 D/V19DIAG ( 2993): SDK [包] percent=97  confidence=1
+11-24 00:10:51.418 D/V19DIAG ( 2993): SDK [包] percent=97  confidence=1
+11-24 00:10:51.820 D/V19DIAG ( 2993): SDK [包] percent=97  confidence=1
+11-24 00:10:52.223 D/V19DIAG ( 2993): SDK [包] percent=97  confidence=1
+11-24 00:10:53.012 D/V19DIAG ( 2993): SDK [包] percent=97  confidence=1
+11-24 00:10:53.411 D/V19DIAG ( 2993): SDK [包] percent=97  confidence=1
+11-24 00:10:54.014 D/V19DIAG ( 2993): SDK [包] percent=97  confidence=1
+11-24 00:10:54.405 D/V19DIAG ( 2993): SDK [包] percent=97  confidence=1
+11-24 00:10:54.806 D/V19DIAG ( 2993): SDK [包] percent=97  confidence=1
+11-24 00:10:55.208 D/V19DIAG ( 2993): SDK [包] percent=97  confidence=1
+11-24 00:10:55.608 D/V19DIAG ( 2993): SDK [包] percent=97  confidence=1
+11-24 00:10:56.209 D/V19DIAG ( 2993): SDK [包] percent=97  confidence=1
+11-24 00:10:56.409 D/V19DIAG ( 2993): SDK [包] percent=97  confidence=1
+11-24 00:10:56.805 D/V19DIAG ( 2993): SDK [包] percent=97  confidence=1
+11-24 00:10:57.605 D/V19DIAG ( 2993): SDK [包] percent=97  confidence=1
+11-24 00:10:58.007 D/V19DIAG ( 2993): SDK [包] percent=97  confidence=1
+11-24 00:10:58.407 D/V19DIAG ( 2993): SDK [包] percent=97  confidence=1
+11-24 00:10:58.806 D/V19DIAG ( 2993): SDK [包] percent=67  voltageMv=3840  chargeState=0
+11-24 00:10:59.206 D/V19DIAG ( 2993): SDK [包] ack/success cmd=01
+11-24 00:10:59.615 D/V19DIAG ( 2993): SDK [包] ack/success cmd=01
+11-24 00:11:00.016 D/V19DIAG ( 2993): SDK [包] percent=67  voltageMv=3840  chargeState=0
+11-24 00:11:00.806 D/V19DIAG ( 2993): SDK [包] percent=67  voltageMv=3840  chargeState=0
+11-24 00:11:01.249 D/V19DIAG ( 2993): SDK → open()
+11-24 00:11:01.262 D/V19DIAG ( 2993): SDK ✓ open 成功
+11-24 00:11:01.265 D/V19DIAG ( 2993): SDK → scan(30000 ms)
+11-24 00:11:01.270 D/V19DIAG ( 2993): SDK ✗ 扫描失败: BLE_BUSY
+11-24 00:11:12.170 D/V19DIAG ( 2993): SDK [状态] disconnected
+11-24 00:11:16.163 D/V19DIAG ( 2993): SDK → open()
+11-24 00:11:16.178 D/V19DIAG ( 2993): SDK ✓ open 成功
+11-24 00:11:16.180 D/V19DIAG ( 2993): SDK → scan(30000 ms)
+11-24 00:11:16.189 D/V19DIAG ( 2993): SDK [状态] scanning
+11-24 00:11:16.191 D/V19DIAG ( 2993): SDK ✓ 扫描已启动（设备通过 onDevice 持续回传）
+11-24 00:11:18.225 D/V19DIAG ( 2993): SDK [设备] MATEYOU_3B410007  DF:1D:22:39:6B:0B  RSSI=-82
+11-24 00:11:18.225 D/V19DIAG ( 2993): SDK_DEVICE MATEYOU_3B410007 [DF:1D:22:39:6B:0B] -82dBm
+11-24 00:11:18.226 D/V19DIAG ( 2993): ADD_BUTTON MATEYOU_3B410007 [DF:1D:22:39:6B:0B] 当前设备数=1 容器子View=0
+11-24 00:11:21.226 D/V19DIAG ( 2993): SDK [设备] MATEYOU_3B410007  DF:1D:22:39:6B:0B  RSSI=-83
+11-24 00:11:21.226 D/V19DIAG ( 2993): SDK_DEVICE MATEYOU_3B410007 [DF:1D:22:39:6B:0B] -83dBm
+11-24 00:11:21.690 D/V19DIAG ( 2993): SDK → connect(DF:1D:22:39:6B:0B)
+11-24 00:11:21.701 D/V19DIAG ( 2993): SDK [状态] CONNECTING
+11-24 00:11:21.703 D/V19DIAG ( 2993): SDK [状态] CONNECTING
+11-24 00:11:32.327 D/V19DIAG ( 2993): SDK [状态] DISCOVERING_SERVICES
+11-24 00:11:32.402 D/V19DIAG ( 2993): SDK [状态] SUBSCRIBING
+11-24 00:11:32.463 D/V19DIAG ( 2993): SDK → connect(DF:1D:22:39:6B:0B)
+11-24 00:11:32.469 D/V19DIAG ( 2993): SDK ✗ 连接失败: BLE_BUSY
+11-24 00:11:32.958 D/V19DIAG ( 2993): SDK [状态] READY
+11-24 00:11:32.961 D/V19DIAG ( 2993): SDK [状态] ready
+11-24 00:11:32.963 D/V19DIAG ( 2993): SDK ✓ 已连接并订阅通知（ready）
+11-24 00:11:36.333 D/V19DIAG ( 2993): SDK → 心率 getHeartRate  AA5900
+11-24 00:11:36.460 D/V19DIAG ( 2993): SDK [包] confidence=0  measurementStatus=249
+11-24 00:11:37.011 D/V19DIAG ( 2993): SDK [包] ack/success cmd=01
+11-24 00:11:47.029 D/V19DIAG ( 2993): SDK ← 心率 getHeartRate [测量中-进度] bpm=78  confidence=2
+11-24 00:11:47.036 D/V19DIAG ( 2993): SDK [包] bpm=78  confidence=2
+11-24 00:11:47.223 D/V19DIAG ( 2993): SDK [包] percent=67  voltageMv=3840  chargeState=0
+11-24 00:11:48.017 D/V19DIAG ( 2993): SDK [包] bpm=78  confidence=3
+11-24 00:11:49.008 D/V19DIAG ( 2993): SDK [包] bpm=78  confidence=3
+11-24 00:11:50.018 D/V19DIAG ( 2993): SDK [包] bpm=78  confidence=3
+11-24 00:11:50.128 D/V19DIAG ( 2993): SDK → 体温 getTemperature  AA5100
+11-24 00:11:50.508 D/V19DIAG ( 2993): SDK [包] celsius=33.75  skinCelsius=36.625
+11-24 00:11:50.510 D/V19DIAG ( 2993): SDK ← 体温 getTemperature [OK] celsius=33.75  skinCelsius=36.625
+11-24 00:11:50.705 D/V19DIAG ( 2993): SDK [包] percent=67  voltageMv=3840  chargeState=0
+11-24 00:11:51.006 D/V19DIAG ( 2993): SDK [包] bpm=79  confidence=2
+11-24 00:11:52.009 D/V19DIAG ( 2993): SDK [包] bpm=79  confidence=1
+11-24 00:11:52.945 D/V19DIAG ( 2993): SDK → HRV getHrv  AA5300
+11-24 00:11:53.008 D/V19DIAG ( 2993): SDK [包] bpm=80  confidence=1
+11-24 00:11:53.106 D/V19DIAG ( 2993): SDK ✗ HRV getHrv 失败: PROTOCOL_ERROR:Failed requirement.
+11-24 00:11:53.109 D/V19DIAG ( 2993): SDK [会话错误] PROTOCOL_ERROR:Failed requirement.
+11-24 00:11:53.140 D/V19DIAG ( 2993): SDK [状态] disconnected
+11-24 00:11:55.656 D/V19DIAG ( 2993): SDK → 血氧 getSpO2  AA5A00
+11-24 00:11:55.691 D/V19DIAG ( 2993): SDK ✗ 血氧 getSpO2 失败: NOT_READY_OR_GREEN_STREAM_ACTIVE
+11-24 00:12:00.417 D/V19DIAG ( 2993): SDK → 呼吸率 getRespiration  AA5C00
+11-24 00:12:00.459 D/V19DIAG ( 2993): SDK ✗ 呼吸率 getRespiration 失败: NOT_READY_OR_GREEN_STREAM_ACTIVE
+11-24 00:12:20.394 D/V19DIAG ( 2993): SDK → 快检 quickCheck  AAD600
+11-24 00:12:20.432 D/V19DIAG ( 2993): SDK ✗ 快检 quickCheck 失败: NOT_READY_OR_GREEN_STREAM_ACTIVE
+11-24 00:12:22.527 D/V19DIAG ( 2993): SDK → 体温 getTemperature  AA5100
+11-24 00:12:22.558 D/V19DIAG ( 2993): SDK ✗ 体温 getTemperature 失败: NOT_READY_OR_GREEN_STREAM_ACTIVE
+11-24 00:12:24.872 D/V19DIAG ( 2993): SDK → 心率 getHeartRate  AA5900
+11-24 00:12:24.904 D/V19DIAG ( 2993): SDK ✗ 心率 getHeartRate 失败: NOT_READY_OR_GREEN_STREAM_ACTIVE
+11-24 00:12:43.281 D/V19DIAG ( 2993): SDK → connect(DF:1D:22:39:6B:0B)
+11-24 00:12:43.287 D/V19DIAG ( 2993): SDK [状态] CONNECTING
+11-24 00:12:43.290 D/V19DIAG ( 2993): SDK [状态] CONNECTING
+11-24 00:12:43.300 D/V19DIAG ( 2993): SDK [状态] DISCOVERING_SERVICES
+11-24 00:12:43.309 D/V19DIAG ( 2993): SDK [状态] SUBSCRIBING
+11-24 00:12:43.610 D/V19DIAG ( 2993): SDK [状态] READY
+11-24 00:12:43.615 D/V19DIAG ( 2993): SDK [状态] ready
+11-24 00:12:43.620 D/V19DIAG ( 2993): SDK ✓ 已连接并订阅通知（ready）
+11-24 00:12:58.518 D/V19DIAG ( 2993): SDK → 模式/OSA历史 getModeHistory  AAEB00
+11-24 00:12:58.814 D/V19DIAG ( 2993): SDK [包] packetCount=1  packetIndex=1  packetLength=12  注意:Ambiguous history metadata; raw retained
+11-24 00:12:58.820 D/V19DIAG ( 2993): SDK ✗ 模式/OSA历史 getModeHistory 失败: PROTOCOL_ERROR:Failed requirement.
+11-24 00:12:58.824 D/V19DIAG ( 2993): SDK [会话错误] PROTOCOL_ERROR:Failed requirement.
+11-24 00:12:58.839 D/V19DIAG ( 2993): SDK [状态] disconnected
+11-24 00:13:11.731 D/V19DIAG ( 2993): SDK → 进入OSA enterOsahs  AAEE00
+11-24 00:13:11.737 D/V19DIAG ( 2993): SDK ✗ 进入OSA enterOsahs 失败: NOT_READY_OR_GREEN_STREAM_ACTIVE
+11-24 00:17:48.811 D/V19DIAG ( 2997): SDK → open()
+11-24 00:17:48.814 D/V19DIAG ( 2997): SDK ✓ open 成功
+11-24 00:17:50.680 D/V19DIAG ( 2997): SDK → open()
+11-24 00:17:50.692 D/V19DIAG ( 2997): SDK ✓ open 成功
+11-24 00:17:50.693 D/V19DIAG ( 2997): SDK → scan(30000 ms)
+11-24 00:17:50.706 D/V19DIAG ( 2997): SDK [状态] scanning
+11-24 00:17:50.708 D/V19DIAG ( 2997): SDK ✓ 扫描已启动（设备通过 onDevice 持续回传）
+11-24 00:18:01.679 D/V19DIAG ( 2997): SDK ✓ 扫描已停止
+11-24 00:19:09.809 D/V19DIAG ( 2997): SDK → open()
+11-24 00:19:09.813 D/V19DIAG ( 2997): SDK ✓ open 成功
+11-24 00:19:10.620 D/V19DIAG ( 2997): SDK → open()
+11-24 00:19:10.623 D/V19DIAG ( 2997): SDK ✓ open 成功
+11-24 00:19:10.623 D/V19DIAG ( 2997): SDK → scan(30000 ms)
+11-24 00:19:10.634 D/V19DIAG ( 2997): SDK [状态] scanning
+11-24 00:19:10.635 D/V19DIAG ( 2997): SDK ✓ 扫描已启动（设备通过 onDevice 持续回传）
+11-24 00:19:40.847 D/V19DIAG ( 2997): SDK → open()
+11-24 00:19:40.852 D/V19DIAG ( 2997): SDK ✓ open 成功
+11-24 00:19:40.852 D/V19DIAG ( 2997): SDK → scan(30000 ms)
+11-24 00:19:40.863 D/V19DIAG ( 2997): SDK [状态] scanning
+11-24 00:19:40.865 D/V19DIAG ( 2997): SDK ✓ 扫描已启动（设备通过 onDevice 持续回传）
+11-24 00:19:43.684 D/V19DIAG ( 2997): SDK [设备] MATEYOU_3B410007  DF:1D:22:39:6B:0B  RSSI=-80
+11-24 00:19:43.685 D/V19DIAG ( 2997): SDK_DEVICE MATEYOU_3B410007 [DF:1D:22:39:6B:0B] -80dBm
+11-24 00:19:43.685 D/V19DIAG ( 2997): ADD_BUTTON MATEYOU_3B410007 [DF:1D:22:39:6B:0B] 当前设备数=1 容器子View=0
+11-24 00:19:44.971 D/V19DIAG ( 2997): SDK → connect(DF:1D:22:39:6B:0B)
+11-24 00:19:44.979 D/V19DIAG ( 2997): SDK [状态] CONNECTING
+11-24 00:19:44.980 D/V19DIAG ( 2997): SDK [状态] CONNECTING
+11-24 00:19:49.840 D/V19DIAG ( 2997): SDK [状态] DISCOVERING_SERVICES
+11-24 00:19:49.859 D/V19DIAG ( 2997): SDK [状态] SUBSCRIBING
+11-24 00:19:50.784 D/V19DIAG ( 2997): SDK [状态] READY
+11-24 00:19:50.789 D/V19DIAG ( 2997): SDK [状态] ready
+11-24 00:19:50.792 D/V19DIAG ( 2997): SDK ✓ 已连接并订阅通知（ready）
+11-24 00:19:54.136 D/V19DIAG ( 2997): SDK → 心率 getHeartRate  AA5900
+11-24 00:19:54.539 D/V19DIAG ( 2997): SDK [包] confidence=0  measurementStatus=249
+11-24 00:20:06.147 D/V19DIAG ( 2997): SDK ← 心率 getHeartRate [测量中-进度] bpm=79  confidence=2
+11-24 00:20:06.154 D/V19DIAG ( 2997): SDK [包] bpm=79  confidence=2
+11-24 00:20:07.143 D/V19DIAG ( 2997): SDK [包] bpm=79  confidence=3
+11-24 00:20:08.143 D/V19DIAG ( 2997): SDK [包] bpm=79  confidence=3
+11-24 00:20:09.046 D/V19DIAG ( 2997): SDK [包] bpm=79  confidence=2
+11-24 00:20:10.044 D/V19DIAG ( 2997): SDK [包] bpm=79  confidence=1
+11-24 00:20:11.059 D/V19DIAG ( 2997): SDK [包] bpm=80  confidence=1
+11-24 00:20:12.058 D/V19DIAG ( 2997): SDK [包] bpm=81  confidence=1
+11-24 00:20:13.059 D/V19DIAG ( 2997): SDK [包] bpm=81  confidence=1
+11-24 00:20:14.058 D/V19DIAG ( 2997): SDK [包] bpm=82  confidence=1
+11-24 00:20:15.045 D/V19DIAG ( 2997): SDK [包] bpm=82  confidence=0
+11-24 00:20:16.145 D/V19DIAG ( 2997): SDK [包] bpm=82  confidence=0
+11-24 00:20:17.045 D/V19DIAG ( 2997): SDK [包] bpm=83  confidence=1
+11-24 00:20:18.143 D/V19DIAG ( 2997): SDK [包] bpm=83  confidence=2
+11-24 00:20:19.043 D/V19DIAG ( 2997): SDK [包] bpm=83  confidence=1
+11-24 00:20:20.047 D/V19DIAG ( 2997): SDK [包] bpm=85  confidence=1
+11-24 00:20:21.046 D/V19DIAG ( 2997): SDK [包] bpm=86  confidence=1
+11-24 00:20:22.047 D/V19DIAG ( 2997): SDK [包] bpm=86  confidence=1
+11-24 00:20:23.055 D/V19DIAG ( 2997): SDK [包] bpm=86  confidence=1
+11-24 00:20:24.056 D/V19DIAG ( 2997): SDK [包] bpm=86  confidence=1
+11-24 00:20:25.056 D/V19DIAG ( 2997): SDK [包] bpm=86  confidence=2
+11-24 00:20:40.902 D/V19DIAG ( 2997): SDK → 血氧 getSpO2  AA5A00
+11-24 00:20:41.136 D/V19DIAG ( 2997): SDK [包] confidence=0  measurementStatus=249
+11-24 00:21:02.062 D/V19DIAG ( 2997): SDK ← 血氧 getSpO2 [测量中-进度] percent=97  confidence=1
+11-24 00:21:02.077 D/V19DIAG ( 2997): SDK [包] percent=97  confidence=1
+11-24 00:21:03.033 D/V19DIAG ( 2997): SDK [包] percent=97  confidence=1
+11-24 00:21:04.056 D/V19DIAG ( 2997): SDK [包] percent=97  confidence=1
+11-24 00:21:05.035 D/V19DIAG ( 2997): SDK [包] percent=97  confidence=1
+11-24 00:21:06.038 D/V19DIAG ( 2997): SDK [包] percent=98  confidence=1
+11-24 00:21:07.054 D/V19DIAG ( 2997): SDK [包] percent=97  confidence=1
+11-24 00:21:08.144 D/V19DIAG ( 2997): SDK [包] percent=98  confidence=1
+11-24 00:21:09.056 D/V19DIAG ( 2997): SDK [包] percent=96  confidence=1
+11-24 00:21:10.055 D/V19DIAG ( 2997): SDK [包] percent=97  confidence=1
+11-24 00:21:11.043 D/V19DIAG ( 2997): SDK [包] percent=97  confidence=1
+11-24 00:21:12.043 D/V19DIAG ( 2997): SDK [包] percent=96  confidence=1
+11-24 00:21:13.043 D/V19DIAG ( 2997): SDK [包] percent=96  confidence=1
+11-24 00:21:14.040 D/V19DIAG ( 2997): SDK [包] percent=96  confidence=1
+11-24 00:21:15.044 D/V19DIAG ( 2997): SDK [包] percent=96  confidence=1
+11-24 00:21:16.055 D/V19DIAG ( 2997): SDK [包] percent=96  confidence=1
+11-24 00:21:17.045 D/V19DIAG ( 2997): SDK [包] percent=97  confidence=1
+11-24 00:23:02.076 D/V19DIAG ( 2998): SDK → open()
+11-24 00:23:02.087 D/V19DIAG ( 2998): SDK ✓ open 成功
+11-24 00:23:02.087 D/V19DIAG ( 2998): SDK → scan(30000 ms)
+11-24 00:23:02.097 D/V19DIAG ( 2998): SDK [状态] scanning
+11-24 00:23:02.098 D/V19DIAG ( 2998): SDK ✓ 扫描已启动（设备通过 onDevice 持续回传）
+11-24 00:23:10.153 D/V19DIAG ( 2998): SDK [设备] MATEYOU_3B410007  DF:1D:22:39:6B:0B  RSSI=-72
+11-24 00:23:10.153 D/V19DIAG ( 2998): SDK_DEVICE MATEYOU_3B410007 [DF:1D:22:39:6B:0B] -72dBm
+11-24 00:23:10.154 D/V19DIAG ( 2998): ADD_BUTTON MATEYOU_3B410007 [DF:1D:22:39:6B:0B] 当前设备数=1 容器子View=0
+11-24 00:23:13.372 D/V19DIAG ( 2998): SDK → connect(DF:1D:22:39:6B:0B)
+11-24 00:23:13.381 D/V19DIAG ( 2998): SDK [状态] CONNECTING
+11-24 00:23:13.381 D/V19DIAG ( 2998): SDK [状态] CONNECTING
+11-24 00:23:14.193 D/V19DIAG ( 2998): SDK [状态] DISCOVERING_SERVICES
+11-24 00:23:14.216 D/V19DIAG ( 2998): SDK [状态] SUBSCRIBING
+11-24 00:23:14.880 D/V19DIAG ( 2998): SDK [状态] READY
+11-24 00:23:14.882 D/V19DIAG ( 2998): SDK [状态] ready
+11-24 00:23:14.882 D/V19DIAG ( 2998): SDK ✓ 已连接并订阅通知（ready）
+11-24 00:23:30.867 D/V19DIAG ( 2998): SDK → 快检 quickCheck  AAD600
+11-24 00:23:31.381 D/V19DIAG ( 2998): SDK [包] motion=0  measurementStatus=249
+11-24 00:23:41.086 D/V19DIAG ( 2998): SDK ← 快检 quickCheck [测量中-进度] bpm=82  spo2=0  motion=6
+11-24 00:23:41.092 D/V19DIAG ( 2998): SDK [包] bpm=82  spo2=0  motion=6
+11-24 00:23:42.084 D/V19DIAG ( 2998): SDK [包] bpm=82  spo2=0  motion=6
+11-24 00:23:43.089 D/V19DIAG ( 2998): SDK [包] bpm=82  spo2=0  motion=6
+11-24 00:23:44.085 D/V19DIAG ( 2998): SDK [包] bpm=84  spo2=97  motion=7
+11-24 00:23:45.088 D/V19DIAG ( 2998): SDK [包] bpm=84  spo2=97  motion=7
+11-24 00:23:46.086 D/V19DIAG ( 2998): SDK [包] bpm=83  spo2=97  motion=7
+11-24 00:23:47.092 D/V19DIAG ( 2998): SDK [包] bpm=82  spo2=97  motion=7
+11-24 00:23:48.087 D/V19DIAG ( 2998): SDK [包] bpm=81  spo2=97  motion=7
+11-24 00:23:49.088 D/V19DIAG ( 2998): SDK [包] bpm=81  spo2=97  motion=5
+11-24 00:23:50.086 D/V19DIAG ( 2998): SDK [包] bpm=79  spo2=97  motion=5
+11-24 00:23:51.082 D/V19DIAG ( 2998): SDK [包] bpm=79  spo2=97  motion=5
+11-24 00:23:52.081 D/V19DIAG ( 2998): SDK [包] bpm=79  spo2=97  motion=5
+11-24 00:23:53.083 D/V19DIAG ( 2998): SDK [包] bpm=79  spo2=97  motion=5
+11-24 00:23:54.084 D/V19DIAG ( 2998): SDK [包] bpm=80  spo2=97  motion=25
+11-24 00:23:55.086 D/V19DIAG ( 2998): SDK [包] bpm=79  spo2=97  motion=25
+11-24 00:23:56.086 D/V19DIAG ( 2998): SDK [包] bpm=79  spo2=97  motion=25
+11-24 00:23:57.085 D/V19DIAG ( 2998): SDK [包] bpm=80  spo2=97  motion=25
+11-24 00:23:58.087 D/V19DIAG ( 2998): SDK [包] bpm=80  spo2=97  motion=25
+11-24 00:23:59.087 D/V19DIAG ( 2998): SDK [包] bpm=81  spo2=97  motion=12
+11-24 00:24:00.099 D/V19DIAG ( 2998): SDK [包] bpm=80  spo2=97  motion=12
+11-24 00:24:01.087 D/V19DIAG ( 2998): SDK [包] bpm=81  spo2=97  motion=12
+11-24 00:24:02.096 D/V19DIAG ( 2998): SDK [包] bpm=80  spo2=96  motion=12
+11-24 00:24:03.086 D/V19DIAG ( 2998): SDK [包] bpm=79  spo2=97  motion=12
+11-24 00:24:04.086 D/V19DIAG ( 2998): SDK [包] bpm=80  spo2=97  motion=18
+11-24 00:24:05.080 D/V19DIAG ( 2998): SDK [包] bpm=80  spo2=97  motion=18
+11-24 00:24:06.086 D/V19DIAG ( 2998): SDK [包] bpm=82  spo2=97  motion=18
+11-24 00:24:07.110 D/V19DIAG ( 2998): SDK [包] bpm=82  spo2=97  motion=18
+11-24 00:24:08.085 D/V19DIAG ( 2998): SDK [包] bpm=84  spo2=97  motion=18
+11-24 00:24:09.097 D/V19DIAG ( 2998): SDK [包] bpm=85  spo2=96  motion=24
+11-24 00:24:10.100 D/V19DIAG ( 2998): SDK [包] bpm=85  spo2=96  motion=24
+11-24 00:24:11.087 D/V19DIAG ( 2998): SDK [包] bpm=86  spo2=96  motion=24
+11-24 00:24:12.097 D/V19DIAG ( 2998): SDK [包] bpm=86  spo2=96  motion=24

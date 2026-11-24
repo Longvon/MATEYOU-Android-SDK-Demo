@@ -1,0 +1,302 @@
+--------- beginning of main
+11-24 11:24:44.749  2862  3684 I ActNet  : cSockets for uid : 10216, succ: true spend(ms):14
+11-24 11:24:44.749  2862  3684 I PG_ash  : cSockets >> com.jingdong.app.mall, uids : [10216]
+--------- beginning of system
+11-24 11:24:44.750  1917  2575 I HwNetworkPolicy: onTransact, code = 1002
+11-24 11:24:44.751  2862  3684 I ActNet  : deny network for uid : 10216 succ:true flag:ASH_DENY_FLAG
+11-24 11:24:44.751  2862  3684 I PG_ash  : NetworkRestrict >> com.jingdong.app.mall, uids : [10216]
+11-24 11:24:44.752  1917  2575 I PowerManagerService:  schedul eye detect nextTimeout: 402845777 now: 402680833 mRemainTime: 10000
+11-24 11:24:44.876 16676 16908 I FormalHASDK: HAImpl==> onEvent. tag:HiAnalyticsReport, type:0, eventId:F008
+11-24 11:24:44.882  2942  3477 I CommonThreadPool: checkTaskOverRun begin: futureMap size = 0
+11-24 11:24:44.882  2942  3477 I CommonThreadPool: checkTaskOverRun end: futureMap size = 0
+11-24 11:24:44.885 16676 16908 I FormalHASDK: HAImpl==> onEvent. tag:HiAnalyticsReport, type:0, eventId:F008
+11-24 11:24:44.954  1917  2285 I WifiNl80211Manager: Noise: -89, Snr: 43, Chload: 9, rssi: -45, txBitrate: 1361, rxBitrate: 1921, frequency: 5180, UlDelay: 1, currentTxBytes: 16857874, currentTxPackets: 57817, currentTxFailed: 0, currentRxBytes: 75382834, currentRxPackets: 141656
+11-24 11:24:44.960  1917  2285 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:24:44.996  2155  5606 I HSENSOR_IMPL: accl data delete last 30 record
+11-24 11:24:44.998  2155  5606 I HSENSOR_IMPL: uncalib gyro data delete last 30 record
+11-24 11:24:45.001  2155  5606 I HSENSOR_IMPL: mag data delete last 30 record
+11-24 11:24:45.011  2155  5606 I HSENSOR_IMPL: gyro data delete last 30 record
+11-24 11:24:45.011  2155  3017 W HIGNSS  : PE_MGR:[HPPET] rcv message: src: 0x11110008, dst: 0x11110009, cmd: 0x00000000
+11-24 11:24:45.011  2155  2155 W HIGNSS  : PE_MGR:[HPPET] process CMD: 0x00000000, 0
+11-24 11:24:45.012  2155  2155 W HIGNSS  : LS:[LSQ_SOLUTION] satellite num: 1 < 4
+11-24 11:24:45.013  2155  2155 W HIGNSS  : CHR:[TCXO-BIAS-CHANGE] time: 7, cnt: 7, valid: 0, freq_bias:1836.000000, tempr:34.299999, sats_num: 0, qop: 0
+11-24 11:24:45.013  2155  2155 W HIGNSS  : MSBCFG:GetLostTrkTimeIntervalPointer g_lostTrkMap 10 is NULL
+11-24 11:24:45.013  2155  2155 W HIGNSS  : MSBCFG:GetLostTrkTimeIntervalPointer g_lostTrkMap 11 is NULL
+11-24 11:24:45.013  2155  2155 W HIGNSS  : MSBCFG:GetLostTrkTimeIntervalPointer g_lostTrkMap 12 is NULL
+11-24 11:24:45.015  2155  2155 W HIGNSS  : PE_MGR:g_sendTestMsg is null!
+11-24 11:24:45.015  2155  2155 W HIGNSS  : FUS:fusion results invalid, flag = 0!
+11-24 11:24:45.020  2155  2155 W HIGNSS  : PE_MSA:[MSA_SELECT]the num of sat can be reported is less than 4, report all valid data!
+11-24 11:24:45.020  2155  2155 W HIGNSS  : PE_MSA:[MSA-DOPPLER]No location and no acq data, not do doppler consistence!
+11-24 11:24:45.020  2155  2155 W HIGNSS  : CTL:Iner 0x11110009 -> Ctrl 0x9
+11-24 11:24:45.021  2155  2155 W HIGNSS  : CTL:Iner 0x11110009 -> Ctrl 0x5
+11-24 11:24:45.021  2155  2167 W HIGNSS  : PE_MGR:[HPPET] rcv message: src: 0x11110009, dst: 0x11110007, cmd: 0x00000005
+11-24 11:24:45.021  2155  2155 W HIGNSS  : CTL:Iner 0x11110009 -> Ctrl 0x6
+11-24 11:24:45.021  2155  2155 W HIGNSS  : CTL:Iner 0x11110009 -> Ctrl 0x7
+11-24 11:24:45.021  2155  2167 W HIGNSS  : PE_MGR:[HPPET] rcv message: src: 0x11110009, dst: 0x11110007, cmd: 0x00000006
+11-24 11:24:45.021  2155  2155 W HIGNSS  : PE_MGR:g_sendPvtInfo is null!
+11-24 11:24:45.021  2155  2155 W HIGNSS  : PE_MGR:[HPPET] process prior CMD: 0x00000006, 1280
+11-24 11:24:45.021  2155  2167 W HIGNSS  : PE_MGR:[HPPET] rcv message: src: 0x11110009, dst: 0x11110007, cmd: 0x00000007
+11-24 11:24:45.021  2155  2155 W HIGNSS  : CTL:Iner 0x11110009 -> Ctrl 0x6
+11-24 11:24:45.021  2155  2155 W HIGNSS  : PE_MGR:[HPPET] process prior CMD: 0x00000005, 4232
+11-24 11:24:45.022  2155  2155 W HIGNSS  : CTL:Iner 0x11110009 -> Ctrl 0x5
+11-24 11:24:45.022  2155  2155 W HIGNSS  : CTL:Iner 0x11110009 -> Ctrl 0x5
+11-24 11:24:45.022  2155  2155 W HIGNSS  : CTL:Iner 0x11110009 -> Ctrl 0x5
+11-24 11:24:45.022   933  2685 D HIGNSS_ADAPTER: ProcessHignssMsg called, msg id: 00000006
+11-24 11:24:45.022  2155  2155 W HIGNSS  : PE_MGR:[HPPET] process prior CMD: 0x00000007, 21616
+11-24 11:24:45.022   933  2685 D HIGNSS_ADAPTER: ReportHignssNmea called.
+11-24 11:24:45.022  2155  2155 W HIGNSS  : CTL:Iner 0x11110009 -> Ctrl 0x7
+11-24 11:24:45.022  2155  2167 W HIGNSS  : CTL:can't find dst, 0x11110021
+11-24 11:24:45.022   933  2685 I HIGNSS_ADAPTER: ReportHignssNmea success, count: 5, length: 266
+11-24 11:24:45.022   933  2685 D HIGNSS_ADAPTER: ProcessHignssMsg called, msg id: 00000005
+11-24 11:24:45.022   933  2685 D HIGNSS_ADAPTER: hisi_callback_report_sv_status, cbv: 2, count: 36
+11-24 11:24:45.022   933  2685 D GnssHAL_GnssInterface: gnssSvStatusCb_2_0:gnssSvStatusCb_2_0 called
+11-24 11:24:45.023  1917  1949 D GnssLocationProviderJni: report sv info
+11-24 11:24:45.024  1917  1949 I PowerManagerService:  schedul eye detect nextTimeout: 402845777 now: 402681105 mRemainTime: 10000
+11-24 11:24:45.026  1917  1949 D GnssLocationProvider: WakeLock acquired by sendMessage(REPORT_SV_STATUS, 0, android.location.GnssStatus@6229d221)
+11-24 11:24:45.026  1917  2315 I PowerManagerService:  schedul eye detect nextTimeout: 402845777 now: 402681107 mRemainTime: 10000
+11-24 11:24:45.027 23388 23419 I HwLBSService.HwGnssListnerManager: onSatelliteStatusChanged, mGnssListeners size: 0
+11-24 11:24:45.027   933  2685 I HIGNSS_ADAPTER: ReportHignssSvStatus success!
+11-24 11:24:45.027   933  2685 D HIGNSS_ADAPTER: ProcessHignssMsg called, msg id: 00000007
+11-24 11:24:45.027   933  2685 D HIGNSS_ADAPTER: ReportHignssMeasurement called.
+11-24 11:24:45.027 23388 23419 I HwLBSService.HwGnssManager: onSatelliteStatusChanged, mGnssListeners size: 1
+11-24 11:24:45.027   933  2685 W HIGNSS_ADAPTER: measurement callback is not inited!
+11-24 11:24:45.028  1917  2315 D GnssLocationProvider: WakeLock released by handleMessage(REPORT_SV_STATUS, 0, android.location.GnssStatus@6229d221)
+11-24 11:24:45.028 23388 23419 I HwLBSService.HwGnssListnerManager: onSatelliteStatusChanged, mGnssListeners size: 0
+11-24 11:24:45.028 23388 23419 I HwLBSService.HwGnssManager: onSatelliteStatusChanged, mGnssListeners size: 1
+11-24 11:24:45.066 11181 23421 D ProfileInstaller: Installing profile for com.longvon.android_sdk_demo
+11-24 11:24:45.159  1917  2359 I HwBackgroundDexOptServiceEx: configPidProcess pid: -1
+11-24 11:24:45.255  2942  3967 I SoftBusComm: LoopTask[Heartbeat-Looper], get message. handle=LnnHbFsm-0,what=1,arg1=6,msgSize=8,time=402681333153
+11-24 11:24:45.256  2942  3967 D SoftBusComm: LoopTask[Heartbeat-Looper], HandleMessage message. handle=LnnHbFsm-0,what=1
+11-24 11:24:45.295  2155  5606 I HSENSOR_IMPL: accl data delete last 30 record
+11-24 11:24:45.299  2155  5606 I HSENSOR_IMPL: uncalib gyro data delete last 30 record
+11-24 11:24:45.300  2155  5606 I HSENSOR_IMPL: mag data delete last 30 record
+11-24 11:24:45.311  2155  5606 I HSENSOR_IMPL: gyro data delete last 30 record
+11-24 11:24:45.316  2942  3967 I SoftBusLnn: HB stop adv begin, advId:2
+11-24 11:24:45.316  2942  3967 I OhNativeBleApiAdapter: stopAdvertise advId: 2
+11-24 11:24:45.316  2942  3967 I BluetoothAdapter: isLeEnabled(): ON
+11-24 11:24:45.316  2942  3967 I AdvertisingSet: enableAdvertising, calling package name = com.huawei.nearby, advertiserId = 0
+11-24 11:24:45.316  2942  3967 I AdvertisingSet: mGatt is: android.bluetooth.IBluetoothGatt$Stub$Proxy@f770758
+11-24 11:24:45.319 26435 26645 I bt_btm  : disable adv inst_id 0 duration 0
+11-24 11:24:45.319  2942  3967 D OhNativeAdvtiseCallback: enableAdvertising try enable false succ
+11-24 11:24:45.319  2942  3967 I SoftBusConn: SoftBusStopAdv, inner-advId: 2, ret: 0
+11-24 11:24:45.319  2942  3967 D SoftBusLnn: HbBleAdvDisableCb callback advId:2
+11-24 11:24:45.327  2942  2942 I OhNativeAdvtiseCallback: onAdvertisingEnabled android.bluetooth.le.AdvertisingSet@fe37040, status=0, enable:false
+11-24 11:24:45.328  2942  2942 I SoftBusConn: WrapperAdvDisableCallback, inner-advId: 2, bt-advId: 2,status: 0
+11-24 11:24:45.328  2942  2942 D SoftBusLnn: HbBleAdvDisableCb callback advId:2
+11-24 11:24:45.379  2942  3967 I SoftBusLnn: HB stop adv done, advId:2
+11-24 11:24:45.379  2942  3967 I SoftBusLnn: HB FSM process msg(6) succ, state=2
+11-24 11:24:45.379  2942  3967 I SoftBusComm: LoopTask[Heartbeat-Looper], after HandleMessage message. what=1,arg1=6
+11-24 11:24:45.379  2942  3967 I SoftBusComm: LoopTask[Heartbeat-Looper], get message. handle=LnnHbFsm-0,what=1,arg1=5,msgSize=7,time=402681333266
+11-24 11:24:45.379  2942  3967 D SoftBusComm: LoopTask[Heartbeat-Looper], HandleMessage message. handle=LnnHbFsm-0,what=1
+11-24 11:24:45.379  2942  3967 I devicemonitor: getBTState is true
+11-24 11:24:45.379  2942  3967 D SoftBusLnn: HB ble send once begin, advSeq:177
+11-24 11:24:45.379  2942  3967 D SoftBusLnn: HB ble is scanning
+11-24 11:24:45.379  2942  3967 D SoftBusLnn: HbBleStartAdvertise enter custData->hbType=4
+11-24 11:24:45.379  2942  3967 D SoftBusLnn: HB get accountHash [39 8f]
+11-24 11:24:45.380  2942  3967 D SoftBusLnn: HB build ble broadcast, enable coc
+11-24 11:24:45.380  2942  3967 D SoftBusLnn: HB build ble broadcast, rsp data[0] = 15, data[1] = 4
+11-24 11:24:45.380  2942  3967 D SoftBusLnn: HB build ble broadcast, enable ble direct online
+11-24 11:24:45.380  2942  3967 D SoftBusLnn: HbSetBleCustAdvData enter isSyncData=0
+11-24 11:24:45.380  2942  3967 D SoftBusLnn: dataLen=24 advDataLen=24
+11-24 11:24:45.380  2942  3967 D SoftBusLnn: HbBleAdvDataCb callback advId:2
+11-24 11:24:45.441  2942  3967 I OhNativeBleApiAdapter: startAdvertise advId: 2
+11-24 11:24:45.441  2942  3967 D OhNativeBleApiAdapter: buildAdvSetParam interval =32
+11-24 11:24:45.441  2942  3967 E OhNativeBleApiAdapter: err setInterval
+11-24 11:24:45.441  2942  3967 D OhNativeBleApiAdapter: buildAdvSetParam advType =0
+11-24 11:24:45.442  2942  3967 D OhNativeBleApiAdapter: getDuration = 0
+11-24 11:24:45.442  2942  3967 I AdvertisingSet: set data and mGatt is: android.bluetooth.IBluetoothGatt$Stub$Proxy@f770758
+11-24 11:24:45.444  2942  3967 I AdvertisingSet: set rsp data and mGatt is: android.bluetooth.IBluetoothGatt$Stub$Proxy@f770758
+11-24 11:24:45.446  2942  3967 I AdvertisingSet: set params and mGatt is: android.bluetooth.IBluetoothGatt$Stub$Proxy@f770758
+11-24 11:24:45.447  2942  2942 I OhNativeAdvtiseCallback: onAdvertisingDataSet android.bluetooth.le.AdvertisingSet@fe37040, status=0
+11-24 11:24:45.447  2942  2942 I SoftBusConn: WrapperAdvDataCallback, inner-advId: 2, bt-advId: 2, status: 0
+11-24 11:24:45.447  2942  2942 D SoftBusLnn: HbBleAdvDataCb callback advId:2
+11-24 11:24:45.448 26435  2573 D BtGatt.JNI: hidevice value synergyDelta is -1
+11-24 11:24:45.448 26435 26645 I bluetooth: GetSocSubChipType: GetSocSubChipType, get sub_chiptype: bisheng
+11-24 11:24:45.448 26435 26645 I bluetooth: GetSocSubChipType: GetSocSubChipType, get sub_chiptype: bisheng
+11-24 11:24:45.448  2942  3967 I AdvertisingSet: enableAdvertising, calling package name = com.huawei.nearby, advertiserId = 0
+11-24 11:24:45.448 26435 26645 I bluetooth: GetSocSubChipType: GetSocSubChipType, get sub_chiptype: bisheng
+11-24 11:24:45.448  2942  3967 I AdvertisingSet: mGatt is: android.bluetooth.IBluetoothGatt$Stub$Proxy@f770758
+11-24 11:24:45.450 26435 26645 I bt_btm  : enable adv inst_id 0 duration 0
+11-24 11:24:45.450  2942  3967 D OhNativeAdvtiseCallback: enableAdvertising try enable true succ
+11-24 11:24:45.450  2942  3967 I SoftBusConn: BleStartAdvEx, advId: 2, ret: 0
+11-24 11:24:45.451  2942  3967 D SoftBusLnn: HB ble start adv end
+11-24 11:24:45.451  2942  2942 I OhNativeAdvtiseCallback: onAdvertisingParametersUpdated android.bluetooth.le.AdvertisingSet@fe37040, status=0
+11-24 11:24:45.451  2942  2942 I SoftBusConn: WrapperAdvUpdateCallback, inner-advId: 2, bt-advId: 2, status: 0
+11-24 11:24:45.451  2942  2942 D SoftBusLnn: HbBleAdvUpdateCb callback advId:2
+11-24 11:24:45.452  2942  2942 I OhNativeAdvtiseCallback: onAdvertisingEnabled android.bluetooth.le.AdvertisingSet@fe37040, status=0, enable:true
+11-24 11:24:45.452  2942  2942 I SoftBusConn: WrapperAdvEnableCallback, inner-advId: 2, bt-advId: 2, status: 0
+11-24 11:24:45.452  2942  2942 D SoftBusLnn: HbBleAdvEnableCb callback advId:2
+11-24 11:24:45.458 26435 26645 D bt_btm  : btm_ble_process_ext_adv_pkt: HwBtmBleProcessAdv 79:af:**:**:**:46
+11-24 11:24:45.458 26435 26645 D bt_btm  : btm_identity_addr_to_random_pseudo
+11-24 11:24:45.458 26435 26645 D bt_btm  : btm_ble_process_adv_addr: bda=79:af:**:**:**:46
+11-24 11:24:45.458 26435 26645 D bt_btm  : btm_ble_resolve_random_addr
+11-24 11:24:45.458 26435 26645 D hw_bt_btm: btm_ble_process_adv_pkt_cont: service_data_len = 71
+11-24 11:24:45.467  1483  1518 I Thermal-daemon:ambient: UpdateTimeStamp: is first history!!
+11-24 11:24:45.468  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-24 11:24:45.468  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-24 11:24:45.468  1917  4207 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795490685468-1795490685468
+11-24 11:24:45.478  1917  2223 W SensorService: Dropping 1 cached events (300/300) to save 1/1 new events. 825 events previously dropped
+11-24 11:24:45.487  1917  2223 W SensorService: Dropping 1 cached events (984/984) to save 1/1 new events. 199 events previously dropped
+11-24 11:24:45.511  2942  3967 D SoftBusLnn: report send broadcast result evt enter
+11-24 11:24:45.511  2942  3967 I SoftBusLnn: HB FSM process msg(5) succ, state=2
+11-24 11:24:45.511  2942  3967 I SoftBusComm: LoopTask[Heartbeat-Looper], after HandleMessage message. what=1,arg1=5
+11-24 11:24:45.526  2862  3684 I ash_dd  : com.huawei.appmarket not ctrl in charging, delay to D!
+11-24 11:24:45.543  2862  4183 I PGServer: getThermalInfo. calling pkg: com.huawei.iaware
+11-24 11:24:45.596  2155  5606 I HSENSOR_IMPL: accl data delete last 30 record
+11-24 11:24:45.599  2155  5606 I HSENSOR_IMPL: uncalib gyro data delete last 30 record
+11-24 11:24:45.601  2155  5606 I HSENSOR_IMPL: mag data delete last 30 record
+11-24 11:24:45.611  2155  5606 I HSENSOR_IMPL: gyro data delete last 30 record
+11-24 11:24:45.655  2817 25788 D HwCommBoosterService: reportBoosterPara enter
+11-24 11:24:45.655  2817 25788 D HwCommBoosterManager: reportBoosterPara enter
+11-24 11:24:45.656  2817 25788 D HwCommBoosterManager: pluginId: 2
+11-24 11:24:45.656  2817  3295 D HwCommBoosterManager: handleBoosterMessageSendModuleDataToPlugin enter
+11-24 11:24:45.684  2817  4912 I Booster_Qoe: Ada,index:8,NisPsSlow:0,NProba:285,rsrp(rssi):-45,rsrq(noise):-89,rtt(chload):9,BFH(uldelay):1,BFC(rtt):0 Real:0,0,0,0,0
+11-24 11:24:45.684  2817  4912 I Booster_Qoe: Ada,index:2,NisPsSlow:0,NProba:285,rsrp(rssi):-45,rsrq(noise):-89,rtt(chload):9,BFH(uldelay):1,BFC(rtt):2 Real:0,0,2,0,0
+11-24 11:24:45.686  2817  3295 E Booster_BroadcastProxy: [isDebugModemEnabled]get package info fail.
+11-24 11:24:45.687  1917  2389 I WiFi_PRO_WifiProStateMachine: APP_SERVICE_QOE_NOTIFY Qoe info 10449,4,0,285,1,2,4,0,285,1361100,1921500,11,10,0,1,10,0 CID 2 mMasterWifiRssi -45 mMasterCardAmbr 1000000 mSlaveCardAmbr 1000000
+11-24 11:24:45.687  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:24:45.688  1917  2389 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 9
+11-24 11:24:45.688  1917  2389 I WiFi_PRO_WifiProStateMachine: isWifi2WifiProcess = false, mIsNeedIgnoreQoeUpdate = false, mIsAppInBlacklist = false, mIsAppInBlacklistFullScreen = false, mIsWiFiNoInternet false, screen on = true, full screen = false, isLandscapeMode = false, mNotifyWifiLinkPoorReason = -1
+11-24 11:24:45.689  1917  2389 I WiFi_PRO_WifiProStateMachine: mChannelQoeBadCnt = 0, mAppQoeBadCnt = 0, mNetworkSlowReason = 0, mNetworkSlowChannelBadCnt = 0
+11-24 11:24:45.689  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:24:45.721  2155  5606 I HSENSOR_IMPL: pressure data delete last 15 record
+11-24 11:24:45.763 23106 23106 I [AGC_LOG]HaConnector: Auto onReport
+11-24 11:24:45.782 23106 23423 D ProfileInstaller: Installing profile for com.huawei.hms.nearby
+11-24 11:24:45.875  1917  2394 I WifiNl80211Manager: Noise: -89, Snr: 43, Chload: 9, rssi: -46, txBitrate: 1361, rxBitrate: 1921, frequency: 5180, UlDelay: 1, currentTxBytes: 16858110, currentTxPackets: 57821, currentTxFailed: 0, currentRxBytes: 75383028, currentRxPackets: 141659
+11-24 11:24:45.876  1917  2394 D HuaweiWifiWatchdogStateMachine: nothing to do
+11-24 11:24:45.877  1917  2393 I WiFi_PRO: MSG_RETURN_AP_CURRY_RSSI rssi = -46
+11-24 11:24:45.877  1917  2393 I QosMonitor: queryRtt: rttType = 3
+11-24 11:24:45.877  1917  2393 I QosMonitor: call ctrlHwWifiNetwork
+11-24 11:24:45.877  1917  2389 I HwDualBandManager: handle2gApStrongWifiRssiChange
+11-24 11:24:45.878  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:24:45.878  1917  2393 I QosMonitor: postEventFromNative: msg=100,arg1=4,arg2=10
+11-24 11:24:45.879  1917  2394 I HuaweiWifiWatchdogStateMachine: high data flow: protection_counter = 0,  not_detect_counter = 53
+11-24 11:24:45.879  1917  2394 I HuaweiWifiWatchdogStateMachine: high data flow scenario: 0 --> 0 rx rate =16KB/s
+11-24 11:24:45.880  1917  2394 I HuaweiWifiWatchdogStateMachine: POta txb txg rxg:0, 64, 0. Lr =0% Totpkt=64
+11-24 11:24:45.880  1917  2393 I QosMonitor: call ctrlHwWifiNetwork
+11-24 11:24:45.881  1917  2393 I QosMonitor: postEventFromNative: msg=100,arg1=0,arg2=10
+11-24 11:24:45.881  1917  2393 I MQoS    : rtt=212,tcpTxPkts=5043513,tcpRxPkts=6702592
+11-24 11:24:45.882  1917 16505 I HwConnectivityServiceEx: set 1000, metered: false, value: false
+11-24 11:24:45.884  1917  2394 I HuaweiWifiWatchdogStateMachine: PTcp RTT:212, rtt pkt=109, tcp_rx=35, tcp_tx=57, tcp_reTran=4, rtRate=0.07
+11-24 11:24:45.885  1917  2394 I HuaweiWifiWatchdogStateMachine: rssi bad, mrssi=-46 < TargetRssi=-46
+11-24 11:24:45.885  1917 16505 E MQoS    : unkown RAT!
+11-24 11:24:45.885  1917  2394 I HuaweiWifiWatchdogStateMachine: judge good link######, goodLinkLevel=3
+11-24 11:24:45.885  1917 16505 I MQoS    : QOS_level:5(5),wifi-link;use signalLvl:5;RAT:unknownRAT
+11-24 11:24:45.886  1917  2394 D HuaweiWifiWatchdogStateMachine: nothing to do.
+11-24 11:24:45.886  1917  2394 I HuaweiWifiWatchdogStateMachine: sendResultMsgToQM bssid:f4:6d:**:**:65:7a, qoslevel=3
+11-24 11:24:45.886  1917  2394 I HuaweiWifiWatchdogStateMachine: link good reported, good base rssi:-43
+11-24 11:24:45.886  1917  2393 I WiFi_PRO_WifiProStateMachine: onNetworkQosChange, currentWifiLevel == 3, wifiNoInternet = false, updateUiOnly = true
+11-24 11:24:45.886  1917  2394 I HuaweiWifiWatchdogStateMachine: start computeQosLevel tcpRtt = 212 ,rssi = -46 ,mBestSpeedInPeriod = 16007
+11-24 11:24:45.887  1917  2389 I WiFi_PRO_WifiProStateMachine: isSwitching = false, isDialogDisplayed = false, isAllowWiFiHandoverMobile = true, level = 3
+11-24 11:24:45.887  1917  2394 I HuaweiWifiWatchdogStateMachine: smoothConsecutiveQosResults, currentQosLevel = 3
+11-24 11:24:45.888  1917  2393 I QosMonitor: resetRtt: rttType = 3
+11-24 11:24:45.888  1917  2393 I QosMonitor: call ctrlHwWifiNetwork
+11-24 11:24:45.898  2155  5606 I HSENSOR_IMPL: mag data delete last 30 record
+11-24 11:24:45.899  2155  5606 I HSENSOR_IMPL: accl data delete last 30 record
+11-24 11:24:45.900  2155  5606 I HSENSOR_IMPL: uncalib gyro data delete last 30 record
+11-24 11:24:45.914  2155  5606 I HSENSOR_IMPL: gyro data delete last 30 record
+11-24 11:24:46.011  2155  3017 W HIGNSS  : PE_MGR:[HPPET] rcv message: src: 0x11110008, dst: 0x11110009, cmd: 0x00000000
+11-24 11:24:46.012  2155  2155 W HIGNSS  : PE_MGR:[HPPET] process CMD: 0x00000000, 0
+11-24 11:24:46.013  2155  2155 W HIGNSS  : LS:[LSQ_SOLUTION] satellite num: 1 < 4
+11-24 11:24:46.015  2155  2155 W HIGNSS  : CHR:[TCXO-BIAS-CHANGE] time: 8, cnt: 8, valid: 0, freq_bias:1836.000000, tempr:34.299999, sats_num: 0, qop: 0
+11-24 11:24:46.015  2155  2155 W HIGNSS  : MSBCFG:GetLostTrkTimeIntervalPointer g_lostTrkMap 10 is NULL
+11-24 11:24:46.015  2155  2155 W HIGNSS  : MSBCFG:GetLostTrkTimeIntervalPointer g_lostTrkMap 11 is NULL
+11-24 11:24:46.016  2155  2155 W HIGNSS  : MSBCFG:GetLostTrkTimeIntervalPointer g_lostTrkMap 12 is NULL
+11-24 11:24:46.019  2155  2155 W HIGNSS  : PE_MGR:g_sendTestMsg is null!
+11-24 11:24:46.019  2155  2155 W HIGNSS  : FUS:fusion results invalid, flag = 0!
+11-24 11:24:46.024  2155  2155 W HIGNSS  : PE_MSA:[MSA_SELECT]the num of sat can be reported is less than 4, report all valid data!
+11-24 11:24:46.025  2155  2155 W HIGNSS  : PE_MSA:[MSA-DOPPLER]No location and no acq data, not do doppler consistence!
+11-24 11:24:46.025  2155  2155 W HIGNSS  : CTL:Iner 0x11110009 -> Ctrl 0x9
+11-24 11:24:46.025  2155  2155 W HIGNSS  : CTL:Iner 0x11110009 -> Ctrl 0x5
+11-24 11:24:46.026  2155  2167 W HIGNSS  : PE_MGR:[HPPET] rcv message: src: 0x11110009, dst: 0x11110007, cmd: 0x00000005
+11-24 11:24:46.026  2155  2155 W HIGNSS  : CTL:Iner 0x11110009 -> Ctrl 0x6
+11-24 11:24:46.026  2155  2155 W HIGNSS  : CTL:Iner 0x11110009 -> Ctrl 0x7
+11-24 11:24:46.027  2155  2167 W HIGNSS  : PE_MGR:[HPPET] rcv message: src: 0x11110009, dst: 0x11110007, cmd: 0x00000006
+11-24 11:24:46.027  2155  2155 W HIGNSS  : PE_MGR:g_sendPvtInfo is null!
+11-24 11:24:46.027  2155  2167 W HIGNSS  : PE_MGR:[HPPET] rcv message: src: 0x11110009, dst: 0x11110007, cmd: 0x00000007
+11-24 11:24:46.027  2155  2155 W HIGNSS  : PE_MGR:[HPPET] process prior CMD: 0x00000006, 1280
+11-24 11:24:46.027  2155  2155 W HIGNSS  : CTL:Iner 0x11110009 -> Ctrl 0x6
+11-24 11:24:46.027  2155  2155 W HIGNSS  : PE_MGR:[HPPET] process prior CMD: 0x00000005, 4232
+11-24 11:24:46.027  2155  2155 W HIGNSS  : CTL:Iner 0x11110009 -> Ctrl 0x5
+11-24 11:24:46.027  2155  2155 W HIGNSS  : CTL:Iner 0x11110009 -> Ctrl 0x5
+11-24 11:24:46.027  2155  2155 W HIGNSS  : CTL:Iner 0x11110009 -> Ctrl 0x5
+11-24 11:24:46.028  2155  2155 W HIGNSS  : PE_MGR:[HPPET] process prior CMD: 0x00000007, 21616
+11-24 11:24:46.028  2155  2167 W HIGNSS  : CTL:can't find dst, 0x11110021
+11-24 11:24:46.028   933  2685 D HIGNSS_ADAPTER: ProcessHignssMsg called, msg id: 00000006
+11-24 11:24:46.028  2155  2155 W HIGNSS  : CTL:Iner 0x11110009 -> Ctrl 0x7
+11-24 11:24:46.028   933  2685 D HIGNSS_ADAPTER: ReportHignssNmea called.
+11-24 11:24:46.028   933  2685 I HIGNSS_ADAPTER: ReportHignssNmea success, count: 5, length: 266
+11-24 11:24:46.028   933  2685 D HIGNSS_ADAPTER: ProcessHignssMsg called, msg id: 00000005
+11-24 11:24:46.029   933  2685 D HIGNSS_ADAPTER: hisi_callback_report_sv_status, cbv: 2, count: 36
+11-24 11:24:46.029   933  2685 D GnssHAL_GnssInterface: gnssSvStatusCb_2_0:gnssSvStatusCb_2_0 called
+11-24 11:24:46.029  1917  2340 D GnssLocationProviderJni: report sv info
+11-24 11:24:46.032  1917  2340 I PowerManagerService:  schedul eye detect nextTimeout: 402845777 now: 402682113 mRemainTime: 10000
+11-24 11:24:46.034  1917  2340 D GnssLocationProvider: WakeLock acquired by sendMessage(REPORT_SV_STATUS, 0, android.location.GnssStatus@6229d221)
+11-24 11:24:46.035  1917  2315 I PowerManagerService:  schedul eye detect nextTimeout: 402845777 now: 402682116 mRemainTime: 10000
+11-24 11:24:46.036 23388 23419 I HwLBSService.HwGnssListnerManager: onSatelliteStatusChanged, mGnssListeners size: 0
+11-24 11:24:46.036 23388 23419 I HwLBSService.HwGnssManager: onSatelliteStatusChanged, mGnssListeners size: 1
+11-24 11:24:46.037  1917  2315 D GnssLocationProvider: WakeLock released by handleMessage(REPORT_SV_STATUS, 0, android.location.GnssStatus@6229d221)
+11-24 11:24:46.038 23388 23419 I HwLBSService.HwGnssListnerManager: onSatelliteStatusChanged, mGnssListeners size: 0
+11-24 11:24:46.038 23388 23419 I HwLBSService.HwGnssManager: onSatelliteStatusChanged, mGnssListeners size: 1
+11-24 11:24:46.038   933  2685 I HIGNSS_ADAPTER: ReportHignssSvStatus success!
+11-24 11:24:46.038   933  2685 D HIGNSS_ADAPTER: ProcessHignssMsg called, msg id: 00000007
+11-24 11:24:46.038   933  2685 D HIGNSS_ADAPTER: ReportHignssMeasurement called.
+11-24 11:24:46.039   933  2685 W HIGNSS_ADAPTER: measurement callback is not inited!
+11-24 11:24:46.039  1917  2359 I HwBackgroundDexOptServiceEx: configPidProcess pid: -1
+11-24 11:24:46.060  2817  3295 I OllieMsgCenter: publishEvt=2135097353
+11-24 11:24:46.171  8408  8490 I MediaProvider_Dfx: analyzeBehaviorStatics : {(10216,com.jingdong.app.mall,1,1,0)}
+11-24 11:24:46.195  2155  5606 I HSENSOR_IMPL: accl data delete last 30 record
+11-24 11:24:46.200  2155  5606 I HSENSOR_IMPL: mag data delete last 30 record
+11-24 11:24:46.200  2155  5606 I HSENSOR_IMPL: uncalib gyro data delete last 30 record
+11-24 11:24:46.210  2155  5606 I HSENSOR_IMPL: gyro data delete last 30 record
+11-24 11:24:46.315  2862  3684 I PG_ash  : com.android.mms timeout trigger time sources: BinderCall, triggerTime: 402439295
+11-24 11:24:46.315  2862  3684 I PG_ash  : com.android.mms update time, cur: 402682396, trigger: 402439295
+11-24 11:24:46.318  2862  3684 I PG_ash  : com.android.mms not check download condition with no dl requisites
+11-24 11:24:46.318  2862  3684 I ash_trans: com.android.mms { doze duration=6016 Uptime=6016 } transition to: hibernation reason:app_type_unknown unknown_state unknown_state
+11-24 11:24:46.318  2862  3684 I PG_ash  : perform H actions: com.android.mms
+11-24 11:24:46.319  1917  2575 I PowerManagerService:  schedul eye detect nextTimeout: 402845777 now: 402682400 mRemainTime: 10000
+11-24 11:24:46.321  2862  3684 I PG_ash  : add care com.android.mms packet OK !,uid:10078
+11-24 11:24:46.321  2862  3684 I PG_ash  : not perform H_B action:com.android.mms
+11-24 11:24:46.323  1917  2575 I PGManagerService: proxy gps com.android.mms 10078 success
+11-24 11:24:46.323  2862  3684 I PG_ash  : P_GPS com.android.mms OK !
+11-24 11:24:46.324  1917  2575 I PGManagerService: proxyBroadcast:[com.android.mms] proxy:true
+11-24 11:24:46.324  2862  3684 I PG_ash  : P_BC com.android.mms OK ! delayMs:0
+11-24 11:24:46.324  2862  3684 I PG_ash  : perform delay action: com.android.mms
+11-24 11:24:46.325  1504 29386 I Pged-IPgedBinderService: ****action is 1, pid num is 2***
+11-24 11:24:46.325  1504 29386 I Pged-Freezer: freezePids
+11-24 11:24:46.325  1504 29386 I Pged-Freezer: Freeze process: 9313
+11-24 11:24:46.326  1504 29386 I Pged-Freezer: get tgid:9313
+11-24 11:24:46.326  2862  3684 D PgedBinderAdapter: F_Z ok, pid: [9313]
+11-24 11:24:46.326  2862  3684 I PGServer: report state:6 event type:1 pid:0 uid:10078 pkg:com.android.mms to pid: 1917
+11-24 11:24:46.326  2862  3684 I PowerKit_Impl: report state:6 event type:1 pid:0 uid:10078 pkg:com.android.mms to pid: 14617
+11-24 11:24:46.327  2862  3684 I PowerKit_Impl: report state:6 event type:1 pid:0 uid:10078 pkg:com.android.mms to pid: 14617
+11-24 11:24:46.327  2862  3684 I PowerKit_Impl: report state:6 event type:1 pid:0 uid:10078 pkg:com.android.mms to pid: 14617
+11-24 11:24:46.327  1917  2575 I SWAP_Scene: Entering notifySceneData notifySceneData. EventType:FREEZE pkg:com.android.mms uid:10078 pid:0 proc: activity:null
+11-24 11:24:46.327  2862  3684 I PowerKit_Impl: report state:6 event type:1 pid:0 uid:10078 pkg:com.android.mms to pid: 14617
+11-24 11:24:46.327 14617 18870 I PowerKitApi: stateType:6 eventType:1 pid:0 pkg:com.android.mms uid:10078
+11-24 11:24:46.327  2862  3684 I PGServer: report state:100 event type:1 pid:0 uid:10078 pkg:9313 to pid: 1917
+11-24 11:24:46.327  2862  3684 I PG_ash  : F_Z com.android.mms OK ! Type: 2
+11-24 11:24:46.327  2862  3684 I PG_ash  : h takeover P_Sensor pkg:com.android.mms
+11-24 11:24:46.327 14617 15074 I PowerKitApi: stateType:6 eventType:1 pid:0 pkg:com.android.mms uid:10078
+11-24 11:24:46.327 14617 14660 I PowerKitApi: stateType:6 eventType:1 pid:0 pkg:com.android.mms uid:10078
+11-24 11:24:46.328  1917  2575 I PGManagerService: pid:9313 uid:10078 proxy:true
+11-24 11:24:46.328  2862  3684 I PG_ash  : P_wl uids = [10078] pids = [9313]
+11-24 11:24:46.328 14617 14646 I PowerKitApi: stateType:6 eventType:1 pid:0 pkg:com.android.mms uid:10078
+11-24 11:24:46.328  2862  3684 I AppAct  : pkg: com.android.mms oldBucket: 20 newBucket: 20
+11-24 11:24:46.329  1917  2575 I PowerManagerService:  schedul eye detect nextTimeout: 402845777 now: 402682410 mRemainTime: 10000
+11-24 11:24:46.414  1917  2575 I PackageManager: Turn off cold start scenario dex optimization
+11-24 11:24:46.443 23478 23548 D LogUtil_LogConfig: getLogFile(): logFilePath = /data/user/0/com.huawei.health/files/com.huawei.health/com.huawei.health/
+11-24 11:24:46.468  2817  3295 I TrafficStatisticsBoosterPlugin: handleMessage, msg = 2
+11-24 11:24:46.496  2155  5606 I HSENSOR_IMPL: accl data delete last 30 record
+11-24 11:24:46.500  2155  5606 I HSENSOR_IMPL: mag data delete last 30 record
+11-24 11:24:46.501  2155  5606 I HSENSOR_IMPL: uncalib gyro data delete last 30 record
+11-24 11:24:46.511  2155  5606 I HSENSOR_IMPL: gyro data delete last 30 record
+11-24 11:24:46.545  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-24 11:24:46.547  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-24 11:24:46.547  1917  4208 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795490686546-1795490686547
+11-24 11:24:46.548  1917  2453 D HwActivityTaskManagerServiceEx: getVisibleTasks() beginning running, callingPid = 1917 , callingUid = 1000
+11-24 11:24:46.550  1917  2453 D HwActivityTaskManagerServiceEx: getVisibleTasks add visible task to list, topActivity : ActivityRecord{e9168bd u0 com.longvon.android_sdk_demo/.MainActivity t2552}
+11-24 11:24:46.550  1917  2453 D SWAP_CommIntf: isAppInForeground: false not in foreground
+11-24 11:24:46.551  1917  2453 I SWAP_Buffer: shrink system anon done
+11-24 11:24:46.552  1917 21749 I system_server: SWAP_CPU: get cpu number = 12
+11-24 11:24:46.552  1917 21749 I system_server: SWAP_CPU: set affinity to 0-9 success

@@ -1,0 +1,513 @@
+--------- beginning of system
+11-24 11:59:19.948  1481  2101 I storaged: storaged_t::event: storage_info refreshed.
+11-24 11:59:19.964  2817  4203 D HwCommBoosterService: reportBoosterPara enter
+11-24 11:59:19.964  2817  4203 D HwCommBoosterManager: reportBoosterPara enter
+11-24 11:59:19.964  2817  4203 D HwCommBoosterManager: pluginId: 2
+11-24 11:59:19.965  2817  3295 D HwCommBoosterManager: handleBoosterMessageSendModuleDataToPlugin enter
+--------- beginning of main
+11-24 11:59:19.991  6428  6440 D hmi_service: [RecvFromKernel:160] no data, m_netlinkFd: 4
+11-24 11:59:20.012  2817  4912 I Booster_Qoe: Ada,index:8,NisPsSlow:0,NProba:285,rsrp(rssi):-50,rsrq(noise):-89,rtt(chload):5,BFH(uldelay):1,BFC(rtt):0 Real:0,0,0,0,0
+11-24 11:59:20.012  2817  4912 I Booster_Qoe: Ada,index:2,NisPsSlow:0,NProba:285,rsrp(rssi):-50,rsrq(noise):-89,rtt(chload):5,BFH(uldelay):1,BFC(rtt):0 Real:0,0,0,0,0
+11-24 11:59:20.012  2817  3295 I SettingProxy: oobe statement agree state on
+11-24 11:59:20.013  2817  3295 I NoRxStatInfo: startPingThread enter
+11-24 11:59:20.013  2817  3295 I NetworkQoeConfig: domesticServerName1=connectivitycheck.platform.hicloud.com
+11-24 11:59:20.013  2817  3295 I NetworkQoeConfig: domesticServerName2=www.baidu.com
+11-24 11:59:20.022  1917  3126 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:59:20.022  2817  3295 E Booster_BroadcastProxy: [isDebugModemEnabled]get package info fail.
+11-24 11:59:20.022  1917  2801 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:59:20.022  1917  3122 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:59:20.023  2817  6590 I NetworkDnsQuery: have caching DNS IP addr!
+11-24 11:59:20.023  2817  6590 I NoRxStatInfo: ping server:connectivitycheck.platform.hicloud.com
+11-24 11:59:20.023  2817  6591 I NetworkDnsQuery: have caching DNS IP addr!
+11-24 11:59:20.023  1917  3122 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:59:20.023  2817  6591 I NoRxStatInfo: ping server:www.baidu.com
+11-24 11:59:20.024  1917  2389 I WiFi_PRO_WifiProStateMachine: APP_SERVICE_QOE_NOTIFY Qoe info 10449,4,0,285,1,2,4,0,285,1633300,2161800,11,10,0,0,0,0 CID 2 mMasterWifiRssi -50 mMasterCardAmbr 1000000 mSlaveCardAmbr 1000000
+11-24 11:59:20.025  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:59:20.025  1917  2389 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 9
+11-24 11:59:20.025  1917  2389 I WiFi_PRO_WifiProStateMachine: isWifi2WifiProcess = false, mIsNeedIgnoreQoeUpdate = false, mIsAppInBlacklist = false, mIsAppInBlacklistFullScreen = false, mIsWiFiNoInternet false, screen on = true, full screen = false, isLandscapeMode = false, mNotifyWifiLinkPoorReason = -1
+11-24 11:59:20.025  1917  2389 I WiFi_PRO_WifiProStateMachine: mChannelQoeBadCnt = 0, mAppQoeBadCnt = 0, mNetworkSlowReason = 0, mNetworkSlowChannelBadCnt = 0
+11-24 11:59:20.025  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:59:20.030  1917  9100 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+11-24 11:59:20.071  1917  1964 W Looper  : Drained
+11-24 11:59:20.163  2862  4183 I PGServer: getThermalInfo. calling pkg: com.huawei.iaware
+11-24 11:59:20.224  2817  3295 I OllieMsgCenter: publishEvt=2135097353
+11-24 11:59:20.419  6598  6598 D HiTraceC: entered HiTraceInit, Log Registered: 1
+11-24 11:59:20.422  1456  6882 I AGPService: Bn-> set touch event - 1
+11-24 11:59:20.422  1456  6882 I AGPService: AppDynamicFps: change lcd freq to 120 - touch id is 1
+11-24 11:59:20.422  1456  1500 I AGPService: FrameRateManager:[CheckAnimationTimeOut] timeout animation check Before 0, After 0
+11-24 11:59:20.422  1456  1500 I AGPService: FrameRateManager:[HandleFrameRateRefresh] currPkgName: com.longvon.android_sdk_demo, strategyCode 1241: dynamicCode 1, isFactor 0, min 30, max 120, down 120, idle 60
+11-24 11:59:20.422  1456  1500 I AGPService: FrameRateData:[GetUiAnimationData] level unkown pkgName_Uid unkown max fps -2 pkgName  isSurface 1
+11-24 11:59:20.422  1456  1500 I AGPService: FrameRateManager:[JudgeFinalLcdFps] sceneinfo(0, -2, 0, 0);touchinfo(1, 0, 0, 120);isFHF 0 animFps -2 sfFps 0 pkg  isSurface 1
+11-24 11:59:20.422  1456  1500 I AGPService: FrameRateManager:[JudgeFinalLcdFps] Finish judging and final lcd fps: 120
+11-24 11:59:20.422  1456  1500 D AGPService: Bp<- displayGetFps
+11-24 11:59:20.423   940   940 D HW_DISPLAY_TEST: display_get_fps: Get FPS successful
+11-24 11:59:20.423  1917  1938 I NavigationBarPolicy: pointY:2615.0realSize.y:2720HIT_REGION_TO_MAX:37
+11-24 11:59:20.423   940   940 D HW_DISPLAY_TEST: display_get_fps: open file /sys/class/graphics/fb0/lcd_fps_scence:current_fps:60;default_fps:120;support_fps_list:30,60,90,120;product_panel_num:1;current_panel_id:0;panel_id:0;panel_type:LTPO2;support_fps:30,60,90,120
+11-24 11:59:20.423   940   940 D HW_DISPLAY_TEST:  success
+11-24 11:59:20.423  1456  1500 I AGPService: display get fps - current_fps:60;default_fps:120;support_fps_list:30,60,90,120;product_panel_num:1;current_panel_id:0;panel_id:0;panel_type:LTPO2;support_fps:30,60,90,120
+11-24 11:59:20.423  1456  1500 D AGPService: FrameRefreshThread: set refreshrate - 120
+11-24 11:59:20.423  1456  1503 I AGPService: FrameRateManager:[SetActiveConfigByFps] reset Pkg isSurface, AnimFps -2, fps to sf 120
+11-24 11:59:20.424  1917  2261 I PowerManagerService:  schedul eye detect nextTimeout: 405349503 now: 404756504 mRemainTime: 10000
+11-24 11:59:20.424  1083  4660 D surfaceflinger: getRefreshRateFromFps: get target refresh rate fps 120
+11-24 11:59:20.424  1083  4660 I SurfaceFlingerEx: SetAGPActiveConfig: agp set fps 120, currentFps 60, hasBuffer 0, isFling 0, packageName 
+11-24 11:59:20.424  1456  1503 I AGPService: FrameRateManager: set active config - fps 120 pkgName  isSurface 1
+11-24 11:59:20.424  1456  1503 I AGPService: ScheduleProxy:[SendSlideRefreshRate] refreshrate - 120
+11-24 11:59:20.424   945   945 I Sched hal: SlideResMng receive currentFps = 120
+11-24 11:59:20.424   945   945 I vendor.huawei.hardware.hwsched@1.0-service: [SlidResMng]: lastFpsAGP is 60: current is 120
+11-24 11:59:20.424   945   945 I vendor.huawei.hardware.hwsched@1.0-service: [SlidResMng]: Ioctl SetPara!
+11-24 11:59:20.424 29438 29438 D stylus  : init stylus touchlistener.
+11-24 11:59:20.424  1456  1503 E AGPService: FrameRateManager: iaware strange app type: -1
+11-24 11:59:20.424  1456  1503 D AGPService: FrameRateManager: NotifyPackageUpdatedToITouch: currPkgName - com.longvon.android_sdk_demo, type - -1, lcdFps - 120
+11-24 11:59:20.425  1456  1503 D ITouchService: GameSceneManager: game scene not changed, set game mode returned
+11-24 11:59:20.425  1456  1503 D ITouchService: itouch OneFrameInfo check OneFrameSence in RefreshRateConfig 1
+11-24 11:59:20.425  1456  1503 E ITouchService: itouch OneFrameDetect instance is nullptr or oneFrameSwitch is not change
+11-24 11:59:20.425 29438 29438 I Hwaps   : APS: EventAnalyzed: initAPS: version is 11.0.0.4
+11-24 11:59:20.425 29438 29438 D Hwaps   : Fpsrequest create,type:EXACTLY_IDENTIFY
+11-24 11:59:20.426 29438 29438 D Hwaps   : Fpsrequest create,type:EXACTLY_IDENTIFY
+11-24 11:59:20.426 29438 29438 D Hwaps   : Fpsrequest create,type:OPENGL_SETTING
+11-24 11:59:20.426 29438 29438 D Hwaps   : FpsController create
+11-24 11:59:20.427 29438 29438 D Hwaps   : APS: EventAnalyzed: reInitFpsPara :mBaseFps = 120; mMaxFps = 120
+11-24 11:59:20.429 29438 29438 I HwViewRootImpl: Add sceneId 11 topId: 10
+11-24 11:59:20.429 29438 29438 W Settings: Setting device_provisioned has moved from android.provider.Settings.Secure to android.provider.Settings.Global.
+11-24 11:59:20.430 29438 29438 V HiTouch_HiTouchSensor: User setup is finished.
+11-24 11:59:20.431 29438 29438 D V19DIAG : LOGBTN action=0 raw=(1104.0,2615.0) x=974.0 y=2251.0 w=234 h=105 moved=false
+11-24 11:59:20.433 29438 29438 D HwDragEnhancementImpl: handleTimerDrag: false
+11-24 11:59:20.434 29438 29438 W Choreographer: Frame time is 1.199415 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
+11-24 11:59:20.434  1083  1083 D SurfaceFlinger: getRefreshRateFromFps: get target refresh rate fps 120
+11-24 11:59:20.434  1083  1083 I SurfaceFlinger: changeRefreshRate: new mode 0, fps 120, active display 0
+11-24 11:59:20.434  1083  1083 D DisplayDevice: setDesiredActiveMode({id=0, hwcId=0, width=1260, height=2720, refreshRate=120.00fps, dpiX=444.50, dpiY=442.87, group=0}) on display 0
+11-24 11:59:20.434  1083  1083 I SurfaceFlinger: vsync-sf changed apply
+11-24 11:59:20.434  1083  1083 I SurfaceFlinger: vsync-sf changed apply
+11-24 11:59:20.434  1083  1083 I SurfaceFlinger: vsync-sf changed apply
+11-24 11:59:20.434  1083  1083 I DisplayDevice: initiateModeChange: change to mode 0(120fps) on display 0
+11-24 11:59:20.434   934  1061 W HDM[core]: SetActiveAttrId:1459: Attr Id:0, active Fps : 120, Dvfs Fps : 120
+11-24 11:59:20.434  1083  1083 I SurfaceFlinger: vsync-sf changed apply
+11-24 11:59:20.434 29438 29438 E InputTransport: now=404756515037196, frameTime=404756514771571, sampleTime=404756509771571, firstPointTime=404756514000000, batchSize=1
+11-24 11:59:20.434 29438 29438 W InputTransport: channel 98fb0a0 com.longvon.android_sdk_demo/com.longvon.android_sdk_demo.MainActivity (client) detect abnormal consume, count is 0
+11-24 11:59:20.438  1083  4660 I SurfaceFlinger: vsync-sf changed apply
+11-24 11:59:20.441  1083  1478 I VSyncPredictor: setPeriod: 8333333
+11-24 11:59:20.441  1083  1478 I SurfaceFlinger: vsync-sf changed apply
+11-24 11:59:20.443  1083  1083 D DisplayDevice: setActiveMode: new mode 0, old mode 2, on display 0
+11-24 11:59:20.443  1083  1083 D SurfaceFlinger: getRefreshRateFromFps: get target refresh rate fps 120
+11-24 11:59:20.443  1083  1083 D SurfaceFlinger: performSetActiveMode: already at the requested mode 0 on display 0
+11-24 11:59:20.444  1917  1940 V LocalDisplayAdapter: getDisplayDeviceInfoLocked called,1260x2720, 1260x2720displayCutout DisplayCutout{insets=Rect(0, 130 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(494, 0 - 766, 130), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1260 displayHeight=2720 density={3.25} cutoutSpec={M-136,130l272,0l0,-130l-272,0z} rotation={0} scale={1.0}}}}
+11-24 11:59:20.444  1917  1940 I DisplayDeviceRepository: changed: ddi{内置屏幕,1260x2720,1,1,0,[0, 7, 9],HC{[2, 3],500.0,102.0,1.0},false,false,1000000,13333333,{(0,130-0,0){0,0,0,0}{[(0,0-0,0),(494,0-766,130),(0,0-0,0),(0,0-0,0)]}{{1260,2720,{3.25},{M-136,130l272,0l0,-130l-272,0z},{0},{1.0}}}},1,0,1,2,0.0,1.0,0.4,1,2,4,8}
+11-24 11:59:20.445  1917  1940 I DisplayInfo: diff:131072
+11-24 11:59:20.445  1917  1940 I DisplayManagerService: add only fps displayId:0
+11-24 11:59:20.445  1917  1964 I HwMediaSessionServiceEx: MediaDisplayEventReceiver onDisplayChanged: 0
+11-24 11:59:20.445  1917  1917 I HwMultiDisplayManager: onDisplayChanged: 0
+11-24 11:59:20.447  1917  2684 I NetworkTimeUpdateService: Display displayState:2
+11-24 11:59:20.447  1917  1938 I HwActivityTaskSupervisorEx: handleVrDisplayChanged displayId = 0
+11-24 11:59:20.447  1917  1938 W HwActivityTaskSupervisorEx: handleVrDisplayChanged other vr mode displayId: 0
+11-24 11:59:20.449  1917  1941 D LogicalDisplay: configureDisplayLocked mTempLayerStackRect=Rect(0, 0 - 1260, 2720) mTempDisplayRect=Rect(0, 0 - 1260, 2720) orientation = 0
+11-24 11:59:20.449  1917  1941 I DisplayDevice: setProjectionLocked displayId 0 isDefaultDisplay true orientation(0->0) LayerStackRect(Rect(0, 0 - 1260, 2720)->Rect(0, 0 - 1260, 2720)) DisplayRect(Rect(0, 0 - 1260, 2720)->Rect(0, 0 - 1260, 2720))
+11-24 11:59:20.449  1917  1941 I DisplayDevice: isNeedRefreshOrientaion orientation 0
+11-24 11:59:20.450  2504  2504 I HwDisplayInfo: get display Info: display Id: 0, RealSize: Point(1260, 2720), mRotation: 0, mFoldMode: 0, WidthPixels: 1260, HeightPixels: 2720
+11-24 11:59:20.451  2504  2504 I WallpaperService: onDisplayChanged(0), state = 2
+11-24 11:59:20.451 29438 29438 D V19DIAG : LOGBTN action=2 raw=(1093.8359,2601.6353) x=974.0 y=2251.0 w=234 h=105 moved=false
+11-24 11:59:20.452 29438 29438 D HwDragEnhancementImpl: Start long press for hw drag enhancement.
+11-24 11:59:20.454  1917  1941 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:59:20.454  1917  1941 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:59:20.454  1917  1941 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:59:20.460 29438 29438 I HwViewRootImpl: Add sceneId 13 topId: 11
+11-24 11:59:20.460 29438 29438 D V19DIAG : LOGBTN action=2 raw=(1084.6139,2589.5083) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.467  1083  4660 D surfaceflinger: xdraw: fling start with uid 10449, curUid: 0
+11-24 11:59:20.468 29438 29438 D V19DIAG : LOGBTN action=2 raw=(1079.4805,2582.7583) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.469 29438 29438 D HwDragEnhancementImpl: Touch move more than touch range.
+11-24 11:59:20.477 29438 29438 D V19DIAG : LOGBTN action=2 raw=(1074.3472,2576.0083) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.485 29438 29438 D V19DIAG : LOGBTN action=2 raw=(1069.2139,2569.2583) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.493 29438 29438 D V19DIAG : LOGBTN action=2 raw=(1063.9375,2562.3203) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.498 21959 21974 W hwid.container: Reducing the number of considered missed Gc histogram windows from 708 to 100
+11-24 11:59:20.502 29438 29438 D V19DIAG : LOGBTN action=2 raw=(1058.7885,2555.5496) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.510 29438 29438 W HiTouch_PressGestureDetector: Touch pointer move a lot. The moving distance of X is:50.360718, limit is:65The moving distance of Y is:66.22095, limit is:65
+11-24 11:59:20.510 29438 29438 D V19DIAG : LOGBTN action=2 raw=(1053.6393,2548.779) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.518 29438 29438 D V19DIAG : LOGBTN action=2 raw=(1048.4904,2542.0083) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.527 29438 29438 D V19DIAG : LOGBTN action=2 raw=(1043.3413,2535.2378) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.528  1917  2261 I PowerManagerService:  schedul eye detect nextTimeout: 405349608 now: 404756609 mRemainTime: 10000
+11-24 11:59:20.535 29438 29438 D V19DIAG : LOGBTN action=2 raw=(1038.1921,2528.467) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.543 29438 29438 D V19DIAG : LOGBTN action=2 raw=(1033.0432,2521.6963) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.544 29438 29438 I RmeSchedManager: SetMarginData, input:3, animation:4, traversal:4, util:600, frameRate:120
+11-24 11:59:20.552 29438 29438 D V19DIAG : LOGBTN action=2 raw=(1027.8942,2514.9258) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.560 29438 29438 D V19DIAG : LOGBTN action=2 raw=(1022.7451,2508.155) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.569 29438 29438 D V19DIAG : LOGBTN action=2 raw=(1017.5961,2501.3845) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.577 29438 29438 D V19DIAG : LOGBTN action=2 raw=(1012.4471,2494.6138) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.585 29438 29438 D V19DIAG : LOGBTN action=2 raw=(1007.29803,2487.8433) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.586  1917  1938 W Settings: Setting device_provisioned has moved from android.provider.Settings.Secure to android.provider.Settings.Global.
+11-24 11:59:20.593 29438 29438 D V19DIAG : LOGBTN action=2 raw=(1002.149,2481.0725) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.599  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-24 11:59:20.600  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-24 11:59:20.600  1917  4207 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795492759601-1795492760600
+11-24 11:59:20.600  1917  4208 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795492759601-1795492760600
+11-24 11:59:20.602 29438 29438 D V19DIAG : LOGBTN action=2 raw=(996.99994,2474.3018) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.610 29438 29438 D V19DIAG : LOGBTN action=2 raw=(991.85095,2467.5312) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.618 29438 29438 D V19DIAG : LOGBTN action=2 raw=(986.7019,2460.7605) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.627 29438 29438 D V19DIAG : LOGBTN action=2 raw=(981.5528,2453.99) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.629  1917  2261 I PowerManagerService:  schedul eye detect nextTimeout: 405349708 now: 404756709 mRemainTime: 10000
+11-24 11:59:20.635 29438 29438 D V19DIAG : LOGBTN action=2 raw=(976.4038,2447.2192) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.644 29438 29438 D V19DIAG : LOGBTN action=2 raw=(971.25476,2440.4487) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.652 29438 29438 D V19DIAG : LOGBTN action=2 raw=(966.1057,2433.678) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.660 29438 29438 D V19DIAG : LOGBTN action=2 raw=(960.9567,2426.9072) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.668 29438 29438 D V19DIAG : LOGBTN action=2 raw=(955.8076,2420.1367) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.677 29438 29438 D V19DIAG : LOGBTN action=2 raw=(950.6587,2413.366) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.685 29438 29438 D V19DIAG : LOGBTN action=2 raw=(945.5096,2406.5955) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.693 29438 29438 D V19DIAG : LOGBTN action=2 raw=(940.3606,2399.8247) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.695  1917  2223 W SensorService: Dropping 1 cached events (300/300) to save 1/1 new events. 36 events previously dropped
+11-24 11:59:20.702 29438 29438 D V19DIAG : LOGBTN action=2 raw=(935.21155,2393.054) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.710 29438 29438 D V19DIAG : LOGBTN action=2 raw=(930.0625,2386.2834) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.719 29438 29438 D V19DIAG : LOGBTN action=2 raw=(924.91345,2379.5127) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.727 29438 29438 D V19DIAG : LOGBTN action=2 raw=(919.7644,2372.7422) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.729  1917  2261 I PowerManagerService:  schedul eye detect nextTimeout: 405349808 now: 404756809 mRemainTime: 10000
+11-24 11:59:20.736 29438 29438 D V19DIAG : LOGBTN action=2 raw=(914.6154,2365.9714) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.744 29438 29438 D V19DIAG : LOGBTN action=2 raw=(909.4664,2359.2007) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.752 29438 29438 D V19DIAG : LOGBTN action=2 raw=(904.3173,2352.4302) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.760 29438 29438 D V19DIAG : LOGBTN action=2 raw=(899.1682,2345.6597) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.769 29438 29438 D V19DIAG : LOGBTN action=2 raw=(894.0193,2338.889) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.777 29438 29438 D V19DIAG : LOGBTN action=2 raw=(888.8702,2332.1182) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.781  1917  2285 I TrafficMonitor: update:rxPkts:2,txPkts:3,rxBytes:168,txBytes:244
+11-24 11:59:20.781  1917  2285 I TrafficMonitor: gettimer:interval=2000
+11-24 11:59:20.786 29438 29438 D V19DIAG : LOGBTN action=2 raw=(883.7212,2325.3477) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.794 29438 29438 D V19DIAG : LOGBTN action=2 raw=(878.57214,2318.577) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.802 29438 29438 D V19DIAG : LOGBTN action=2 raw=(873.42316,2311.8064) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.811 29438 29438 D V19DIAG : LOGBTN action=2 raw=(868.27405,2305.0356) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.819 29438 29438 D V19DIAG : LOGBTN action=2 raw=(863.125,2298.265) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.827 29438 29438 D V19DIAG : LOGBTN action=2 raw=(857.976,2291.4944) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.829  1917  2261 I PowerManagerService:  schedul eye detect nextTimeout: 405349908 now: 404756909 mRemainTime: 10000
+11-24 11:59:20.837 29438 29438 D V19DIAG : LOGBTN action=2 raw=(852.82697,2284.7236) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.844 29438 29438 D V19DIAG : LOGBTN action=2 raw=(847.6779,2277.9531) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.852 29438 29438 D V19DIAG : LOGBTN action=2 raw=(842.5289,2271.1824) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.861 29438 29438 D V19DIAG : LOGBTN action=2 raw=(837.3799,2264.4119) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.869 29438 29438 D V19DIAG : LOGBTN action=2 raw=(832.23083,2257.641) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.878 29438 29438 D V19DIAG : LOGBTN action=2 raw=(827.0817,2250.8704) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.886 29438 29438 D V19DIAG : LOGBTN action=2 raw=(821.93274,2244.1) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.893  1917  2223 W SensorService: Dropping 1 cached events (984/984) to save 1/1 new events. 30 events previously dropped
+11-24 11:59:20.894 29438 29438 D V19DIAG : LOGBTN action=2 raw=(816.78375,2237.329) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.903 29438 29438 D V19DIAG : LOGBTN action=2 raw=(811.6347,2230.5586) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.911 29438 29438 D V19DIAG : LOGBTN action=2 raw=(806.4856,2223.7878) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.920 29438 29438 D V19DIAG : LOGBTN action=2 raw=(801.3366,2217.017) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.928 29438 29438 D V19DIAG : LOGBTN action=2 raw=(796.1876,2210.2468) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.929  1917  2261 I PowerManagerService:  schedul eye detect nextTimeout: 405350009 now: 404757010 mRemainTime: 10000
+11-24 11:59:20.936 29438 29438 D V19DIAG : LOGBTN action=2 raw=(791.0385,2203.476) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.944 29438 29438 D V19DIAG : LOGBTN action=2 raw=(785.88947,2196.705) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.953 29438 29438 D V19DIAG : LOGBTN action=2 raw=(780.7405,2189.9346) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.961 29438 29438 D V19DIAG : LOGBTN action=2 raw=(775.59143,2183.1638) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.969  2817  6518 D HwCommBoosterService: reportBoosterPara enter
+11-24 11:59:20.969  2817  6518 D HwCommBoosterManager: reportBoosterPara enter
+11-24 11:59:20.969  2817  6518 D HwCommBoosterManager: pluginId: 2
+11-24 11:59:20.969  2817  3295 D HwCommBoosterManager: handleBoosterMessageSendModuleDataToPlugin enter
+11-24 11:59:20.970 29438 29438 D V19DIAG : LOGBTN action=2 raw=(770.4423,2176.3933) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.978 29438 29438 D V19DIAG : LOGBTN action=2 raw=(765.2934,2169.6228) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.986 29438 29438 D V19DIAG : LOGBTN action=2 raw=(760.14435,2162.8523) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:20.994 29438 29438 D V19DIAG : LOGBTN action=2 raw=(754.99536,2156.0813) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.003 29438 29438 D V19DIAG : LOGBTN action=2 raw=(749.8462,2149.311) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.011 29438 29438 D V19DIAG : LOGBTN action=2 raw=(744.6972,2142.5403) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.011  1483  1483 I Thermal-daemon:hw_thermal: [shell_front] tempNew :38  tempOld :37
+11-24 11:59:21.012  1483  1483 I Thermal-daemon:hw_thermal: Report temperature: [shell_front] temp :38  reportThreshold:1
+11-24 11:59:21.014  2862  3853 I ThermalTraceService: code:1, appInfo:com.longvon.android_sdk_demo#10000, levelInfo:22,low_temp_lev,3#22,global_lev,1#22,chg_lev,3#29,chg_lev_turbo,3#22,highload_lev,1
+11-24 11:59:21.014  2862  3853 W AwareLog: UniScheduleDMEPlugin: add load record in temp
+11-24 11:59:21.014  2862  3853 W AwareLog: UniScheduleDMEPlugin: downgradeSwitch is not open.
+11-24 11:59:21.021 29438 29438 D V19DIAG : LOGBTN action=2 raw=(739.5482,2135.7693) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.028 29438 29438 D V19DIAG : LOGBTN action=2 raw=(734.3991,2128.999) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.029  1917  2261 I PowerManagerService:  schedul eye detect nextTimeout: 405350109 now: 404757110 mRemainTime: 10000
+11-24 11:59:21.036 29438 29438 D V19DIAG : LOGBTN action=2 raw=(729.25006,2122.228) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.045 29438 29438 D V19DIAG : LOGBTN action=2 raw=(724.1011,2115.4575) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.050  2817  4912 I Booster_Qoe: Ada,index:8,NisPsSlow:0,NProba:285,rsrp(rssi):-50,rsrq(noise):-89,rtt(chload):5,BFH(uldelay):1,BFC(rtt):0 Real:0,0,0,0,0
+11-24 11:59:21.050  2817  4912 I Booster_Qoe: Ada,index:2,NisPsSlow:0,NProba:285,rsrp(rssi):-50,rsrq(noise):-89,rtt(chload):5,BFH(uldelay):1,BFC(rtt):0 Real:0,0,0,0,0
+11-24 11:59:21.050  2817  3295 E Booster_BroadcastProxy: [isDebugModemEnabled]get package info fail.
+11-24 11:59:21.051  1917  2389 I WiFi_PRO_WifiProStateMachine: APP_SERVICE_QOE_NOTIFY Qoe info 10449,4,0,285,1,2,4,0,285,1633300,2161800,11,10,0,0,0,0 CID 2 mMasterWifiRssi -50 mMasterCardAmbr 1000000 mSlaveCardAmbr 1000000
+11-24 11:59:21.051  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:59:21.051  1917  2389 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 9
+11-24 11:59:21.052  1917  2389 I WiFi_PRO_WifiProStateMachine: isWifi2WifiProcess = false, mIsNeedIgnoreQoeUpdate = false, mIsAppInBlacklist = false, mIsAppInBlacklistFullScreen = false, mIsWiFiNoInternet false, screen on = true, full screen = false, isLandscapeMode = false, mNotifyWifiLinkPoorReason = -1
+11-24 11:59:21.052  1917  2389 I WiFi_PRO_WifiProStateMachine: mChannelQoeBadCnt = 0, mAppQoeBadCnt = 0, mNetworkSlowReason = 0, mNetworkSlowChannelBadCnt = 0
+11-24 11:59:21.052  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:59:21.053 29438 29438 D V19DIAG : LOGBTN action=2 raw=(718.952,2108.687) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.059  2817  6590 I NoRxStatInfo: pingThread, process.waitFor, status = 0
+11-24 11:59:21.059  2817  6590 I NoRxStatInfo: pingThread return is true
+11-24 11:59:21.062 29438 29438 D V19DIAG : LOGBTN action=2 raw=(713.80304,2101.9165) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.065  2817  6591 I NoRxStatInfo: pingThread, process.waitFor, status = 0
+11-24 11:59:21.065  2817  6591 I NoRxStatInfo: pingThread return is true
+11-24 11:59:21.070 29438 29438 D V19DIAG : LOGBTN action=2 raw=(708.654,2095.1458) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.078 29438 29438 D V19DIAG : LOGBTN action=2 raw=(703.50494,2088.375) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.086 29438 29438 D V19DIAG : LOGBTN action=2 raw=(698.3559,2081.6045) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.095 29438 29438 D V19DIAG : LOGBTN action=2 raw=(693.2068,2074.8335) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.103 29438 29438 D V19DIAG : LOGBTN action=2 raw=(688.05786,2068.0632) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.111 29438 29438 D V19DIAG : LOGBTN action=2 raw=(682.9088,2061.2925) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.120 29438 29438 D V19DIAG : LOGBTN action=2 raw=(677.7597,2054.5217) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.128 29438 29438 D V19DIAG : LOGBTN action=2 raw=(672.6107,2047.7512) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.129  1917  2261 I PowerManagerService:  schedul eye detect nextTimeout: 405350209 now: 404757210 mRemainTime: 10000
+11-24 11:59:21.137 29438 29438 D V19DIAG : LOGBTN action=2 raw=(667.4617,2040.9805) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.145 29438 29438 D V19DIAG : LOGBTN action=2 raw=(662.3126,2034.21) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.153 29438 29438 D V19DIAG : LOGBTN action=2 raw=(657.16364,2027.4391) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.161 29438 29438 D V19DIAG : LOGBTN action=2 raw=(652.0145,2020.6686) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.170 29438 29438 D V19DIAG : LOGBTN action=2 raw=(646.8656,2013.8978) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.178 29438 29438 D V19DIAG : LOGBTN action=2 raw=(641.7165,2007.1272) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.186 29438 29438 D V19DIAG : LOGBTN action=2 raw=(636.5674,2000.3566) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.195 29438 29438 D V19DIAG : LOGBTN action=2 raw=(631.4184,1993.5859) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.203 29438 29438 D V19DIAG : LOGBTN action=2 raw=(626.26935,1986.8153) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.212 29438 29438 D V19DIAG : LOGBTN action=2 raw=(621.1204,1980.0447) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.220 29438 29438 D V19DIAG : LOGBTN action=2 raw=(615.9713,1973.274) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.228 29438 29438 D V19DIAG : LOGBTN action=2 raw=(610.8223,1966.5033) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.229  1917  2261 I PowerManagerService:  schedul eye detect nextTimeout: 405350309 now: 404757310 mRemainTime: 10000
+11-24 11:59:21.237 29438 29438 D V19DIAG : LOGBTN action=2 raw=(605.6733,1959.7327) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.245 29438 29438 D V19DIAG : LOGBTN action=2 raw=(600.5242,1952.962) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.253 29438 29438 D V19DIAG : LOGBTN action=2 raw=(595.3752,1946.1914) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.262 29438 29438 D V19DIAG : LOGBTN action=2 raw=(590.22614,1939.4207) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.270 29438 29438 D V19DIAG : LOGBTN action=2 raw=(585.0771,1932.6501) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.278 29438 29438 D V19DIAG : LOGBTN action=2 raw=(579.9281,1925.8796) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.287 29438 29438 D V19DIAG : LOGBTN action=2 raw=(574.779,1919.1088) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.295 29438 29438 D V19DIAG : LOGBTN action=2 raw=(569.63007,1912.3383) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.304 29438 29438 D V19DIAG : LOGBTN action=2 raw=(564.48096,1905.5675) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.312 29438 29438 D V19DIAG : LOGBTN action=2 raw=(559.3319,1898.797) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.320 29438 29438 D V19DIAG : LOGBTN action=2 raw=(554.1829,1892.0264) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.329 29438 29438 D V19DIAG : LOGBTN action=2 raw=(549.0338,1885.2555) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.330  1917  2261 I PowerManagerService:  schedul eye detect nextTimeout: 405350410 now: 404757411 mRemainTime: 10000
+11-24 11:59:21.337 29438 29438 D V19DIAG : LOGBTN action=2 raw=(543.8849,1878.485) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.345 29438 29438 D V19DIAG : LOGBTN action=2 raw=(538.7358,1871.7142) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.354 29438 29438 D V19DIAG : LOGBTN action=2 raw=(533.5868,1864.9436) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.362 29438 29438 D V19DIAG : LOGBTN action=2 raw=(528.43774,1858.173) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.370 29438 29438 D V19DIAG : LOGBTN action=2 raw=(523.2887,1851.4023) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.379 29438 29438 D V19DIAG : LOGBTN action=2 raw=(518.1396,1844.6317) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.388 29438 29438 D V19DIAG : LOGBTN action=2 raw=(512.9906,1837.861) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.396 29438 29438 D V19DIAG : LOGBTN action=2 raw=(507.8416,1831.0905) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.403  1917  3122 I HwConnectivityServiceEx: set 1000, metered: false, value: false
+11-24 11:59:21.404 29438 29438 D V19DIAG : LOGBTN action=2 raw=(502.69254,1824.3198) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.412 29438 29438 D V19DIAG : LOGBTN action=2 raw=(497.54352,1817.5492) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.420 29438 29438 D V19DIAG : LOGBTN action=2 raw=(492.39444,1810.7784) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.429 29438 29438 D V19DIAG : LOGBTN action=2 raw=(487.24545,1804.0078) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.430  1917  2261 I PowerManagerService:  schedul eye detect nextTimeout: 405350510 now: 404757511 mRemainTime: 10000
+11-24 11:59:21.439 29438 29438 D V19DIAG : LOGBTN action=2 raw=(482.09637,1797.2373) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.449 29438 29438 D V19DIAG : LOGBTN action=2 raw=(476.9474,1790.4664) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.456 29438 29438 E InputTransport: now=404757537195529, frameTime=404757534301413, sampleTime=404757529301413, firstPointTime=404757530000000, batchSize=1
+11-24 11:59:21.456 29438 29438 W InputTransport: channel 98fb0a0 com.longvon.android_sdk_demo/com.longvon.android_sdk_demo.MainActivity (client) detect abnormal consume, count is 0
+11-24 11:59:21.464 29438 29438 D V19DIAG : LOGBTN action=2 raw=(468.28796,1779.0798) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.471 29438 29438 D V19DIAG : LOGBTN action=2 raw=(461.50024,1770.1545) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.479 29438 29438 D V19DIAG : LOGBTN action=2 raw=(456.3513,1763.384) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.489 29438 29438 D V19DIAG : LOGBTN action=2 raw=(451.20218,1756.6134) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.496 29438 29438 D V19DIAG : LOGBTN action=2 raw=(446.05316,1749.8425) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.504 29438 29438 D V19DIAG : LOGBTN action=2 raw=(440.90405,1743.0721) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.512 29438 29438 D V19DIAG : LOGBTN action=2 raw=(435.75516,1736.3014) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.521 29438 29438 D V19DIAG : LOGBTN action=2 raw=(430.60608,1729.5308) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.529 29438 29438 D V19DIAG : LOGBTN action=2 raw=(425.457,1722.7601) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.530  1917  2261 I PowerManagerService:  schedul eye detect nextTimeout: 405350610 now: 404757611 mRemainTime: 10000
+11-24 11:59:21.540 29438 29438 D V19DIAG : LOGBTN action=2 raw=(420.30798,1715.9895) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.546 29438 29438 D V19DIAG : LOGBTN action=2 raw=(415.15894,1709.2188) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.556 29438 29438 D V19DIAG : LOGBTN action=2 raw=(410.00995,1702.4481) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.563 29438 29438 D V19DIAG : LOGBTN action=2 raw=(404.86087,1695.6774) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.573 29438 29438 D V19DIAG : LOGBTN action=2 raw=(399.71182,1688.9069) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.579 29438 29438 D V19DIAG : LOGBTN action=2 raw=(394.5628,1682.1361) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.588 29438 29438 D V19DIAG : LOGBTN action=2 raw=(389.44003,1675.4001) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.596 29438 29438 D V19DIAG : LOGBTN action=2 raw=(384.26474,1668.5948) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.604 29438 29438 D V19DIAG : LOGBTN action=2 raw=(379.11566,1661.8242) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.605  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-24 11:59:21.605  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-24 11:59:21.605  1917  4207 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795492761605-1795492761605
+11-24 11:59:21.613 29438 29438 D V19DIAG : LOGBTN action=2 raw=(373.9666,1655.0536) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.621 29438 29438 D V19DIAG : LOGBTN action=2 raw=(368.81763,1648.283) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.622 29438 29438 I AwareBitmapCacher: init lrucache size: 4194304 pid=29438
+11-24 11:59:21.629 29438 29438 D V19DIAG : LOGBTN action=2 raw=(363.6686,1641.5123) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.631  1917  2261 I PowerManagerService:  schedul eye detect nextTimeout: 405350710 now: 404757711 mRemainTime: 10000
+11-24 11:59:21.638 29438 29438 D V19DIAG : LOGBTN action=2 raw=(358.5196,1634.7417) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.646 29438 29438 D V19DIAG : LOGBTN action=2 raw=(353.37045,1627.971) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.655 29438 29438 D V19DIAG : LOGBTN action=2 raw=(348.22147,1621.2004) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.665 29438 29438 D V19DIAG : LOGBTN action=2 raw=(343.07245,1614.4296) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.672 29438 29438 D V19DIAG : LOGBTN action=2 raw=(337.9234,1607.6589) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.680 29438 29438 D V19DIAG : LOGBTN action=2 raw=(332.77435,1600.8884) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.690 29438 29438 D V19DIAG : LOGBTN action=2 raw=(327.62527,1594.1178) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.696 29438 29438 D V19DIAG : LOGBTN action=2 raw=(322.4763,1587.3472) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.706 29438 29438 D V19DIAG : LOGBTN action=2 raw=(317.368,1580.6299) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.715 29438 29438 D V19DIAG : LOGBTN action=2 raw=(312.1782,1573.8058) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.723 29438 29438 D V19DIAG : LOGBTN action=2 raw=(307.0292,1567.0352) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.730 29438 29438 D V19DIAG : LOGBTN action=2 raw=(301.88013,1560.2644) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.731  1917  2261 I PowerManagerService:  schedul eye detect nextTimeout: 405350811 now: 404757812 mRemainTime: 10000
+11-24 11:59:21.738 29438 29438 D V19DIAG : LOGBTN action=2 raw=(296.73117,1553.4939) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.747 29438 29438 D V19DIAG : LOGBTN action=2 raw=(291.58206,1546.7233) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.756 29438 29438 D V19DIAG : LOGBTN action=2 raw=(286.43307,1539.9525) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.765 29438 29438 D V19DIAG : LOGBTN action=2 raw=(281.28406,1533.182) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.772 29438 29438 D V19DIAG : LOGBTN action=2 raw=(276.13495,1526.4111) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.781 29438 29438 D V19DIAG : LOGBTN action=2 raw=(270.986,1519.6406) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.790 29438 29438 D V19DIAG : LOGBTN action=2 raw=(265.83685,1512.8699) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.798 29438 29438 D V19DIAG : LOGBTN action=2 raw=(260.6879,1506.0994) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.807 29438 29438 D V19DIAG : LOGBTN action=2 raw=(255.53883,1499.3286) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.813 29438 29438 D V19DIAG : LOGBTN action=2 raw=(250.38976,1492.558) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.823 29438 29438 D V19DIAG : LOGBTN action=2 raw=(245.29599,1485.8599) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.831 29438 29438 D V19DIAG : LOGBTN action=2 raw=(240.09174,1479.0167) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.833  1917  2261 I PowerManagerService:  schedul eye detect nextTimeout: 405350913 now: 404757914 mRemainTime: 10000
+11-24 11:59:21.841 29438 29438 D V19DIAG : LOGBTN action=2 raw=(234.94269,1472.2461) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.849 29438 29438 D V19DIAG : LOGBTN action=2 raw=(229.79366,1465.4755) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.857 29438 29438 D V19DIAG : LOGBTN action=2 raw=(224.64464,1458.7048) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.863 29438 29438 D V19DIAG : LOGBTN action=2 raw=(219.49562,1451.9342) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.872 29438 29438 D V19DIAG : LOGBTN action=2 raw=(214.49597,1445.3601) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.880 29438 29438 D V19DIAG : LOGBTN action=2 raw=(209.19754,1438.393) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.891 29438 29438 D V19DIAG : LOGBTN action=2 raw=(204.04845,1431.6221) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.898 29438 29438 D V19DIAG : LOGBTN action=2 raw=(198.89946,1424.8516) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.905 29438 29438 D V19DIAG : LOGBTN action=2 raw=(193.7504,1418.0808) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.914 29438 29438 D V19DIAG : LOGBTN action=2 raw=(188.60135,1411.3103) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.922 29438 29438 D V19DIAG : LOGBTN action=2 raw=(183.45232,1404.5396) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.923  1456  6882 I AGPService: Bn-> set touch event - 0
+11-24 11:59:21.923  1917  1938 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=false, scrollVelocity=0
+11-24 11:59:21.923  1917  1938 D ViscousFluidModel: getSplineFlingDuration friction = -2.52, velocityGain = 0.8
+11-24 11:59:21.923  1917  1938 D ViscousFluidModel: getSplineFlingDistance friction = -2.52, velocityGain = 0.8
+11-24 11:59:21.923  1917  1938 D ViscousFluidModel: getSplineFlingDuration friction = -2.52, velocityGain = 0.8
+11-24 11:59:21.923  1917  1938 D ViscousFluidModel: getSplineFlingDistance friction = -2.52, velocityGain = 0.8
+11-24 11:59:21.924 29438 29438 W HwApsManager: HwApsManagerService, registerCallback, start !
+11-24 11:59:21.925  1917  3122 I HwApsManagerConfig: registerCallbackLocked success, pkgName:com.longvon.android_sdk_demo, callback_count:63
+11-24 11:59:21.925  1917  3122 I HwApsManagerConfig: doCallbackAtFirstRegisterLocked, start ! pkgName:com.longvon.android_sdk_demo
+11-24 11:59:21.925  1917  1938 I NavigationBarPolicy: onFling::Gest_Navigation_Enable, return! 
+11-24 11:59:21.925 29438 29438 D Hwaps   : APS: EventAnalyzed: registerCallbackInApsManagerService, mPkgName:com.longvon.android_sdk_demo; result = true
+11-24 11:59:21.926 29438 29438 I HwViewRootImpl: Add sceneId 14 topId: 13
+11-24 11:59:21.926 29438 29438 D ViscousFluidModel: getSplineFlingDuration friction = -2.52, velocityGain = 0.8
+11-24 11:59:21.926 29438 29438 D HwViewRootImpl: [DetectViewsLocationRunner] splineFlingDuration: 1141
+11-24 11:59:21.926 29438 29438 D HwViewRootImpl: [DetectViewsLocationRunner] current resolutionScale: 1.0
+11-24 11:59:21.926 29438 29438 I HwViewRootImpl: remove sceneId 13 topId: 14
+11-24 11:59:21.926 29438 29438 I HwViewRootImpl: remove sceneId 11 topId: 14
+11-24 11:59:21.927 29438 29438 D V19DIAG : LOGBTN action=1 raw=(180.0,1400.0) x=987.0 y=2264.0 w=234 h=105 moved=true
+11-24 11:59:21.928 29438 29438 D WebViewDragEnhancement: dragReset.
+11-24 11:59:21.928 29438 29438 D WebViewDragEnhancement: dragReset cacheSize = 0
+11-24 11:59:21.935  1083  4660 E HWComposer: getSupportedContentTypes: getSupportedContentTypes failed for display 0: Unsupported (8)
+11-24 11:59:21.971  2817  6518 D HwCommBoosterService: reportBoosterPara enter
+11-24 11:59:21.971  2817  6518 D HwCommBoosterManager: reportBoosterPara enter
+11-24 11:59:21.971  2817  6518 D HwCommBoosterManager: pluginId: 2
+11-24 11:59:21.971  2817  3295 D HwCommBoosterManager: handleBoosterMessageSendModuleDataToPlugin enter
+11-24 11:59:21.976  1917  2394 I WifiNl80211Manager: Noise: -89, Snr: 40, Chload: 5, rssi: -50, txBitrate: 1633, rxBitrate: 2161, frequency: 5180, UlDelay: 1, currentTxBytes: 18383683, currentTxPackets: 67221, currentTxFailed: 0, currentRxBytes: 84752455, currentRxPackets: 160034
+11-24 11:59:21.976  1917  2393 I WiFi_PRO: MSG_RETURN_AP_CURRY_RSSI rssi = -50
+11-24 11:59:21.976  1917  2394 D HuaweiWifiWatchdogStateMachine: nothing to do
+11-24 11:59:21.976  1917  2393 I QosMonitor: queryRtt: rttType = 3
+11-24 11:59:21.976  1917  2389 I HwDualBandManager: handle2gApStrongWifiRssiChange
+11-24 11:59:21.976  1917  2393 I QosMonitor: call ctrlHwWifiNetwork
+11-24 11:59:21.976  1917  2394 I HuaweiWifiWatchdogStateMachine: POta txb txg rxg:0, 9, 0. Lr =0% Totpkt=9
+11-24 11:59:21.976  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:59:21.976  1917  2393 I QosMonitor: postEventFromNative: msg=100,arg1=4,arg2=10
+11-24 11:59:21.977  1917  2393 I QosMonitor: call ctrlHwWifiNetwork
+11-24 11:59:21.977  1917  2393 I QosMonitor: postEventFromNative: msg=100,arg1=0,arg2=10
+11-24 11:59:21.977  1917  2393 I MQoS    : rtt=264,tcpTxPkts=5051232,tcpRxPkts=6708326
+11-24 11:59:21.977  1917 16505 E MQoS    : unkown RAT!
+11-24 11:59:21.978  1917 16505 I MQoS    : QOS_level:5(5),wifi-link;use signalLvl:5;RAT:unknownRAT
+11-24 11:59:21.979  1917  2394 I HuaweiWifiWatchdogStateMachine: PTcp RTT:0, rtt pkt=0, tcp_rx=0, tcp_tx=2, tcp_reTran=0, rtRate=0
+11-24 11:59:21.979  1917  2394 I HuaweiWifiWatchdogStateMachine: rssi bad, mrssi=-50 < TargetRssi=-45
+11-24 11:59:21.979  1917  2394 I HuaweiWifiWatchdogStateMachine: start computeQosLevel tcpRtt = 0 ,rssi = -50 ,mBestSpeedInPeriod = 0
+11-24 11:59:21.979  1917  2394 I HuaweiWifiWatchdogStateMachine: smoothConsecutiveQosResults, currentQosLevel = 3
+11-24 11:59:21.979  1917  2393 I QosMonitor: resetRtt: rttType = 3
+11-24 11:59:21.979  1917  2393 I QosMonitor: call ctrlHwWifiNetwork
+11-24 11:59:22.028  1504  1511 D AwareLog: iawared: WorkingsetProcessCommand subCmd = 357, userId=10449, pid=29438, com.longvon.android_sdk_demo
+11-24 11:59:22.028  1504  1511 D AwareLog: iawared: WorkingsetPauseCollect com.longvon.android_sdk_demo
+11-24 11:59:22.059  2817  4912 I Booster_Qoe: Ada,index:8,NisPsSlow:0,NProba:285,rsrp(rssi):-50,rsrq(noise):-89,rtt(chload):5,BFH(uldelay):1,BFC(rtt):0 Real:0,0,0,0,0
+11-24 11:59:22.059  2817  4912 I Booster_Qoe: Ada,index:2,NisPsSlow:0,NProba:285,rsrp(rssi):-50,rsrq(noise):-89,rtt(chload):5,BFH(uldelay):1,BFC(rtt):0 Real:0,0,0,0,0
+11-24 11:59:22.060  2817  3295 E Booster_BroadcastProxy: [isDebugModemEnabled]get package info fail.
+11-24 11:59:22.060  1917  2389 I WiFi_PRO_WifiProStateMachine: APP_SERVICE_QOE_NOTIFY Qoe info 10449,4,0,285,1,2,4,0,285,1633300,2161800,11,10,0,3,1,0 CID 2 mMasterWifiRssi -50 mMasterCardAmbr 1000000 mSlaveCardAmbr 1000000
+11-24 11:59:22.061  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:59:22.061  1917  2389 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 9
+11-24 11:59:22.061  1917  2389 I WiFi_PRO_WifiProStateMachine: isWifi2WifiProcess = false, mIsNeedIgnoreQoeUpdate = false, mIsAppInBlacklist = false, mIsAppInBlacklistFullScreen = false, mIsWiFiNoInternet false, screen on = true, full screen = false, isLandscapeMode = false, mNotifyWifiLinkPoorReason = -1
+11-24 11:59:22.061  1917  2389 I WiFi_PRO_WifiProStateMachine: mChannelQoeBadCnt = 0, mAppQoeBadCnt = 0, mNetworkSlowReason = 0, mNetworkSlowChannelBadCnt = 0
+11-24 11:59:22.062  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:59:22.139 29438  6608 D ProfileInstaller: Installing profile for com.longvon.android_sdk_demo
+11-24 11:59:22.225  2817  3295 I OllieMsgCenter: publishEvt=2135097353
+11-24 11:59:22.330  1456  1513 D AGPService: AppDynamicFps: SF is ACTIVE, diff 0.4s
+11-24 11:59:22.480  1917  2285 I WifiNl80211Manager: Noise: -89, Snr: 39, Chload: 45, rssi: -51, txBitrate: 1633, rxBitrate: 2161, frequency: 5180, UlDelay: 1, currentTxBytes: 18383683, currentTxPackets: 67221, currentTxFailed: 0, currentRxBytes: 84752651, currentRxPackets: 160036
+11-24 11:59:22.486  1917  2285 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:59:22.532  1456  1513 D AGPService: AppDynamicFps: SF is NOT ACTIVE, diff 0.6s
+11-24 11:59:22.532  1456  1513 I AGPService: AppDynamicFps idle
+11-24 11:59:22.533  1456  1513 I AGPService: AppDynamicFps: change lcd freq to 60 - touch up after 0.6s
+11-24 11:59:22.533  1456  1500 I AGPService: FrameRateManager:[CheckAnimationTimeOut] timeout animation check Before 0, After 0
+11-24 11:59:22.533  1456  1500 I AGPService: FrameRateManager:[HandleFrameRateRefresh] currPkgName: com.longvon.android_sdk_demo, strategyCode 1241: dynamicCode 1, isFactor 0, min 30, max 120, down 120, idle 60
+11-24 11:59:22.533  1456  1500 I AGPService: FrameRateData:[GetUiAnimationData] level unkown pkgName_Uid unkown max fps -2 pkgName  isSurface 1
+11-24 11:59:22.533  1456  1500 I AGPService: FrameRateManager:[JudgeFinalLcdFps] sceneinfo(0, -2, 0, 0);touchinfo(1, 1, 3, 60);isFHF 0 animFps -2 sfFps 0 pkg  isSurface 1
+11-24 11:59:22.533  1456  1500 I AGPService: FrameRateManager:[JudgeFinalLcdFps] Finish judging and final lcd fps: 60
+11-24 11:59:22.533  1456  1500 D AGPService: Bp<- displayGetFps
+11-24 11:59:22.534   940   940 D HW_DISPLAY_TEST: display_get_fps: Get FPS successful
+11-24 11:59:22.536   940   940 D HW_DISPLAY_TEST: display_get_fps: open file /sys/class/graphics/fb0/lcd_fps_scence:current_fps:120;default_fps:120;support_fps_list:30,60,90,120;product_panel_num:1;current_panel_id:0;panel_id:0;panel_type:LTPO2;support_fps:30,60,90,120
+11-24 11:59:22.536   940   940 D HW_DISPLAY_TEST:  success
+11-24 11:59:22.536  1456  1500 I AGPService: display get fps - current_fps:120;default_fps:120;support_fps_list:30,60,90,120;product_panel_num:1;current_panel_id:0;panel_id:0;panel_type:LTPO2;support_fps:30,60,90,120
+11-24 11:59:22.537  1456  1500 D AGPService: FrameRefreshThread: set refreshrate - 60
+11-24 11:59:22.537  1456  1503 I AGPService: FrameRateManager:[SetActiveConfigByFps] reset Pkg isSurface, AnimFps -2, fps to sf 60
+11-24 11:59:22.537  1083  4660 D surfaceflinger: getRefreshRateFromFps: get target refresh rate fps 60
+11-24 11:59:22.538  1083  4660 I SurfaceFlingerEx: SetAGPActiveConfig: agp set fps 60, currentFps 120, hasBuffer 0, isFling 0, packageName 
+11-24 11:59:22.538  1456  1503 I AGPService: FrameRateManager: set active config - fps 60 pkgName  isSurface 1
+11-24 11:59:22.538  1456  1503 I AGPService: ScheduleProxy:[SendSlideRefreshRate] refreshrate - 60
+11-24 11:59:22.539   945   945 I Sched hal: SlideResMng receive currentFps = 60
+11-24 11:59:22.539   945   945 I vendor.huawei.hardware.hwsched@1.0-service: [SlidResMng]: lastFpsAGP is 120: current is 60
+11-24 11:59:22.539   945   945 I vendor.huawei.hardware.hwsched@1.0-service: [SlidResMng]: Ioctl SetPara!
+11-24 11:59:22.541  1456  1503 E AGPService: FrameRateManager: iaware strange app type: -1
+11-24 11:59:22.541  1456  1503 D AGPService: FrameRateManager: NotifyPackageUpdatedToITouch: currPkgName - com.longvon.android_sdk_demo, type - -1, lcdFps - 60
+11-24 11:59:22.542  1456  1503 D ITouchService: GameSceneManager: game scene not changed, set game mode returned
+11-24 11:59:22.542  1456  1503 D ITouchService: itouch OneFrameInfo check OneFrameSence in RefreshRateConfig 1
+11-24 11:59:22.542  1456  1503 E ITouchService: itouch OneFrameDetect instance is nullptr or oneFrameSwitch is not change
+11-24 11:59:22.549  1083  1083 D SurfaceFlinger: getRefreshRateFromFps: get target refresh rate fps 60
+11-24 11:59:22.550  1083  1083 I SurfaceFlinger: changeRefreshRate: new mode 2, fps 60, active display 0
+11-24 11:59:22.550  1083  1083 D DisplayDevice: setDesiredActiveMode({id=2, hwcId=8, width=1260, height=2720, refreshRate=60.00fps, dpiX=444.50, dpiY=442.87, group=0}) on display 0
+11-24 11:59:22.550  1083  1083 I SurfaceFlinger: vsync-sf changed apply
+11-24 11:59:22.550  1083  1083 I SurfaceFlinger: vsync-sf changed apply
+11-24 11:59:22.550  1083  1083 I SurfaceFlinger: vsync-sf changed apply
+11-24 11:59:22.550  1083  1083 I DisplayDevice: initiateModeChange: change to mode 2(60fps) on display 0
+11-24 11:59:22.551   934  1061 W HDM[core]: SetActiveAttrId:1459: Attr Id:8, active Fps : 60, Dvfs Fps : 120
+11-24 11:59:22.551  1083  1083 I SurfaceFlinger: vsync-sf changed apply
+11-24 11:59:22.562  1083  1478 I VSyncPredictor: setPeriod: 16666666
+11-24 11:59:22.562  1083  1478 I SurfaceFlinger: vsync-sf changed apply
+11-24 11:59:22.566  1083  1083 D DisplayDevice: setActiveMode: new mode 2, old mode 0, on display 0
+11-24 11:59:22.566  1083  1083 D SurfaceFlinger: getRefreshRateFromFps: get target refresh rate fps 60
+11-24 11:59:22.566  1083  1083 D SurfaceFlinger: performSetActiveMode: already at the requested mode 2 on display 0
+11-24 11:59:22.568  1917  1940 V LocalDisplayAdapter: getDisplayDeviceInfoLocked called,1260x2720, 1260x2720displayCutout DisplayCutout{insets=Rect(0, 130 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(494, 0 - 766, 130), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1260 displayHeight=2720 density={3.25} cutoutSpec={M-136,130l272,0l0,-130l-272,0z} rotation={0} scale={1.0}}}}
+11-24 11:59:22.568  1917  1940 I DisplayDeviceRepository: changed: ddi{内置屏幕,1260x2720,3,1,0,[0, 7, 9],HC{[2, 3],500.0,102.0,1.0},false,false,2000000,15666666,{(0,130-0,0){0,0,0,0}{[(0,0-0,0),(494,0-766,130),(0,0-0,0),(0,0-0,0)]}{{1260,2720,{3.25},{M-136,130l272,0l0,-130l-272,0z},{0},{1.0}}}},1,0,1,2,0.0,1.0,0.4,1,2,4,8}
+11-24 11:59:22.571  1917  1940 I DisplayInfo: diff:131072
+11-24 11:59:22.571  1917  1940 I DisplayManagerService: add only fps displayId:0
+11-24 11:59:22.572  1917  1964 I HwMediaSessionServiceEx: MediaDisplayEventReceiver onDisplayChanged: 0
+11-24 11:59:22.576  2504  2504 I HwDisplayInfo: get display Info: display Id: 0, RealSize: Point(1260, 2720), mRotation: 0, mFoldMode: 0, WidthPixels: 1260, HeightPixels: 2720
+11-24 11:59:22.577  1917  1938 I HwActivityTaskSupervisorEx: handleVrDisplayChanged displayId = 0
+11-24 11:59:22.577  1917  1938 W HwActivityTaskSupervisorEx: handleVrDisplayChanged other vr mode displayId: 0
+11-24 11:59:22.580  1917  1917 I HwMultiDisplayManager: onDisplayChanged: 0
+11-24 11:59:22.581  1917  1941 D LogicalDisplay: configureDisplayLocked mTempLayerStackRect=Rect(0, 0 - 1260, 2720) mTempDisplayRect=Rect(0, 0 - 1260, 2720) orientation = 0
+11-24 11:59:22.581  1917  1941 I DisplayDevice: setProjectionLocked displayId 0 isDefaultDisplay true orientation(0->0) LayerStackRect(Rect(0, 0 - 1260, 2720)->Rect(0, 0 - 1260, 2720)) DisplayRect(Rect(0, 0 - 1260, 2720)->Rect(0, 0 - 1260, 2720))
+11-24 11:59:22.581  1917  1941 I DisplayDevice: isNeedRefreshOrientaion orientation 0
+11-24 11:59:22.583  1917  1964 W Looper  : Slow dispatch took 11ms TaskFwk:TaskSchedulerWORKER h=android.hardware.display.DisplayManagerGlobal$DisplayListenerDelegate c=null m=2
+11-24 11:59:22.584  2504  2504 I WallpaperService: onDisplayChanged(0), state = 2
+11-24 11:59:22.584  1917  2684 I NetworkTimeUpdateService: Display displayState:2
+11-24 11:59:22.585  1917  1941 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:59:22.585  1917  1941 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:59:22.585  1917  1941 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:59:22.647  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-24 11:59:22.647  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-24 11:59:22.648  1917  4208 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795492762647-1795492762648
+11-24 11:59:22.752  1917  2223 W SensorService: Dropping 1 cached events (300/300) to save 1/1 new events. 36 events previously dropped
+11-24 11:59:22.785  1917  2285 I TrafficMonitor: update:rxPkts:2,txPkts:3,rxBytes:168,txBytes:228
+11-24 11:59:22.785  1917  2285 I TrafficMonitor: gettimer:interval=2000
+11-24 11:59:22.892  2817  3295 I TrafficStatisticsBoosterPlugin: handleMessage, msg = 2
+11-24 11:59:22.950  1917  2223 W SensorService: Dropping 1 cached events (984/984) to save 1/1 new events. 30 events previously dropped
+11-24 11:59:22.973  2817  6518 D HwCommBoosterService: reportBoosterPara enter
+11-24 11:59:22.973  2817  6518 D HwCommBoosterManager: reportBoosterPara enter
+11-24 11:59:22.973  2817  6518 D HwCommBoosterManager: pluginId: 2
+11-24 11:59:22.973  2817  3295 D HwCommBoosterManager: handleBoosterMessageSendModuleDataToPlugin enter
+11-24 11:59:23.070 29438  6543 I HwViewRootImpl: remove sceneId 14 topId: 10
+11-24 11:59:23.071 29438  6543 D HwViewRootImpl: [DetectViewsLocationRunner] start to get views' rect, type = SCENE_GESTURE_FLING
+11-24 11:59:23.071 29438  6543 D HwViewRootImpl: [DetectViewsLocationRunner] windowModeType: 1
+11-24 11:59:23.072 29438  6543 D HwViewRootImpl: [DetectViewsLocationRunner] displayPoint: Point(1260, 2720)
+11-24 11:59:23.072 29438  6543 D HwViewRootImpl: [DetectViewsLocationRunner] windowModeType: 1
+11-24 11:59:23.072 29438  6543 D HwViewRootImpl: [DetectViewsLocationRunner] lazyMode:
+11-24 11:59:23.072 29438  6543 D HwViewRootImpl: [DetectViewsLocationRunner] current mode is full screen
+11-24 11:59:23.073 29438 29438 D HwViewRootImpl: [DetectViewsLocationRunner] start to getViewHierarchy
+11-24 11:59:23.082 29438  6543 D HwViewRootImpl: [DetectViewsLocationRunner] deviceOrientation: 0
+11-24 11:59:23.082 29438  6543 D HwViewRootImpl: [DetectViewsLocationRunner-ScreenDirection] ROTATION_0
+11-24 11:59:23.083 29438  6543 D HwViewRootImpl: [DetectViewsLocationRunner] get views' rect = 1, SCENE_GESTURE_FLING#987,2576,1221,2681
+11-24 11:59:23.085   956   956 I TS_Service: hwTsRunCommand
+11-24 11:59:23.086   956   956 E TS_HAL  : huawei_tp_run_command: call
+11-24 11:59:23.086   956   956 E vendor.huawei.hardware.tp@1.0-service: Async
+11-24 11:59:23.087  1173  1419 I aptouch_daemon: begin, cmd[0], flag[17]
+11-24 11:59:23.087   956   956 I aptouch_daemon: ret = OK
+11-24 11:59:23.087  1173  1419 I aptouch_daemon: Excute:86: cmd=TSA_ExecuteCommand, param=THP_UpdateViewsLocation com.longvon.android_sdk_demo#SCENE_GESTURE_FLING#987,2576,1221,2681
+11-24 11:59:23.088  1173  1419 I tpd_client: TSA_ExecuteCommand, THP_UpdateViewsLocation com.longvon.android_sdk_demo#SCENE_GESTURE_FLING#987,2576,1221,2681
+11-24 11:59:23.096  2817  4912 I Booster_Qoe: Ada,index:8,NisPsSlow:0,NProba:303,rsrp(rssi):-51,rsrq(noise):-89,rtt(chload):45,BFH(uldelay):1,BFC(rtt):0 Real:0,0,0,0,0
+11-24 11:59:23.096  2817  4912 I Booster_Qoe: Ada,index:2,NisPsSlow:0,NProba:303,rsrp(rssi):-51,rsrq(noise):-89,rtt(chload):45,BFH(uldelay):1,BFC(rtt):0 Real:0,0,0,0,0
+11-24 11:59:23.099  2817  3295 E Booster_BroadcastProxy: [isDebugModemEnabled]get package info fail.
+11-24 11:59:23.100  1917  3126 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:59:23.101  1917  3126 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:59:23.102  1917  2389 I WiFi_PRO_WifiProStateMachine: APP_SERVICE_QOE_NOTIFY Qoe info 10449,4,0,303,1,2,4,0,303,1633300,2161800,11,10,0,0,1,0 CID 2 mMasterWifiRssi -51 mMasterCardAmbr 1000000 mSlaveCardAmbr 1000000
+11-24 11:59:23.103  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:59:23.103  1917  2389 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 9
+11-24 11:59:23.104  1917  2389 I WiFi_PRO_WifiProStateMachine: isWifi2WifiProcess = false, mIsNeedIgnoreQoeUpdate = false, mIsAppInBlacklist = false, mIsAppInBlacklistFullScreen = false, mIsWiFiNoInternet false, screen on = true, full screen = false, isLandscapeMode = false, mNotifyWifiLinkPoorReason = -1
+11-24 11:59:23.104  1917  2389 I WiFi_PRO_WifiProStateMachine: mChannelQoeBadCnt = 0, mAppQoeBadCnt = 0, mNetworkSlowReason = 0, mNetworkSlowChannelBadCnt = 0
+11-24 11:59:23.104  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:59:23.645  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-24 11:59:23.645  1917  4207 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795492762647-1795492763645
+11-24 11:59:23.645  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-24 11:59:23.645  1917  4208 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795492762647-1795492763645
+11-24 11:59:23.777  1917  2285 I TrafficMonitor: expired arrive. level:-1
+11-24 11:59:23.777  1917  2285 I TrafficMonitor: during_ms:2004,period_ms:2000
+11-24 11:59:23.777  1917  2285 I TrafficMonitor: count:990,rx_sum:2,tx_sum:3,rxBytes:168,during_ms:2004,rx_speed:83.83233532934132,tx_speed:113.77245508982035,rto:0.6666666666666666
+11-24 11:59:23.777  1917  2285 I HuaweiWifiWatchdogStateMachine: Get speed information rx_speed = 83 ,tx_speed = 113 ,isSpeedOk = false ,mBestSpeedInPeriod = 83

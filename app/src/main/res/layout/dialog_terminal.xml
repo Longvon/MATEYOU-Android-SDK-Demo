@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/terminal_bg"
+    android:orientation="vertical">
+
+    <!-- 终端标题栏：模仿 Linux 桌面终端的窗口装饰 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:background="@color/terminal_bar"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="8dp">
+
+        <View android:layout_width="10dp" android:layout_height="10dp" android:background="#FFFF5F57" />
+        <View android:layout_width="10dp" android:layout_height="10dp" android:layout_marginStart="6dp" android:background="#FFFEBE2F" />
+        <View android:layout_width="10dp" android:layout_height="10dp" android:layout_marginStart="6dp" android:background="#FF28C840" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="v19@ring-sdk: /var/log/v19-ring.log"
+            android:textColor="#FFC8D8CE"
+            android:textSize="12sp"
+            android:typeface="monospace" />
+
+        <Button
+            android:id="@+id/btnTerminalClose"
+            android:layout_width="40dp"
+            android:layout_height="32dp"
+            android:background="@android:color/transparent"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:padding="0dp"
+            android:text="×"
+            android:textColor="#FFC8D8CE"
+            android:textSize="20sp" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/terminal_border" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FF0C1711"
+        android:paddingStart="12dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="2dp"
+        android:text="tail -f /var/log/v19-ring-sdk.log     # SDK 实时输出（最近 300 行）"
+        android:textColor="@color/terminal_text_dim"
+        android:textSize="11sp"
+        android:typeface="monospace" />
+
+    <!-- 颜色图例：语义分类着色说明，由 TerminalLogDialog 按当前语言重建 -->
+    <TextView
+        android:id="@+id/tvTerminalLegend"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FF0C1711"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="8dp"
+        android:textSize="10sp"
+        android:typeface="monospace" />
+
+    <!-- 日志正文：垂直滚动 + 长行横向滚动 -->
+    <ScrollView
+        android:id="@+id/scrollTerminal"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/terminal_bg"
+        android:fillViewport="true">
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="horizontal">
+
+            <TextView
+                android:id="@+id/tvTerminalLog"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="3dp"
+                android:padding="12dp"
+                android:scrollHorizontally="true"
+                android:textColor="@color/terminal_text"
+                android:textSize="12sp"
+                android:typeface="monospace" />
+        </HorizontalScrollView>
+    </ScrollView>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/terminal_border" />
+
+    <!-- 终端提示符与工具栏 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/terminal_bar"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="8dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="v19@ring-sdk:~$ _"
+            android:textColor="@color/terminal_text"
+            android:textSize="12sp"
+            android:typeface="monospace" />
+
+        <Button
+            android:id="@+id/btnTerminalCopy"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:background="@android:color/transparent"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:text="copy"
+            android:textAllCaps="false"
+            android:textColor="@color/terminal_info"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnTerminalClear"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:background="@android:color/transparent"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:text="clear"
+            android:textAllCaps="false"
+            android:textColor="@color/terminal_warn"
+            android:textSize="12sp" />
+    </LinearLayout>
+</LinearLayout>

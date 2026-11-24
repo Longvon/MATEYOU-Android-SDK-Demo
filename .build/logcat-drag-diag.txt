@@ -1,0 +1,402 @@
+--------- beginning of main
+11-24 11:58:00.974 26435 26645 D hw_bt_btif: HwTwsFusionPairBleCreated: remoteBda = df:1d:**:**:**:0b
+11-24 11:58:00.974 26435 26645 D hw_bt_btif: HwTwsFusionPairSyncSecInfo df:1d:**:**:**:0b
+11-24 11:58:00.974 26435 26645 I bt_btm  : HwBleRecvHandle: reset g_RetryConnectCount and clear pending acl
+11-24 11:58:00.974 26435 26645 I bt_btm  : ReleaseBleAcl handle=0x42
+11-24 11:58:00.974 26435 26645 I bt_btm  : ResetBleAcl
+11-24 11:58:00.974 26435 26645 I bt_btm  : ResetRetryConnectCount: reset g_retryConnectCount 0 -> 0
+11-24 11:58:00.974 26435 26645 D bt_btm  : btm_ble_set_encryption sec_act=0x1 role_central=1
+11-24 11:58:00.974 26435 26645 D bt_btm  : btm_ble_start_encrypt
+11-24 11:58:00.974 26435 26645 I bt_stack: [INFO:gatt_main.cc(431)] GATT   ATT protocol channel with BDA: df:1d:**:**:**:0b is connected
+11-24 11:58:00.975 26435 26645 I bt_stack: [INFO:gatt_utils.cc(324)] gatt_is_bda_in_the_srv_chg_clt_list: df:1d:**:**:**:0b
+11-24 11:58:00.975 26435 26645 I bt_stack: [INFO:gatt_utils.cc(333)] bda is in the srv chg clt list
+11-24 11:58:00.975 26435 26645 I bt_stack: [INFO:gatt_main.cc(449)] release direct connection when connected
+11-24 11:58:00.975 26435 26645 I bluetooth: on_connection_complete: Le connection completed to device:df:1d:**:**:**:0b
+11-24 11:58:00.975 26435 26645 I bt_stack: [INFO:gatt_attr.cc(889)] gatt_sr_init_cl_status: bda=df:1d:**:**:**:0b, cl_supp_feat=0000, aware=1
+11-24 11:58:00.975 26435 26645 I bt_stack: [INFO:gatt_main.cc(987)] gatt_set_ch_state: old=0 new=0x04
+11-24 11:58:00.975 26435 26645 I bt_stack: [INFO:gatt_attr.cc(334)] gatt_connect_cback: from df:1d:**:**:**:0b connected: 1, conn_id: 0x0001
+11-24 11:58:00.976 26435 26645 I bluetooth: client_connect_cback: No active GAP service found for peer:df:1d:xx:xx:xx:0b callback:Connected
+11-24 11:58:00.976 26435 26645 I bt_bta_gattc: bta_gattc_conn_cback: Connected att_id:3 transport:le reason:GATT_CONN_OK
+11-24 11:58:00.976 26435 26645 I bt_bta_gattc: bta_gattc_conn_cback: Connected att_id:4 transport:le reason:GATT_CONN_OK
+11-24 11:58:00.976 26435 26645 I bt_stack: [INFO:bta_gatts_act.cc(592)] bta_gatts_conn_cback  bda=df:1d:**:**:**:0b gatt_if= 5, conn_id=0x0005 connected=1
+11-24 11:58:00.976 26435 26645 I bt_bta_gattc: bta_gattc_conn_cback: Connected att_id:6 transport:le reason:GATT_CONN_OK
+11-24 11:58:00.976 26435 26645 I bt_bta_gattc: bta_gattc_conn_cback: Connected att_id:7 transport:le reason:GATT_CONN_OK
+11-24 11:58:00.976 26435 26645 I bt_bta_gattc: bta_gattc_conn_cback: Connected att_id:8 transport:le reason:GATT_CONN_OK
+11-24 11:58:00.976 26435 26645 I bt_bta_gattc: bta_gattc_conn_cback: Connected att_id:9 transport:le reason:GATT_CONN_OK
+11-24 11:58:00.976 26435 26645 I bt_bta_gattc: bta_gattc_conn_cback: Connected att_id:10 transport:le reason:GATT_CONN_OK
+11-24 11:58:00.976 26435 26645 I bt_bta_gattc: bta_gattc_conn_cback: Connected att_id:11 transport:le reason:GATT_CONN_OK
+--------- beginning of system
+11-24 11:58:00.976  1917  3090 I PowerManagerService:  schedul eye detect nextTimeout: 405268350 now: 404677057 mRemainTime: 10000
+11-24 11:58:00.976 26435 26645 I bt_stack: [INFO:bta_gatts_act.cc(592)] bta_gatts_conn_cback  bda=df:1d:**:**:**:0b gatt_if= 12, conn_id=0x000c connected=1
+11-24 11:58:00.976 26435 26645 I bt_bta_gattc: bta_gattc_conn_cback: Connected att_id:13 transport:le reason:GATT_CONN_OK
+11-24 11:58:00.977 26435 26645 I bt_bta_gattc: bta_gattc_conn_cback: Connected att_id:14 transport:le reason:GATT_CONN_OK
+11-24 11:58:00.977 26435 26645 I bt_bta_gattc: bta_gattc_conn_cback: Connected att_id:15 transport:le reason:GATT_CONN_OK
+11-24 11:58:00.977 26435 26645 I bt_bta_gattc: bta_gattc_conn_cback: Connected att_id:16 transport:le reason:GATT_CONN_OK
+11-24 11:58:00.977 26435 26645 I bt_bta_gattc: bta_gattc_conn_cback: Connected att_id:18 transport:le reason:GATT_CONN_OK
+11-24 11:58:00.977 26435 26645 I bt_bta_gattc: bta_gattc_conn_cback: Connected att_id:19 transport:le reason:GATT_CONN_OK
+11-24 11:58:00.977 26435 26645 I bt_bta_gattc: bta_gattc_conn_cback: Connected att_id:21 transport:le reason:GATT_CONN_OK
+11-24 11:58:00.977 26435 26645 I bluetooth: on_connection_complete: Le connection completed to device:df:1d:**:**:**:0b
+11-24 11:58:00.977 26435 26645 I bt_stack: [INFO:gatt_main.cc(899)] gatt_chk_srv_chg srv_changed=0
+11-24 11:58:00.977 26435 26585 I bt_btif : btapp_gatts_handle_cback: HAL bt_gatt_callbacks->server->connection_cb
+11-24 11:58:00.977 26435 26645 I bt_stack: [INFO:eatt_impl.h(647)] connect device df:1d:**:**:**:0b rolecentral
+11-24 11:58:00.977 26435 26645 I bt_stack: [INFO:gatt_main.cc(996)] gatt_get_ch_state: ch_state=4
+11-24 11:58:00.977 26435 26645 I bt_stack: [INFO:gatt_api.cc(1416)] GATT_GetConnIdIfConnected status= 1
+11-24 11:58:00.977 26435 26645 I bt_stack: [INFO:gatt_api.cc(776)] GATTC_Read: conn_id=0x0001, type=0x01
+11-24 11:58:00.978 26435 26645 E bt_stack: [ERROR:gatt_auth.cc(440)] gatt_security_check_start: unknown gatt_sec_act = 1
+11-24 11:58:00.978 26435 26645 D bt_btm  : Sending ATT command to l2cap cid:0x0004 eatt_channels:0 transport:le
+11-24 11:58:00.978 26435 26645 D bt_btm  : Sending ATT message on att fixed channel
+11-24 11:58:00.978 26435 26645 D bt_btm  : Starting ATT response timer
+11-24 11:58:00.978 26435 26645 I bt_smp  : SMP Received connect callback bd_addr:df:1d:xx:xx:xx:0b transport:le
+11-24 11:58:00.978 26435 26585 D hw_bt_btif: HwTwsFindRecord: looking for record df:1d:**:**:**:0b
+11-24 11:58:00.978 26435 26645 I bt_stack: [INFO:gatt_main.cc(996)] gatt_get_ch_state: ch_state=4
+11-24 11:58:00.978 26435 26585 E bt_btif : BTM_GetSecurityFlagsByTransport: bd_addr=df:1d:**:**:**:0b
+11-24 11:58:00.978 26435 26645 I bt_stack: [INFO:gatt_sr.cc(851)] MTU request PDU with MTU size 247
+11-24 11:58:00.978 26435 26585 D hw_bt_btif: HwTwsFindRecord: looking for record df:1d:**:**:**:0b
+11-24 11:58:00.978 26435 26585 E bt_btif : BTM_GetSecurityFlagsByTransport: bd_addr=df:1d:**:**:**:0b
+11-24 11:58:00.978 26435 26645 W btm_acl : acl_peer_supports_ble_packet_extension: Checking remote features but remote feature read is incomplete
+11-24 11:58:00.978 26435 26585 D bt_btif_gatt: btif_gatt_check_encrypted_link: Checking gatt link peer:df:1d:xx:xx:xx:0b transport:le
+11-24 11:58:00.978 26435 26645 I bt_btm_ble: BTM_SetBleDataLength: Remote device unable to support le packet extension
+11-24 11:58:00.978 26435 26585 I bt_btif : BTA_DmSetEncryption
+11-24 11:58:00.978 26435 26645 D bt_btm  : Sending server response or indication message to client
+11-24 11:58:00.978 26435 26645 D bt_btm  : Sending ATT message on att fixed channel
+11-24 11:58:00.978 26435 26585 I bt_btif : btapp_gatts_handle_cback: HAL bt_gatt_callbacks->server->connection_cb
+11-24 11:58:00.979 26435 26645 W bt_stack: [WARNING:gatt_utils.cc(839)] Call back not found for application conn_id=3
+11-24 11:58:00.979 26435 26645 W bt_stack: [WARNING:gatt_utils.cc(839)] Call back not found for application conn_id=4
+11-24 11:58:00.979 26435 26645 I bt_stack: [INFO:bta_gatts_act.cc(551)] bta_gatts_send_request_cback: conn_id=0x0005, trans_id=0, req_type=6
+11-24 11:58:00.979 26435 26645 W bt_stack: [WARNING:gatt_utils.cc(839)] Call back not found for application conn_id=6
+11-24 11:58:00.979 26435 26645 W bt_stack: [WARNING:gatt_utils.cc(839)] Call back not found for application conn_id=7
+11-24 11:58:00.979 26435 26645 W bt_stack: [WARNING:gatt_utils.cc(839)] Call back not found for application conn_id=8
+11-24 11:58:00.979 26435 26585 D hw_bt_btif: HwTwsFindRecord: looking for record df:1d:**:**:**:0b
+11-24 11:58:00.980 26435 26585 E bt_btif : BTM_GetSecurityFlagsByTransport: bd_addr=df:1d:**:**:**:0b
+11-24 11:58:00.980 26435 26645 W bt_stack: [WARNING:gatt_utils.cc(839)] Call back not found for application conn_id=9
+11-24 11:58:00.980 26435 26585 D hw_bt_btif: HwTwsFindRecord: looking for record df:1d:**:**:**:0b
+11-24 11:58:00.980 26435 26645 W bt_stack: [WARNING:gatt_utils.cc(839)] Call back not found for application conn_id=10
+11-24 11:58:00.980 26435 26585 E bt_btif : BTM_GetSecurityFlagsByTransport: bd_addr=df:1d:**:**:**:0b
+11-24 11:58:00.980 26435 26585 D bt_btif_gatt: btif_gatt_check_encrypted_link: Checking gatt link peer:df:1d:xx:xx:xx:0b transport:le
+11-24 11:58:00.980 26435 26645 W bt_stack: [WARNING:gatt_utils.cc(839)] Call back not found for application conn_id=11
+11-24 11:58:00.980 26435 26585 I bt_btif : BTA_DmSetEncryption
+11-24 11:58:00.980 26435 26645 I bt_stack: [INFO:bta_gatts_act.cc(551)] bta_gatts_send_request_cback: conn_id=0x000c, trans_id=0, req_type=6
+11-24 11:58:00.980 26435 26645 W bt_stack: [WARNING:gatt_utils.cc(839)] Call back not found for application conn_id=13
+11-24 11:58:00.980 26435 26645 W bt_stack: [WARNING:gatt_utils.cc(839)] Call back not found for application conn_id=14
+11-24 11:58:00.980 26435 26585 I bt_btif : btapp_gatts_handle_cback: HAL bt_gatt_callbacks->server->mtu_changed_cb
+11-24 11:58:00.980 26435 26645 W bt_stack: [WARNING:gatt_utils.cc(839)] Call back not found for application conn_id=15
+11-24 11:58:00.981 26435 26645 W bt_stack: [WARNING:gatt_utils.cc(839)] Call back not found for application conn_id=16
+11-24 11:58:00.981 26435 26645 W bt_stack: [WARNING:gatt_utils.cc(839)] Call back not found for application conn_id=18
+11-24 11:58:00.981 26435 26645 W bt_stack: [WARNING:gatt_utils.cc(839)] Call back not found for application conn_id=19
+11-24 11:58:00.981 26435 26645 W bt_stack: [WARNING:gatt_utils.cc(839)] Call back not found for application conn_id=21
+11-24 11:58:00.981 26435 26645 D bt_btm  : btm_ble_read_resolving_list_entry_complete status = 2
+11-24 11:58:00.981 26435 26645 D bt_bta_dm: bta_dm_acl_up: Executed security callback for new connection available
+11-24 11:58:00.981 26435 26645 I bt_btif : bta_sys_event: Event 0x1f0c
+11-24 11:58:00.981 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(370)] bta_gattc_hdl_event: Event:BTA_GATTC_INT_CONN_EVT
+11-24 11:58:00.981 26435 26585 I bt_btif : btapp_gatts_handle_cback: HAL bt_gatt_callbacks->server->mtu_changed_cb
+11-24 11:58:00.981 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(394)] Ignore unknown conn ID: 3
+11-24 11:58:00.981 26435 26645 I bt_btif : bta_sys_event: Event 0x1f0c
+11-24 11:58:00.981 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(370)] bta_gattc_hdl_event: Event:BTA_GATTC_INT_CONN_EVT
+11-24 11:58:00.981 26435 26585 I bt_btif : btif_dm_upstreams_evt: ev: BTA_DM_LINK_UP_EVT
+11-24 11:58:00.981 26435 26585 W btm_acl : BTM_ReadRemoteVersion: Remote version information is invalid
+11-24 11:58:00.982 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(394)] Ignore unknown conn ID: 4
+11-24 11:58:00.981  2942  3158 D UnifyGattServer: ServerCallback: onConnectionStateChange enter, status=0, newState=2
+11-24 11:58:00.982 26435 26585 I bluetooth: btif_update_remote_version_property: Remote version info valid:false [df:1d:xx:xx:xx:0b]: 0, 0, 0
+11-24 11:58:00.982 26435 26645 I bt_btif : bta_sys_event: Event 0x1f0c
+11-24 11:58:00.982 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(370)] bta_gattc_hdl_event: Event:BTA_GATTC_INT_CONN_EVT
+11-24 11:58:00.982 26435 26585 I bt_btif : operator(): HAL bt_hal_cbacks->acl_state_changed_cb
+11-24 11:58:00.982 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(394)] Ignore unknown conn ID: 6
+11-24 11:58:00.982 26435 26645 I bt_btif : bta_sys_event: Event 0x1f0c
+11-24 11:58:00.982  2942  3158 I SoftBusConn: [BleConnectServerCallback] Gatts callback, server connected, handle=567, addr=DF:*:*:*:6B:0B
+11-24 11:58:00.982 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(370)] bta_gattc_hdl_event: Event:BTA_GATTC_INT_CONN_EVT
+11-24 11:58:00.982 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(394)] Ignore unknown conn ID: 7
+11-24 11:58:00.982  2942  3158 I SoftBusComm: [conn_ble_looper]PostMessageAtTime what =208 time= 404687063279 us
+11-24 11:58:00.982  2942  3158 D SoftBusComm: [conn_ble_looper]PostMessageAtTime. insert
+11-24 11:58:00.982 26435 26645 I bt_btif : bta_sys_event: Event 0x1f0c
+11-24 11:58:00.982  2942  3158 D SoftBusComm: DumpLooper. i=0,handler=BleGattServerAsyncHandler,what =208,arg1=197077 arg2=0, time=404687063279
+11-24 11:58:00.982 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(370)] bta_gattc_hdl_event: Event:BTA_GATTC_INT_CONN_EVT
+11-24 11:58:00.982 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(394)] Ignore unknown conn ID: 8
+11-24 11:58:00.982 26435 26645 I bt_btif : bta_sys_event: Event 0x1f0c
+11-24 11:58:00.982 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(370)] bta_gattc_hdl_event: Event:BTA_GATTC_INT_CONN_EVT
+11-24 11:58:00.983 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(394)] Ignore unknown conn ID: 9
+11-24 11:58:00.983 26435 26645 I bt_btif : bta_sys_event: Event 0x1f0c
+11-24 11:58:00.983 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(370)] bta_gattc_hdl_event: Event:BTA_GATTC_INT_CONN_EVT
+11-24 11:58:00.983 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(394)] Ignore unknown conn ID: 10
+11-24 11:58:00.983  2942  3158 I UnifyGattServer: ServerCallback: onMtuChanged enter
+11-24 11:58:00.983 26435 26645 I bt_btif : bta_sys_event: Event 0x1f0c
+11-24 11:58:00.983 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(370)] bta_gattc_hdl_event: Event:BTA_GATTC_INT_CONN_EVT
+11-24 11:58:00.983  2942  3158 I AbstractBleDevice: update ble device state, device id=567 old=2, new=5
+11-24 11:58:00.983 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(394)] Ignore unknown conn ID: 11
+11-24 11:58:00.983 26435 26645 I bt_btif : bta_sys_event: Event 0x1f0c
+11-24 11:58:00.983 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(370)] bta_gattc_hdl_event: Event:BTA_GATTC_INT_CONN_EVT
+11-24 11:58:00.983 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(394)] Ignore unknown conn ID: 13
+11-24 11:58:00.984 26435 26645 I bt_btif : bta_sys_event: Event 0x1f0c
+11-24 11:58:00.984 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(370)] bta_gattc_hdl_event: Event:BTA_GATTC_INT_CONN_EVT
+11-24 11:58:00.984 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(394)] Ignore unknown conn ID: 14
+11-24 11:58:00.984 26435 26645 I bt_btif : bta_sys_event: Event 0x1f0c
+11-24 11:58:00.984 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(370)] bta_gattc_hdl_event: Event:BTA_GATTC_INT_CONN_EVT
+11-24 11:58:00.984 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(394)] Ignore unknown conn ID: 15
+11-24 11:58:00.984 26435 26645 I bt_btif : bta_sys_event: Event 0x1f0c
+11-24 11:58:00.984 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(370)] bta_gattc_hdl_event: Event:BTA_GATTC_INT_CONN_EVT
+11-24 11:58:00.984  2942  3158 I SoftBusConn: [BleMtuChangeCallback] Gatts callback, mtu changed, handle=567, mtu=247
+11-24 11:58:00.984 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(394)] Ignore unknown conn ID: 16
+11-24 11:58:00.984  2942  3158 I SoftBusComm: [conn_ble_looper]LooperRemoveMessage. handler=BleGattServerAsyncHandler, what=208,arg1=197077,time=404687063279
+11-24 11:58:00.984 26435 26645 I bt_btif : bta_sys_event: Event 0x1f0c
+11-24 11:58:00.984  2942  3158 I SoftBusComm: [conn_ble_looper]PostMessageAtTime what =101 time= 404682065564 us
+11-24 11:58:00.984  2942  3158 D SoftBusComm: [conn_ble_looper]PostMessageAtTime. insert
+11-24 11:58:00.984 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(370)] bta_gattc_hdl_event: Event:BTA_GATTC_INT_CONN_EVT
+11-24 11:58:00.984  2942  3158 D SoftBusComm: DumpLooper. i=0,handler=BleConnectionAsyncHandler,what =101,arg1=197077 arg2=0, time=404682065564
+11-24 11:58:00.984 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(394)] Ignore unknown conn ID: 18
+11-24 11:58:00.985 26435 26645 I bt_btif : bta_sys_event: Event 0x1f0c
+11-24 11:58:00.985 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(370)] bta_gattc_hdl_event: Event:BTA_GATTC_INT_CONN_EVT
+11-24 11:58:00.985 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(394)] Ignore unknown conn ID: 19
+11-24 11:58:00.985 26435 26645 I bt_btif : bta_sys_event: Event 0x1f0c
+11-24 11:58:00.985 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(370)] bta_gattc_hdl_event: Event:BTA_GATTC_INT_CONN_EVT
+11-24 11:58:00.985 26435 26645 I bt_stack: [INFO:bta_gattc_main.cc(394)] Ignore unknown conn ID: 21
+11-24 11:58:00.985 26435 26645 W bt_btm  : Security Manager: BTM_SetEncryption busy, enqueue request
+11-24 11:58:00.985 26435 26645 E bt_btif : earlier enc was not done for same device
+11-24 11:58:00.988  2942 18504 I nearby  : BleGattServer:onConnectionStateChange device=DF1D22 status=0 newState=2
+11-24 11:58:00.988  2430  2467 D BtDft_NcBtDftManager: handleBtParam id = COMMON_E0050
+11-24 11:58:00.988  2430  2467 E BtDft_NcBtDftManager: unhandled id
+11-24 11:58:00.988  2942 18504 I nearby  : BleGattServer:onMtuChanged device=DF1D22 mtu=247
+11-24 11:58:00.988  2430  2467 D BtDft_BtChrBaseEvent: parse unknown key SN1_BT_VENDORID
+11-24 11:58:00.989  2942  8657 I nearby  : BleGattServer:handleMessage what=2,MSG_BLE_GATT_ON_CONNECTION_STATE_CHANGE arg1=2 arg2=0 device=DF1D22
+11-24 11:58:00.989  2942  8657 W nearby  : BleAdvertiseManager:bleConnected, do noting!
+11-24 11:58:00.989 26435 26585 I BluetoothDevice: get remote device name: MATEYOU_3B410007
+11-24 11:58:00.992  2817  4912 I Booster_Qoe: Ada,index:8,NisPsSlow:0,NProba:285,rsrp(rssi):-53,rsrq(noise):-89,rtt(chload):15,BFH(uldelay):1,BFC(rtt):0 Real:0,0,0,0,0
+11-24 11:58:00.992  2817  4912 I Booster_Qoe: Ada,index:2,NisPsSlow:0,NProba:285,rsrp(rssi):-53,rsrq(noise):-89,rtt(chload):15,BFH(uldelay):1,BFC(rtt):4 Real:0,0,4,0,0
+11-24 11:58:00.994  2817  3295 E Booster_BroadcastProxy: [isDebugModemEnabled]get package info fail.
+11-24 11:58:00.996  1917  3122 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:58:00.997  1917  2291 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:58:00.998  1917  3122 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:58:00.998  1917  2223 W SensorService: Dropping 1 cached events (984/984) to save 1/1 new events. 30 events previously dropped
+11-24 11:58:01.001  1917  2389 I WiFi_PRO_WifiProStateMachine: APP_SERVICE_QOE_NOTIFY Qoe info 10449,4,0,285,1,2,4,0,285,1633300,1080900,11,10,0,0,2,0 CID 2 mMasterWifiRssi -53 mMasterCardAmbr 1000000 mSlaveCardAmbr 1000000
+11-24 11:58:01.001  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:58:01.001  2430  2467 I BluetoothHeadset: BT State: 12
+11-24 11:58:01.001  1917  2389 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 9
+11-24 11:58:01.002  1917  2389 I WiFi_PRO_WifiProStateMachine: isWifi2WifiProcess = false, mIsNeedIgnoreQoeUpdate = false, mIsAppInBlacklist = false, mIsAppInBlacklistFullScreen = false, mIsWiFiNoInternet false, screen on = true, full screen = false, isLandscapeMode = false, mNotifyWifiLinkPoorReason = -1
+11-24 11:58:01.002  1917  1917 I [DistributedNetwork DistributedNetworkService]: onReceive action=android.bluetooth.device.action.ACL_CONNECTED
+11-24 11:58:01.002  2862  3317 I BluetoothState: bluetooth connected ref count: 1
+11-24 11:58:01.003  1917  2389 I WiFi_PRO_WifiProStateMachine: mChannelQoeBadCnt = 0, mAppQoeBadCnt = 0, mNetworkSlowReason = 0, mNetworkSlowChannelBadCnt = 0
+11-24 11:58:01.004  2430  2467 D BtDft_BtChrDeviceManager: getConnectedDevices size 0
+11-24 11:58:01.004  2430  2467 D BtDft_BtChrBaseEvent: updateCommEventInfo MutiConnDevice size 0
+11-24 11:58:01.004  2942  2942 D blenet  : ACTION_ACL_CONNECTED 
+11-24 11:58:01.004  2430  2467 I BtDft_BtChrDisconnectEventManager: updateDeviceInfo linktype
+11-24 11:58:01.004  2942  2942 I SoftBusComm: [WrapperAclStateChangedCallback] on acl state connecting, address=df:**:**:**:6b:0b, link type=BLE, hciReason = 0
+11-24 11:58:01.004  2430  2467 D BtDft_NcBtDftManager: handleBtParam id = COMMON_E0050
+11-24 11:58:01.004  2430  2467 E BtDft_NcBtDftManager: unhandled id
+11-24 11:58:01.004  2942  2942 W SoftBusLnn: not support acl state: 2
+11-24 11:58:01.004  2430  2467 D BtDft_BtChrBaseEvent: parse unknown key SN1_BT_VENDORID
+11-24 11:58:01.005  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:58:01.005  1917  2291 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:58:01.006  2862  3317 I BluetoothState: bt connect type: 7936, connected:true
+11-24 11:58:01.006  2862  3317 I BluetoothState: unknow bt connect type:7936
+11-24 11:58:01.007  2430  2467 I BluetoothHeadset: BT State: 12
+11-24 11:58:01.008  2504  2694 I BluetoothHeadset: BT State: 12
+11-24 11:58:01.008  2430  2467 D BtDft_BtChrDeviceManager: getConnectedDevices size 0
+11-24 11:58:01.008  2430  2467 D BtDft_BtChrBaseEvent: updateCommEventInfo MutiConnDevice size 0
+11-24 11:58:01.008  2793  9840 I OPCollectLog: BluetoothConnectAction:onReceive
+11-24 11:58:01.009  2430  2467 D BtDft_NcBtDftManager: handleBtParam id = COMMON_E0012
+11-24 11:58:01.009  2430  2467 E BtDft_NcBtDftManager: unhandled id
+11-24 11:58:01.009  2430  2467 D BtDft_BtChrHidExpManager: onEvent enter
+11-24 11:58:01.009  2430  2467 D BtDft_BtChrBaseEvent: parse unknown key SN1_BT_VENDORID
+11-24 11:58:01.009  1917  2291 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:58:01.009  2942 23151 I iconnect:ConnectDeviceDetect: action android.bluetooth.device.action.ACL_CONNECTED
+11-24 11:58:01.010 26435 26645 I bt_btm  : HwBleReadRemoteFeaturesCompleteDelayReport
+11-24 11:58:01.010 26435 26645 I bt_btm  : HwBleReadRemoteFeaturesCompleteDelayReport handle 0x42, status 0x0
+11-24 11:58:01.010 26435 26645 I bt_btm  : HwBleReadRemoteFeaturesCompleteDelayReport no cache for handle 0x42
+11-24 11:58:01.010 26435 26645 I bt_btm  : BtmResumeBleScan: g_resumeBleScan=0, obs=1, inq=0, obs_res_cb=0x78bf07d118, inq_res_cb=0x0
+11-24 11:58:01.010 26435 26645 W bt_btm  : BtmResumeBleScan: ble scan is resumed by other bg activity
+11-24 11:58:01.010 26435 26645 D bt_btm  : acl_set_peer_le_features_from_handle: Completed le feature read request
+11-24 11:58:01.010 26435 26645 I bt_btm  : btm_ble_read_remote_features_complete, sec flags:0x1080, handle: 0x42
+11-24 11:58:01.013  2430  2467 I BluetoothHeadset: BT State: 12
+11-24 11:58:01.014  2942 23151 I BluetoothDevice: get remote device name: MATEYOU_3B410007
+11-24 11:58:01.014  2430  2467 D BtDft_BtChrDeviceManager: getConnectedDevices size 0
+11-24 11:58:01.014  2430  2467 D BtDft_BtChrBaseEvent: updateCommEventInfo MutiConnDevice size 0
+11-24 11:58:01.014  2793  9840 I BluetoothDevice: get remote device name: MATEYOU_3B410007
+11-24 11:58:01.014  2430  2467 D BtDft_BtChrDeviceManager: tryRestoreDeviceName enter
+11-24 11:58:01.014  2793  9840 W OPCollectLog: Action:BluetoothConnectAction is overlimit, current:100, max:100
+11-24 11:58:01.014  2430  2467 D BtDft_BtChrDeviceManager: convertMacToVendorID vendorID 
+11-24 11:58:01.016  2942 23151 W iconnect:CotaManager: getDetectInfoImpl return null
+11-24 11:58:01.017  2942 23151 E iconnect:ConnectDeviceDetect: device is null
+11-24 11:58:01.017  2430  2467 I BluetoothDevice: get remote device name: MATEYOU_3B410007
+11-24 11:58:01.018 14617  5938 I L_CheckBluetoothUtil: [LocKit LogLocation.java:2] bluetooth receive: android.bluetooth.device.action.ACL_CONNECTED
+11-24 11:58:01.018   673 13631 I keystore2: keystore2::security_level: keystore security_level create_operation caller_uid:10114
+11-24 11:58:01.018 14617  5938 I L_CheckBluetoothUtil: [LocKit LogLocation.java:2] startCollect state = 1
+11-24 11:58:01.018  2430  2467 E BtDft_BtChrDeviceManager: deviceType unknown.
+11-24 11:58:01.019  1917  2285 I WifiNl80211Manager: Noise: -89, Snr: 36, Chload: 13, rssi: -53, txBitrate: 1633, rxBitrate: 1080, frequency: 5180, UlDelay: 1, currentTxBytes: 18314070, currentTxPackets: 66898, currentTxFailed: 0, currentRxBytes: 84535768, currentRxPackets: 159510
+11-24 11:58:01.020   673 13631 I keystore2: beginkeystore KeyMintDevice begin
+11-24 11:58:01.020   675   675 I TEEKeyMaster: BeginKm start
+11-24 11:58:01.020   675   675 I TEEKeyMaster: Disable the enhanced crypto!
+11-24 11:58:01.021  1917  2285 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:58:01.022 14617  5938 I BluetoothDevice: get remote device name: MATEYOU_3B410007
+11-24 11:58:01.023  2504  2694 I BluetoothHeadset: BT State: 12
+11-24 11:58:01.024 27638 27638 I CAWARENESS_34472_AndroidBroadcastAbility: onReceive intent
+11-24 11:58:01.025 27638 27676 I CAWARENESS_34472_AbilityContext: [1795492732236] deliver {dataId=100000612, mode=0} to 1 receivers
+11-24 11:58:01.025  2430  2467 D BtDft_BtChrDeviceManager: tryRestoreDeviceName from BluetoothDevice restore success
+11-24 11:58:01.026  2430  2467 I NcDft_BtDft_BtChrIMonitorManager: dispatchUpload 913000012
+11-24 11:58:01.026 26435 26435 I BluetoothServiceJni: SendHiechoDataNative
+11-24 11:58:01.026  2430  2467 I NcDft_BtDft_BtChrStatManager: onUploadEvent uploadId: 913000012 count: 1
+11-24 11:58:01.026 26435 26435 I hw_bt_btif: SendHiechoData enter
+11-24 11:58:01.026  2430  2467 D BtDft_BtChrHidExpManager: onEvent event has submit
+11-24 11:58:01.026 26435 26645 E hw_bt_btif: L2CA_Echo ERROR : link not established
+11-24 11:58:01.026 27638  5939 I CAWARENESS_34472_BluetoothDeviceAbility: onDataReceive action = android.bluetooth.device.action.ACL_CONNECTED
+11-24 11:58:01.026  2430  2467 I NcDft_BtDft_BtChrStatManager: onAclStateChanged DF:1D:**:**:**:0Bstate: 1 -> 1
+11-24 11:58:01.026  2430  2467 I NcDft_BtDft_BtChrStatManager: processAclReconnCount acl reconnected but no acl connecting [AclConnTotalCnt]
+11-24 11:58:01.026  2430  2467 D BtDft_BtChrStatManager: updateAclMultiConnCount isConnect: true connectCnt:2
+11-24 11:58:01.026  2430  2467 D BtDft_BtChrDeviceManager: onAclStateChanged state = 1, address = DF:1D:**:**:**:0B
+11-24 11:58:01.026 14008 14008 I BluetoothDevice: get remote device name: MATEYOU_3B410007
+11-24 11:58:01.027 27638  5939 I BluetoothDevice: get remote device name: MATEYOU_3B410007
+11-24 11:58:01.027 14008 14008 I DEVMGR_BtCommonAdapterUtil: 1700010330|R|I|EMUI mHfpStateReceiver action: android.bluetooth.device.action.ACL_CONNECTED, mBtDeviceHfpStateCallback: false
+11-24 11:58:01.027 26435 26609 I hw_btif_if: IsIncomingConnection: IsIncomingConnection get if is incoming connection
+11-24 11:58:01.027 26435 26609 W bt_l2cap: IsIncomingConn, p_lcb is null
+11-24 11:58:01.027  2430  2467 I BluetoothDevice: get remote device name: MATEYOU_3B410007
+11-24 11:58:01.027  2504  2694 I BluetoothHeadset: BT State: 12
+11-24 11:58:01.027  2430  2467 I BtDft_BtChrDeviceManager: updateDevInfoCache name MATEYOU_3B410007
+11-24 11:58:01.028  2430  2467 D BtDft_BtChrDeviceManager: convertMacToVendorID vendorID 
+11-24 11:58:01.028 27638  5939 W CAWARENESS_34472_BluetoothDeviceHelper: unavailable device class, need query again
+11-24 11:58:01.028 14008 14008 I BluetoothDevice: get remote device name: MATEYOU_3B410007
+11-24 11:58:01.029  2430  2467 I BluetoothDevice: get remote device name: MATEYOU_3B410007
+11-24 11:58:01.029   673  4232 I keystore2: keystore2::security_level: keystore security_level create_operation caller_uid:12810114
+11-24 11:58:01.029 27959 27959 I AudioAccessoryManager[BroadcastReceiver--16.0.10.320]: --ACL CONNECTED
+11-24 11:58:01.030 14008 14008 W DEVMGR_ReconnectManager: 1700010330|R|W|deviceInfo is null, onBtDeviceHfpConnected fail.
+11-24 11:58:01.030  2504  2694 I BluetoothHeadset: BT State: 12
+11-24 11:58:01.030 27959 27959 D AudioAccessoryManager[BluetoothManager--16.0.10.320]: --Device ACL connected mac = DF:1D:*:*:*:0B
+11-24 11:58:01.030   673  4232 I keystore2: beginkeystore KeyMintDevice begin
+11-24 11:58:01.030 27959 27959 I AudioAccessoryManager[BluetoothListener--16.0.10.320]: --[DF:1D:*:*:*:0B] device HFP/A2DP connected
+11-24 11:58:01.031 27959 27959 D AudioAccessoryManager[ProcessManager--16.0.10.320]: --KillAudioManagerProcess in 8s from type: 8
+11-24 11:58:01.031 14008  5940 W Dfx_LogAppEventUtil: 1700010330|R|W|createAppEventLogFile deviceName is empty
+11-24 11:58:01.031 27959  5941 D AudioAccessoryManager[AudioDevice--16.0.10.320]: --Notify listeners => ACL EVENT
+11-24 11:58:01.031  2430  2467 E BtDft_BtChrDeviceManager: deviceType unknown.
+11-24 11:58:01.032   675   675 I TEEKeyMaster: out_params_buffer_len = 32
+11-24 11:58:01.032   675   675 I TEEKeyMaster: BeginKm success
+11-24 11:58:01.033  2504  2694 I BluetoothHeadset: BT State: 12
+11-24 11:58:01.033   673 13631 I keystore2: beginkeystore KeyMintDevice begin end
+11-24 11:58:01.033 27959 27959 W AudioAccessoryManager[l--16.0.10.320]: --getCodecsLocalCapabilities codecStatus null
+11-24 11:58:01.033   673 13631 I keystore2: updatekeystore KeyMintDevice update
+11-24 11:58:01.034   675   675 I TEEKeyMaster: BeginKm start
+11-24 11:58:01.034   675   675 I TEEKeyMaster: Disable the enhanced crypto!
+11-24 11:58:01.034  1917  2223 W SensorService: Dropping 1 cached events (300/300) to save 1/1 new events. 34 events previously dropped
+11-24 11:58:01.034  2430  2467 I BtDft_BtChrDeviceManager: onAclStateChanged connectedCacheDevice size = 2
+11-24 11:58:01.035  2430  2467 I BluetoothDevice: get remote device name: MATEYOU_3B410007
+11-24 11:58:01.035 27959 27959 D AudioAccessoryManager[DeviceConnectSoftBus--16.0.10.320]: --receive postConnectionEvent:DF:1D:*:*:*:0B type:bt-connect
+11-24 11:58:01.036  2504  2694 I BluetoothHeadset: BT State: 12
+11-24 11:58:01.036  2430  2467 D BtDft_NcBtDftManager: handleBtParam id = INFO_BLE_CAP
+11-24 11:58:01.036  2430  2467 E BtDft_NcBtDftManager: unhandled id
+11-24 11:58:01.036  2430  2467 D BtDft_BtChrStatManager: updateDevBleCap enter
+11-24 11:58:01.037 27959 27959 I AudioAccessoryManager[DeviceConnectSoftBus--16.0.10.320]: --read modelId from bt-interface 
+11-24 11:58:01.038 27959 27959 I AudioAccessoryManager[DeviceConnectSoftBus--16.0.10.320]: --read modelId with bt-connect : DF:1D:*:*:*:0B | 
+11-24 11:58:01.038 27959 27959 D AudioAccessoryManager[DeviceConnectSoftBus--16.0.10.320]: --not support device model -- 
+11-24 11:58:01.040   675   675 I TEEKeyMaster: out_params_buffer_len = 32
+11-24 11:58:01.040   675   675 I TEEKeyMaster: BeginKm success
+11-24 11:58:01.041   673  4232 I keystore2: beginkeystore KeyMintDevice begin end
+11-24 11:58:01.041   673  4232 I keystore2: updatekeystore KeyMintDevice update
+11-24 11:58:01.041   675   675 I TEEKeyMaster: UpdateKm start
+11-24 11:58:01.042   675   675 I TEEKeyMaster: Disable the enhanced crypto!
+11-24 11:58:01.043  2504  2504 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:01.043  2504  2504 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:01.043  2504  2504 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:01.045   675   675 I TEEKeyMaster: UpdateKm success
+11-24 11:58:01.045   673 13631 I keystore2: updatekeystore KeyMintDevice update end
+11-24 11:58:01.046   673 13631 I keystore2: finishkeystore KeyMintDevice finish
+11-24 11:58:01.046   675   675 I TEEKeyMaster: UpdateKm start
+11-24 11:58:01.046   675   675 I TEEKeyMaster: Disable the enhanced crypto!
+11-24 11:58:01.049   675   675 I TEEKeyMaster: UpdateKm success
+11-24 11:58:01.049   673  4232 I keystore2: updatekeystore KeyMintDevice update end
+11-24 11:58:01.049   673  4232 I keystore2: finishkeystore KeyMintDevice finish
+11-24 11:58:01.049   675   675 I TEEKeyMaster: FinishKm start
+11-24 11:58:01.049   675   675 I TEEKeyMaster: Disable the enhanced crypto!
+11-24 11:58:01.052   675   675 I TEEKeyMaster: output data size=16
+11-24 11:58:01.052   675   675 I TEEKeyMaster: FinishKm success
+11-24 11:58:01.052 26435 26645 I bt_smp  : smp_data_received: SMDBG l2c, cmd=0xb
+11-24 11:58:01.052 26435 26645 W bt_smp  : smp_data_received: SMDBG l2c, smp_rsp_timer_ent 30s
+11-24 11:58:01.052 26435 26645 I bt_smp  : main smp_sm_event
+11-24 11:58:01.052   673 13631 I keystore2: finishkeystore KeyMintDevice finish end
+11-24 11:58:01.052 26435 26645 D bt_smp  : SMP Role: Central State: [SMP_STATE_IDLE (0)], Event: [SECURITY_REQ_EVT (11)]
+11-24 11:58:01.052 26435 26645 D bt_smp  : State change: SMP_STATE_IDLE(0) ==> SMP_STATE_WAIT_APP_RSP(1)
+11-24 11:58:01.052 26435 26645 D bt_smp  : smp_command_has_valid_fixed_length for cmd code 0x0b
+11-24 11:58:01.052 26435 26645 D bt_smp  : smp_proc_sec_req: auth_req=0x1
+11-24 11:58:01.052 26435 26645 D bt_btm  : btm_ble_link_sec_check auth_req =0x1
+11-24 11:58:01.052 26435 26645 D bt_btm  : cur_sec_level=0 req_sec_level=0 sec_req_act=3
+11-24 11:58:01.052 26435 26645 D bt_smp  : smp_proc_sec_req: sec_req_act=0x3
+11-24 11:58:01.052 26435 26645 I bt_smp  : main smp_sm_event
+11-24 11:58:01.052 26435 26645 D bt_smp  : SMP Role: Central State: [SMP_STATE_WAIT_APP_RSP (1)], Event: [DISCARD_SEC_REQ_EVT (26)]
+11-24 11:58:01.052 26435 26645 D bt_smp  : State change: SMP_STATE_WAIT_APP_RSP(1) ==> SMP_STATE_IDLE(0)
+11-24 11:58:01.052 26435 26645 D bt_smp  : smp_proc_discard
+11-24 11:58:01.052 26435 26645 I bt_smp  : smp_reset_control_value
+11-24 11:58:01.052 26435 26645 W bt_l2cap: L2CA_SetIdleTimeoutByBdAddr
+11-24 11:58:01.052 26435 26645 W bt_l2cap: L2CA_SetIdleTimeoutByBdAddr: l2cu_no_dynamic_ccbs
+11-24 11:58:01.052 26435 26645 D bt_smp  : smp_remove_fixed_channel
+11-24 11:58:01.052 26435 26645 I bt_stack: [INFO:btsnoop.cc(523)] clear_l2cap_allowlist: Clearing acceptlist from l2cap channel. conn_handle=66 cid=6:6
+11-24 11:58:01.053 26435 26645 I bt_smp  : smp_cb_cleanup
+11-24 11:58:01.053 26435 26645 D bt_smp  : result state = SMP_STATE_IDLE
+11-24 11:58:01.053 26435 26645 D bt_smp  : result state = SMP_STATE_IDLE
+11-24 11:58:01.053   675   675 I TEEKeyMaster: FinishKm start
+11-24 11:58:01.053   675   675 I TEEKeyMaster: Disable the enhanced crypto!
+11-24 11:58:01.056   675   675 I TEEKeyMaster: output data size=16
+11-24 11:58:01.056   675   675 I TEEKeyMaster: FinishKm success
+11-24 11:58:01.056   673  4232 I keystore2: finishkeystore KeyMintDevice finish end
+11-24 11:58:01.062 22617 26718 I FormalHASDK: HAImpl==> onEvent. tag:Analytics_Kit_Tag, type:0, eventId:ak_317
+11-24 11:58:01.068  1083  1478 I VSyncPredictor: setPeriod: 16666666
+11-24 11:58:01.071 14617 16452 I FormalHASDK: HAImpl==> onEvent. tag:Analytics_Kit_Tag, type:0, eventId:ak_317
+11-24 11:58:01.073   673  4232 I keystore2: keystore2::security_level: keystore security_level create_operation caller_uid:12810114
+11-24 11:58:01.074   673  4232 I keystore2: beginkeystore KeyMintDevice begin
+11-24 11:58:01.074   675   675 I TEEKeyMaster: BeginKm start
+11-24 11:58:01.074   675   675 I TEEKeyMaster: Disable the enhanced crypto!
+11-24 11:58:01.080   673 13631 I keystore2: keystore2::security_level: keystore security_level create_operation caller_uid:10114
+11-24 11:58:01.081   673 13631 I keystore2: beginkeystore KeyMintDevice begin
+11-24 11:58:01.081   675   675 I TEEKeyMaster: out_params_buffer_len = 4096
+11-24 11:58:01.081   675   675 I TEEKeyMaster: BeginKm success
+11-24 11:58:01.082   673  4232 I keystore2: beginkeystore KeyMintDevice begin end
+11-24 11:58:01.082   675   675 I TEEKeyMaster: BeginKm start
+11-24 11:58:01.082   675   675 I TEEKeyMaster: Disable the enhanced crypto!
+11-24 11:58:01.082   673  4232 I keystore2: updatekeystore KeyMintDevice update
+11-24 11:58:01.089   675   675 I TEEKeyMaster: out_params_buffer_len = 4096
+11-24 11:58:01.090   675   675 I TEEKeyMaster: BeginKm success
+11-24 11:58:01.090   673 13631 I keystore2: beginkeystore KeyMintDevice begin end
+11-24 11:58:01.090   675   675 I TEEKeyMaster: UpdateKm start
+11-24 11:58:01.090   675   675 I TEEKeyMaster: Disable the enhanced crypto!
+11-24 11:58:01.090   673 13631 I keystore2: updatekeystore KeyMintDevice update
+11-24 11:58:01.094   675   675 I TEEKeyMaster: UpdateKm success
+11-24 11:58:01.094   673  4232 I keystore2: updatekeystore KeyMintDevice update end
+11-24 11:58:01.094   675   675 I TEEKeyMaster: UpdateKm start
+11-24 11:58:01.094   675   675 I TEEKeyMaster: Disable the enhanced crypto!
+11-24 11:58:01.095   673  4232 I keystore2: finishkeystore KeyMintDevice finish
+11-24 11:58:01.098   675   675 I TEEKeyMaster: UpdateKm success
+11-24 11:58:01.098   673 13631 I keystore2: updatekeystore KeyMintDevice update end
+11-24 11:58:01.098   675   675 I TEEKeyMaster: FinishKm start
+11-24 11:58:01.099   675   675 I TEEKeyMaster: Disable the enhanced crypto!
+11-24 11:58:01.099   673 13631 I keystore2: finishkeystore KeyMintDevice finish
+11-24 11:58:01.102   675   675 I TEEKeyMaster: output data size=0
+11-24 11:58:01.103   675   675 I TEEKeyMaster: FinishKm success
+11-24 11:58:01.103   673  4232 I keystore2: finishkeystore KeyMintDevice finish end
+11-24 11:58:01.103   675   675 I TEEKeyMaster: FinishKm start
+11-24 11:58:01.103   675   675 I TEEKeyMaster: Disable the enhanced crypto!
+11-24 11:58:01.108   675   675 I TEEKeyMaster: output data size=0
+11-24 11:58:01.108   675   675 I TEEKeyMaster: FinishKm success
+11-24 11:58:01.108   673 13631 I keystore2: finishkeystore KeyMintDevice finish end
+11-24 11:58:01.109  1917  2465 I DeviceIdentifiers: udid has been read success, return!
+11-24 11:58:01.109 22617 26718 I FormalHASDK: HAImpl==> onEvent. tag:Analytics_Kit_Tag, type:0, eventId:ak_302
+11-24 11:58:01.112  1917  2465 I DeviceIdentifiers: udid has been read success, return!
+11-24 11:58:01.113 14617 16452 I FormalHASDK: HAImpl==> onEvent. tag:Analytics_Kit_Tag, type:0, eventId:ak_302
+11-24 11:58:01.180 26435 26645 I bt_stack: [INFO:gatt_main.cc(996)] gatt_get_ch_state: ch_state=4
+11-24 11:58:01.180 26435 26645 I bt_stack: [INFO:gatt_cl.cc(526)] gatt_process_error_rsp
+11-24 11:58:01.180 26435 26645 I bt_stack: [INFO:gatt_utils.cc(1545)] gatt_end_operation status=10 op=2 subtype=1
+11-24 11:58:01.180 26435 26645 I bt_stack: [INFO:eatt_impl.h(591)] supported_features_cb df:1d:**:**:**:0b is_eatt_supported = 0
+11-24 11:58:01.209  1917  2394 I WifiNl80211Manager: Noise: -89, Snr: 36, Chload: 13, rssi: -53, txBitrate: 1633, rxBitrate: 1080, frequency: 5180, UlDelay: 1, currentTxBytes: 18314070, currentTxPackets: 66898, currentTxFailed: 0, currentRxBytes: 84535768, currentRxPackets: 159510
+11-24 11:58:01.209  1917  2394 D HuaweiWifiWatchdogStateMachine: nothing to do
+11-24 11:58:01.210  1917  2393 I WiFi_PRO: MSG_RETURN_AP_CURRY_RSSI rssi = -53
+11-24 11:58:01.210  1917  2394 I HuaweiWifiWatchdogStateMachine: POta txb txg rxg:0, 42, 0. Lr =0% Totpkt=42
+11-24 11:58:01.210  1917  2393 I QosMonitor: queryRtt: rttType = 3
+11-24 11:58:01.210  1917  2389 I HwDualBandManager: handle2gApStrongWifiRssiChange
+11-24 11:58:01.211  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:58:01.212  1917  2393 I QosMonitor: call ctrlHwWifiNetwork
+11-24 11:58:01.213  1917  2393 I QosMonitor: postEventFromNative: msg=100,arg1=4,arg2=10
+11-24 11:58:01.213  1917  2393 I QosMonitor: call ctrlHwWifiNetwork
+11-24 11:58:01.214  1917  2393 I QosMonitor: postEventFromNative: msg=100,arg1=0,arg2=10
+11-24 11:58:01.215  1917  2393 I MQoS    : rtt=208,tcpTxPkts=5050952,tcpRxPkts=6708161
+11-24 11:58:01.215  1917 16505 I HwConnectivityServiceEx: set 1000, metered: false, value: false
+11-24 11:58:01.215  1917  2394 I HuaweiWifiWatchdogStateMachine: PTcp RTT:208, rtt pkt=37, tcp_rx=14, tcp_tx=26, tcp_reTran=3, rtRate=0.12
+11-24 11:58:01.216  1917  2394 I HuaweiWifiWatchdogStateMachine: rssi bad, mrssi=-53 < TargetRssi=-45
+11-24 11:58:01.216  1917 16505 E MQoS    : unkown RAT!
+11-24 11:58:01.216  1917  2394 I HuaweiWifiWatchdogStateMachine: start computeQosLevel tcpRtt = 208 ,rssi = -53 ,mBestSpeedInPeriod = 0
+11-24 11:58:01.217  1917 16505 I MQoS    : QOS_level:5(5),wifi-link;use signalLvl:5;RAT:unknownRAT
+11-24 11:58:01.217  5150  5944 D ProfileInstaller: Installing profile for com.longvon.android_sdk_demo
+11-24 11:58:01.217  1917  2394 I HuaweiWifiWatchdogStateMachine: smoothConsecutiveQosResults, currentQosLevel = 3
+11-24 11:58:01.217  1917  2393 I QosMonitor: resetRtt: rttType = 3
+11-24 11:58:01.217  1917  2393 I QosMonitor: call ctrlHwWifiNetwork

@@ -1,0 +1,303 @@
+--------- beginning of main
+11-24 11:58:21.879  5150  5150 D V19DIAG : LOGBTN action=1 raw=(1104.0,2583.0) x=987.0 y=2264.0 w=234 h=105 moved=false
+11-24 11:58:21.879  1456  1503 D ITouchService: GameSceneManager: game scene not changed, set game mode returned
+11-24 11:58:21.880  1456  1503 D ITouchService: itouch OneFrameInfo check OneFrameSence in RefreshRateConfig 1
+11-24 11:58:21.880  1456  1503 E ITouchService: itouch OneFrameDetect instance is nullptr or oneFrameSwitch is not change
+11-24 11:58:21.884  5150  5150 W Settings: Setting device_provisioned has moved from android.provider.Settings.Secure to android.provider.Settings.Global.
+11-24 11:58:21.885  5150  5150 I Dialog  : show dialog,width:-1,height:2020
+11-24 11:58:21.887  1083  1083 D SurfaceFlinger: getRefreshRateFromFps: get target refresh rate fps 120
+11-24 11:58:21.887  1083  1083 I SurfaceFlinger: changeRefreshRate: new mode 0, fps 120, active display 0
+11-24 11:58:21.887  1083  1083 D DisplayDevice: setDesiredActiveMode({id=0, hwcId=0, width=1260, height=2720, refreshRate=120.00fps, dpiX=444.50, dpiY=442.87, group=0}) on display 0
+11-24 11:58:21.887  1083  1083 I SurfaceFlinger: vsync-sf changed apply
+11-24 11:58:21.887  1083  1083 I SurfaceFlinger: vsync-sf changed apply
+11-24 11:58:21.887  1083  1083 I SurfaceFlinger: vsync-sf changed apply
+11-24 11:58:21.887  1083  1083 I DisplayDevice: initiateModeChange: change to mode 0(120fps) on display 0
+11-24 11:58:21.887  5150  5150 D MouseWheelSynthesizer: mMoveStepInDp: 64, mMoveStepInPixel: 208, mUpTimeDelayed: 100
+11-24 11:58:21.887   934  1061 W HDM[core]: SetActiveAttrId:1459: Attr Id:0, active Fps : 120, Dvfs Fps : 120
+11-24 11:58:21.887  1083  1083 I SurfaceFlinger: vsync-sf changed apply
+11-24 11:58:21.888  5150  5150 D HwViewRootImpl: [onViewRootImplInitial] HotZone Threshold = 241
+11-24 11:58:21.888  5150  5150 D ViewRootImpl: ViewUI ViewRootImpl mIsInProductivePCDisplay: false
+11-24 11:58:21.892  1083  1478 I VSyncPredictor: setPeriod: 8333333
+--------- beginning of system
+11-24 11:58:21.892  1917  3113 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10449; state: DISABLED
+11-24 11:58:21.892  1083  1478 I SurfaceFlinger: vsync-sf changed apply
+11-24 11:58:21.892  1083  2065 I Layer   : 5c32be1 com.longvon.android_sdk_demo/com.longvon.android_sdk_demo.MainActivity#100119: created
+11-24 11:58:21.895  1917  3113 I WindowManager: Changing focus from Window{19a5582 u0 com.longvon.android_sdk_demo/com.longvon.android_sdk_demo.MainActivity} to Window{5c32be1 u0 com.longvon.android_sdk_demo/com.longvon.android_sdk_demo.MainActivity} displayId=0
+11-24 11:58:21.895  1917  3113 D HwActivityTaskManagerServiceEx: getVisibleTasks() beginning running, callingPid = 1917 , callingUid = 1000
+11-24 11:58:21.895  1917  3113 D HwActivityTaskManagerServiceEx: getVisibleTasks add visible task to list, topActivity : ActivityRecord{8e30105 u0 com.longvon.android_sdk_demo/.MainActivity t2559}
+11-24 11:58:21.895  1917  2259 I GestureNavManager: FocusWindowBottom Options = 0x10, isDisabled = false
+11-24 11:58:21.895  1917  3113 I NavigationCallOut: focusChanged, focus=Window{5c32be1 u0 com.longvon.android_sdk_demo/com.longvon.android_sdk_demo.MainActivity}, mIsFocusWinInBlackList=false
+11-24 11:58:21.896  1083  4660 I Layer   : Surface(name=b324188 StatusBar)/@0x330a4bb - animation-leash of insets_animation#100120: created
+11-24 11:58:21.896  1083  1083 D DisplayDevice: setActiveMode: new mode 0, old mode 2, on display 0
+11-24 11:58:21.896  1083  1083 D SurfaceFlinger: getRefreshRateFromFps: get target refresh rate fps 120
+11-24 11:58:21.896  1083  1083 D SurfaceFlinger: performSetActiveMode: already at the requested mode 0 on display 0
+11-24 11:58:21.896  1917  1940 V LocalDisplayAdapter: getDisplayDeviceInfoLocked called,1260x2720, 1260x2720displayCutout DisplayCutout{insets=Rect(0, 130 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(494, 0 - 766, 130), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1260 displayHeight=2720 density={3.25} cutoutSpec={M-136,130l272,0l0,-130l-272,0z} rotation={0} scale={1.0}}}}
+11-24 11:58:21.897  1917  3113 I HwDisplayContentEx: currentFocus windowstate not null
+11-24 11:58:21.897  1917  3113 I HwDisplayContentEx: trans currentFocus windowstate not null
+11-24 11:58:21.897  1917  3113 D ZrHung.AppEyeTransparentWindow: TransparentWindow mHungConfigStatus = 0,mHungConfigEnable = 1
+11-24 11:58:21.897  1917  3113 I WindowManager: addWindow: Window{5c32be1 u0 com.longvon.android_sdk_demo/com.longvon.android_sdk_demo.MainActivity} currentDisplayId:0 requestDisplayId:0 token:Token{2929233 ActivityRecord{8e30105 u0 com.longvon.android_sdk_demo/.MainActivity t2559}} appearance:0 fl_fullscreen=false vsysui_fullscreen=false
+11-24 11:58:21.898  1917  1940 I DisplayDeviceRepository: changed: ddi{内置屏幕,1260x2720,1,1,0,[0, 7, 9],HC{[2, 3],500.0,102.0,1.0},false,false,1000000,13333333,{(0,130-0,0){0,0,0,0}{[(0,0-0,0),(494,0-766,130),(0,0-0,0),(0,0-0,0)]}{{1260,2720,{3.25},{M-136,130l272,0l0,-130l-272,0z},{0},{1.0}}}},1,0,1,2,0.0,1.0,0.4,1,2,4,8}
+11-24 11:58:21.898  5150  5150 I InsetsController: ViewUI_insets updateState new source: InsetsSource: {mType=ITYPE_STATUS_BAR, mFrame=[0,0][1260,130], mVisible=true}
+11-24 11:58:21.898  5150  5150 I InsetsController: ViewUI_insets updateState new source: InsetsSource: {mType=ITYPE_NAVIGATION_BAR, mFrame=[0,0][0,0], mVisible=false}
+11-24 11:58:21.899  1917  1940 I DisplayInfo: diff:131072
+11-24 11:58:21.899  1917  1940 I DisplayManagerService: add only fps displayId:0
+11-24 11:58:21.899  1917  1941 I WindowManager: wm_insets notifyInsetsControlChanged for:Window{5c32be1 u0 com.longvon.android_sdk_demo/com.longvon.android_sdk_demo.MainActivity}
+11-24 11:58:21.899  1917  1941 I WindowManager: wm_insets notifyInsetsControlChanged for:Window{19a5582 u0 com.longvon.android_sdk_demo/com.longvon.android_sdk_demo.MainActivity}
+11-24 11:58:21.899  1917  1941 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:21.899  1917  1941 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:21.899  1917  1941 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:21.899  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-24 11:58:21.899  1917  4208 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795492700902-1795492701899
+11-24 11:58:21.899  1917  1917 I HwMultiDisplayManager: onDisplayChanged: 0
+11-24 11:58:21.899  5150  5150 D InsetsSourceConsumer: ViewUI_insets setControl -> ITYPE_STATUS_BAR on com.longvon.android_sdk_demo/com.longvon.android_sdk_demo.MainActivity
+11-24 11:58:21.900  1917  1941 I WindowManager: Focus not requested for window=Window{5c32be1 u0 com.longvon.android_sdk_demo/com.longvon.android_sdk_demo.MainActivity}
+11-24 11:58:21.900  5150  5150 D InsetsSourceConsumer: ViewUI_insets setControl mType:0, requestedVisible:true, getLeash:null, needAnimation:false, mIsAnimationPending:false, getRootViewTitle:com.longvon.android_sdk_demo/com.longvon.android_sdk_demo.MainActivity
+11-24 11:58:21.900  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-24 11:58:21.900  1917  4207 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795492700902-1795492701900
+11-24 11:58:21.900  1917  2684 I NetworkTimeUpdateService: Display displayState:2
+11-24 11:58:21.900  5150  5150 D InputEventReceiver: dispatchInputInterval 0
+11-24 11:58:21.900  5150  5150 I HwSoraManager: SORA is disabled for com.longvon.android_sdk_demo.MainActivity
+11-24 11:58:21.902  5150  5150 D ZrHung.AppEyeTransparentWindow: TransparentWindow mHungConfigStatus = 0,mHungConfigEnable = 1
+11-24 11:58:21.902  5150  5150 D WebViewDragEnhancement: dragReset.
+11-24 11:58:21.902  5150  5150 D WebViewDragEnhancement: dragReset cacheSize = 0
+11-24 11:58:21.903  1917  1964 I HwMediaSessionServiceEx: MediaDisplayEventReceiver onDisplayChanged: 0
+11-24 11:58:21.904  2504  2504 I HwDisplayInfo: get display Info: display Id: 0, RealSize: Point(1260, 2720), mRotation: 0, mFoldMode: 0, WidthPixels: 1260, HeightPixels: 2720
+11-24 11:58:21.904  1083  1083 I Layer   : [*#100114] reparent null
+11-24 11:58:21.905  2504  2504 I WallpaperService: onDisplayChanged(0), state = 2
+11-24 11:58:21.905  1917  1938 I HwActivityTaskSupervisorEx: handleVrDisplayChanged displayId = 0
+11-24 11:58:21.906  1917  1938 W HwActivityTaskSupervisorEx: handleVrDisplayChanged other vr mode displayId: 0
+11-24 11:58:21.909  1917  2465 I PackageManager: Returning preferred activity: com.huawei.android.launcher/com.huawei.android.launcher.unihome.UniHomeLauncher
+11-24 11:58:21.910  1917  2465 I PackageManager: choose best activity: com.huawei.android.launcher, com.huawei.android.launcher.unihome.UniHomeLauncher
+11-24 11:58:21.910  5150  6034 D HiTouch_PressGestureDetector: onAttached, package=com.longvon.android_sdk_demo, windowType=2, mIsHiTouchRestricted=false
+11-24 11:58:21.913  1917  1941 D LogicalDisplay: configureDisplayLocked mTempLayerStackRect=Rect(0, 0 - 1260, 2720) mTempDisplayRect=Rect(0, 0 - 1260, 2720) orientation = 0
+11-24 11:58:21.913  1917  1941 I DisplayDevice: setProjectionLocked displayId 0 isDefaultDisplay true orientation(0->0) LayerStackRect(Rect(0, 0 - 1260, 2720)->Rect(0, 0 - 1260, 2720)) DisplayRect(Rect(0, 0 - 1260, 2720)->Rect(0, 0 - 1260, 2720))
+11-24 11:58:21.913  1917  1941 I DisplayDevice: isNeedRefreshOrientaion orientation 0
+11-24 11:58:21.916  1083  4660 I Layer   : com.longvon.android_sdk_demo/com.longvon.android_sdk_demo.MainActivity#100121: created
+11-24 11:58:21.921  1917  2465 I WindowManager: reportResized : win = Window{5c32be1 u0 com.longvon.android_sdk_demo/com.longvon.android_sdk_demo.MainActivity} drawState = DRAW_PENDING
+11-24 11:58:21.922  5150  5150 D BufferQueueCore: BufferQueueCore: mDebugHwFlow=0, mIsBufferQueueLogVSupport=0.
+11-24 11:58:21.922  1917  1941 I WindowManager: Focus requested for window=:5c32be1 com.longvon.android_sdk_demo/com.longvon.android_sdk_demo.MainActivity
+11-24 11:58:21.924  5150  5150 D InsetsSourceConsumer: ViewUI_insets setControl -> ITYPE_STATUS_BAR on com.longvon.android_sdk_demo/com.longvon.android_sdk_demo.MainActivity
+11-24 11:58:21.924  5150  5150 D InsetsSourceConsumer: ViewUI_insets setControl mType:0, requestedVisible:true, getLeash:Surface(name=Surface(name=b324188 StatusBar)/@0x330a4bb - animation-leash of insets_animation)/@0x4a4f77a, needAnimation:false, mIsAnimationPending:false, getRootViewTitle:com.longvon.android_sdk_demo/com.longvon.android_sdk_demo.MainActivity
+11-24 11:58:21.926  5150  5830 E OpenGLRenderer: Unable to match the desired swap behavior.
+11-24 11:58:21.928  1917  8600 I PowerManagerService:  schedul eye detect nextTimeout: 405290956 now: 404698008 mRemainTime: 10000
+11-24 11:58:21.928  1504  1511 D AwareLog: iawared: set /proc/5150/task/6037/static_vip vip
+11-24 11:58:21.928  2430  6060 E CHR_ChrNetSignalInfo: subId：0 sigInfo0:243
+11-24 11:58:21.929  2430  6060 E CHR_ChrNetSignalInfo: subId：0 sigInfo1:0
+11-24 11:58:21.929  2430  6060 E CHR_ChrNetSignalInfo: subId：0 sigInfo2:0
+11-24 11:58:21.929  2430  6060 E CHR_ChrNetSignalInfo: subId：0 sigInfo3:0
+11-24 11:58:21.929  2430  6060 E CHR_ChrNetSignalInfo: subId：0 sigInfo4:0
+11-24 11:58:21.929  2430  6060 E CHR_ChrNetSignalInfo: subId：0 sigInfo5:0
+11-24 11:58:21.929  2430  6060 E CHR_ChrNetSignalInfo: subId：0 sigInfo6:2147483647
+11-24 11:58:21.929  2430  6060 E CHR_ChrNetSignalInfo: subId：0 sigInfo7:0
+11-24 11:58:21.929  2430  6060 E CHR_ChrNetSignalInfo: subId：0 sigInfo8:2147483647
+11-24 11:58:21.929  2430  6060 E CHR_ChrNetSignalInfo: subId：0 sigInfo9:0
+11-24 11:58:21.929  2430  6060 E CHR_ChrNetSignalInfo: subId：0 sigInfo10:0
+11-24 11:58:21.929  2430  6060 E CHR_ChrNetSignalInfo: subId：0 sigInfo11:3
+11-24 11:58:21.929  2430  6060 E CHR_ChrNetSignalInfo: subId：0 sigInfo12:-105
+11-24 11:58:21.929  2430  6060 E CHR_ChrNetSignalInfo: msg cnt 4005
+11-24 11:58:21.929  2430  6060 E CHR_ChrNetSignalInfo: msg cnt 4005
+11-24 11:58:21.929  2430  6060 E CHR_ChrNetSignalInfo: msg cnt 4005
+11-24 11:58:21.929  2430  6060 E CHR_ChrNetSignalInfo: msg cnt 4005
+11-24 11:58:21.929  2430  6060 E CHR_ChrNetSignalInfo: msg cnt 4005
+11-24 11:58:21.929  2430  6060 E CHR_ChrNetSignalInfo: msg cnt 4005
+11-24 11:58:21.932  1917  8600 I FocusResolver: window 5c32be1 com.longvon.android_sdk_demo/com.longvon.android_sdk_demo.MainActivity is focusable even if it is not visible.
+11-24 11:58:21.932  1917  8600 I FocusResolver: setFocusedWindow 5c32be1 com.longvon.android_sdk_demo/com.longvon.android_sdk_demo.MainActivity on display 0, result:OK
+11-24 11:58:21.932  1917  8600 I FocusResolver: Focus entered window 5c32be1 com.longvon.android_sdk_demo/com.longvon.android_sdk_demo.MainActivity in display 0, reason:setFocusedWindow
+11-24 11:58:21.932  2817  3295 I OllieMsgCenter: publishEvt=2131099741
+11-24 11:58:21.933  1917  1917 I MQoS    : onSignal: mSubId=0,currDataSubID=0
+11-24 11:58:21.933  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-24 11:58:21.933  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-24 11:58:21.933  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-24 11:58:21.933  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-24 11:58:21.934  1917  1917 I MQoS    : received cell-signal:5
+11-24 11:58:21.935  2817  2817 D Hicom_TelephonyUtil: onSignalStrengthsChanged
+11-24 11:58:21.935  2817  2817 D Hicom_TelephonyUtil: handleSignalStrengthsChanged slotId:0
+11-24 11:58:21.941  5150  5830 D OpenGLRenderer: disableOutlineDraw is true
+11-24 11:58:21.941  5150  5150 I InsetsSourceConsumer: ViewUI_insets mSourceControl is null notifyControlRevoked type: 0
+11-24 11:58:21.943  5150  5150 I HwViewRootImpl: removeInvalidNode all the node in jank list is out of time
+11-24 11:58:21.946  1083  1083 I BufferStateLayer: setBuffer: com.longvon.android_sdk_demo/com.longvon.android_sdk_demo.MainActivity#100121: first buffer comes.
+11-24 11:58:21.946  1083  1083 I Layer   : *#100114: destroyed
+11-24 11:58:21.947  5150  5150 D HwViewRootImpl: [DetectViewsLocationRunner] current resolutionScale: 1.0
+11-24 11:58:21.948  5150  5150 I ImeFocusController: ViewUI imeDisplayId:0 contextDisplayId:0
+11-24 11:58:21.948  5150  5150 I InputMethodManager: set currentRootView to : android.view.ViewRootImpl@c64c65d
+11-24 11:58:21.948  5150  5150 I InputMethodManager: Starting input: reason=WINDOW_FOCUS_GAIN
+11-24 11:58:21.948  5150  5150 W HwRemoteInputMethodManager: isCasting false because IHwDistributedWindowManager is invalid.
+11-24 11:58:21.949  1917  8600 I HwInputMethodManagerService: startInputOrWindowGainedFocus windowToken:android.os.BinderProxy@f588148 mInputShown:false
+11-24 11:58:21.949  1917  8600 I HwOcrImeController: updateMultiWindow focus window = com.longvon.android_sdk_demo/com.longvon.android_sdk_demo.MainActivity mIsInMultiScreen = false
+11-24 11:58:21.949  1083  4660 I Layer   : Surface(name=5c32be1 com.longvon.android_sdk_demo/com.longvon.android_sdk_demo.MainActivity)/@0xc0c79db - animation-leash of window_animation#100122: created
+11-24 11:58:21.949  1917  8600 I HwOcrImeController: updateUser userId = 0 mIsOwnerUser = true
+11-24 11:58:21.949  1917  8600 I HwOcrImeController: setOcrImeSupportProp mIsOcrImeValid = true mIsHardKeyboardAvailable = false mIsInMultiScreen = false mIsOwnerUser = true
+11-24 11:58:21.949  1917  8600 I HwOcrImeController: setOcrImeSupportProp mIsOcrImeValid = true mIsHardKeyboardAvailable = false mIsInMultiScreen = false mIsOwnerUser = true
+11-24 11:58:21.949  1917  8600 I InputMethodShowDelayTask: clearTask
+11-24 11:58:21.949  1917  2465 I FocusResolver: window 5c32be1 com.longvon.android_sdk_demo/com.longvon.android_sdk_demo.MainActivity is focusable even if it is not visible.
+11-24 11:58:21.950  1083  2065 I Layer   : Dim Layer for - Task=2559#100123: created
+11-24 11:58:21.951  1083  2065 I Layer   : Surface(name=Dim Layer for - Task=2559)/@0x54223b6 - animation-leash of dimmer#100124: created
+11-24 11:58:21.953  1917  8600 I SecInputMethodManagerService: ime focus result=0
+11-24 11:58:21.953  1917  8600 I SecInputMethodManagerService: Client requesting input be hidden, uid=1000
+11-24 11:58:21.953  1917  8600 I SecInputMethodManagerService: hideCurrentInputLocked inputShown:false, imeWindowVis:0
+11-24 11:58:21.953  1917  8600 I HwInputMethodManagerService: windowfocus: hide secureIME isNeedWaitShow:false
+11-24 11:58:21.953  1917  8600 E SecInputMethodManagerService: InputBindResult is @NonNull. startInputReason=Unknown=10000 windowFlags=#1800002 editorInfo=android.view.inputmethod.EditorInfo@aa43824
+11-24 11:58:21.954  1917  8600 I InputMethodManagerService: isSecMethodUsing set false
+11-24 11:58:21.954  1917  1967 I HwDFRServicesFactory: getZrHungServicesFactory
+11-24 11:58:21.954  1917  8600 I InputMethodManagerService: startInputOrWindowGainedFocus didStart: isTextEditor=false sameWindowFocused=false doAutoShow=false softInputMode=STATE_UNSPECIFIED|ADJUST_PAN|IS_FORWARD_NAVIGATION
+11-24 11:58:21.954  1917  8600 I InputMethodManagerService: Unspecified window will hide input
+11-24 11:58:21.954  1917  1967 I ZrHungServicesFactoryImpl: getZRHungService
+11-24 11:58:21.954  1917  8600 V InputMethodManagerService: hideCurrentInputLocked inputShown:false, imeWindowVis:0
+11-24 11:58:21.954  1917  8600 I HwInputMethodManagerService: hideCurrentInputLocked res:false
+11-24 11:58:21.954  5150  5150 I InputMethodManager: Starting input: Bind resultString=SUCCESS_WITH_IME_SESSION
+11-24 11:58:21.955  1917  8600 I InputMethodManagerService: reportStartInput to window:android.os.BinderProxy@f588148
+11-24 11:58:21.958  1083  2065 I Layer   : Surface(name=bea7252 InputMethod)/@0xbae4e20 - animation-leash of insets_animation#100125: created
+11-24 11:58:21.958  1917  1967 I DropBoxManagerService: add tag=system_server_wtf isTagEnabled=true flags=0x2
+11-24 11:58:21.959 31821 31821 I IME-account: AccountImpl#isBduAccount:true, isLogin:true
+11-24 11:58:21.960  1917  1941 I WindowManager: wm_insets notifyInsetsControlChanged for:Window{5c32be1 u0 com.longvon.android_sdk_demo/com.longvon.android_sdk_demo.MainActivity}
+11-24 11:58:21.960  1917  1941 I WindowManager: wm_insets notifyInsetsControlChanged for:Window{19a5582 u0 com.longvon.android_sdk_demo/com.longvon.android_sdk_demo.MainActivity}
+11-24 11:58:21.961  1917  3113 I HwMultiWindowManager: getHwMultiWindowState get window_mode : 1
+11-24 11:58:21.961 31821 31821 I ring_expand: final Global.screenW = 1260
+11-24 11:58:21.961 31821 31821 I HuaweiIME: SysInfo.getSysParam: orientation=1||config d=3.25,w=1260,h=2590||metrics d=3.25,w=1260,h=2590||sdk=31,bar_h=130||appScale=3.6,sysScale=3.25||isMultiWin=false,isPadMode=false, boardw=1260, boardH=699, candH=129, boardL=0, boardR=1260, ver=8.2.403.272, realW=1260, realH=2720, miniMapMode=0, boardPer100, isInLargeWinMode=false, displayId=0, cuid=F4CCDD-EG3653-0C2067-27G0D3-16E7GE-85, inputWay0, keyboard=1, hardKeyboardHidden=2
+11-24 11:58:21.962  1917  1967 I ActivityManager: before write dropbox time 1795492701958 eventType is wtf dataFile is false
+11-24 11:58:21.963 31821 31821 I HuaweiIME: isPortrait-adjustOffset-r: 3
+11-24 11:58:21.963 31821 31821 I HuaweiIME:  isNight : false
+11-24 11:58:21.963  1083  1083 I Layer   : [*#100116] reparent null
+11-24 11:58:21.965 31821 31821 E sug_info: checkMatch:com.longvon.android_sdk_demo_0_0_null
+11-24 11:58:21.965 31821 31821 E sug_info: true_true_true_true_false_true_true
+11-24 11:58:21.972  1083  1083 I BufferLayer: preparePerFrameCompositionState: com.longvon.android_sdk_demo/com.longvon.android_sdk_demo.MainActivity#100121: first buffer updated to LayerFE. frame=3
+11-24 11:58:21.973   934  1061 W HDM[hdmd]: SetLayerGenericMetadata:362: do not match key: ViewGroupHasValidAlpha
+11-24 11:58:21.973   934  1061 W HDM[hdmd]: SetLayerGenericMetadata:362: do not match key: ViewGroupHasValidAlpha
+11-24 11:58:21.973  1083  1083 W HwcComposer: command 0x40e0000 generated error 4
+11-24 11:58:21.973  1083  1083 W HwcComposer: command 0x40e0000 generated error 4
+11-24 11:58:21.975  2817  3295 I OllieMsgCenter: publishEvt=2135097353
+11-24 11:58:21.983   932 17729 I audio_hw_usbaudio_ext: [get_extension_typec_parameters:189]: check show hires (false)
+11-24 11:58:21.983  2817 23817 D HwCommBoosterService: reportBoosterPara enter
+11-24 11:58:21.983  2817 23817 D HwCommBoosterManager: reportBoosterPara enter
+11-24 11:58:21.983  2817 23817 D HwCommBoosterManager: pluginId: 2
+11-24 11:58:21.984  2817  3295 D HwCommBoosterManager: handleBoosterMessageSendModuleDataToPlugin enter
+11-24 11:58:21.985  5150  5150 D InsetsSourceConsumer: ViewUI_insets setControl -> ITYPE_IME on com.longvon.android_sdk_demo/com.longvon.android_sdk_demo.MainActivity
+11-24 11:58:21.985  1917  3113 I HwOcrImeController: updateMultiWindow focus window = com.longvon.android_sdk_demo/com.longvon.android_sdk_demo.MainActivity mIsInMultiScreen = false
+11-24 11:58:21.985  1917  3113 I HwOcrImeController: updateUser userId = 0 mIsOwnerUser = true
+11-24 11:58:21.985  1917  3113 I HwOcrImeController: setOcrImeSupportProp mIsOcrImeValid = true mIsHardKeyboardAvailable = false mIsInMultiScreen = false mIsOwnerUser = true
+11-24 11:58:21.985  1917  3113 I HwOcrImeController: setOcrImeSupportProp mIsOcrImeValid = true mIsHardKeyboardAvailable = false mIsInMultiScreen = false mIsOwnerUser = true
+11-24 11:58:21.986 31821 31821 I InputMethodService: removeImeSurface window.hide
+11-24 11:58:21.986  1917  3113 I HwInputMethodManagerService: hideCurrentInputMethodFromWindowNoToken
+11-24 11:58:21.988  1083  1083 I Layer   : *#100116: destroyed
+11-24 11:58:21.998  5150  5812 D OpenGLRenderer: gpu complete is not signaled
+11-24 11:58:22.007  5150  5812 D OpenGLRenderer: gpu complete is not signaled
+11-24 11:58:22.016  5150  5812 D OpenGLRenderer: gpu complete is not signaled
+11-24 11:58:22.114  1083  1083 I Layer   : [*#100122] reparent null
+11-24 11:58:22.114  1083  1083 I Layer   : [*#100124] reparent null
+11-24 11:58:22.114  1083  1083 I Layer   : *#100122: destroyed
+11-24 11:58:22.115  1083  1083 I Layer   : *#100124: destroyed
+11-24 11:58:22.131  1917  8600 I PowerManagerService:  schedul eye detect nextTimeout: 405290956 now: 404698212 mRemainTime: 10000
+11-24 11:58:22.154  1917  2285 I WifiNl80211Manager: Noise: -88, Snr: 42, Chload: 47, rssi: -51, txBitrate: 1633, rxBitrate: 1441, frequency: 5180, UlDelay: 1, currentTxBytes: 18322778, currentTxPackets: 66968, currentTxFailed: 0, currentRxBytes: 84566498, currentRxPackets: 159604
+11-24 11:58:22.156  1917  2285 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:58:22.281  1456  1513 D AGPService: AppDynamicFps: SF is ACTIVE, diff 0.1s
+11-24 11:58:22.485  2817  4912 I Booster_Qoe: Ada,index:8,NisPsSlow:0,NProba:303,rsrp(rssi):-51,rsrq(noise):-88,rtt(chload):47,BFH(uldelay):1,BFC(rtt):0 Real:0,0,0,0,0
+11-24 11:58:22.486  2817  4912 I Booster_Qoe: Ada,index:2,NisPsSlow:0,NProba:303,rsrp(rssi):-51,rsrq(noise):-88,rtt(chload):47,BFH(uldelay):1,BFC(rtt):0 Real:0,0,0,0,0
+11-24 11:58:22.487  1456  1513 D AGPService: AppDynamicFps: SF is ACTIVE, diff 0.4s
+11-24 11:58:22.488  2817  3295 E Booster_BroadcastProxy: [isDebugModemEnabled]get package info fail.
+11-24 11:58:22.490  1917  8600 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:58:22.493  1917  3113 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:58:22.496  1917  2389 I WiFi_PRO_WifiProStateMachine: APP_SERVICE_QOE_NOTIFY Qoe info 10449,4,0,303,1,2,4,0,303,1633300,1441200,11,10,0,0,0,0 CID 2 mMasterWifiRssi -51 mMasterCardAmbr 1000000 mSlaveCardAmbr 1000000
+11-24 11:58:22.497  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:58:22.498  1917  2389 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 9
+11-24 11:58:22.498  1917  2389 I WiFi_PRO_WifiProStateMachine: isWifi2WifiProcess = false, mIsNeedIgnoreQoeUpdate = false, mIsAppInBlacklist = false, mIsAppInBlacklistFullScreen = false, mIsWiFiNoInternet false, screen on = true, full screen = false, isLandscapeMode = false, mNotifyWifiLinkPoorReason = -1
+11-24 11:58:22.499  1917  2389 I WiFi_PRO_WifiProStateMachine: mChannelQoeBadCnt = 0, mAppQoeBadCnt = 0, mNetworkSlowReason = 0, mNetworkSlowChannelBadCnt = 0
+11-24 11:58:22.500  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:58:22.514  2817  6018 I NoRxStatInfo: pingThread, process.waitFor, status = 0
+11-24 11:58:22.515  2817  6018 I NoRxStatInfo: pingThread return is true
+11-24 11:58:22.518  2817  6019 I NoRxStatInfo: pingThread, process.waitFor, status = 0
+11-24 11:58:22.519  2817  6019 I NoRxStatInfo: pingThread return is true
+11-24 11:58:22.572  1917  2285 I TrafficMonitor: update:rxPkts:4,txPkts:9,rxBytes:336,txBytes:664
+11-24 11:58:22.572  1917  2285 I TrafficMonitor: gettimer:interval=2000
+11-24 11:58:22.694  1456  1513 D AGPService: AppDynamicFps: SF is NOT ACTIVE, diff 0.6s
+11-24 11:58:22.694  1456  1513 I AGPService: AppDynamicFps idle
+11-24 11:58:22.694  1456  1513 I AGPService: AppDynamicFps: change lcd freq to 60 - touch up after 0.8s
+11-24 11:58:22.695  1456  1500 I AGPService: FrameRateManager:[CheckAnimationTimeOut] timeout animation check Before 0, After 0
+11-24 11:58:22.695  1456  1500 I AGPService: FrameRateManager:[HandleFrameRateRefresh] currPkgName: com.longvon.android_sdk_demo, strategyCode 1241: dynamicCode 1, isFactor 0, min 30, max 120, down 120, idle 60
+11-24 11:58:22.695  1456  1500 I AGPService: FrameRateData:[GetUiAnimationData] level unkown pkgName_Uid unkown max fps -2 pkgName  isSurface 1
+11-24 11:58:22.695  1456  1500 I AGPService: FrameRateManager:[JudgeFinalLcdFps] sceneinfo(0, -2, 0, 0);touchinfo(1, 1, 3, 60);isFHF 0 animFps -2 sfFps 0 pkg  isSurface 1
+11-24 11:58:22.695  1456  1500 I AGPService: FrameRateManager:[JudgeFinalLcdFps] Finish judging and final lcd fps: 60
+11-24 11:58:22.695  1456  1500 D AGPService: Bp<- displayGetFps
+11-24 11:58:22.696   940   940 D HW_DISPLAY_TEST: display_get_fps: Get FPS successful
+11-24 11:58:22.696   940   940 D HW_DISPLAY_TEST: display_get_fps: open file /sys/class/graphics/fb0/lcd_fps_scence:current_fps:120;default_fps:120;support_fps_list:30,60,90,120;product_panel_num:1;current_panel_id:0;panel_id:0;panel_type:LTPO2;support_fps:30,60,90,120
+11-24 11:58:22.696   940   940 D HW_DISPLAY_TEST:  success
+11-24 11:58:22.696  1456  1500 I AGPService: display get fps - current_fps:120;default_fps:120;support_fps_list:30,60,90,120;product_panel_num:1;current_panel_id:0;panel_id:0;panel_type:LTPO2;support_fps:30,60,90,120
+11-24 11:58:22.696  1456  1500 D AGPService: FrameRefreshThread: set refreshrate - 60
+11-24 11:58:22.696  1456  1503 I AGPService: FrameRateManager:[SetActiveConfigByFps] reset Pkg isSurface, AnimFps -2, fps to sf 60
+11-24 11:58:22.697  1083  2065 D surfaceflinger: getRefreshRateFromFps: get target refresh rate fps 60
+11-24 11:58:22.697  1083  2065 I SurfaceFlingerEx: SetAGPActiveConfig: agp set fps 60, currentFps 120, hasBuffer 0, isFling 0, packageName 
+11-24 11:58:22.697  1456  1503 I AGPService: FrameRateManager: set active config - fps 60 pkgName  isSurface 1
+11-24 11:58:22.697  1456  1503 I AGPService: ScheduleProxy:[SendSlideRefreshRate] refreshrate - 60
+11-24 11:58:22.698   945   945 I Sched hal: SlideResMng receive currentFps = 60
+11-24 11:58:22.698   945   945 I vendor.huawei.hardware.hwsched@1.0-service: [SlidResMng]: lastFpsAGP is 120: current is 60
+11-24 11:58:22.698   945   945 I vendor.huawei.hardware.hwsched@1.0-service: [SlidResMng]: Ioctl SetPara!
+11-24 11:58:22.699  1456  1503 E AGPService: FrameRateManager: iaware strange app type: -1
+11-24 11:58:22.699  1456  1503 D AGPService: FrameRateManager: NotifyPackageUpdatedToITouch: currPkgName - com.longvon.android_sdk_demo, type - -1, lcdFps - 60
+11-24 11:58:22.700  1456  1503 D ITouchService: GameSceneManager: game scene not changed, set game mode returned
+11-24 11:58:22.700  1456  1503 D ITouchService: itouch OneFrameInfo check OneFrameSence in RefreshRateConfig 1
+11-24 11:58:22.700  1456  1503 E ITouchService: itouch OneFrameDetect instance is nullptr or oneFrameSwitch is not change
+11-24 11:58:22.708  1083  1083 D SurfaceFlinger: getRefreshRateFromFps: get target refresh rate fps 60
+11-24 11:58:22.708  1083  1083 I SurfaceFlinger: changeRefreshRate: new mode 2, fps 60, active display 0
+11-24 11:58:22.708  1083  1083 D DisplayDevice: setDesiredActiveMode({id=2, hwcId=8, width=1260, height=2720, refreshRate=60.00fps, dpiX=444.50, dpiY=442.87, group=0}) on display 0
+11-24 11:58:22.708  1083  1083 I SurfaceFlinger: vsync-sf changed apply
+11-24 11:58:22.708  1083  1083 I SurfaceFlinger: vsync-sf changed apply
+11-24 11:58:22.708  1083  1083 I SurfaceFlinger: vsync-sf changed apply
+11-24 11:58:22.708  1083  1083 I DisplayDevice: initiateModeChange: change to mode 2(60fps) on display 0
+11-24 11:58:22.708   934  1061 W HDM[core]: SetActiveAttrId:1459: Attr Id:8, active Fps : 60, Dvfs Fps : 120
+11-24 11:58:22.708  1083  1083 I SurfaceFlinger: vsync-sf changed apply
+11-24 11:58:22.720  1083  1478 I VSyncPredictor: setPeriod: 16666666
+11-24 11:58:22.720  1083  1478 I SurfaceFlinger: vsync-sf changed apply
+11-24 11:58:22.724  1083  1083 D DisplayDevice: setActiveMode: new mode 2, old mode 0, on display 0
+11-24 11:58:22.724  1083  1083 D SurfaceFlinger: getRefreshRateFromFps: get target refresh rate fps 60
+11-24 11:58:22.724  1083  1083 D SurfaceFlinger: performSetActiveMode: already at the requested mode 2 on display 0
+11-24 11:58:22.727  1917  1940 V LocalDisplayAdapter: getDisplayDeviceInfoLocked called,1260x2720, 1260x2720displayCutout DisplayCutout{insets=Rect(0, 130 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(494, 0 - 766, 130), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1260 displayHeight=2720 density={3.25} cutoutSpec={M-136,130l272,0l0,-130l-272,0z} rotation={0} scale={1.0}}}}
+11-24 11:58:22.729  1917  1940 I DisplayDeviceRepository: changed: ddi{内置屏幕,1260x2720,3,1,0,[0, 7, 9],HC{[2, 3],500.0,102.0,1.0},false,false,2000000,15666666,{(0,130-0,0){0,0,0,0}{[(0,0-0,0),(494,0-766,130),(0,0-0,0),(0,0-0,0)]}{{1260,2720,{3.25},{M-136,130l272,0l0,-130l-272,0z},{0},{1.0}}}},1,0,1,2,0.0,1.0,0.4,1,2,4,8}
+11-24 11:58:22.732  1917  1940 I DisplayInfo: diff:131072
+11-24 11:58:22.732  1917  1940 I DisplayManagerService: add only fps displayId:0
+11-24 11:58:22.734  1917  1964 I HwMediaSessionServiceEx: MediaDisplayEventReceiver onDisplayChanged: 0
+11-24 11:58:22.735  1917  1917 I HwMultiDisplayManager: onDisplayChanged: 0
+11-24 11:58:22.740  1917  1938 I HwActivityTaskSupervisorEx: handleVrDisplayChanged displayId = 0
+11-24 11:58:22.740  1917  1938 W HwActivityTaskSupervisorEx: handleVrDisplayChanged other vr mode displayId: 0
+11-24 11:58:22.742  1917  1941 D LogicalDisplay: configureDisplayLocked mTempLayerStackRect=Rect(0, 0 - 1260, 2720) mTempDisplayRect=Rect(0, 0 - 1260, 2720) orientation = 0
+11-24 11:58:22.742  1917  1941 I DisplayDevice: setProjectionLocked displayId 0 isDefaultDisplay true orientation(0->0) LayerStackRect(Rect(0, 0 - 1260, 2720)->Rect(0, 0 - 1260, 2720)) DisplayRect(Rect(0, 0 - 1260, 2720)->Rect(0, 0 - 1260, 2720))
+11-24 11:58:22.742  1917  1941 I DisplayDevice: isNeedRefreshOrientaion orientation 0
+11-24 11:58:22.744  2504  2504 I HwDisplayInfo: get display Info: display Id: 0, RealSize: Point(1260, 2720), mRotation: 0, mFoldMode: 0, WidthPixels: 1260, HeightPixels: 2720
+11-24 11:58:22.745  1917  2684 I NetworkTimeUpdateService: Display displayState:2
+11-24 11:58:22.746  1917  1964 W Looper  : Slow dispatch took 12ms TaskFwk:TaskSchedulerWORKER h=android.hardware.display.DisplayManagerGlobal$DisplayListenerDelegate c=null m=2
+11-24 11:58:22.751  2504  2504 I WallpaperService: onDisplayChanged(0), state = 2
+11-24 11:58:22.791  2817  3295 I TrafficStatisticsBoosterPlugin: handleMessage, msg = 2
+11-24 11:58:22.923  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-24 11:58:22.924  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-24 11:58:22.924  1917  4208 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795492702924-1795492702924
+11-24 11:58:22.982  1504  1511 W AwareLog: iawared: ChangePropertyContent open /proc/5150/task/6037/static_vip fail errno(2)!
+11-24 11:58:22.988  2817 23817 D HwCommBoosterService: reportBoosterPara enter
+11-24 11:58:22.988  2817 23817 D HwCommBoosterManager: reportBoosterPara enter
+11-24 11:58:22.988  2817 23817 D HwCommBoosterManager: pluginId: 2
+11-24 11:58:22.989  2817  3295 D HwCommBoosterManager: handleBoosterMessageSendModuleDataToPlugin enter
+11-24 11:58:23.447  1917  2223 W SensorService: Dropping 1 cached events (300/300) to save 1/1 new events. 35 events previously dropped
+11-24 11:58:23.450  5150  5840 D HwViewRootImpl: [DetectViewsLocationRunner] start to get views' rect, type = SCENE_WINDOW_FOCUS_CHANGE
+11-24 11:58:23.453  5150  5840 D HwViewRootImpl: [DetectViewsLocationRunner] windowModeType: 1
+11-24 11:58:23.453  5150  5840 D HwViewRootImpl: [DetectViewsLocationRunner] displayPoint: Point(1260, 2720)
+11-24 11:58:23.453  5150  5840 D HwViewRootImpl: [DetectViewsLocationRunner] windowModeType: 1
+11-24 11:58:23.454  5150  5840 D HwViewRootImpl: [DetectViewsLocationRunner] lazyMode:
+11-24 11:58:23.455  5150  5840 D HwViewRootImpl: [DetectViewsLocationRunner] current mode is full screen
+11-24 11:58:23.457  5150  5150 D HwViewRootImpl: [DetectViewsLocationRunner] start to getViewHierarchy
+11-24 11:58:23.459  5150  5840 D HwViewRootImpl: [DetectViewsLocationRunner] deviceOrientation: 0
+11-24 11:58:23.459  5150  5840 D HwViewRootImpl: [DetectViewsLocationRunner-ScreenDirection] ROTATION_0
+11-24 11:58:23.460  5150  5840 D HwViewRootImpl: [DetectViewsLocationRunner] get views' rect = 3, SCENE_WINDOW_FOCUS_CHANGE#1104,719,1234,823#821,2590,1025,2694#1025,2590,1234,2694
+11-24 11:58:23.463   956   956 I TS_Service: hwTsRunCommand
+11-24 11:58:23.463   956   956 E TS_HAL  : huawei_tp_run_command: call
+11-24 11:58:23.464   956   956 E vendor.huawei.hardware.tp@1.0-service: Async
+11-24 11:58:23.464   956   956 I aptouch_daemon: ret = OK
+11-24 11:58:23.464  1173  1419 I aptouch_daemon: begin, cmd[0], flag[17]
+11-24 11:58:23.465  1173  1419 I aptouch_daemon: Excute:86: cmd=TSA_ExecuteCommand, param=THP_UpdateViewsLocation com.longvon.android_sdk_demo#SCENE_WINDOW_FOCUS_CHANGE#1104,719,1234,823#821,2590,1025,2694#1025,2590,1234,2694
+11-24 11:58:23.465  1173  1419 I tpd_client: TSA_ExecuteCommand, THP_UpdateViewsLocation com.longvon.android_sdk_demo#SCENE_WINDOW_FOCUS_CHANGE#1104,719,1234,823#821,2590,1025,2694#1025,2590,1234,2694
+11-24 11:58:23.498  1917  2223 W SensorService: Dropping 1 cached events (984/984) to save 1/1 new events. 30 events previously dropped
+11-24 11:58:23.501  2817  4912 I Booster_Qoe: Ada,index:8,NisPsSlow:0,NProba:303,rsrp(rssi):-42,rsrq(noise):-88,rtt(chload):47,BFH(uldelay):1,BFC(rtt):0 Real:0,0,0,0,0
+11-24 11:58:23.501  2817  4912 I Booster_Qoe: Ada,index:2,NisPsSlow:0,NProba:303,rsrp(rssi):-42,rsrq(noise):-88,rtt(chload):47,BFH(uldelay):1,BFC(rtt):0 Real:0,0,0,0,0
+11-24 11:58:23.504  2817  3295 E Booster_BroadcastProxy: [isDebugModemEnabled]get package info fail.
+11-24 11:58:23.506  1917  2389 I WiFi_PRO_WifiProStateMachine: APP_SERVICE_QOE_NOTIFY Qoe info 10449,4,0,303,1,2,4,0,303,1633300,1441200,11,10,0,4,1,0 CID 2 mMasterWifiRssi -42 mMasterCardAmbr 1000000 mSlaveCardAmbr 1000000
+11-24 11:58:23.508  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:58:23.509  1917  2389 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 9
+11-24 11:58:23.509  1917  2389 I WiFi_PRO_WifiProStateMachine: isWifi2WifiProcess = false, mIsNeedIgnoreQoeUpdate = false, mIsAppInBlacklist = false, mIsAppInBlacklistFullScreen = false, mIsWiFiNoInternet false, screen on = true, full screen = false, isLandscapeMode = false, mNotifyWifiLinkPoorReason = -1
+11-24 11:58:23.510  1917  2389 I WiFi_PRO_WifiProStateMachine: mChannelQoeBadCnt = 0, mAppQoeBadCnt = 0, mNetworkSlowReason = 0, mNetworkSlowChannelBadCnt = 0
+11-24 11:58:23.510  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e

@@ -1,0 +1,16 @@
+<resources>
+    <!-- 科技 / 医疗 / 健康管理风格：深蓝主色 + 青绿辅助色，浅色内容区 -->
+    <style name="Theme.AndroidSDKDemo" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">#0C2C44</item>
+        <item name="colorPrimaryVariant">#082033</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#0F8F86</item>
+        <item name="colorSecondaryVariant">#0B6E67</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="android:statusBarColor">#0C2C44</item>
+        <!-- 允许内容绘制到刘海/挖孔区域（配合代码里的 inset 避让，页眉渐变延伸到状态栏后面） -->
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:windowBackground">#F2F7FA</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>

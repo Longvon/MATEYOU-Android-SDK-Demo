@@ -1,0 +1,2068 @@
+package com.longvon.android_sdk_demo
+
+import android.Manifest
+import android.app.AlertDialog
+import android.content.pm.PackageManager
+import android.content.res.ColorStateList
+import android.graphics.Typeface
+import android.location.LocationManager
+import android.os.Build
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.text.SpannableStringBuilder
+import android.text.style.ForegroundColorSpan
+import android.view.Gravity
+import android.view.MotionEvent
+import android.view.animation.DecelerateInterpolator
+import android.widget.Button
+import android.widget.FrameLayout
+import android.widget.ImageButton
+import android.widget.LinearLayout
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import com.v19.ring.RingPacket
+import kotlin.math.abs
+
+/**
+ * 戒指 SDK 测试面板。
+ *
+ * 使用顺序：
+ * 1) 点「申请权限」→ 2) 点「Open 蓝牙」→ 3) 点「扫描 30s」→
+ * 4) 在设备列表点目标戒指连接 → 5) 点击下方任意命令按钮测试 →
+ * 过程中所有回包和错误都会打印在独立的终端风格日志窗口。
+ *
+ * 按钮颜色约定：
+ * 蓝=可操作，橙=进行中，绿=已连接/成功，灰=不可用，红=危险操作，紫=数据流中。
+ */
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var manager: RingManager
+    private lateinit var diagnostic: BleDiagnostic
+    private lateinit var measureDialog: MeasureDialog
+    private lateinit var terminalLog: TerminalLogDialog
+    /** 设备信息/时间等普通命令的结果弹窗（日志路径不变）。 */
+    private lateinit var commandResultDialog: CommandResultDialog
+    /** 版本信息详情：戒指固件/软件版本、SDK 版本、Demo 版本集中展示。 */
+    private lateinit var versionDialog: VersionInfoDialog
+    private val versionInfo = VersionInfoDialog.Info()
+    /** 版本目录：由 scripts/bump-version.cjs 生成的版本历史，供「版本管理」模块展示。 */
+    private lateinit var versionCatalogRepo: VersionCatalogRepository
+    private lateinit var versionHistoryDialog: VersionHistoryDialog
+    /** 开发帮助文档：由 scripts/sync-help-docs.cjs 从 SDK 源码同步到 assets/help/ring_help.json。 */
+    private lateinit var helpRepo: HelpDocRepository
+    private lateinit var helpDialog: HelpDialog
+
+    private lateinit var tvStatus: TextView
+    private lateinit var tvDevice: TextView
+    private lateinit var tvLegend: TextView
+    /** 连接成功后展示的当前设备电量（电压/充电状态一并按协议值显示）。 */
+    private lateinit var tvBattery: TextView
+    /** 版本摘要：戒指固件 / SDK / Demo，点击打开完整版本信息弹窗。 */
+    private lateinit var tvVersion: TextView
+    /** 悬浮日志入口：用 TextView 避免 MaterialButton 主题覆盖自定义圆角样式。 */
+    private lateinit var btnOpenLog: TextView
+    private lateinit var btnPermission: Button
+    private lateinit var btnOpen: Button
+    private lateinit var btnScan: Button
+    private lateinit var btnStopScan: Button
+    private lateinit var btnDisconnect: Button
+    private lateinit var btnDispose: Button
+    private lateinit var btnDiagnostic: Button
+
+    // ---- 模块化 UI：首页导航 / 二级页面 / 数据面板 ----
+    private lateinit var modulePage: LinearLayout
+    private lateinit var dashboard: LinearLayout
+    private lateinit var tvModuleTitle: TextView
+    private lateinit var tvDockTitle: TextView
+    private lateinit var tvDockSdk: TextView
+    private lateinit var tvDockDetail: TextView
+    private lateinit var dockBody: LinearLayout
+    private lateinit var dataDock: LinearLayout
+    private lateinit var chartView: WaveformChartView
+    /** 二级页页眉动态光影：只在模块页可见时运行动画，保持原有深蓝/青绿配色。 */
+    private var headerGlow: TechGlowDrawable? = null
+    /** 首页页眉动态光影：首页可见时运行，进入二级页时停止。 */
+    private var dashGlow: TechGlowDrawable? = null
+    private lateinit var tvDashHeaderTitle: TextView
+    private lateinit var tvDashSubtitle: TextView
+    private lateinit var tvDashStatus: TextView
+    private lateinit var tvDashBattery: TextView
+    private lateinit var tvDashVersion: TextView
+    private lateinit var tvDashModulesLabel: TextView
+    private lateinit var tvDashHint: TextView
+    private lateinit var dashboardCards: LinearLayout
+    private var currentModule = -1
+    private var dockExpanded = true
+    private var demoWaveRunning = false
+    private var lastStatusLabel = "未初始化"
+    private var lastDockSdk = ""
+    private var lastDockDetail = "等待命令数据…"
+    private var lastSdkLabel = ""
+    private val sectionTitleViews = LinkedHashMap<String, TextView>()
+
+    private data class ModuleDef(
+        val zh: String, val en: String, val no: String,
+        val descZh: String, val descEn: String,
+        val sections: List<Int>, val stream: Boolean
+    )
+
+    private val allSectionIds = listOf(
+        R.id.sectionSession, R.id.sectionDevices, R.id.sectionBasic, R.id.sectionRealtime,
+        R.id.sectionActivity, R.id.sectionMode, R.id.sectionStream, R.id.sectionDanger, R.id.sectionDiag,
+        R.id.sectionVersion
+    )
+
+    private val modules = listOf(
+        ModuleDef("会话控制", "Session Control", "01", "权限 · 扫描 · 连接 · 断开", "Permissions, scan, connect, disconnect", listOf(R.id.sectionSession, R.id.sectionDevices), false),
+        ModuleDef("设备信息与版本", "Device & Versions", "02", "电量 · 固件 · 时间 · SDK 版本", "Battery, firmware, time, SDK versions", listOf(R.id.sectionBasic), false),
+        ModuleDef("实时测量", "Spot Measurement", "03", "心率 · 血氧 · 体温 · 单次数据详情", "HR, SpO2, temperature, spot details", listOf(R.id.sectionRealtime), false),
+        ModuleDef("活动与历史", "Activity & History", "04", "活动 · 心率/血氧/温度历史 · OSA", "Activity, history, OSA", listOf(R.id.sectionActivity), false),
+        ModuleDef("测量模式", "Modes & Scenarios", "05", "运动 · OSA · 模式配置", "Sport, OSA, mode config", listOf(R.id.sectionMode), false),
+        ModuleDef("数据流", "Data Streams", "06", "实时流 · OSA 持续监测 · 动态图表", "Realtime, OSA monitoring, live chart", listOf(R.id.sectionStream), true),
+        ModuleDef("设备动作", "Device Actions", "07", "飞行模式 · 解绑 · 恢复出厂", "Flight mode, unbind, factory reset", listOf(R.id.sectionDanger), false),
+        ModuleDef("诊断工具", "Diagnostics", "08", "无过滤 BLE 扫描与日志", "Unfiltered BLE scan and logs", listOf(R.id.sectionDiag), false),
+        ModuleDef("版本管理", "Version Management", "09", "版本详情 · 版本历史 · 递增规则", "Version details, history, bump rules", listOf(R.id.sectionVersion), false)
+    )
+
+    // 当前已连接设备 id，命令按钮依赖它
+    private var connectedId: String? = null
+
+    // 扫描发现的去重设备：id -> 按钮
+    private val foundDevices = LinkedHashMap<String, String>()
+    private val deviceButtons = LinkedHashMap<String, Button>()
+
+    // 命令按钮登记，便于统一按连接状态/忙碌状态着色
+    private val commandButtons = mutableListOf<CommandButton>()
+    /** 全部按钮（含普通按钮），语言切换时统一刷新显示文本。 */
+    private val allButtons = mutableListOf<CommandButton>()
+
+    /** 同一次电量读取在途标志，避免 ready 回调/轮询/手动点击重复占用 SDK 会话。 */
+    private var batteryReadPending = false
+    /** 电量轮询任务：连接期间定时刷新电量与充电状态，断开/重建时取消。 */
+    private var batteryPollRunnable: Runnable? = null
+    private val batteryPollIntervalMs = 15_000L
+    /** 同一次固件版本读取在途标志；每次连接只自动读取一次，避免与电量轮询抢占串行会话。 */
+    private var versionReadPending = false
+    private var versionAutoReadStarted = false
+    /** 悬浮日志按钮本次手势是否发生了拖拽，用于区分“点击”和“拖动”。 */
+    private var logButtonMoved = false
+
+    private var scanning = false
+    private var connecting = false
+    private var bluetoothOpen = false
+    private var realtimeStreamOn = false
+    private var greenStreamOn = false
+    /** OSA持续监测会话：由SDK的startOsaRealtime开启，10小时到点自动关闭。 */
+    private var osaRealtimeOn = false
+    private var activeCommand: String? = null
+    /** 清理类命令（stopMeasurement/断开重连）也占用串行位，避免与下一条测量并发。 */
+    private var cleanupInFlight = false
+    /** 最近一次主动连接的设备；SDK自愈恢复到ready但connect回调未再次触发时用来自恢复UI。 */
+    private var lastConnectTarget: String? = null
+    /** 权限申请成功后要续做的动作（自动扫描/adb直连），避免首次安装授权后什么都不做。 */
+    private var pendingAction: (() -> Unit)? = null
+
+    // 当前测量任务的标识与清理类型；手动关闭弹窗时据此立即中止
+    private var activeMeasurementLabel: String? = null
+    private var activeMeasurementStopType: Int? = null
+    /** 结果弹窗对应的上一次测量；关闭结果页时用它释放占用，避免按钮一直灰掉。 */
+    private var lastMeasurementLabel: String? = null
+    private var lastMeasurementStopType: Int? = null
+    private var measurementToken = 0
+    /** 仅表示停止命令在途，不占用普通命令按钮，保证测量完成后可立即再次点击。 */
+    private var stopCommandInFlight = false
+    private val stopMeasurementButtonLabel = "停止当前测量"
+
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private var scanStopRunnable: Runnable? = null
+    private val permissionRequestCode = 1001
+
+    /**
+     * 顶部安全区适配（挖孔 / 刘海 / 灵动岛类遮挡）。
+     *
+     * 原理：targetSdk 35+ 系统强制 edge-to-edge，窗口从 y=0 开始绘制，
+     * 页眉会被状态栏 / 前置摄像头区域遮挡。这里统一切到 edge-to-edge 并：
+     * - 状态栏+挖孔 inset 顶部高度 → 叠加到两套页眉（首页/二级页）的 paddingTop，
+     *   深色渐变继续延伸到状态栏后面，图标按钮等交互内容全部落在安全区内；
+     * - 左右/底部 inset（横屏角切、手势条）→ 叠加到根容器 padding。
+     * 该方案在直板挖孔、宽刘海、灵动岛药丸、曲面屏角切上行为一致，
+     * 且兼容 Android 8~16（旧系统上由本方法主动制造同样的边到边效果）。
+     */
+    private fun applyEdgeToEdgeInsets() {
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        val root = findViewById<FrameLayout>(R.id.rootContainer)
+        val headers = listOf(
+            findViewById<LinearLayout>(R.id.dashHeader),
+            findViewById<LinearLayout>(R.id.moduleHeader)
+        )
+        // 记录 XML 里的基础 paddingTop（12dp），inset 变化时基于它重算，避免重复叠加。
+        headers.forEach { h -> h?.let { it.tag = R.id.rootContainer to it.paddingTop } }
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            headers.forEach { h ->
+                h?.let {
+                    val base = (it.tag as? Pair<*, *>)?.second as? Int ?: 0
+                    it.setPadding(it.paddingLeft, base + bars.top, it.paddingRight, it.paddingBottom)
+                }
+            }
+            v.setPadding(bars.left, 0, bars.right, bars.bottom)
+            WindowInsetsCompat.CONSUMED
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+        applyEdgeToEdgeInsets()
+        L10n.load(this)
+
+        tvStatus = findViewById(R.id.tvStatus)
+        tvDevice = findViewById(R.id.tvDevice)
+        tvLegend = findViewById(R.id.tvLegend)
+        tvBattery = findViewById(R.id.tvBattery)
+        tvVersion = findViewById(R.id.tvVersion)
+        btnOpenLog = findViewById(R.id.btnOpenLog)
+
+        modulePage = findViewById(R.id.modulePage)
+        dashboard = findViewById(R.id.dashboard)
+        tvModuleTitle = findViewById(R.id.tvModuleTitle)
+        tvDockTitle = findViewById(R.id.tvDockTitle)
+        tvDockSdk = findViewById(R.id.tvDockSdk)
+        tvDockDetail = findViewById(R.id.tvDockDetail)
+        dockBody = findViewById(R.id.dockBody)
+        dataDock = findViewById(R.id.dataDock)
+        chartView = findViewById(R.id.chartView)
+        tvDashHeaderTitle = findViewById(R.id.tvDashHeaderTitle)
+        tvDashSubtitle = findViewById(R.id.tvDashSubtitle)
+        tvDashStatus = findViewById(R.id.tvDashStatus)
+        tvDashBattery = findViewById(R.id.tvDashBattery)
+        tvDashVersion = findViewById(R.id.tvDashVersion)
+        tvDashModulesLabel = findViewById(R.id.tvDashModulesLabel)
+        tvDashHint = findViewById(R.id.tvDashHint)
+        dashboardCards = findViewById(R.id.dashboardCards)
+
+        // 页眉：同色系循环光影替代静态渐变；动画在 openModule/backToDashboard 中按需启停。
+        findViewById<android.view.View>(R.id.moduleHeader).background =
+            TechGlowDrawable().also { headerGlow = it }
+        // 首页页眉：与二级页同款光影；首页初始可见，动画直接启动。
+        findViewById<android.view.View>(R.id.dashHeader).background =
+            TechGlowDrawable().also { dashGlow = it }
+        dashGlow?.start()
+
+        terminalLog = TerminalLogDialog(this)
+        commandResultDialog = CommandResultDialog(this)
+        versionDialog = VersionInfoDialog(this)
+        versionCatalogRepo = VersionCatalogRepository(this)
+        versionHistoryDialog = VersionHistoryDialog(this)
+        helpRepo = HelpDocRepository(this)
+        helpDialog = HelpDialog(this)
+        appendLog("[帮助文档] 已加载 ${helpRepo.size} 条按钮说明，SDK ${helpRepo.sdkVersion}")
+
+        // 版本信息：SDK 版本来自帮助文档元数据，Demo 版本从 PackageManager 读取。
+        versionInfo.sdkVersion = helpRepo.sdkVersion
+        versionInfo.demoVersion = demoVersionText()
+        versionDialog.onRefreshFirmware = { refreshVersionInfo() }
+        versionDialog.onCheckSoftware = { confirmCheckSoftwareVersion() }
+        versionDialog.onReadDis = { readDisVersionFromDialog() }
+        tvVersion.setOnClickListener { openVersionDialog() }
+        renderVersionSummary()
+
+        bindModuleNavigation()
+        buildDashboardCards()
+        applyLocalizedUi()
+
+        setupFloatingLogButton()
+        buildLegend()
+
+        manager = RingManager(this)
+        manager.onLog = {
+            appendLog(it)
+            android.util.Log.d(DIAG_TAG, "SDK $it")
+        }
+        // SDK 0.2.4 起输出结构化内部日志；原 manager.onLog 保留，二者都进同一个终端窗口。
+        manager.onSdkLog = { scope, message -> appendLog("[SDK:$scope] $message") }
+        // OSA持续监测结束（自动到点/手动/断连）：复位紫色流状态并刷新按钮。
+        manager.onOsaRealtimeEnd = { reason ->
+            appendLog("[OSA持续监测] 结束($reason)，按钮状态已复位")
+            osaRealtimeOn = false
+            refreshUi()
+        }
+        manager.onState = { state ->
+            // 连接细分阶段转中文提示，其余状态原样显示；原始码仍由manager写入日志。
+            val label = when {
+                state == "scanning" -> "扫描中"
+                state == "idle" -> "空闲"
+                state == "connecting" || state == "CONNECTING" -> "连接中"
+                state.startsWith("RETRY_WAIT") -> "连接失败，准备重试"
+                state.startsWith("RETRY_") -> "重试连接中"
+                state == "DISCOVERING_SERVICES" -> "发现服务中"
+                state == "SUBSCRIBING" -> "订阅通知中"
+                state == "ready" || state == "READY" -> "已连接"
+                state == "disconnected" -> "已断开"
+                state.startsWith("FAILED:") -> "连接失败：${state.removePrefix("FAILED:")}"
+                else -> state
+            }
+            lastStatusLabel = label
+            renderStatusText()
+            handleSdkState(state)
+        }
+        measureDialog = MeasureDialog(this)
+        // 关闭弹窗即收尾：测量中关闭 → 立即中止；结果页关闭 → 释放占用并允许继续测量。
+        measureDialog.onCloseRequest = { wasMeasuring ->
+            if (wasMeasuring) abortActiveMeasurement() else finishMeasurementResultClose()
+        }
+        // 测量进度包 → 弹窗进度条（日志仍由 manager 内部照常输出）
+        manager.onProgress = { packet -> measureDialog.onProgress(packet) }
+        // 戒指主动上报或命令返回的 battery 包都刷新顶部显示，保证电量/充电状态变化可见。
+        manager.onPacket = { packet ->
+            if (connectedId != null && packet.kind == "battery" && packet.status == "data") {
+                updateBatteryDisplay(packet)
+            }
+            // 实时流 / OSA 持续监测：持续数据进入动态图表，不打断日志输出
+            if (packet.kind == "realtime" && packet.status != "stopped") {
+                val bpm = packet.values["bpm"]?.toFloat()
+                val spo2 = packet.values["spo2"]?.toFloat()
+                chartView.addSample(bpm, spo2)
+                if (currentModule >= 0 && modules[currentModule].stream) {
+                    lastDockDetail = L10n.t(
+                        "实时：HR ${bpm?.toInt() ?: "--"} bpm · SpO₂ ${spo2?.toInt() ?: "--"}% · seq ${packet.sequence}",
+                        "Live: HR ${bpm?.toInt() ?: "--"} bpm · SpO2 ${spo2?.toInt() ?: "--"}% · seq ${packet.sequence}"
+                    )
+                    tvDockDetail.text = lastDockDetail
+                }
+            }
+        }
+        manager.onDevice = { id, name, rssi ->
+            android.util.Log.d(DIAG_TAG, "SDK_DEVICE $name [$id] ${rssi}dBm")
+            if (id !in foundDevices) {
+                foundDevices[id] = name
+                addDeviceButton(id, name, rssi)
+            }
+        }
+
+        // 诊断扫描器：无过滤，列出周围所有 BLE 设备
+        diagnostic = BleDiagnostic(this)
+        diagnostic.onLog = {
+            appendLog("[诊断] $it")
+            android.util.Log.d(DIAG_TAG, it)
+        }
+        diagnostic.onDevice = { info ->
+            appendLog("[诊断/设备] $info")
+            android.util.Log.d(DIAG_TAG, "DEVICE $info")
+        }
+        diagnostic.onDone = { err ->
+            if (err.isNotEmpty()) appendLog("[诊断] $err")
+            android.util.Log.d(DIAG_TAG, "DONE ${if (err.isEmpty()) "OK" else err}")
+        }
+
+        buildButtons()
+        refreshUi()
+
+        // 支持 adb 自动触发：am start --ez auto_diag true
+        if (intent.getBooleanExtra("auto_diag", false)) {
+            appendLog("[诊断] 由 adb 自动触发无过滤扫描")
+            diagnostic.start(15000)
+        }
+
+        // 支持 adb 自动触发 SDK 原生扫描：am start --ez auto_sdk_scan true
+        // 复用与手动点击「扫描 30s」完全相同的路径（含设备列表添加逻辑）
+        if (intent.getBooleanExtra("auto_sdk_scan", false)) {
+            appendLog("[对比测试] 由 adb 触发 SDK 原生扫描")
+            doScan()
+        }
+
+        // 验证连接优化：am start --es connect_mac DF:1D:22:39:6B:0B —— 跳过扫描直接连接，观察细分状态/自愈/重试
+        val connectMac = intent.getStringExtra("connect_mac")
+        if (!connectMac.isNullOrEmpty()) {
+            appendLog("[连接验证] 直接连接 $connectMac（跳过扫描）")
+            if (hasPermissions()) doConnectMac(connectMac)
+            else requestBluetoothPermissions(afterGranted = { doConnectMac(connectMac) })
+        }
+
+        // UI 演示：am start --ez demo_dialog true —— 模拟进度包→数值，验证弹窗渲染
+        if (intent.getBooleanExtra("demo_dialog", false)) {
+            demoMeasureDialog()
+        }
+        // 异常码演示：am start --ez demo_error true —— 用 AAR 解析器解码 12 个异常码并打印结果
+        if (intent.getBooleanExtra("demo_error", false)) {
+            demoErrorCodes()
+        }
+        // 249 进度演示：am start --ez demo_249 true —— 连续 249 → 真实读数，验证过滤与弹窗
+        if (intent.getBooleanExtra("demo_249", false)) {
+            demo249Progress()
+        }
+        appendLog("提示：本 App 仅用于 SDK 功能验证，请按顺序操作。")
+        appendLog("权限策略：Android 12+ 申请蓝牙扫描/连接；Android 11- 申请定位。")
+
+        // 没有待续做动作时才单独申请权限；auto_sdk_scan / connect_mac 已登记续做动作，避免重复申请弹窗。
+        if (pendingAction == null && !hasPermissions()) requestBluetoothPermissions()
+    }
+
+    /** 销毁时彻底回收SDK、GATT、扫描、Handler与弹窗，避免旧Activity被回调持有或戒指被占死。 */
+    override fun onDestroy() {
+        scanStopRunnable?.let { mainHandler.removeCallbacks(it) }
+        mainHandler.removeCallbacksAndMessages(null)
+        activeCommand = null
+        cleanupInFlight = false
+        stopCommandInFlight = false
+        activeMeasurementLabel = null
+        activeMeasurementStopType = null
+        lastMeasurementLabel = null
+        lastMeasurementStopType = null
+        diagnostic.release()
+        headerGlow?.stop()
+        dashGlow?.stop()
+        measureDialog.dismiss()
+        terminalLog.dismiss()
+        versionDialog.dismiss()
+        versionHistoryDialog.dismiss()
+        manager.release()
+        super.onDestroy()
+    }
+
+    // ---------------------------------------------------------------------
+    // 权限
+    // ---------------------------------------------------------------------
+
+    private fun requiredPermissions(): Array<String> =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            arrayOf(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT)
+        } else {
+            arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+        }
+
+    private fun hasPermissions(): Boolean = requiredPermissions().all {
+        ContextCompat.checkSelfPermission(this, it) == PackageManager.PERMISSION_GRANTED
+    }
+
+    /** 申请权限；afterGranted 用于授权后续做被中断的动作（自动扫描 / adb 直连）。 */
+    private fun requestBluetoothPermissions(afterGranted: (() -> Unit)? = null) {
+        if (hasPermissions()) {
+            appendLog("✓ 蓝牙相关权限已就绪")
+            afterGranted?.invoke()
+            refreshUi()
+            return
+        }
+        if (afterGranted != null) pendingAction = afterGranted
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            requestPermissions(requiredPermissions(), permissionRequestCode)
+        }
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int, permissions: Array<out String>, grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != permissionRequestCode) return
+        if (grantResults.isNotEmpty() && grantResults.all { it == PackageManager.PERMISSION_GRANTED }) {
+            appendLog("✓ 权限申请成功，可以 Open 蓝牙了")
+            val action = pendingAction
+            pendingAction = null
+            action?.invoke()
+        } else {
+            pendingAction = null
+            appendLog("✗ 权限被拒绝，扫描/连接会返回 BLUETOOTH_PERMISSION_REQUIRED")
+            toast("需要蓝牙/定位权限才能测试")
+        }
+        refreshUi()
+    }
+
+    // ---------------------------------------------------------------------
+    // 界面构建：按分组生成按钮
+    // ---------------------------------------------------------------------
+
+    private fun buildButtons() {
+        // 按钮lambda在点击时才通过 sdk getter 取当前实例；"重建SDK"后不会指向已释放的旧命令工厂。
+        // 会话控制
+        section(R.id.sectionSession, "① 会话控制") {
+            btnPermission = button("申请权限") { requestBluetoothPermissions() }
+            btnOpen = button("Open 蓝牙") { doOpen() }
+            btnScan = button("扫描 30s") { doScan() }
+            btnStopScan = button("停止扫描") { stopScan() }
+            btnDisconnect = button("断开连接") { doDisconnect() }
+            btnDispose = button("重建 SDK 实例") { doDispose() }
+            // SDK 0.2.7 新增：设置 BLE 连接优先级（HIGH/BALANCED/LOW_POWER）
+            command("连接优先级 setConnectionPriority") { btn -> chooseConnectionPriority(btn) }
+        }
+
+        // 设备信息 / 时间
+        section(R.id.sectionBasic, "② 设备信息与时间") {
+            // 集中查看戒指/SDK/Demo 三类版本；固件版本在连接成功后已自动读取。
+            button("版本信息") { openVersionDialog() }
+            // 手动读电量时同步刷新顶部电量显示（自动读取发生在连接成功时）
+            cmdButton("电量 getBattery", showResult = true, onDone = { packets, failure ->
+                if (failure == null) {
+                    packets?.firstOrNull { it.kind == "battery" && it.status == "data" }
+                        ?.let { updateBatteryDisplay(it) }
+                }
+            }) { sdk.getBattery() }
+            cmdButton("版本 getVersion", showResult = true) { sdk.getVersion() }
+            cmdButton("设备信息 getDeviceInfo", showResult = true) { sdk.getDeviceInfo() }
+            // SDK 0.2.7 新增：GATT DIS(0x180A) 版本字符串直读，结果进入版本信息弹窗
+            command("DIS版本直读 getDeviceInfoStrings") { btn -> readDisVersionStrings(btn) }
+            cmdButton("设备时间 getDeviceTime", showResult = true) { sdk.getDeviceTime() }
+            cmdButton("读取时间 getTime", showResult = true) { sdk.getTime() }
+            cmdButton("设置时间 setTime", showResult = true) { sdk.setTime(System.currentTimeMillis() / 1000, 8) }
+            cmdButton("历史条数 getHistoryCounts", showResult = true) { sdk.getHistoryCounts() }
+        }
+
+        // 实时测量：点击弹窗显示进度条，读到结果后显示数值
+        section(R.id.sectionRealtime, "③ 实时测量（单次·弹窗显示进度与数值）") {
+            measureButton("心率 getHeartRate") { sdk.getHeartRate() }
+            measureButton("血氧 getSpO2") { sdk.getSpO2() }
+            measureButton("呼吸率 getRespiration") { sdk.getRespiration() }
+            measureButton("HRV getHrv") { sdk.getHrv() }
+            measureButton("加速度 getAcceleration") { sdk.getAcceleration() }
+            measureButton("触摸 getTouch") { sdk.getTouch() }
+            measureButton("体温 getTemperature") { sdk.getTemperature() }
+            measureButton("快检 quickCheck") { sdk.quickCheck() }
+            // 主动停止：测量中直接中止；结果页打开时关闭并释放占用。
+            button(stopMeasurementButtonLabel) { stopCurrentMeasurement() }
+        }
+
+        // 活动 / 历史
+        section(R.id.sectionActivity, "④ 活动与历史") {
+            cmdButton("活动数据 getActivity") { sdk.getActivity() }
+            cmdButton("心率历史 0x11") { sdk.getHistory(0x11) }
+            cmdButton("血氧历史 0x21") { sdk.getHistory(0x21) }
+            cmdButton("温度历史 0x36") { sdk.getHistory(0x36) }
+            cmdButton("模式/OSA历史 getModeHistory") { sdk.getModeHistory() }
+            cmdButton("清空模式历史") { sdk.clearModeHistory() }
+        }
+
+        // 测量模式 / 开关
+        section(R.id.sectionMode, "⑤ 测量模式与场景") {
+            cmdButton("读取测量模式") { sdk.getMeasurementModes() }
+            cmdButton("设置模式(全开)") { sdk.setMeasurementModes(listOf(1, 1, 1, 1, 1, 1, 1)) }
+            cmdButton("进入运动 enterSport") { sdk.enterSport() }
+            cmdButton("退出运动 exitSport") { sdk.exitSport() }
+            cmdButton("进入OSA enterOsahs") { sdk.enterOsahs() }
+            cmdButton("退出OSA exitOsahs") { sdk.exitOsahs() }
+            cmdButton("当前模式 getCurrentMode") { sdk.getCurrentMode() }
+        }
+
+        // 数据流
+        section(R.id.sectionStream, "⑥ 数据流（持续回包）") {
+            cmdButton(
+                "开启实时流 startRealtime",
+                streamKey = STREAM_REALTIME,
+                onDone = { _, failure ->
+                    realtimeStreamOn = failure == null
+                    // 已知固件行为：单独 AA 85 01 不回 ACK → SDK 超时物理断连，这里自动恢复。
+                    if (failure != null && failure.contains("COMMAND_TIMEOUT")) {
+                        recoverAfterRealtimeTimeout()
+                    }
+                },
+                bytes = { sdk.startRealtime() }
+            )
+            button("读取实时快照(同步)") { manager.readRealtimeSnapshot() }
+            cmdButton(
+                "停止实时流 stopRealtime",
+                streamKey = STREAM_REALTIME,
+                onDone = { _, failure -> if (failure == null) realtimeStreamOn = false },
+                bytes = { sdk.stopRealtime() }
+            )
+            command("开启绿光流 50Hz", streamKey = STREAM_GREEN) { btn ->
+                runAsyncAction(btn, "开启绿光流 50Hz") { finish ->
+                    manager.startGreenLight(50) { err ->
+                        greenStreamOn = err.isEmpty()
+                        finish(err.isEmpty())
+                    }
+                }
+            }
+            command("停止绿光流", streamKey = STREAM_GREEN) { btn ->
+                runAsyncAction(btn, "停止绿光流") { finish ->
+                    manager.stopGreenLight { err ->
+                        if (err.isEmpty()) greenStreamOn = false
+                        finish(err.isEmpty())
+                    }
+                }
+            }
+            // OSA 持续监测：独立编排方法，默认 10 小时自动关闭，支持手动关闭
+            command("开启OSA持续监测(10h)", streamKey = STREAM_OSA) { btn ->
+                runAsyncAction(btn, "开启OSA持续监测(10h)") { finish ->
+                    manager.startOsaRealtime { err ->
+                        osaRealtimeOn = err.isEmpty()
+                        finish(err.isEmpty())
+                    }
+                }
+            }
+            command("停止OSA持续监测", streamKey = STREAM_OSA) { btn ->
+                runAsyncAction(btn, "停止OSA持续监测") { finish ->
+                    manager.stopOsaRealtime { err ->
+                        if (err.isEmpty()) osaRealtimeOn = false
+                        finish(err.isEmpty())
+                    }
+                }
+            }
+            button("读取OSA监测状态(同步)") { manager.readOsaRealtimeStatus() }
+            // 本地演示波形：戒指不回 ACK 时也能验证动态图表渲染，不调用 SDK
+            button("演示实时波形") { demoLiveWave() }
+        }
+
+        // 危险操作
+        section(R.id.sectionDanger, "⑦ 设备动作（谨慎）") {
+            cmdButton("飞行模式 flightMode", danger = true, bytes = { sdk.flightMode() })
+            cmdButton("解除绑定 unbind", danger = true, bytes = { sdk.unbind() })
+            cmdButton("恢复出厂 factoryReset", danger = true, bytes = { sdk.factoryReset() })
+        }
+
+        // 诊断：无过滤扫描，定位戒指扫不到的问题
+        section(R.id.sectionDiag, "⑧ 诊断工具（无过滤扫描）") {
+            btnDiagnostic = button("诊断:无过滤扫描12s") { diagnostic.start(12000) }
+        }
+
+        // 版本管理：当前版本集中查看 + 构建时生成的版本历史 + 手动刷新戒指固件
+        section(R.id.sectionVersion, "⑨ 版本管理") {
+            button("版本详情") { openVersionDialog() }
+            button("版本历史") { openVersionHistoryDialog() }
+            button("刷新戒指固件") { refreshVersionInfo() }
+        }
+    }
+
+    // 通过 manager 暴露的 commands —— 这里用一个访问器，避免直接持有 sdk
+    private val sdk get() = manager.commandsForTest()
+
+    private fun doOpen() {
+        if (!hasPermissions()) {
+            toast("请先申请权限")
+            requestBluetoothPermissions(afterGranted = ::doOpen)
+            return
+        }
+        applyButtonState(btnOpen, ButtonState.BUSY)
+        manager.open { err ->
+            bluetoothOpen = err.isEmpty()
+            if (!err.isEmpty()) toast("蓝牙未就绪：$err")
+            refreshUi()
+        }
+    }
+
+    /** adb直连验证入口；权限就绪后由 onCreate 或 onRequestPermissionsResult 调用。 */
+    private fun doConnectMac(mac: String) {
+        manager.open { err ->
+            if (err.isEmpty()) manager.connect(mac) { connErr ->
+                appendLog("[连接验证] 连接结果：${if (connErr.isEmpty()) "成功" else connErr}")
+                if (connErr.isEmpty()) {
+                    connectedId = mac
+                    lastConnectTarget = mac
+                    tvDevice.text = "设备：已连接 ($mac)"
+                    readBatteryAfterConnect()
+                    readVersionInfoAfterConnect()
+                    refreshUi()
+                }
+            } else appendLog("[连接验证] open 失败：$err")
+        }
+    }
+
+    /**
+     * 已知固件行为恢复（真机验证 2026-11-24）：单独发送 AA 85 01（startRealtime）时
+     * 固件不回 ACK，SDK 等满命令超时后按会话错误物理断开 GATT。
+     * 该固件仅在 OSA 模式（AA EE 00 之后）会确认 0x85 命令，因此：
+     * 1. 日志与 Toast 提示改用「开启OSA持续监测」获取实时数据；
+     * 2. 自动用最近一次连接目标重连，恢复到可用状态，无需手动干预。
+     */
+    private fun recoverAfterRealtimeTimeout() {
+        val target = lastConnectTarget ?: return
+        appendLog("[实时流] 已知固件问题：单独 AA 85 01 不回 ACK，SDK 已按超时断开连接")
+        appendLog("[实时流] 建议改用「开启OSA持续监测(10h)」获取实时数据（AA EE 00 后固件会确认 0x85 命令）")
+        toast(L10n.t("实时流超时已断开，正在自动重连…", "Realtime timeout, auto-reconnecting..."))
+        // done 回调先于 disconnected 状态回调触发；延迟到状态落定后再重连。
+        mainHandler.postDelayed({
+            if (connectedId == null && lastConnectTarget != null && !isFinishing) {
+                appendLog("[实时流] 自动重连 $target")
+                doConnectMac(target)
+            }
+        }, 800L)
+    }
+
+    private fun doScan() {
+        if (!hasPermissions()) {
+            toast("请先申请权限")
+            requestBluetoothPermissions(afterGranted = ::doScan)
+            return
+        }
+        // Android 11- 即使已授权定位权限，关闭系统定位开关仍会导致BLE扫描失败。
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+            val lm = getSystemService(LOCATION_SERVICE) as LocationManager
+            if (!lm.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
+                appendLog("✗ 系统定位开关未打开：Android 10/11 的BLE扫描依赖定位开关")
+                toast("请先打开系统定位开关")
+                return
+            }
+        }
+        scanning = true
+        applyButtonState(btnScan, ButtonState.BUSY)
+        scanStopRunnable?.let { mainHandler.removeCallbacks(it) }
+        scanStopRunnable = Runnable {
+            scanning = false
+            appendLog("[扫描] 30 秒扫描窗口已结束")
+            // 真机多次出现「戒指不广播但可直连」：零结果时给出排查与直连指引，而不是只留一行日志。
+            if (foundDevices.isEmpty()) showScanNoResultHint()
+            // SDK 没有为扫描超时单独发 idle 状态，这里主动回退顶部文案，避免一直显示“扫描中”。
+            tvStatus.text = idleStatusText()
+            refreshUi()
+        }.also { mainHandler.postDelayed(it, SCAN_DURATION_MS) }
+        manager.open { err ->
+            if (err.isEmpty()) {
+                bluetoothOpen = true
+                manager.scan(SCAN_DURATION_MS) { }
+            } else {
+                scanning = false
+                scanStopRunnable?.let { mainHandler.removeCallbacks(it) }
+                tvStatus.text = idleStatusText()
+                toast("蓝牙未就绪：$err")
+                refreshUi()
+            }
+        }
+    }
+
+    private fun stopScan() {
+        scanning = false
+        scanStopRunnable?.let { mainHandler.removeCallbacks(it) }
+        manager.stopScan()
+        tvStatus.text = idleStatusText()
+        refreshUi()
+    }
+
+    /**
+     * 扫描零结果指引（真机验证 2026-11-24：5 轮扫描均无戒指广播，但直连秒通）。
+     * 区分「手机 BLE 异常」与「戒指未广播」，并给出已知 MAC 直连命令，
+     * 避免用户反复点扫描却不知道下一步该做什么。
+     */
+    private fun showScanNoResultHint() {
+        appendLog("[扫描] 30 秒内未发现任何戒指广播；可用「⑧ 诊断工具」无过滤扫描区分手机BLE异常与戒指未广播")
+        AlertDialog.Builder(this)
+            .setTitle(L10n.t("未发现戒指", "No ring found"))
+            .setMessage(
+                L10n.t(
+                    "30 秒扫描未发现戒指广播。常见原因：\n\n" +
+                        "① 戒指在充电盒内（取出后等待片刻）\n" +
+                        "② 戒指平放未佩戴，部分固件会停止广播\n" +
+                        "③ 广播间隔长或信号弱\n\n" +
+                        "排查建议：\n" +
+                        "• 用「⑧ 诊断工具」无过滤扫描确认周围 BLE 环境（能发现 20+ 台设备说明手机扫描正常）\n" +
+                        "• 已知戒指 MAC 时可跳过扫描直连（真机验证有效）：\n" +
+                        "adb shell am start -n com.longvon.android_sdk_demo/.MainActivity --es connect_mac <MAC>",
+                    "No ring advertisement found in 30s. The ring may be in the charging case, not worn, or advertising weakly. " +
+                        "Use the unfiltered diagnostic scan to verify phone BLE. With a known MAC, direct-connect works: " +
+                        "adb shell am start -n com.longvon.android_sdk_demo/.MainActivity --es connect_mac <MAC>"
+                )
+            )
+            .setPositiveButton(L10n.t("知道了", "OK"), null)
+            .show()
+    }
+
+    private fun doDisconnect() {
+        applyButtonState(btnDisconnect, ButtonState.BUSY)
+        manager.disconnect { err ->
+            if (err.isEmpty()) {
+                connectedId = null
+                lastConnectTarget = null
+                realtimeStreamOn = false
+                greenStreamOn = false
+                osaRealtimeOn = false
+                tvDevice.text = "设备：已断开"
+                resetBatteryDisplay()
+                resetVersionDisplay()
+            } else {
+                appendLog("✗ 断开失败：$err")
+                toast("断开失败：$err")
+            }
+            refreshUi()
+        }
+    }
+
+    private fun doDispose() {
+        applyButtonState(btnDispose, ButtonState.BUSY)
+        manager.dispose(this)
+        connectedId = null
+        scanning = false
+        connecting = false
+        bluetoothOpen = false
+        realtimeStreamOn = false
+        greenStreamOn = false
+        osaRealtimeOn = false
+        activeCommand = null
+        cleanupInFlight = false
+        stopCommandInFlight = false
+        lastConnectTarget = null
+        pendingAction = null
+        measurementToken++
+        activeMeasurementLabel = null
+        activeMeasurementStopType = null
+        lastMeasurementLabel = null
+        lastMeasurementStopType = null
+        measureDialog.dismiss()
+        foundDevices.clear()
+        deviceButtons.clear()
+        findViewById<LinearLayout>(R.id.sectionDevices).removeAllViews()
+        tvStatus.text = "状态：已释放"
+        tvDevice.text = "设备：未连接"
+        resetBatteryDisplay()
+        resetVersionDisplay()
+        scanStopRunnable?.let { mainHandler.removeCallbacks(it) }
+        refreshUi()
+    }
+
+    private fun addDeviceButton(id: String, name: String, rssi: Int) {
+        val container = findViewById<LinearLayout>(R.id.sectionDevices)
+        android.util.Log.d(DIAG_TAG, "ADD_BUTTON $name [$id] 当前设备数=${foundDevices.size} 容器子View=${container.childCount}")
+        // 只在第一次发现设备时插入标题
+        if (foundDevices.size == 1) addSectionTitle(container, "发现的设备（点击连接）")
+        // 设备按钮在垂直容器里，必须用 MATCH_PARENT 宽度；
+        // 不能复用 makeButton 的 width=0+weight（那是给水平两列网格用的，会导致按钮宽度为 0 不可见）
+        val btn = Button(this).apply {
+            text = "连接 $name  [$id]  ${rssi}dBm"
+            textSize = 12f
+            isAllCaps = false
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { setMargins(2, 2, 2, 2) }
+        }
+        applyButtonState(btn, ButtonState.IDLE)
+        btn.setOnClickListener {
+            connecting = true
+            deviceButtons.values.forEach { applyButtonState(it, ButtonState.DISABLED) }
+            applyButtonState(btn, ButtonState.BUSY)
+            tvStatus.text = "状态：连接中"
+            manager.connect(id) { err ->
+                connecting = false
+                if (err.isEmpty()) {
+                    connectedId = id
+                    lastConnectTarget = id
+                    tvDevice.text = "设备：$name ($id)"
+                    toast("已连接：$name")
+                    readBatteryAfterConnect()
+                    readVersionInfoAfterConnect()
+                    deviceButtons.forEach { (key, deviceBtn) ->
+                        applyButtonState(deviceBtn, if (key == id) ButtonState.SUCCESS else ButtonState.IDLE)
+                    }
+                } else {
+                    applyButtonState(btn, ButtonState.DANGER)
+                    toast("连接失败：$err")
+                    mainHandler.postDelayed({ refreshUi() }, 1200L)
+                }
+                refreshUi()
+            }
+        }
+        deviceButtons[id] = btn
+        container.addView(btn)
+    }
+
+    // ---------------------------------------------------------------------
+    // 按钮辅助
+    // ---------------------------------------------------------------------
+
+    /** 按钮收集器：在 lambda 里声明按钮，最后按每行 2 个排布到容器 */
+    private inner class ButtonCollector {
+        val buttons = mutableListOf<CommandButton>()
+
+        /** 普通按钮（无命令参数）。会话控制按钮不登记到 commandButtons（由 refreshUi 单独着色）；
+         *  停止按钮是例外，需要参与命令按钮的统一着色（DANGER/DISABLED），单独登记。 */
+        fun button(text: String, helpKey: String = text, onClick: () -> Unit): Button {
+            val btn = makeButton(text).apply { setOnClickListener { showSdkInfo(text); onClick() } }
+            val entry = CommandButton(text, btn, helpKey = helpKey)
+            buttons.add(entry)
+            allButtons.add(entry)
+            if (text == stopMeasurementButtonLabel) commandButtons.add(entry)
+            return btn
+        }
+
+        /** 命令按钮：点击时用 lambda 生成命令字节并发送 */
+        fun cmdButton(
+            text: String,
+            danger: Boolean = false,
+            streamKey: String? = null,
+            onDone: ((List<RingPacket>?, String?) -> Unit)? = null,
+            /** 命令完成后是否弹窗展示结果；默认只写日志，设备信息类按钮设为 true。 */
+            showResult: Boolean = false,
+            bytes: () -> List<Int>
+        ): Button = command(text, danger, streamKey) { btn ->
+            val cmd = bytes()
+            runCommand(btn, text, cmd, onDone = { packets, failure ->
+                onDone?.invoke(packets, failure)
+                if (showResult) commandResultDialog.show(text, cmd, packets, failure)
+            })
+        }
+
+        /** 需要连接后才能点、并可能额外处理回包的命令按钮 */
+        fun command(
+            text: String,
+            danger: Boolean = false,
+            streamKey: String? = null,
+            action: (Button) -> Unit
+        ): Button {
+            val btn = makeButton(text)
+            val entry = CommandButton(text, btn, danger, streamKey, helpKey = text)
+            // 关键：登记到成员 commandButtons，refreshCommandButtons() 才能按会话/占用状态
+            // 恢复按钮颜色。此前只加入局部 collector.buttons（仅用于排版），导致成员列表
+            // 始终为空，测量按钮被 startMeasure 设为 BUSY 后永远无法恢复，卡在橙色。
+            buttons.add(entry)
+            allButtons.add(entry)
+            commandButtons.add(entry)
+            btn.setOnClickListener {
+                showSdkInfo(text)
+                if (connectedId == null) toast(L10n.t("请先连接戒指", "Connect a ring first")) else action(btn)
+            }
+            return btn
+        }
+
+        /**
+         * 测量按钮：点击后弹窗显示进度条，读到结果后显示数值。
+         * 日志路径与普通命令完全一致（manager.request 内部照常输出）。
+         */
+        fun measureButton(text: String, bytes: () -> List<Int>): Button =
+            command(text) { btn -> startMeasure(btn, text, bytes) }
+    }
+
+    /**
+     * 发起一次测量：弹窗显示进度条 → 进度包推进 → 最终结果展示数值。
+     *
+     * 测量请求完成即代表设备已返回最终回包（进度包不会提前结束 request），
+     * 此时固件测量已自然结束，**不再自动补发 stopMeasurement**：
+     * 真机固件对测量结束后的 0x70 停止命令常不回 ACK，request 等满超时
+     * 会触发 SDK 的 COMMAND_TIMEOUT 并物理断开 GATT，导致「每次测完就断连」。
+     * 需要中止仍在进行的测量时，用「停止当前测量」或测量中关闭弹窗
+     * （两条中止路径都会先断开重连再补发停止命令，不影响连接恢复）。
+     */
+    private fun startMeasure(button: Button, label: String, makeBytes: () -> List<Int>) {
+        if (!beginBusy(label)) return
+        val stopType = stopTypeForMeasure(label)
+        val token = ++measurementToken
+        activeMeasurementLabel = label
+        activeMeasurementStopType = stopType
+        lastMeasurementLabel = label
+        lastMeasurementStopType = stopType
+        applyButtonState(button, ButtonState.BUSY)
+        measureDialog.showMeasuring(label)
+        manager.request(
+            label = label,
+            bytes = makeBytes(),
+            done = { packets, failure ->
+                // 手动关闭弹窗会断开会话，旧请求的迟到回调不能覆盖新任务状态。
+                if (token != measurementToken || activeMeasurementLabel != label) return@request
+                measureDialog.showResult(label, packets, failure)
+                showDataDetail(label, packets, failure)
+                activeMeasurementLabel = null
+                activeMeasurementStopType = null
+                finishBusy(button, label, failure)
+                // 测量已随最终回包自然结束：保持连接，不自动补发 stopMeasurement。
+                appendLog(
+                    "[测量清理] $label 测量已随结果返回结束，保持连接" +
+                        (if (stopType != null) "（如需中止可用「停止当前测量」）" else "（无专用 stopMeasurement 类型）")
+                )
+            },
+            // 进度包由 manager.onProgress 统一驱动弹窗；这里保留非空回调以开启进度包转发。
+            onProgress = { }
+        )
+    }
+
+    /**
+     * 测量中手动关闭弹窗：stopMeasurement 是排队命令，无法打断在途请求，
+     * 因此先断开连接立即取消当前会话，再重连并补发可支持的停止测量命令。
+     */
+    private fun abortActiveMeasurement() {
+        val label = activeMeasurementLabel ?: return
+        val deviceId = connectedId ?: run {
+            measurementToken++
+            activeMeasurementLabel = null
+            activeMeasurementStopType = null
+            if (activeCommand == label) activeCommand = null
+            refreshUi()
+            return
+        }
+        val stopType = activeMeasurementStopType
+        val deviceName = foundDevices[deviceId] ?: deviceId
+
+        measurementToken++
+        activeMeasurementLabel = null
+        activeMeasurementStopType = null
+        // 无条件释放测量占用：中止即代表该测量已作废，不能因为 activeCommand 的
+        // 文本与 label 不一致（例如被清理命令短暂覆盖）而残留 BUSY 卡死按钮。
+        activeCommand = null
+        connectedId = null
+        // 锁定设备按钮和命令按钮，防止中止/重连期间用户发起第二次连接或测量。
+        connecting = true
+        cleanupInFlight = true
+        lastConnectTarget = deviceId
+        tvDevice.text = "设备：中止测量中…"
+        tvStatus.text = "状态：中止测量，重连中"
+        refreshUi()
+        appendLog("[测量中止] 关闭弹窗，立即断开并重新连接：$label")
+
+        manager.disconnect { err ->
+            if (err.isNotEmpty()) appendLog("[测量中止] 断开返回：$err，继续尝试重连")
+            manager.connect(deviceId) { connErr ->
+                connecting = false
+                cleanupInFlight = false
+                // 重连结束即视为中止收尾，再次兜底释放占用，确保任意按钮立即可点。
+                if (activeCommand == label) activeCommand = null
+                if (connErr.isEmpty()) {
+                    connectedId = deviceId
+                    lastConnectTarget = deviceId
+                    tvDevice.text = "设备：$deviceName ($deviceId)"
+                    tvStatus.text = "状态：已连接"
+                    readBatteryAfterConnect()
+                    readVersionInfoAfterConnect()
+                    if (stopType != null) {
+                        sendStopMeasurement(label, stopType)
+                    } else {
+                        appendLog("[测量中止] $label 无专用停止类型，已通过重连终止会话")
+                    }
+                } else {
+                    connectedId = null
+                    tvDevice.text = "设备：已断开"
+                    tvStatus.text = "状态：重连失败"
+                    toast("中止测量后重连失败：$connErr")
+                }
+                deviceButtons[deviceId]?.let { btn ->
+                    applyButtonState(btn, if (connErr.isEmpty()) ButtonState.SUCCESS else ButtonState.DANGER)
+                }
+                refreshUi()
+                // 终极兜底：重连成功后若没有新命令占用，显式把被中止的测量按钮恢复为可操作，
+                // 避免任何异步回调残留导致该按钮永久停在 BUSY（橙色）、无法再次测量。
+                if (connErr.isEmpty() && activeCommand == null) {
+                    commandButtons.firstOrNull { it.label == label }?.button?.let { btn ->
+                        applyButtonState(btn, ButtonState.IDLE)
+                    }
+                }
+            }
+        }
+    }
+
+    /** stopMeasurement 的 type 约定：1 心率、2 血氧、3 呼吸率、4 RRI/HRV、6 快检。 */
+    private fun stopTypeForMeasure(label: String): Int? = when {
+        label.startsWith("心率") -> 1
+        label.startsWith("血氧") -> 2
+        label.startsWith("呼吸率") -> 3
+        label.startsWith("HRV") -> 4
+        label.startsWith("快检") -> 6
+        else -> null // 加速度、触摸、体温：SDK 未提供对应 stopMeasurement 类型
+    }
+
+    private fun stopTypeName(type: Int): String = when (type) {
+        1 -> "心率"
+        2 -> "血氧"
+        3 -> "呼吸率"
+        4 -> "RRI/HRV"
+        6 -> "快检"
+        else -> "type=$type"
+    }
+
+    /**
+     * 发送普通排队的中止命令。停止命令只占用 stopCommandInFlight，
+     * 不再把所有命令按钮锁住；SDK 请求队列本身会保证写入串行。
+     */
+    private fun sendStopMeasurement(label: String, type: Int) {
+        if (connectedId == null) {
+            appendLog("[测量清理] $label 停止命令未发送：设备未连接")
+            return
+        }
+        stopCommandInFlight = true
+        refreshCommandButtons()
+        manager.request(
+            label = "停止测量-${stopTypeName(type)}",
+            bytes = sdk.stopMeasurement(type),
+            done = { _, failure ->
+                stopCommandInFlight = false
+                // 兜底：中止路径下 startMeasure 的迟到回调会被 token 拦截而直接 return，
+                // 不会走 finishBusy。若 activeCommand 仍停留在被中止的测量标签上，
+                // 必须在这里释放，否则该测量按钮会永久 BUSY、无法再次点击。
+                activeCommand = null
+                val result = if (failure.isNullOrEmpty()) "成功" else "失败/$failure"
+                appendLog("[测量清理] $label 已发送 stopMeasurement($type)：$result")
+                refreshUi()
+            }
+        )
+    }
+
+    /** 关闭结果页：清掉测量占用，保证任意按钮可以立即再次点击。 */
+    private fun finishMeasurementResultClose() {
+        val label = lastMeasurementLabel
+        if (label != null && activeCommand == label) activeCommand = null
+        activeMeasurementLabel = null
+        activeMeasurementStopType = null
+        lastMeasurementLabel = null
+        lastMeasurementStopType = null
+        cleanupInFlight = false
+        appendLog("[测量清理] ${label ?: "结果页"} 已关闭，命令按钮已释放")
+        refreshUi()
+    }
+
+    /** 主动停止：测量中立即中止并弹窗关闭；结果页打开时直接关闭并释放按钮。 */
+    private fun stopCurrentMeasurement() {
+        when {
+            activeMeasurementLabel != null -> {
+                appendLog("[停止测量] 主动中止：${activeMeasurementLabel}")
+                measureDialog.dismiss()
+                abortActiveMeasurement()
+            }
+            measureDialog.isShowing -> {
+                appendLog("[停止测量] 结果页关闭并释放按钮")
+                measureDialog.dismiss()
+                finishMeasurementResultClose()
+            }
+            else -> toast("当前没有正在进行的测量")
+        }
+    }
+
+    /** 执行普通命令，并按结果恢复按钮状态。 */
+    private fun runCommand(
+        button: Button,
+        label: String,
+        bytes: List<Int>,
+        onDone: ((List<RingPacket>?, String?) -> Unit)? = null
+    ) {
+        if (!beginBusy(label)) return
+        applyButtonState(button, ButtonState.BUSY)
+        manager.request(label, bytes, done = { packets, failure ->
+            onDone?.invoke(packets, failure)
+            showDataDetail(label, packets, failure)
+            finishBusy(button, label, failure)
+        })
+    }
+
+    /** 执行不经过 request 的异步动作（例如绿光流）。 */
+    private fun runAsyncAction(button: Button, label: String, action: ((Boolean) -> Unit) -> Unit) {
+        if (!beginBusy(label)) return
+        applyButtonState(button, ButtonState.BUSY)
+        action { success ->
+            if (success) {
+                finishBusy(button, label, null)
+            } else {
+                finishBusy(button, label, "ACTION_FAILED")
+            }
+        }
+    }
+
+    private fun beginBusy(label: String): Boolean {
+        if (cleanupInFlight) {
+            toast("测量清理命令执行中，请稍候")
+            return false
+        }
+        if (activeCommand != null) {
+            toast("已有命令执行中：${activeCommand}")
+            return false
+        }
+        activeCommand = label
+        refreshCommandButtons()
+        return true
+    }
+
+    private fun finishBusy(button: Button, label: String, failure: String?) {
+        if (activeCommand == label) activeCommand = null
+        refreshUi()
+        if (failure != null) {
+            // 失败短暂标红，随后恢复正常配色；危险操作本身保持红色。
+            applyButtonState(button, ButtonState.DANGER)
+            mainHandler.postDelayed({ refreshUi() }, 1200L)
+        }
+    }
+
+    /** 创建一个分组容器，加入标题和按行排布的按钮 */
+    private fun section(containerId: Int, title: String, body: ButtonCollector.() -> Unit) {
+        val container = findViewById<LinearLayout>(containerId)
+        addSectionTitle(container, title)
+        val collector = ButtonCollector().apply(body)
+        var row: LinearLayout? = null
+        collector.buttons.forEachIndexed { index, entry ->
+            if (index % 2 == 0) {
+                row = LinearLayout(this).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    gravity = Gravity.CENTER_VERTICAL
+                    layoutParams = LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+                    )
+                }
+                container.addView(row)
+            }
+            row?.addView(wrapButtonWithHelp(entry))
+        }
+    }
+
+    /**
+     * 每个操作按钮右侧附加一个「?」图标：点击弹出帮助文档。
+     * 图标与按钮同处一个等权重的水平容器，保证原有每行 2 个按钮的排布不变。
+     */
+    private fun wrapButtonWithHelp(entry: CommandButton): LinearLayout {
+        return LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                setMargins(2, 2, 2, 2)
+            }
+            entry.button.layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            addView(entry.button)
+            addView(TextView(this@MainActivity).apply {
+                text = "?"
+                contentDescription = "查看${entry.label}说明"
+                layoutParams = LinearLayout.LayoutParams(dp(22), dp(22)).apply { setMargins(4, 0, 0, 0) }
+                gravity = Gravity.CENTER
+                textSize = 11f
+                setTextColor(ContextCompat.getColor(context, R.color.state_idle))
+                setTypeface(null, Typeface.BOLD)
+                setBackgroundResource(R.drawable.bg_help_icon)
+                isClickable = true
+                isFocusable = true
+                setOnClickListener { showHelp(entry.helpKey) }
+            })
+        }
+    }
+
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
+
+    /** 打开按钮对应的开发帮助；文档由独立脚本从 SDK 源码同步，App 不硬编码说明。 */
+    private fun showHelp(buttonLabel: String) {
+        val key = L10n.key(buttonLabel)
+        val entry = helpRepo.find(key)
+        if (entry == null) appendLog("[帮助文档] 未找到「$key」的说明，请运行 scripts/sync-help-docs.cjs")
+        helpDialog.show(entry, buttonLabel, helpRepo.sdkVersion)
+    }
+
+    private fun addSectionTitle(container: LinearLayout, title: String) {
+        container.addView(TextView(this).apply {
+            text = L10n.label(title)
+            sectionTitleViews[title] = this
+            textSize = 15f
+            setPadding(0, 14, 0, 6)
+        })
+    }
+
+    private fun makeButton(text: String): Button = Button(this).apply {
+        this.text = L10n.label(text)
+        textSize = 12f
+        isAllCaps = false
+        layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+            setMargins(2, 2, 2, 2)
+        }
+    }
+
+    // ---------------------------------------------------------------------
+    // 按钮着色 / 状态
+    // ---------------------------------------------------------------------
+
+    private enum class ButtonState { IDLE, BUSY, SUCCESS, DISABLED, DANGER, STREAMING }
+
+    private data class CommandButton(
+        val label: String,
+        val button: Button,
+        val danger: Boolean = false,
+        val streamKey: String? = null,
+        /** 帮助文档查找键，默认与按钮文字一致。 */
+        val helpKey: String = label
+    )
+
+    private fun applyButtonState(button: Button, state: ButtonState) {
+        val bgRes: Int
+        val fgRes: Int
+        when (state) {
+            ButtonState.IDLE -> { bgRes = R.color.state_idle; fgRes = R.color.white }
+            ButtonState.BUSY -> { bgRes = R.color.state_busy; fgRes = R.color.white }
+            ButtonState.SUCCESS -> { bgRes = R.color.state_success; fgRes = R.color.white }
+            ButtonState.DISABLED -> { bgRes = R.color.state_disabled; fgRes = R.color.black }
+            ButtonState.DANGER -> { bgRes = R.color.state_danger; fgRes = R.color.white }
+            ButtonState.STREAMING -> { bgRes = R.color.state_streaming; fgRes = R.color.white }
+        }
+        button.isEnabled = state != ButtonState.BUSY && state != ButtonState.DISABLED
+        button.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(this, bgRes))
+        button.setTextColor(ContextCompat.getColor(this, fgRes))
+    }
+
+    private fun buildLegend() {
+        val builder = SpannableStringBuilder()
+        fun addDot(colorRes: Int, text: String) {
+            val start = builder.length
+            builder.append("● $text  ")
+            builder.setSpan(
+                ForegroundColorSpan(ContextCompat.getColor(this, colorRes)),
+                start, start + 1, SpannableStringBuilder.SPAN_EXCLUSIVE_EXCLUSIVE
+            )
+        }
+        builder.append(L10n.t("按钮状态：", "States: "))
+        addDot(R.color.state_idle, L10n.t("可操作", "Ready"))
+        addDot(R.color.state_busy, L10n.t("进行中", "Busy"))
+        addDot(R.color.state_success, L10n.t("已连接/成功", "Connected/OK"))
+        addDot(R.color.state_disabled, L10n.t("不可用", "Disabled"))
+        addDot(R.color.state_danger, L10n.t("危险操作", "Danger"))
+        addDot(R.color.state_streaming, L10n.t("数据流中", "Streaming"))
+        tvLegend.text = builder
+    }
+
+    /** SDK 状态变化时同步刷新按钮颜色。 */
+    private fun handleSdkState(state: String) {
+        when {
+            state == "scanning" -> scanning = true
+            state == "idle" -> scanning = false
+            state == "connecting" || state == "CONNECTING" ||
+                state.startsWith("RETRY") || state == "DISCOVERING_SERVICES" ||
+                state == "SUBSCRIBING" -> connecting = true
+
+            state == "ready" || state == "READY" -> {
+                connecting = false
+                // SDK可能在传输层自愈重试后直接恢复到ready，不再走connect(done)；
+                // 此时用最近一次连接目标恢复UI，避免命令按钮永久置灰。
+                if (connectedId == null && lastConnectTarget != null) {
+                    connectedId = lastConnectTarget
+                    tvDevice.text = "设备：${foundDevices[connectedId] ?: connectedId} ($connectedId)"
+                    readBatteryAfterConnect()
+                    readVersionInfoAfterConnect()
+                }
+            }
+            state == "disconnected" -> {
+                connecting = false
+                connectedId = null
+                // GATT断开后数据流必然停止，不能保留紫色「流已开启」假象。
+                realtimeStreamOn = false
+                greenStreamOn = false
+                osaRealtimeOn = false
+                tvDevice.text = "设备：已断开"
+                resetBatteryDisplay()
+                resetVersionDisplay()
+                deviceButtons.values.forEach { applyButtonState(it, ButtonState.IDLE) }
+            }
+
+            state.startsWith("FAILED:") -> connecting = false
+        }
+        refreshUi()
+    }
+
+    /** 扫描结束、蓝牙未就绪等没有 SDK 状态回调的场景，按当前会话状态回退顶部文案。 */
+    private fun idleStatusText(): String = when {
+        connectedId != null -> "状态：已连接"
+        bluetoothOpen -> "状态：蓝牙已开启"
+        else -> "状态：未初始化"
+    }
+
+    private fun refreshUi() {
+        applyButtonState(btnPermission, if (hasPermissions()) ButtonState.SUCCESS else ButtonState.IDLE)
+        applyButtonState(btnOpen, if (bluetoothOpen) ButtonState.SUCCESS else ButtonState.IDLE)
+        applyButtonState(btnScan, if (!hasPermissions()) ButtonState.DISABLED else if (scanning) ButtonState.BUSY else ButtonState.IDLE)
+        applyButtonState(btnStopScan, if (scanning) ButtonState.DANGER else ButtonState.DISABLED)
+        applyButtonState(btnDisconnect, if (connectedId != null) ButtonState.IDLE else ButtonState.DISABLED)
+        applyButtonState(btnDispose, ButtonState.IDLE)
+        applyButtonState(btnDiagnostic, if (hasPermissions()) ButtonState.IDLE else ButtonState.DISABLED)
+        // 日志终端是悬浮按钮，使用独立样式，不参与命令按钮的状态着色
+        refreshCommandButtons()
+        refreshDeviceButtons()
+    }
+
+    private fun refreshCommandButtons() {
+        commandButtons.forEach { entry ->
+            // 停止按钮在测量期间必须始终可点，不走普通命令的 activeCommand 占用规则。
+            if (entry.label == stopMeasurementButtonLabel) {
+                val canStop = !cleanupInFlight && connectedId != null &&
+                    (activeMeasurementLabel != null || measureDialog.isShowing)
+                applyButtonState(entry.button, if (canStop) ButtonState.DANGER else ButtonState.DISABLED)
+                return@forEach
+            }
+            val streamActive = when (entry.streamKey) {
+                STREAM_REALTIME -> realtimeStreamOn
+                STREAM_GREEN -> greenStreamOn
+                STREAM_OSA -> osaRealtimeOn
+                else -> false
+            }
+            val state = when {
+                entry.streamKey != null && entry.label.startsWith("开启") && streamActive -> ButtonState.STREAMING
+                entry.streamKey != null && entry.label.startsWith("停止") && !streamActive -> ButtonState.DISABLED
+                connectedId == null || !hasPermissions() -> ButtonState.DISABLED
+                cleanupInFlight -> ButtonState.DISABLED
+                activeCommand == entry.label -> ButtonState.BUSY
+                activeCommand != null -> ButtonState.DISABLED
+                entry.danger -> ButtonState.DANGER
+                else -> ButtonState.IDLE
+            }
+            applyButtonState(entry.button, state)
+        }
+    }
+
+    private fun refreshDeviceButtons() {
+        deviceButtons.forEach { (id, button) ->
+            val state = when {
+                connecting -> ButtonState.DISABLED
+                id == connectedId -> ButtonState.SUCCESS
+                else -> ButtonState.IDLE
+            }
+            applyButtonState(button, state)
+        }
+    }
+
+    // ---------------------------------------------------------------------
+    // 设备电量显示
+    // ---------------------------------------------------------------------
+
+    /** 连接成功后自动读取当前设备电量，并启动周期性刷新。 */
+    private fun readBatteryAfterConnect() {
+        if (connectedId == null || batteryReadPending) return
+        batteryReadPending = true
+        manager.request("电量 getBattery(自动)", sdk.getBattery(), done = { packets, failure ->
+            batteryReadPending = false
+            // 断连/重建可能发生在请求在途时，旧结果不再代表当前设备
+            if (connectedId == null) return@request
+            if (!failure.isNullOrEmpty()) {
+                tvBattery.text = "电量：读取失败"
+                scheduleBatteryPoll()
+                return@request
+            }
+            val packet = packets?.firstOrNull { it.kind == "battery" && it.status == "data" }
+            if (packet == null) {
+                tvBattery.text = "电量：无数据"
+                scheduleBatteryPoll()
+                return@request
+            }
+            updateBatteryDisplay(packet)
+            scheduleBatteryPoll()
+        })
+    }
+
+    /**
+     * 连接期间定时重读电量：电量百分比或充电状态发生变化时能及时反映到顶部。
+     * 命令/测量在途时跳过本轮，避免占用 SDK 串行会话；无论成败都会安排下一轮。
+     */
+    private fun scheduleBatteryPoll() {
+        batteryPollRunnable?.let { mainHandler.removeCallbacks(it) }
+        batteryPollRunnable = Runnable {
+            batteryPollRunnable = null
+            if (connectedId == null) return@Runnable
+            if (activeCommand != null || activeMeasurementLabel != null || cleanupInFlight || stopCommandInFlight) {
+                scheduleBatteryPoll()
+                return@Runnable
+            }
+            batteryReadPending = true
+            manager.request("电量 getBattery(轮询)", sdk.getBattery(), done = { packets, failure ->
+                batteryReadPending = false
+                if (connectedId == null) return@request
+                if (failure.isNullOrEmpty()) {
+                    packets?.firstOrNull { it.kind == "battery" && it.status == "data" }
+                        ?.let { updateBatteryDisplay(it) }
+                }
+                scheduleBatteryPoll()
+            })
+        }.also { mainHandler.postDelayed(it, batteryPollIntervalMs) }
+    }
+
+    /** 按协议 battery 包刷新顶部电量：percent / voltageMv / chargeState。 */
+    private fun updateBatteryDisplay(p: RingPacket) {
+        val percent = p.values["percent"]?.toInt() ?: -1
+        val voltageMv = p.values["voltageMv"]?.toInt() ?: 0
+        // V08 的 chargeState 语义未最终确认：App 侧按 >0 视为充电中，并保留原始值便于核对。
+        val chargeState = p.values["chargeState"]?.toInt() ?: -1
+        if (percent !in 0..100) {
+            tvBattery.text = "电量：异常($percent)"
+            return
+        }
+        val chargeText = when {
+            chargeState > 0 -> L10n.t("充电中", "Charging")
+            chargeState == 0 -> L10n.t("未充电", "Not charging")
+            else -> L10n.t("状态?", "Unknown")
+        }
+        val detail = buildString {
+            if (voltageMv > 0) append(" · ${voltageMv}mV")
+            append(" · $chargeText")
+        }
+        val text = L10n.t("电量：$percent%$detail", "Battery: $percent%$detail")
+        tvBattery.text = text
+        tvDashBattery.text = text
+    }
+
+    /** 断开/重建时清空电量并停止轮询，避免显示上一台戒指的旧值。 */
+    private fun resetBatteryDisplay() {
+        batteryReadPending = false
+        batteryPollRunnable?.let { mainHandler.removeCallbacks(it) }
+        batteryPollRunnable = null
+        val text = L10n.t("电量：--", "Battery: --")
+        tvBattery.text = text
+        tvDashBattery.text = text
+    }
+
+    // ---------------------------------------------------------------------
+    // 版本信息：戒指固件(0x64) / 软件版本(0x73) / SDK / Demo
+    // ---------------------------------------------------------------------
+
+    /** 从 AndroidManifest 读取测试 Demo 的 versionName / versionCode。 */
+    private fun demoVersionText(): String = try {
+        val info = packageManager.getPackageInfo(packageName, 0)
+        "${info.versionName ?: "-"} (${info.longVersionCode})"
+    } catch (e: Exception) {
+        "-"
+    }
+
+    /**
+     * 连接成功后只自动读取一次固件版本。
+     * 0x73 真机已知不回包、会超时断连，因此不进入自动流程，只在详情弹窗内手动检测。
+     */
+    private fun readVersionInfoAfterConnect() {
+        if (connectedId == null || versionAutoReadStarted || versionReadPending) return
+        versionAutoReadStarted = true
+        versionReadPending = true
+        manager.request("版本信息 getDeviceInfo(自动)", sdk.getDeviceInfo(), done = { packets, failure ->
+            versionReadPending = false
+            // 断连/重建可能发生在请求在途时，旧结果不再代表当前设备
+            if (connectedId == null) return@request
+            val packet = packets?.firstOrNull { it.kind == "deviceInfo" }
+            if (failure.isNullOrEmpty() && packet != null) {
+                val parts = (0..3).map { packet.values["firmware$it"]?.toLong()?.toString() ?: "-" }
+                versionInfo.firmware = parts.joinToString(".")
+                versionInfo.firmwareRaw = RingProtocolHex.hex(packet.payload)
+                appendLog("[版本信息] 戒指固件字段(AA 64 00)：${versionInfo.firmware}")
+            } else {
+                versionInfo.firmware = if (failure.isNullOrEmpty()) "无数据" else "读取失败：$failure"
+                appendLog("[版本信息] 固件版本读取失败：$failure")
+            }
+            versionInfo.connected = true
+            renderVersionSummary()
+            versionDialog.update(versionInfo)
+        })
+    }
+
+    /** 弹窗内手动刷新固件版本：重置一次性标志后复用自动读取路径。 */
+    private fun refreshVersionInfo() {
+        if (connectedId == null) { toast("请先连接戒指"); return }
+        if (versionReadPending) { toast("固件版本读取中，请稍候"); return }
+        if (activeCommand != null || cleanupInFlight) { toast("已有命令执行中，请稍候"); return }
+        versionAutoReadStarted = false
+        readVersionInfoAfterConnect()
+    }
+
+    /** 0x73 真机不回包，先二次确认再执行，避免误触导致连接断开。 */
+    private fun confirmCheckSoftwareVersion() {
+        if (connectedId == null) { toast("请先连接戒指"); return }
+        if (activeCommand != null || cleanupInFlight) { toast("已有命令执行中，请稍候"); return }
+        AlertDialog.Builder(this)
+            .setTitle("检测戒指软件版本 AA 73 00")
+            .setMessage("当前真机固件对该命令不回包，检测可能触发 COMMAND_TIMEOUT 并断开连接。是否继续？")
+            .setPositiveButton("继续检测") { _, _ -> checkSoftwareVersion() }
+            .setNegativeButton("取消", null)
+            .show()
+    }
+
+    private fun checkSoftwareVersion() {
+        val label = "软件版本 getVersion(手动)"
+        if (!beginBusy(label)) return
+        val linkedButton = commandButtons.firstOrNull { it.label == "版本 getVersion" }?.button
+        manager.request(label, sdk.getVersion(), done = { packets, failure ->
+            versionInfo.software = when {
+                !failure.isNullOrEmpty() -> "检测失败：$failure"
+                packets.isNullOrEmpty() -> "设备未返回数据"
+                else -> packets.joinToString(" | ") { p -> "status=${p.status} raw=${RingProtocolHex.hex(p.raw)}" }
+            }
+            appendLog("[版本信息] 戒指软件版本(AA 73 00)：${versionInfo.software}")
+            renderVersionSummary()
+            versionDialog.update(versionInfo)
+            if (linkedButton != null) finishBusy(linkedButton, label, failure)
+            else {
+                if (activeCommand == label) activeCommand = null
+                refreshUi()
+            }
+        })
+    }
+
+    /**
+     * SDK 0.2.7：GATT DIS(0x180A) 版本字符串直读。
+     * 0x2A26 固件修订 / 0x2A27 硬件修订 / 0x2A28 软件修订；与 0x64 的 4 段整数来源不同。
+     * 结果写入版本信息弹窗的 DIS 段落。
+     */
+    private fun readDisVersionStrings(button: Button) {
+        val label = "DIS版本直读 getDeviceInfoStrings"
+        if (!beginBusy(label)) return
+        applyButtonState(button, ButtonState.BUSY)
+        manager.getDeviceInfoStrings { info, err ->
+            if (info != null) {
+                versionInfo.disFirmware = info.firmwareRevision
+                versionInfo.disHardware = info.hardwareRevision
+                versionInfo.disSoftware = info.softwareRevision
+                appendLog("[版本信息] DIS直读：固件=${info.firmwareRevision} 硬件=${info.hardwareRevision} 软件=${info.softwareRevision}")
+            } else {
+                appendLog("[版本信息] DIS直读失败：$err")
+                toast("DIS版本直读失败：$err")
+            }
+            versionDialog.update(versionInfo)
+            finishBusy(button, label, if (info != null) null else (err ?: "DIS读取失败"))
+        }
+    }
+
+    /** 弹窗内「读取DIS版本」：复用模块按钮的占用与着色逻辑。 */
+    private fun readDisVersionFromDialog() {
+        val linked = commandButtons.firstOrNull { it.label == "DIS版本直读 getDeviceInfoStrings" }?.button
+        if (linked != null) readDisVersionStrings(linked)
+        else toast("按钮尚未初始化")
+    }
+
+    /** SDK 0.2.7：选择并设置 BLE 连接优先级（0 HIGH / 1 BALANCED / 2 LOW_POWER）。 */
+    private fun chooseConnectionPriority(button: Button) {
+        val levels = arrayOf("高 HIGH（高吞吐·低延迟）", "平衡 BALANCED（默认）", "低功耗 LOW_POWER")
+        AlertDialog.Builder(this)
+            .setTitle("设置 BLE 连接优先级")
+            .setItems(levels) { _, which ->
+                val label = "连接优先级 setConnectionPriority"
+                if (!beginBusy(label)) return@setItems
+                applyButtonState(button, ButtonState.BUSY)
+                manager.setConnectionPriority(which, levels[which]) { err ->
+                    if (err.isEmpty()) appendLog("[连接优先级] ${levels[which]}：已生效")
+                    else { appendLog("[连接优先级] ${levels[which]} 失败：$err"); toast("设置连接优先级失败：$err") }
+                    finishBusy(button, label, if (err.isEmpty()) null else err)
+                }
+            }
+            .setNegativeButton("取消", null)
+            .show()
+    }
+
+    /** 打开详情弹窗时刷新 SDK / Demo 版本与连接状态。 */
+    private fun openVersionDialog() {
+        versionInfo.sdkVersion = helpRepo.sdkVersion
+        versionInfo.demoVersion = demoVersionText()
+        versionInfo.connected = connectedId != null
+        versionDialog.show(versionInfo)
+    }
+
+    /** 打开版本历史：数据来自构建时生成的 assets/version/version-history.json，不在 App 内硬编码。 */
+    private fun openVersionHistoryDialog() {
+        val catalog = versionCatalogRepo.load()
+        versionHistoryDialog.show(catalog)
+        appendLog("[版本管理] 版本历史 ${catalog.currentVersion} (${catalog.currentCode})，共 ${catalog.history.size} 条记录")
+    }
+
+    /** 顶部摘要：只显示已读取到的戒指固件版本，SDK 与 Demo 版本始终可见。 */
+    private fun renderVersionSummary() {
+        val firmwareRaw = versionInfo.firmware.ifBlank { "未读取" }
+        val firmware = when (firmwareRaw) {
+            "未读取" -> L10n.t("未读取", "Not read")
+            "无数据" -> L10n.t("无数据", "No data")
+            else -> firmwareRaw
+        }
+        val sdkText = versionInfo.sdkVersion.ifBlank { "--" }
+        val core = L10n.t(
+            "戒指固件：$firmware · SDK $sdkText · Demo ${versionInfo.demoVersion}",
+            "Ring FW: $firmware · SDK $sdkText · Demo ${versionInfo.demoVersion}"
+        )
+        tvVersion.text = if (L10n.isEn) "$core · tap for details" else "$core · 点击查看详情"
+        tvDashVersion.text = core
+    }
+
+    /** 断连/重建时清空戒指版本，SDK 与 Demo 版本保留。 */
+    private fun resetVersionDisplay() {
+        versionAutoReadStarted = false
+        versionReadPending = false
+        versionInfo.firmware = "未读取"
+        versionInfo.firmwareRaw = ""
+        versionInfo.software = "未检测（0x73 可能超时断连）"
+        versionInfo.disFirmware = "未读取"
+        versionInfo.disHardware = "未读取"
+        versionInfo.disSoftware = "未读取"
+        versionInfo.connected = false
+        renderVersionSummary()
+        versionDialog.update(versionInfo)
+    }
+
+    // ---------------------------------------------------------------------
+    // 悬浮日志终端按钮
+    // ---------------------------------------------------------------------
+
+    /**
+     * 日志按钮作为 FrameLayout 覆盖层固定在屏幕上，不随 ScrollView 滚动。
+     * 手势区分：位移小于阈值视为点击（打开日志窗口）；拖动时实时更新 translation，
+     * 松手后水平方向吸附到最近的左右边缘，垂直方向靠近上下边缘时吸附，否则只做边界钳制。
+     */
+    private fun setupFloatingLogButton() {
+        val root = findViewById<FrameLayout>(R.id.rootContainer)
+        val edge = (12 * resources.displayMetrics.density).toFloat()
+        val snapThreshold = 56 * resources.displayMetrics.density
+        var downX = 0f
+        var downY = 0f
+        var startTx = 0f
+        var startTy = 0f
+        var baseX = 0f
+        var baseY = 0f
+
+        btnOpenLog.setOnTouchListener { v, event ->
+            when (event.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    logButtonMoved = false
+                    downX = event.rawX
+                    downY = event.rawY
+                    startTx = v.translationX
+                    startTy = v.translationY
+                    // 记录不带 translation 的原始位置，用于把目标坐标换算回 translation
+                    baseX = v.x - startTx
+                    baseY = v.y - startTy
+                    v.animate().cancel()
+                    v.alpha = 0.9f
+                    true
+                }
+                MotionEvent.ACTION_MOVE -> {
+                    val dx = event.rawX - downX
+                    val dy = event.rawY - downY
+                    if (abs(dx) > 6f || abs(dy) > 6f) logButtonMoved = true
+                    if (logButtonMoved) {
+                        val minTx = edge - baseX
+                        val maxTx = root.width.toFloat() - edge - v.width - baseX
+                        val minTy = edge - baseY
+                        val maxTy = root.height.toFloat() - edge - v.height - baseY
+                        // min/max 是 translation 的边界，这里必须换算成坐标差，不能直接把绝对坐标赋给 translation
+                        val nextX = (baseX + startTx + dx).coerceIn(minTx, maxTx)
+                        val nextY = (baseY + startTy + dy).coerceIn(minTy, maxTy)
+                        v.translationX = nextX - baseX
+                        v.translationY = nextY - baseY
+                    }
+                    true
+                }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    v.alpha = 1f
+                    if (event.actionMasked == MotionEvent.ACTION_UP && !logButtonMoved) {
+                        terminalLog.show()
+                    } else if (logButtonMoved) {
+                        val centerX = v.x + v.width / 2f
+                        val targetLeft = if (centerX < root.width / 2f) edge
+                        else root.width.toFloat() - edge - v.width
+                        val topLimit = edge
+                        val bottomLimit = root.height.toFloat() - edge - v.height
+                        val targetTop = when {
+                            v.y - topLimit < snapThreshold -> topLimit
+                            bottomLimit - v.y < snapThreshold -> bottomLimit
+                            else -> v.y.coerceIn(topLimit, bottomLimit)
+                        }
+                        v.animate()
+                            .translationX(targetLeft - baseX)
+                            .translationY(targetTop - baseY)
+                            .setDuration(180)
+                            .setInterpolator(DecelerateInterpolator())
+                            .start()
+                    }
+                    true
+                }
+                else -> false
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------------
+    // 日志与提示
+    // ---------------------------------------------------------------------
+
+    private fun appendLog(msg: String) {
+        terminalLog.append(msg)
+    }
+
+    private fun toast(msg: String) = Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+
+    /** 纯 UI 演示：用模拟进度包验证弹窗渲染，不依赖真实戒指 */
+    private fun demoMeasureDialog() {
+        val label = "心率 getHeartRate（演示）"
+        val handler = mainHandler
+        measureDialog.showMeasuring(label)
+        val progressPackets = listOf(
+            com.v19.ring.RingPacket(0x59, 0, listOf(0xAA, 0x59), kind = "heartRate", status = "noData"),
+            com.v19.ring.RingPacket(0x59, 0, listOf(0xAA, 0x59), kind = "heartRate", status = "noData"),
+            com.v19.ring.RingPacket(0x59, 0, listOf(0xAA, 0x59), kind = "heartRate", status = "noData")
+        )
+        progressPackets.forEachIndexed { i, p ->
+            handler.postDelayed({ measureDialog.onProgress(p) }, (i + 1) * 1500L)
+        }
+        handler.postDelayed({
+            val result = com.v19.ring.RingPacket(
+                0x59, 0, listOf(0xAA, 0x59, 0, 78, 95), kind = "heartRate", status = "measurement"
+            ).apply {
+                values["bpm"] = 78.0
+                values["confidence"] = 95.0
+            }
+            measureDialog.showResult(label, listOf(result), null)
+        }, 8000L)
+    }
+
+    /** 异常码演示：用 AAR 里的 RingProtocol 解析器解码 12 个异常码，验证 status/errorCode/errorName。 */
+    private fun demoErrorCodes() {
+        val codes = listOf(243, 244, 245, 246, 247, 248, 250, 251, 252, 253, 254, 255)
+        val proto = com.v19.ring.RingProtocol
+        val cfg = com.v19.ring.RingConfig.fromJson(assets.open("ring-config.json").bufferedReader().use { it.readText() })
+        appendLog("[异常码演示] 用 AAR 解析器解码 12 个异常码：")
+        codes.forEach { code ->
+            // 心率回包：AA 59 00 <code> <confidence>，状态字节为 byte[3]
+            val bytes = listOf(0xAA, 0x59, 0x00, code, 0x50)
+            val p = proto.decode(bytes, cfg)
+            appendLog("[异常码] code=$code status=${p.status} errorCode=${p.values["errorCode"]?.toInt()} errorName=${p.errorName} 含bpm=${p.values.containsKey("bpm")}")
+        }
+        val frames249 = mapOf(
+            "心率" to listOf(0xAA, 0x59, 0x00, 0xF9, 0x50),
+            "血氧" to listOf(0xAA, 0x5A, 0x00, 0xF9, 0x50),
+            "呼吸率" to listOf(0xAA, 0x5C, 0x00, 0xF9, 0x50),
+            "体温" to listOf(0xAA, 0x51, 0x00, 0x00, 0xF9),
+            "快检" to listOf(0xAA, 0xD6, 0x00, 0xF9, 0x00, 0x00)
+        )
+        frames249.forEach { (name, bytes) ->
+            val p = proto.decode(bytes, cfg)
+            appendLog("[249] $name status=${p.status} measurementStatus=${p.values["measurementStatus"]?.toInt()} 含读数=${p.values.keys.filter { it != "measurementStatus" && it != "confidence" && it != "motion" }}")
+        }
+    }
+
+    /** 249 进度演示：连续“功能正常、测量中”包只推进弹窗，不显示 249 读数；最后落到真实值。 */
+    private fun demo249Progress() {
+        val label = "心率 getHeartRate（249 进度演示）"
+        val cfg = com.v19.ring.RingConfig.fromJson(assets.open("ring-config.json").bufferedReader().use { it.readText() })
+        val progress = com.v19.ring.RingProtocol.decode(listOf(0xAA, 0x59, 0x00, 0xF9, 0x50), cfg)
+        appendLog("[249演示] 解析结果 status=${progress.status} measurementStatus=${progress.values["measurementStatus"]?.toInt()} 含bpm=${progress.values.containsKey("bpm")}")
+        val handler = mainHandler
+        measureDialog.showMeasuring(label)
+        repeat(4) { i -> handler.postDelayed({ measureDialog.onProgress(progress) }, (i + 1) * 1200L) }
+        handler.postDelayed({
+            val result = com.v19.ring.RingProtocol.decode(listOf(0xAA, 0x59, 0x00, 78, 0x50), cfg)
+            measureDialog.showResult(label, listOf(result), null)
+        }, 6500L)
+    }
+
+    // ---------------------------------------------------------------------
+    // 模块化导航 / 数据面板 / 中英文切换
+    // ---------------------------------------------------------------------
+
+    private fun bindModuleNavigation() {
+        findViewById<TextView>(R.id.btnBackDashboard).setOnClickListener { backToDashboard() }
+        findViewById<ImageButton>(R.id.btnLanguage).setOnClickListener { toggleLanguage() }
+        findViewById<ImageButton>(R.id.btnHeaderLog).setOnClickListener { terminalLog.show() }
+        // 首页页眉右侧图标：与二级页同款语言/日志入口（原首页底部文字按钮已移除）。
+        findViewById<ImageButton>(R.id.btnDashLangIcon).setOnClickListener { toggleLanguage() }
+        findViewById<ImageButton>(R.id.btnDashLogIcon).setOnClickListener { terminalLog.show() }
+        val dockToggle = findViewById<TextView>(R.id.btnDockToggle)
+        dockToggle.setOnClickListener {
+            dockExpanded = !dockExpanded
+            dockBody.visibility = if (dockExpanded) android.view.View.VISIBLE else android.view.View.GONE
+            val lp = dataDock.layoutParams
+            lp.height = if (dockExpanded) dp(230) else dp(42)
+            dataDock.layoutParams = lp
+            dockToggle.text = if (dockExpanded) "▾" else "▴"
+        }
+    }
+
+    /** 首页模块卡片：每个卡片进入一个二级页面，只显示该模块的按钮与数据形态。 */
+    private fun buildDashboardCards() {
+        dashboardCards.removeAllViews()
+        modules.forEachIndexed { index, m ->
+            val card = TextView(this).apply {
+                text = "${m.no}  ${L10n.t(m.zh, m.en)}\n${L10n.t(m.descZh, m.descEn)}"
+                textSize = 15f
+                setTextColor(android.graphics.Color.parseColor("#0C2C44"))
+                setBackgroundResource(R.drawable.bg_module_card)
+                isClickable = true
+                isFocusable = true
+                setOnClickListener { openModule(index) }
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { setMargins(0, 0, 0, 8) }
+            }
+            dashboardCards.addView(card)
+        }
+    }
+
+    private fun openModule(index: Int) {
+        if (index !in modules.indices) return
+        currentModule = index
+        val m = modules[index]
+        dashboard.visibility = android.view.View.GONE
+        modulePage.visibility = android.view.View.VISIBLE
+        headerGlow?.start()
+        dashGlow?.stop()
+        tvModuleTitle.text = L10n.t(m.zh, m.en)
+        allSectionIds.forEach { id ->
+            findViewById<LinearLayout>(id).visibility =
+                if (id in m.sections) android.view.View.VISIBLE else android.view.View.GONE
+        }
+        // 连续数据模块显示动态图表；单次数据模块显示详情文本
+        chartView.visibility = if (m.stream) android.view.View.VISIBLE else android.view.View.GONE
+        if (m.stream) tvDockDetail.text = lastDockDetail else chartView.clear()
+        findViewById<android.widget.ScrollView>(R.id.pageScroll).scrollTo(0, 0)
+        val sdkLabel = when {
+            m.stream -> "开启实时流 startRealtime"
+            R.id.sectionVersion in m.sections -> "版本详情"
+            else -> "设备信息 getDeviceInfo"
+        }
+        showSdkInfo(sdkLabel)
+        appendLog("[模块] ${L10n.t(m.zh, m.en)}")
+    }
+
+    private fun backToDashboard() {
+        currentModule = -1
+        modulePage.visibility = android.view.View.GONE
+        headerGlow?.stop()
+        dashGlow?.start()
+        dashboard.visibility = android.view.View.VISIBLE
+        renderStatusText()
+        renderVersionSummary()
+    }
+
+    /** 不触发系统 locale 切换，避免 Activity recreate 断开 BLE 会话。 */
+    private fun toggleLanguage() {
+        L10n.setLanguage(this, if (L10n.isEn) "zh" else "en")
+        applyLocalizedUi()
+        toast(L10n.t("已切换为中文", "Switched to English"))
+    }
+
+    /** 切换语言后原地刷新所有可见文案，不重建按钮引用。 */
+    private fun applyLocalizedUi() {
+        tvDashHeaderTitle.text = L10n.t("V19 智能戒指 · 开发者工作台", "V19 Smart Ring · Developer Workbench")
+        tvDashSubtitle.text = L10n.t(
+            "BLE SDK 验证 · 实时数据可视化 · SDK 调用追踪",
+            "BLE SDK validation · live visualization · SDK call tracing"
+        )
+        tvDashModulesLabel.text = L10n.t("MODULE NAVIGATION", "MODULE NAVIGATION")
+        tvDashHint.text = L10n.t(
+            "提示：先连接戒指，再进入对应模块操作；底部数据面板展示单次数据详情与连续数据图表。",
+            "Tip: connect the ring first, then open a module. The data panel shows spot details and live charts."
+        )
+        // 页眉图标按钮：语言状态通过内容描述告知读屏与无障碍用户（首页与二级页共用同一份描述）。
+        findViewById<ImageButton>(R.id.btnLanguage).contentDescription = if (L10n.isEn) {
+            "Switch language (current: English)"
+        } else {
+            "切换语言（当前中文）"
+        }
+        findViewById<ImageButton>(R.id.btnHeaderLog).contentDescription =
+            L10n.t("打开日志终端", "Open log terminal")
+        findViewById<ImageButton>(R.id.btnDashLangIcon).contentDescription =
+            findViewById<ImageButton>(R.id.btnLanguage).contentDescription
+        findViewById<ImageButton>(R.id.btnDashLogIcon).contentDescription =
+            L10n.t("打开日志终端", "Open log terminal")
+        tvDockTitle.text = L10n.t("DATA PANEL", "DATA PANEL")
+        btnOpenLog.text = L10n.t("日志终端", "Log Terminal")
+        allButtons.forEach { it.button.text = L10n.label(it.label) }
+        sectionTitleViews.forEach { (zh, tv) -> tv.text = L10n.label(zh) }
+        findViewById<TextView>(R.id.tvModuleHint).text = L10n.t(
+            "每个按钮右侧「?」查看 SDK 调用说明；数据详情与动态图表显示在底部面板。",
+            "Tap \"?\" beside each button for SDK call details; the bottom panel shows data and live charts."
+        )
+        buildDashboardCards()
+        if (currentModule >= 0) {
+            tvModuleTitle.text = L10n.t(modules[currentModule].zh, modules[currentModule].en)
+        }
+        renderStatusText()
+        renderVersionSummary()
+        localizeDeviceAndBattery()
+        if (lastSdkLabel.isNotBlank()) showSdkInfo(lastSdkLabel)
+        else tvDockSdk.text = L10n.t("SDK: --", "SDK: --")
+        tvDockDetail.text = lastDockDetail
+        chartView.emptyText = L10n.t("等待实时数据…", "Waiting for stream data...")
+        buildLegend()
+    }
+
+    /** 设备/电量文本由多处异步回调写入，切换语言时按前缀就地改写。 */
+    private fun localizeDeviceAndBattery() {
+        val dev = tvDevice.text.toString()
+        var devSuffix = dev.removePrefix("设备：").removePrefix("Device: ")
+        if (L10n.isEn) {
+            devSuffix = devSuffix.replace("已连接", "Connected")
+                .replace("未连接", "Not connected")
+                .replace("中止测量中…", "Aborting measurement...")
+        } else {
+            devSuffix = devSuffix.replace("Not connected", "未连接")
+                .replace("Connected", "已连接")
+                .replace("Aborting measurement...", "中止测量中…")
+        }
+        tvDevice.text = L10n.t("设备：$devSuffix", "Device: $devSuffix")
+        val bat = tvBattery.text.toString()
+        var batSuffix = bat.removePrefix("电量：").removePrefix("Battery: ")
+        if (L10n.isEn) {
+            batSuffix = batSuffix.replace("充电中", "Charging")
+                .replace("未充电", "Not charging").replace("状态?", "Unknown")
+        } else {
+            batSuffix = batSuffix.replace("Not charging", "未充电")
+                .replace("Charging", "充电中").replace("Unknown", "状态?")
+        }
+        tvBattery.text = L10n.t("电量：$batSuffix", "Battery: $batSuffix")
+        tvDashBattery.text = tvBattery.text
+    }
+
+    private fun renderStatusText() {
+        val text = L10n.t("状态：$lastStatusLabel", "Status: ${statusEn(lastStatusLabel)}")
+        tvStatus.text = text
+        tvDashStatus.text = text
+    }
+
+    private fun statusEn(zh: String): String = when (zh) {
+        "已连接" -> "Connected"
+        "未初始化" -> "Not initialized"
+        "蓝牙已开启" -> "Bluetooth on"
+        "扫描中" -> "Scanning"
+        "空闲" -> "Idle"
+        "连接中" -> "Connecting"
+        "连接失败，准备重试" -> "Failed, retrying"
+        "重试连接中" -> "Reconnecting"
+        "发现服务中" -> "Discovering services"
+        "订阅通知中" -> "Subscribing"
+        "已断开" -> "Disconnected"
+        else -> zh
+    }
+
+    /** 点击/执行按钮时展示其 SDK 调用路径、签名、命令字节与介绍。 */
+    private fun showSdkInfo(label: String) {
+        lastSdkLabel = label
+        val entry = helpRepo.find(L10n.key(label))
+        lastDockSdk = if (entry != null) buildString {
+            append(L10n.t("SDK 调用：", "SDK call: ")).append(entry.sdkMethod).append("\n")
+            append(entry.sdkSignature).append("\n")
+            append(L10n.t("命令：", "Command: ")).append(entry.command.ifBlank { "-" }).append("\n")
+            append(entry.intro)
+        } else L10n.t("SDK 调用：--（未登记帮助）", "SDK call: -- (no help entry)")
+        tvDockSdk.text = lastDockSdk
+        appendLog("[SDK调用] ${entry?.sdkMethod ?: "--"}")
+    }
+
+    /** 单次命令回包显示字段、原始帧与时间；日志窗口内容保持不变。 */
+    private fun showDataDetail(label: String, packets: List<RingPacket>?, failure: String?) {
+        lastDockDetail = buildString {
+            append(L10n.label(label)).append("  ·  ")
+            append(java.text.SimpleDateFormat("HH:mm:ss").format(java.util.Date())).append("\n")
+            if (!failure.isNullOrEmpty()) append(L10n.t("失败：", "Failure: ")).append(failure).append("\n")
+            if (packets.isNullOrEmpty()) {
+                append(L10n.t("无回包", "No packets"))
+            } else {
+                packets.forEach { p ->
+                    append("cmd=${"%02X".format(p.command)} seq=${"%02X".format(p.sequence)} ")
+                    append("kind=${p.kind} status=${p.status}\n")
+                    p.values.entries.take(10).forEach { (k, v) -> append("  $k=$v\n") }
+                    append("  raw=${RingProtocolHex.hex(p.raw)}\n")
+                }
+            }
+        }
+        tvDockDetail.text = lastDockDetail
+    }
+
+    /** 本地模拟实时流数据，仅用于验证图表渲染；不经过 SDK、不影响设备会话。 */
+    private fun demoLiveWave() {
+        if (demoWaveRunning) {
+            demoWaveRunning = false
+            appendLog("[演示波形] 已停止")
+            toast(L10n.t("演示波形已停止", "Demo waveform stopped"))
+            return
+        }
+        demoWaveRunning = true
+        var index = 0
+        val tick = object : Runnable {
+            override fun run() {
+                if (!demoWaveRunning) return
+                val t = index++ * 0.16
+                val bpm = (72 + 11 * kotlin.math.sin(t) + 3 * kotlin.math.sin(t * 3.3)).toFloat()
+                val spo2 = (96 + 2 * kotlin.math.sin(t * 0.6)).toFloat()
+                chartView.addSample(bpm, spo2)
+                lastDockDetail = L10n.t(
+                    "演示波形：HR ${bpm.toInt()} bpm · SpO₂ ${spo2.toInt()}%（本地模拟，非 SDK 数据）",
+                    "Demo: HR ${bpm.toInt()} bpm · SpO2 ${spo2.toInt()}% (simulated, not SDK)"
+                )
+                tvDockDetail.text = lastDockDetail
+                mainHandler.postDelayed(this, 120L)
+            }
+        }
+        mainHandler.post(tick)
+        appendLog("[演示波形] 已启动（本地模拟，不调用 SDK）")
+    }
+
+    companion object {
+        const val DIAG_TAG = "V19DIAG"
+        const val SCAN_DURATION_MS = 30000L
+        const val STREAM_REALTIME = "realtime"
+        const val STREAM_GREEN = "green"
+        const val STREAM_OSA = "osaRealtime"
+    }
+}

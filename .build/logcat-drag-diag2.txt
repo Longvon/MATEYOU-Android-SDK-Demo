@@ -1,0 +1,503 @@
+--------- beginning of main
+11-24 11:58:37.242 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717241},keyId=FLING@78145664
+11-24 11:58:37.242 29437 29437 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=true, scrollVelocity=288
+11-24 11:58:37.250  1917  2285 I WifiNl80211Manager: Noise: -89, Snr: 39, Chload: 15, rssi: -47, txBitrate: 1633, rxBitrate: 1080, frequency: 5180, UlDelay: 1, currentTxBytes: 18369206, currentTxPackets: 67102, currentTxFailed: 0, currentRxBytes: 84664283, currentRxPackets: 159808
+11-24 11:58:37.252  1917  2285 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:58:37.253 29437 29437 I HwAdaptiveFrameManager: notifyFrameFinish 120 mVelocity=288, sCurrentVelocityThreshold=175
+11-24 11:58:37.253 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.253 29437 29437 D DynamicRefreshRateHelper: setRefreshRate called, new frameRange = [FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717253}]
+11-24 11:58:37.253 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.253 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@78145664=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717241}}]
+11-24 11:58:37.253 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717253}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}
+11-24 11:58:37.253 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:37.253 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}]
+11-24 11:58:37.253 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717253},keyId=FLING@78145664
+11-24 11:58:37.254 29437 29437 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=true, scrollVelocity=280
+11-24 11:58:37.264 29437 29437 I HwAdaptiveFrameManager: notifyFrameFinish 120 mVelocity=280, sCurrentVelocityThreshold=175
+11-24 11:58:37.264 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.264 29437 29437 D DynamicRefreshRateHelper: setRefreshRate called, new frameRange = [FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717264}]
+11-24 11:58:37.264 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.264 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@78145664=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717253}}]
+11-24 11:58:37.264 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717264}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}
+11-24 11:58:37.264 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:37.264 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}]
+11-24 11:58:37.264 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717264},keyId=FLING@78145664
+11-24 11:58:37.265 29437 29437 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=true, scrollVelocity=273
+11-24 11:58:37.276 29437 29437 I HwAdaptiveFrameManager: notifyFrameFinish 120 mVelocity=273, sCurrentVelocityThreshold=175
+11-24 11:58:37.276 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.276 29437 29437 D DynamicRefreshRateHelper: setRefreshRate called, new frameRange = [FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717276}]
+11-24 11:58:37.276 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.276 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@78145664=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717264}}]
+11-24 11:58:37.276 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717276}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}
+11-24 11:58:37.276 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:37.276 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}]
+11-24 11:58:37.276 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717276},keyId=FLING@78145664
+11-24 11:58:37.277 29437 29437 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=true, scrollVelocity=265
+11-24 11:58:37.286 29437 29437 I HwAdaptiveFrameManager: notifyFrameFinish 120 mVelocity=265, sCurrentVelocityThreshold=175
+11-24 11:58:37.286 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.286 29437 29437 D DynamicRefreshRateHelper: setRefreshRate called, new frameRange = [FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717286}]
+11-24 11:58:37.286 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.286 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@78145664=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717276}}]
+11-24 11:58:37.286 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717286}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}
+11-24 11:58:37.286 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:37.286 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}]
+11-24 11:58:37.286 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717286},keyId=FLING@78145664
+11-24 11:58:37.287 29437 29437 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=true, scrollVelocity=258
+11-24 11:58:37.297 29437 29437 I HwAdaptiveFrameManager: notifyFrameFinish 120 mVelocity=258, sCurrentVelocityThreshold=175
+11-24 11:58:37.297 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.297 29437 29437 D DynamicRefreshRateHelper: setRefreshRate called, new frameRange = [FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717297}]
+11-24 11:58:37.297 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.297 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@78145664=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717286}}]
+11-24 11:58:37.298 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717297}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}
+11-24 11:58:37.298 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:37.298 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}]
+11-24 11:58:37.298 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717297},keyId=FLING@78145664
+11-24 11:58:37.298 29437 29437 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=true, scrollVelocity=251
+11-24 11:58:37.308 29437 29437 I HwAdaptiveFrameManager: notifyFrameFinish 120 mVelocity=251, sCurrentVelocityThreshold=175
+11-24 11:58:37.308 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.308 29437 29437 D DynamicRefreshRateHelper: setRefreshRate called, new frameRange = [FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717308}]
+11-24 11:58:37.308 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.308 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@78145664=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717297}}]
+11-24 11:58:37.309 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717308}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}
+11-24 11:58:37.309 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:37.309 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}]
+11-24 11:58:37.309 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717308},keyId=FLING@78145664
+11-24 11:58:37.309 29437 29437 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=true, scrollVelocity=244
+11-24 11:58:37.319 29437 29437 I HwAdaptiveFrameManager: notifyFrameFinish 120 mVelocity=244, sCurrentVelocityThreshold=175
+11-24 11:58:37.319 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.320 29437 29437 D DynamicRefreshRateHelper: setRefreshRate called, new frameRange = [FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717320}]
+11-24 11:58:37.320 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.320 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@78145664=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717308}}]
+11-24 11:58:37.320 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717320}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}
+11-24 11:58:37.320 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:37.320 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}]
+11-24 11:58:37.320 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717320},keyId=FLING@78145664
+11-24 11:58:37.320 29437 29437 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=true, scrollVelocity=237
+11-24 11:58:37.331 29437 29437 I HwAdaptiveFrameManager: notifyFrameFinish 120 mVelocity=237, sCurrentVelocityThreshold=175
+11-24 11:58:37.331 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.331 29437 29437 D DynamicRefreshRateHelper: setRefreshRate called, new frameRange = [FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717331}]
+11-24 11:58:37.331 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.331 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@78145664=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717320}}]
+11-24 11:58:37.332 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717331}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}
+11-24 11:58:37.332 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:37.332 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}]
+11-24 11:58:37.332 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717331},keyId=FLING@78145664
+11-24 11:58:37.332 29437 29437 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=true, scrollVelocity=231
+11-24 11:58:37.342 29437 29437 I HwAdaptiveFrameManager: notifyFrameFinish 120 mVelocity=231, sCurrentVelocityThreshold=175
+11-24 11:58:37.342 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.342 29437 29437 D DynamicRefreshRateHelper: setRefreshRate called, new frameRange = [FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717342}]
+11-24 11:58:37.342 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.342 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@78145664=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717331}}]
+11-24 11:58:37.342 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717342}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}
+11-24 11:58:37.342 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:37.342 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}]
+11-24 11:58:37.342 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717342},keyId=FLING@78145664
+11-24 11:58:37.343 29437 29437 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=true, scrollVelocity=224
+11-24 11:58:37.353 29437 29437 I HwAdaptiveFrameManager: notifyFrameFinish 120 mVelocity=224, sCurrentVelocityThreshold=175
+11-24 11:58:37.353 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.353 29437 29437 D DynamicRefreshRateHelper: setRefreshRate called, new frameRange = [FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717353}]
+11-24 11:58:37.353 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.353 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@78145664=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717342}}]
+11-24 11:58:37.353 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717353}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}
+11-24 11:58:37.353 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:37.353 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}]
+11-24 11:58:37.353 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717353},keyId=FLING@78145664
+11-24 11:58:37.354 29437 29437 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=true, scrollVelocity=218
+11-24 11:58:37.359  1456  1513 D AGPService: AppDynamicFps: SF is ACTIVE, diff 0.0s
+11-24 11:58:37.364 29437 29437 I HwAdaptiveFrameManager: notifyFrameFinish 120 mVelocity=218, sCurrentVelocityThreshold=175
+11-24 11:58:37.364 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.364 29437 29437 D DynamicRefreshRateHelper: setRefreshRate called, new frameRange = [FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717364}]
+11-24 11:58:37.364 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.364 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@78145664=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717353}}]
+11-24 11:58:37.364 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717364}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}
+11-24 11:58:37.364 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:37.364 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}]
+11-24 11:58:37.364 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717364},keyId=FLING@78145664
+11-24 11:58:37.365 29437 29437 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=true, scrollVelocity=212
+11-24 11:58:37.375 29437 29437 I HwAdaptiveFrameManager: notifyFrameFinish 120 mVelocity=212, sCurrentVelocityThreshold=175
+11-24 11:58:37.375 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.375 29437 29437 D DynamicRefreshRateHelper: setRefreshRate called, new frameRange = [FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717375}]
+11-24 11:58:37.375 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.375 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@78145664=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717364}}]
+11-24 11:58:37.376 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717375}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}
+11-24 11:58:37.376 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:37.376 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}]
+11-24 11:58:37.376 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717375},keyId=FLING@78145664
+11-24 11:58:37.376 29437 29437 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=true, scrollVelocity=206
+11-24 11:58:37.386 29437 29437 I HwAdaptiveFrameManager: notifyFrameFinish 120 mVelocity=206, sCurrentVelocityThreshold=175
+11-24 11:58:37.386 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.386 29437 29437 D DynamicRefreshRateHelper: setRefreshRate called, new frameRange = [FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717386}]
+11-24 11:58:37.386 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.386 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@78145664=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717375}}]
+11-24 11:58:37.387 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717386}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}
+11-24 11:58:37.387 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:37.387 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}]
+11-24 11:58:37.387 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717386},keyId=FLING@78145664
+11-24 11:58:37.388 29437 29437 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=true, scrollVelocity=201
+11-24 11:58:37.397 29437 29437 I HwAdaptiveFrameManager: notifyFrameFinish 120 mVelocity=201, sCurrentVelocityThreshold=175
+11-24 11:58:37.397 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.398 29437 29437 D DynamicRefreshRateHelper: setRefreshRate called, new frameRange = [FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717397}]
+11-24 11:58:37.398 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.398 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@78145664=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=90, mMin=90, mMax=90, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717386}}]
+11-24 11:58:37.398 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='null', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=-1, mMin=-1, mMax=-1, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717398}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}
+11-24 11:58:37.398 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}]
+11-24 11:58:37.398 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='null', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=-1, mMin=-1, mMax=-1, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717398}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}
+11-24 11:58:37.398 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:37.398 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717397},keyId=FLING@78145664
+11-24 11:58:37.399 29437 29437 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=true, scrollVelocity=195
+11-24 11:58:37.400 29437 29437 I DynamicRefreshRateHelper: updateCurrentFrameRate package=com.longvon.android_sdk_demo frameRanges=[FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, FrameRange{mKeyId='null', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=-1, mMin=-1, mMax=-1, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717398}, FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}]
+11-24 11:58:37.400  1456  6882 I AGPService: FrameRateData:[UpdateFrameRateAndBinderList] frame rate pkgName_Uid com.longvon.android_sdk_demo_10449 global -1 0, developer -1 0, internal 60 0
+11-24 11:58:37.400  1456  1500 I AGPService: FrameRateManager:[CheckAnimationTimeOut] timeout animation check Before 1, After 1
+11-24 11:58:37.400  1456  1500 I AGPService: FrameRateManager:[HandleFrameRateRefresh] currPkgName: com.longvon.android_sdk_demo, strategyCode 1241: dynamicCode 1, isFactor 0, min 30, max 120, down 120, idle 60
+11-24 11:58:37.400  1456  1500 I AGPService: FrameRateData:[GetUiAnimationData] level internal pkgName_Uid com.longvon.android_sdk_demo_10449 max fps 60 pkgName com.longvon.android_sdk_demo isSurface 0
+11-24 11:58:37.400  1456  1500 I AGPService: FrameRateManager:[ConstrainAnimationLcdFps] smart mode -> keep animation fps 60
+11-24 11:58:37.400  1456  1500 I AGPService: FrameRateManager:[JudgeFinalLcdFps] sceneinfo(0, -2, 0, 0);touchinfo(1, 0, 2, 120);isFHF 0 animFps 60 sfFps 0 pkg com.longvon.android_sdk_demo isSurface 0
+11-24 11:58:37.400  1456  1500 I AGPService: FrameRateManager:[JudgeFinalLcdFps] Finish judging and final lcd fps: 60
+11-24 11:58:37.400  1456  1500 D AGPService: Bp<- displayGetFps
+11-24 11:58:37.401   940   940 D HW_DISPLAY_TEST: display_get_fps: Get FPS successful
+11-24 11:58:37.401   940   940 D HW_DISPLAY_TEST: display_get_fps: open file /sys/class/graphics/fb0/lcd_fps_scence:current_fps:90;default_fps:120;support_fps_list:30,60,90,120;product_panel_num:1;current_panel_id:0;panel_id:0;panel_type:LTPO2;support_fps:30,60,90,120
+11-24 11:58:37.401   940   940 D HW_DISPLAY_TEST:  success
+11-24 11:58:37.401  1456  1500 I AGPService: display get fps - current_fps:90;default_fps:120;support_fps_list:30,60,90,120;product_panel_num:1;current_panel_id:0;panel_id:0;panel_type:LTPO2;support_fps:30,60,90,120
+11-24 11:58:37.401  1456  1500 D AGPService: FrameRefreshThread: set refreshrate - 60
+11-24 11:58:37.402  1083  2065 D surfaceflinger: getRefreshRateFromFps: get target refresh rate fps 60
+11-24 11:58:37.402  1083  2065 I SurfaceFlingerEx: SetAGPActiveConfig: agp set fps 60, currentFps 90, hasBuffer 1, isFling 0, packageName com.longvon.android_sdk_demo
+11-24 11:58:37.402  1456  1503 I AGPService: FrameRateManager: set active config - fps 60 pkgName com.longvon.android_sdk_demo isSurface 0
+11-24 11:58:37.402  1456  1503 I AGPService: ScheduleProxy:[SendSlideRefreshRate] refreshrate - 60
+11-24 11:58:37.402   945   945 I Sched hal: SlideResMng receive currentFps = 60
+11-24 11:58:37.402   945   945 I vendor.huawei.hardware.hwsched@1.0-service: [SlidResMng]: lastFpsAGP is 90: current is 60
+11-24 11:58:37.402   945   945 I vendor.huawei.hardware.hwsched@1.0-service: [SlidResMng]: Ioctl SetPara!
+11-24 11:58:37.402  1456  1503 E AGPService: FrameRateManager: iaware strange app type: -1
+11-24 11:58:37.402  1456  1503 D AGPService: FrameRateManager: NotifyPackageUpdatedToITouch: currPkgName - com.longvon.android_sdk_demo, type - -1, lcdFps - 60
+11-24 11:58:37.403  1456  1503 D ITouchService: GameSceneManager: game scene not changed, set game mode returned
+11-24 11:58:37.403  1456  1503 D ITouchService: itouch OneFrameInfo check OneFrameSence in RefreshRateConfig 1
+11-24 11:58:37.403  1456  1503 E ITouchService: itouch OneFrameDetect instance is nullptr or oneFrameSwitch is not change
+11-24 11:58:37.409 29437 29437 I HwAdaptiveFrameManager: notifyFrameFinish 120 mVelocity=195, sCurrentVelocityThreshold=175
+11-24 11:58:37.409 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.409 29437 29437 D DynamicRefreshRateHelper: setRefreshRate called, new frameRange = [FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717409}]
+11-24 11:58:37.409 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.409 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.409 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}, FLING@78145664=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717397}}]
+11-24 11:58:37.409 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='null', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=-1, mMin=-1, mMax=-1, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717398}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}
+11-24 11:58:37.409 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:37.409 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717409},keyId=FLING@78145664
+11-24 11:58:37.410 29437 29437 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=true, scrollVelocity=187
+11-24 11:58:37.420 29437 29437 I HwAdaptiveFrameManager: notifyFrameFinish 120 mVelocity=187, sCurrentVelocityThreshold=175
+11-24 11:58:37.420 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.420 29437 29437 D DynamicRefreshRateHelper: setRefreshRate called, new frameRange = [FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717420}]
+11-24 11:58:37.420 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.420 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.420 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}, FLING@78145664=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717409}}]
+11-24 11:58:37.420 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='null', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=-1, mMin=-1, mMax=-1, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717398}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}
+11-24 11:58:37.420 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:37.420 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717420},keyId=FLING@78145664
+11-24 11:58:37.421 29437 29437 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=true, scrollVelocity=180
+11-24 11:58:37.432 29437 29437 I HwAdaptiveFrameManager: notifyFrameFinish 120 mVelocity=180, sCurrentVelocityThreshold=175
+11-24 11:58:37.432 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.432 29437 29437 D DynamicRefreshRateHelper: setRefreshRate called, new frameRange = [FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717432}]
+11-24 11:58:37.432 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.432 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.432 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}, FLING@78145664=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717420}}]
+11-24 11:58:37.432 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='null', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=-1, mMin=-1, mMax=-1, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717398}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}}
+11-24 11:58:37.432 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:37.432 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717432},keyId=FLING@78145664
+11-24 11:58:37.433 29437 29437 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=true, scrollVelocity=173
+11-24 11:58:37.442 29437 29437 I HwAdaptiveFrameManager: notifyFrameFinish 60 mVelocity=173, sCurrentVelocityThreshold=175
+11-24 11:58:37.442 29437 29437 D AdaptiveFrameRateLtpoImpl: setFrameRate FLING#60
+11-24 11:58:37.442 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.442 29437 29437 D DynamicRefreshRateHelper: setRefreshRate called, new frameRange = [FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717442}]
+11-24 11:58:37.442 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.442 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.442 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492716765}, FLING@78145664=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717432}}]
+11-24 11:58:37.444 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='null', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=-1, mMin=-1, mMax=-1, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717398}, 3=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717432}}
+11-24 11:58:37.444 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:37.444 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717442},keyId=FLING@257319171
+11-24 11:58:37.444 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.444 29437 29437 D DynamicRefreshRateHelper: setRefreshRate called, new frameRange = [FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717444}]
+11-24 11:58:37.444 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.444 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.444 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717442}, FLING@78145664=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717432}}]
+11-24 11:58:37.444 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='null', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=-1, mMin=-1, mMax=-1, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717398}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717442}}
+11-24 11:58:37.444 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:37.444 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717444},keyId=FLING@78145664
+11-24 11:58:37.453 29437 29437 I HwAdaptiveFrameManager: notifyFrameFinish 60 mVelocity=173, sCurrentVelocityThreshold=175
+11-24 11:58:37.453 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.453 29437 29437 D DynamicRefreshRateHelper: setRefreshRate called, new frameRange = [FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717453}]
+11-24 11:58:37.453 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.453 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.453 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717442}, FLING@78145664=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717444}}]
+11-24 11:58:37.453 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='null', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=-1, mMin=-1, mMax=-1, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717398}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717442}}
+11-24 11:58:37.454 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:37.454 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717453},keyId=FLING@78145664
+11-24 11:58:37.454 29437 29437 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=true, scrollVelocity=166
+11-24 11:58:37.459  1083  1083 D SurfaceFlinger: getRefreshRateFromFps: get target refresh rate fps 60
+11-24 11:58:37.459  1083  1083 I SurfaceFlinger: changeRefreshRate: new mode 2, fps 60, active display 0
+11-24 11:58:37.459  1083  1083 D DisplayDevice: setDesiredActiveMode({id=2, hwcId=8, width=1260, height=2720, refreshRate=60.00fps, dpiX=444.50, dpiY=442.87, group=0}) on display 0
+11-24 11:58:37.459  1083  1083 I SurfaceFlinger: vsync-sf changed apply
+11-24 11:58:37.459  1083  1083 I SurfaceFlinger: vsync-sf changed apply
+11-24 11:58:37.459  1083  1083 I SurfaceFlinger: vsync-sf changed apply
+11-24 11:58:37.459  1083  1083 I DisplayDevice: initiateModeChange: change to mode 2(60fps) on display 0
+11-24 11:58:37.460   934  1061 W HDM[core]: SetActiveAttrId:1459: Attr Id:8, active Fps : 60, Dvfs Fps : 120
+11-24 11:58:37.460  1083  1083 I SurfaceFlinger: vsync-sf changed apply
+11-24 11:58:37.463  1083  1478 I VSyncPredictor: setPeriod: 16666666
+11-24 11:58:37.463  1083  1478 I SurfaceFlinger: vsync-sf changed apply
+11-24 11:58:37.465 29437 29437 I HwAdaptiveFrameManager: notifyFrameFinish 60 mVelocity=166, sCurrentVelocityThreshold=175
+11-24 11:58:37.465 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.465 29437 29437 D DynamicRefreshRateHelper: setRefreshRate called, new frameRange = [FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717465}]
+11-24 11:58:37.465 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.466 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.466 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717442}, FLING@78145664=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717453}}]
+11-24 11:58:37.466 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='null', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=-1, mMin=-1, mMax=-1, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717398}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717442}}
+11-24 11:58:37.466 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:37.466 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717465},keyId=FLING@78145664
+11-24 11:58:37.467 29437 29437 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=true, scrollVelocity=159
+11-24 11:58:37.468  1917  2394 I WifiNl80211Manager: Noise: -89, Snr: 39, Chload: 15, rssi: -47, txBitrate: 1633, rxBitrate: 1080, frequency: 5180, UlDelay: 1, currentTxBytes: 18369206, currentTxPackets: 67102, currentTxFailed: 0, currentRxBytes: 84664283, currentRxPackets: 159808
+11-24 11:58:37.468  1917  2393 I WiFi_PRO: MSG_RETURN_AP_CURRY_RSSI rssi = -47
+11-24 11:58:37.468  1917  2394 D HuaweiWifiWatchdogStateMachine: nothing to do
+11-24 11:58:37.468  1917  2393 I QosMonitor: queryRtt: rttType = 3
+11-24 11:58:37.468  1917  2393 I QosMonitor: call ctrlHwWifiNetwork
+11-24 11:58:37.468  1917  2389 I HwDualBandManager: handle2gApStrongWifiRssiChange
+11-24 11:58:37.469  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:58:37.469  1917  2394 I HuaweiWifiWatchdogStateMachine: high data flow: protection_counter = 0,  not_detect_counter = 297
+11-24 11:58:37.469  1917  2394 I HuaweiWifiWatchdogStateMachine: high data flow scenario: 0 --> 0 rx rate =6KB/s
+11-24 11:58:37.469  1917  2393 I QosMonitor: postEventFromNative: msg=100,arg1=4,arg2=10
+11-24 11:58:37.469  1917  2394 I HuaweiWifiWatchdogStateMachine: POta txb txg rxg:0, 60, 0. Lr =0% Totpkt=60
+11-24 11:58:37.469  1917  2393 I QosMonitor: call ctrlHwWifiNetwork
+11-24 11:58:37.470  1917  2393 I QosMonitor: postEventFromNative: msg=100,arg1=0,arg2=10
+11-24 11:58:37.470  1917  2393 I MQoS    : rtt=272,tcpTxPkts=5051135,tcpRxPkts=6708263
+11-24 11:58:37.470  1917 16505 I HwConnectivityServiceEx: set 1000, metered: false, value: false
+11-24 11:58:37.471  1917 16505 E MQoS    : unkown RAT!
+11-24 11:58:37.471  1917 16505 I MQoS    : QOS_level:5(5),wifi-link;use signalLvl:5;RAT:unknownRAT
+11-24 11:58:37.472  1917  2394 I HuaweiWifiWatchdogStateMachine: PTcp RTT:272, rtt pkt=26, tcp_rx=38, tcp_tx=54, tcp_reTran=5, rtRate=0.09
+11-24 11:58:37.472  1917  2394 I HuaweiWifiWatchdogStateMachine: rssi bad, mrssi=-47 < TargetRssi=-45
+11-24 11:58:37.472  1917  2394 I HuaweiWifiWatchdogStateMachine: judge good link######, goodLinkLevel=3
+11-24 11:58:37.472  1917  2394 D HuaweiWifiWatchdogStateMachine: nothing to do.
+11-24 11:58:37.472  1917  2394 I HuaweiWifiWatchdogStateMachine: sendResultMsgToQM bssid:f4:6d:**:**:65:7a, qoslevel=3
+11-24 11:58:37.472  1917  2394 I HuaweiWifiWatchdogStateMachine: link good reported, good base rssi:-50
+11-24 11:58:37.472  1917  2393 I WiFi_PRO_WifiProStateMachine: onNetworkQosChange, currentWifiLevel == 3, wifiNoInternet = false, updateUiOnly = true
+11-24 11:58:37.472  1917  2394 I HuaweiWifiWatchdogStateMachine: start computeQosLevel tcpRtt = 272 ,rssi = -47 ,mBestSpeedInPeriod = 16712
+11-24 11:58:37.472  1917  2394 I HuaweiWifiWatchdogStateMachine: smoothConsecutiveQosResults, currentQosLevel = 3
+11-24 11:58:37.472  1917  2389 I WiFi_PRO_WifiProStateMachine: isSwitching = false, isDialogDisplayed = false, isAllowWiFiHandoverMobile = true, level = 3
+11-24 11:58:37.473  1917  2393 I QosMonitor: resetRtt: rttType = 3
+11-24 11:58:37.473  1917  2393 I QosMonitor: call ctrlHwWifiNetwork
+11-24 11:58:37.476  1083  1083 D DisplayDevice: setActiveMode: new mode 2, old mode 1, on display 0
+11-24 11:58:37.476  1083  1083 D SurfaceFlinger: getRefreshRateFromFps: get target refresh rate fps 60
+11-24 11:58:37.476  1083  1083 D SurfaceFlinger: performSetActiveMode: already at the requested mode 2 on display 0
+11-24 11:58:37.476 29437 29437 I HwAdaptiveFrameManager: notifyFrameFinish 60 mVelocity=159, sCurrentVelocityThreshold=175
+11-24 11:58:37.476 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.477 29437 29437 D DynamicRefreshRateHelper: setRefreshRate called, new frameRange = [FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717476}]
+11-24 11:58:37.477 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+--------- beginning of system
+11-24 11:58:37.477  1917  1940 V LocalDisplayAdapter: getDisplayDeviceInfoLocked called,1260x2720, 1260x2720displayCutout DisplayCutout{insets=Rect(0, 130 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(494, 0 - 766, 130), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1260 displayHeight=2720 density={3.25} cutoutSpec={M-136,130l272,0l0,-130l-272,0z} rotation={0} scale={1.0}}}}
+11-24 11:58:37.477 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.477 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717442}, FLING@78145664=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717465}}]
+11-24 11:58:37.477  1917  1940 I DisplayDeviceRepository: changed: ddi{内置屏幕,1260x2720,3,1,0,[0, 7, 9],HC{[2, 3],500.0,102.0,1.0},false,false,2000000,15666666,{(0,130-0,0){0,0,0,0}{[(0,0-0,0),(494,0-766,130),(0,0-0,0),(0,0-0,0)]}{{1260,2720,{3.25},{M-136,130l272,0l0,-130l-272,0z},{0},{1.0}}}},1,0,1,2,0.0,1.0,0.4,1,2,4,8}
+11-24 11:58:37.477 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='null', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=-1, mMin=-1, mMax=-1, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717398}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717442}}
+11-24 11:58:37.477 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:37.477 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717476},keyId=FLING@78145664
+11-24 11:58:37.478 29437 29437 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=true, scrollVelocity=153
+11-24 11:58:37.479  1917  1940 I DisplayInfo: diff:131072
+11-24 11:58:37.479  1917  1940 I DisplayManagerService: add only fps displayId:0
+11-24 11:58:37.479  1917  1964 I HwMediaSessionServiceEx: MediaDisplayEventReceiver onDisplayChanged: 0
+11-24 11:58:37.480  1917  1917 I HwMultiDisplayManager: onDisplayChanged: 0
+11-24 11:58:37.480  2504  2504 I HwDisplayInfo: get display Info: display Id: 0, RealSize: Point(1260, 2720), mRotation: 0, mFoldMode: 0, WidthPixels: 1260, HeightPixels: 2720
+11-24 11:58:37.481  1917  2684 I NetworkTimeUpdateService: Display displayState:2
+11-24 11:58:37.481  2504  2504 I WallpaperService: onDisplayChanged(0), state = 2
+11-24 11:58:37.482  1917  1938 I HwActivityTaskSupervisorEx: handleVrDisplayChanged displayId = 0
+11-24 11:58:37.482  1917  1938 W HwActivityTaskSupervisorEx: handleVrDisplayChanged other vr mode displayId: 0
+11-24 11:58:37.483  1917  1941 D LogicalDisplay: configureDisplayLocked mTempLayerStackRect=Rect(0, 0 - 1260, 2720) mTempDisplayRect=Rect(0, 0 - 1260, 2720) orientation = 0
+11-24 11:58:37.483  1917  1941 I DisplayDevice: setProjectionLocked displayId 0 isDefaultDisplay true orientation(0->0) LayerStackRect(Rect(0, 0 - 1260, 2720)->Rect(0, 0 - 1260, 2720)) DisplayRect(Rect(0, 0 - 1260, 2720)->Rect(0, 0 - 1260, 2720))
+11-24 11:58:37.483  1917  1941 I DisplayDevice: isNeedRefreshOrientaion orientation 0
+11-24 11:58:37.493 29437 29437 I HwAdaptiveFrameManager: notifyFrameFinish 60 mVelocity=153, sCurrentVelocityThreshold=175
+11-24 11:58:37.493 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.493 29437 29437 D DynamicRefreshRateHelper: setRefreshRate called, new frameRange = [FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717493}]
+11-24 11:58:37.493 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.493 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.493 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717442}, FLING@78145664=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717476}}]
+11-24 11:58:37.494 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='null', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=-1, mMin=-1, mMax=-1, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717398}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717442}}
+11-24 11:58:37.494 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:37.494 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717493},keyId=FLING@78145664
+11-24 11:58:37.494 29437 29437 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=true, scrollVelocity=147
+11-24 11:58:37.510 29437 29437 I HwAdaptiveFrameManager: notifyFrameFinish 60 mVelocity=147, sCurrentVelocityThreshold=175
+11-24 11:58:37.510 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.510 29437 29437 D DynamicRefreshRateHelper: setRefreshRate called, new frameRange = [FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717510}]
+11-24 11:58:37.510 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.510 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.510 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717442}, FLING@78145664=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717493}}]
+11-24 11:58:37.510 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='null', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=-1, mMin=-1, mMax=-1, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717398}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717442}}
+11-24 11:58:37.510 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:37.510 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717510},keyId=FLING@78145664
+11-24 11:58:37.511 29437 29437 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=true, scrollVelocity=141
+11-24 11:58:37.527 29437 29437 I HwAdaptiveFrameManager: notifyFrameFinish 60 mVelocity=141, sCurrentVelocityThreshold=175
+11-24 11:58:37.527 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.527 29437 29437 D DynamicRefreshRateHelper: setRefreshRate called, new frameRange = [FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717527}]
+11-24 11:58:37.527 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.527 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.527 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717442}, FLING@78145664=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717510}}]
+11-24 11:58:37.527 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='null', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=-1, mMin=-1, mMax=-1, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717398}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717442}}
+11-24 11:58:37.527 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:37.527 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717527},keyId=FLING@78145664
+11-24 11:58:37.528 29437 29437 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=true, scrollVelocity=136
+11-24 11:58:37.543 29437 29437 I HwAdaptiveFrameManager: notifyFrameFinish 60 mVelocity=136, sCurrentVelocityThreshold=175
+11-24 11:58:37.543 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.543 29437 29437 D DynamicRefreshRateHelper: setRefreshRate called, new frameRange = [FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717543}]
+11-24 11:58:37.543 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.543 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.543 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717442}, FLING@78145664=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717527}}]
+11-24 11:58:37.544 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='null', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=-1, mMin=-1, mMax=-1, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717398}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717442}}
+11-24 11:58:37.544 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:37.544 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717543},keyId=FLING@78145664
+11-24 11:58:37.544 29437 29437 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=true, scrollVelocity=130
+11-24 11:58:37.547 29437  6259 I RmeSchedManager: SetMarginData, input:3, animation:4, traversal:5, util:600, frameRate:60
+11-24 11:58:37.560 29437 29437 I HwAdaptiveFrameManager: notifyFrameFinish 60 mVelocity=130, sCurrentVelocityThreshold=175
+11-24 11:58:37.560 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.560 29437 29437 D DynamicRefreshRateHelper: setRefreshRate called, new frameRange = [FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717560}]
+11-24 11:58:37.560 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.560 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.560 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717442}, FLING@78145664=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717543}}]
+11-24 11:58:37.560 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='null', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=-1, mMin=-1, mMax=-1, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717398}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717442}}
+11-24 11:58:37.560 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:37.560 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717560},keyId=FLING@78145664
+11-24 11:58:37.561 29437 29437 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=true, scrollVelocity=125
+11-24 11:58:37.562  1456  1513 D AGPService: AppDynamicFps: SF is ACTIVE, diff 0.0s
+11-24 11:58:37.576 29437 29437 I HwAdaptiveFrameManager: notifyFrameFinish 60 mVelocity=125, sCurrentVelocityThreshold=175
+11-24 11:58:37.576 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.577 29437 29437 D DynamicRefreshRateHelper: setRefreshRate called, new frameRange = [FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717576}]
+11-24 11:58:37.577 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.577 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.577 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717442}, FLING@78145664=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717560}}]
+11-24 11:58:37.577 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='null', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=-1, mMin=-1, mMax=-1, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717398}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717442}}
+11-24 11:58:37.577 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:37.577 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717576},keyId=FLING@78145664
+11-24 11:58:37.577 29437 29437 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=true, scrollVelocity=120
+11-24 11:58:37.578 29437 29437 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=false, scrollVelocity=0
+11-24 11:58:37.578 29437 29437 D AdaptiveFrameRateLtpoImpl: flingEnd
+11-24 11:58:37.578 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.578 29437 29437 D SceneHelper: processLtpo20Fling device invalid
+11-24 11:58:37.578 29437 29437 D DynamicRefreshRateHelper: setRefreshRate called, new frameRange = [FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=0, mMin=0, mMax=0, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717578}]
+11-24 11:58:37.578 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.578 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:37.578 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717442}, FLING@78145664=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717576}}]
+11-24 11:58:37.578 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='null', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=-1, mMin=-1, mMax=-1, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717398}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717442}}
+11-24 11:58:37.578 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:37.578 29437 29437 D SceneHelper: setRefreshRate frameRange=FrameRange{mKeyId='FLING@78145664', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=0, mMin=0, mMax=0, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717578},keyId=FLING@78145664
+11-24 11:58:37.578 29437 29437 D HwAdaptiveFrameManager: updateScrollStatus shouldAdaptiveScroll=false, scrollVelocity=0
+11-24 11:58:37.578 29437 29437 I HwViewRootImpl: remove sceneId 99 topId: 14
+11-24 11:58:37.603  2817  5538 D HwCommBoosterService: reportBoosterPara enter
+11-24 11:58:37.603  2817  5538 D HwCommBoosterManager: reportBoosterPara enter
+11-24 11:58:37.603  2817  5538 D HwCommBoosterManager: pluginId: 2
+11-24 11:58:37.603  2817  3295 D HwCommBoosterManager: handleBoosterMessageSendModuleDataToPlugin enter
+11-24 11:58:37.644  2817  4912 I Booster_Qoe: Ada,index:8,NisPsSlow:0,NProba:285,rsrp(rssi):-47,rsrq(noise):-89,rtt(chload):15,BFH(uldelay):1,BFC(rtt):0 Real:0,0,0,0,0
+11-24 11:58:37.644  2817  4912 I Booster_Qoe: Ada,index:2,NisPsSlow:0,NProba:285,rsrp(rssi):-47,rsrq(noise):-89,rtt(chload):15,BFH(uldelay):1,BFC(rtt):5 Real:0,0,5,0,0
+11-24 11:58:37.645  2817  3295 E Booster_BroadcastProxy: [isDebugModemEnabled]get package info fail.
+11-24 11:58:37.645  1917  3097 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:58:37.646  1917  3097 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:58:37.647  1917  2389 I WiFi_PRO_WifiProStateMachine: APP_SERVICE_QOE_NOTIFY Qoe info 10449,4,0,285,1,2,4,0,285,1633300,1080900,11,10,0,0,0,0 CID 2 mMasterWifiRssi -47 mMasterCardAmbr 1000000 mSlaveCardAmbr 1000000
+11-24 11:58:37.647  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:58:37.647  1917  2389 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 9
+11-24 11:58:37.647  1917  2389 I WiFi_PRO_WifiProStateMachine: isWifi2WifiProcess = false, mIsNeedIgnoreQoeUpdate = false, mIsAppInBlacklist = false, mIsAppInBlacklistFullScreen = false, mIsWiFiNoInternet false, screen on = true, full screen = false, isLandscapeMode = false, mNotifyWifiLinkPoorReason = -1
+11-24 11:58:37.647  1917  2389 I WiFi_PRO_WifiProStateMachine: mChannelQoeBadCnt = 0, mAppQoeBadCnt = 0, mNetworkSlowReason = 0, mNetworkSlowChannelBadCnt = 0
+11-24 11:58:37.648  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:58:37.771  1456  1513 D AGPService: AppDynamicFps: SF is ACTIVE, diff 0.1s
+11-24 11:58:37.808  1917  2223 W SensorService: Dropping 1 cached events (300/300) to save 1/1 new events. 35 events previously dropped
+11-24 11:58:37.816  2817  3295 I TrafficStatisticsBoosterPlugin: handleMessage, msg = 2
+11-24 11:58:37.849  1917  2223 W SensorService: Dropping 1 cached events (984/984) to save 1/1 new events. 31 events previously dropped
+11-24 11:58:37.915 29437  6262 I HwViewRootImpl: remove sceneId 14 topId: 10
+11-24 11:58:37.917 29437  6262 D HwViewRootImpl: [DetectViewsLocationRunner] start to get views' rect, type = SCENE_GESTURE_FLING
+11-24 11:58:37.918 29437  6262 D HwViewRootImpl: [DetectViewsLocationRunner] windowModeType: 1
+11-24 11:58:37.919 29437  6262 D HwViewRootImpl: [DetectViewsLocationRunner] displayPoint: Point(1260, 2720)
+11-24 11:58:37.919 29437  6262 D HwViewRootImpl: [DetectViewsLocationRunner] windowModeType: 1
+11-24 11:58:37.920 29437  6262 D HwViewRootImpl: [DetectViewsLocationRunner] lazyMode:
+11-24 11:58:37.920 29437  6262 D HwViewRootImpl: [DetectViewsLocationRunner] current mode is full screen
+11-24 11:58:37.921 29437 29437 D HwViewRootImpl: [DetectViewsLocationRunner] start to getViewHierarchy
+11-24 11:58:37.930 29437  6262 D HwViewRootImpl: [DetectViewsLocationRunner] deviceOrientation: 0
+11-24 11:58:37.930 29437  6262 D HwViewRootImpl: [DetectViewsLocationRunner-ScreenDirection] ROTATION_0
+11-24 11:58:37.930 29437  6262 D HwViewRootImpl: [DetectViewsLocationRunner] get views' rect = 1, SCENE_GESTURE_FLING#974,2563,1208,2668
+11-24 11:58:37.932   956   956 I TS_Service: hwTsRunCommand
+11-24 11:58:37.933   956   956 E TS_HAL  : huawei_tp_run_command: call
+11-24 11:58:37.933   956   956 E vendor.huawei.hardware.tp@1.0-service: Async
+11-24 11:58:37.933   956   956 I aptouch_daemon: ret = OK
+11-24 11:58:37.934  1173  1419 I aptouch_daemon: begin, cmd[0], flag[17]
+11-24 11:58:37.934  1173  1419 I aptouch_daemon: Excute:86: cmd=TSA_ExecuteCommand, param=THP_UpdateViewsLocation com.longvon.android_sdk_demo#SCENE_GESTURE_FLING#974,2563,1208,2668
+11-24 11:58:37.934  1173  1419 I tpd_client: TSA_ExecuteCommand, THP_UpdateViewsLocation com.longvon.android_sdk_demo#SCENE_GESTURE_FLING#974,2563,1208,2668
+11-24 11:58:37.974  1456  1513 D AGPService: AppDynamicFps: SF is ACTIVE, diff 0.3s
+11-24 11:58:38.001 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:38.001 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 11:58:38.001 29437 29437 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{FLING@257319171=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717442}}]
+11-24 11:58:38.002 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap final mPriorityFrameRange={1=FrameRange{mKeyId='null', mCurrentPkgName='null', mPreferred=-1, mMin=-1, mMax=-1, mPriority=1, mIsSurface=false, mStartTimestamp=1795492713665}, 2=FrameRange{mKeyId='null', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=-1, mMin=-1, mMax=-1, mPriority=2, mIsSurface=false, mStartTimestamp=1795492717398}, 3=FrameRange{mKeyId='FLING@257319171', mCurrentPkgName='com.longvon.android_sdk_demo', mPreferred=60, mMin=60, mMax=60, mPriority=3, mIsSurface=false, mStartTimestamp=1795492717442}}
+11-24 11:58:38.002 29437 29437 D DynamicRefreshRateHelper: setNewRangeToPriorityMap frameRange is no change
+11-24 11:58:38.008  2817  3295 I OllieMsgCenter: publishEvt=2135097353
+11-24 11:58:38.012  2289  2928 I FWK-EventReplayer: run timer task
+11-24 11:58:38.112  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-24 11:58:38.114  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-24 11:58:38.114  1917  4208 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795492718113-1795492718114
+11-24 11:58:38.124  1917  2460 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:58:38.125  1917  2460 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 52
+11-24 11:58:38.126  1917  2460 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 68
+11-24 11:58:38.126  1917  2460 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:58:38.127  1917  2460 D wifiserviceimpl: netmask =16777215
+11-24 11:58:38.152  1917  2460 I HwWifiProServiceProxy: pair = Pair{true 22}, Bundle = Bundle[{time=22, arpResult=true}]
+11-24 11:58:38.153  1917  2460 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 63
+11-24 11:58:38.153  1917  2460 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 2
+11-24 11:58:38.154  1917  2460 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 11:58:38.155  2430  2467 E NcDft_Wifi2Component: cannot handle the message1001
+11-24 11:58:38.155  2430  2467 D HwCHRWifiRSSIGroupSummery: updatArpSummery rssi:-1 HwCHRWifiRSSIGroup [mRssiIndex=4, mRttTcpPackets=0, mRttTcpDuration=0, mRttLanDuration=78186, mRttLanFailures=13, mRttLanSucc=2905, mRttLanMax=987, mRttLanMin=2,mSameFrequency=2,mAdjacentFrequency=0]
+11-24 11:58:38.155  2430  2467 E NcDft_Wifi2Component: cannot handle the message1001
+11-24 11:58:38.156  2862  3684 I PG_ash  : com.huawei.android.totemweather timeout trigger time sources: BinderCall, triggerTime: 404711212
+11-24 11:58:38.156  2862  3684 I PG_ash  : com.huawei.android.totemweather update time, cur: 404714236, trigger: 404711212
+11-24 11:58:38.152  2862  2862 W com.huawei.iaware: type=1400 audit(0.0:467204): avc: granted { getattr } for comm=616374696F6E732068616E646C6572 path="/data/system/users/0/appwidgets.xml" dev="sdd87" ino=871231 scontext=u:r:system_app:s0 tcontext=u:object_r:system_data_file:s0 tclass=file
+11-24 11:58:38.157  2862  3684 I PG_ash  : has widget app: com.huawei.android.totemweather
+11-24 11:58:38.157  2862  3684 I PG_ash  : long time no update, active widget app com.huawei.android.totemweather can enter Hibernation state!
+11-24 11:58:38.157  2862  3684 I PG_ash  : com.huawei.android.totemweather can frz notification app, type: 21
+11-24 11:58:38.157  2862  3684 I PG_ash  : com.huawei.android.totemweather skips not important notification
+11-24 11:58:38.157  2862  3684 I AppManager: check dependency pid: 4484 is depended by pid: 2397
+11-24 11:58:38.157  2862  3684 I APwPowerPolicy:  two_days not start to ignore depended: com.huawei.android.totemweather
+11-24 11:58:38.160  2862  3684 I PG_ash  : com.huawei.android.totemweather not check download condition with no dl requisites
+11-24 11:58:38.161  2862  3684 I ash_trans: com.huawei.android.totemweather { doze duration=6009 Uptime=6009 } transition to: hibernation reason:app_type_unknown unknown_state unknown_state
+11-24 11:58:38.161  2862  3684 I PG_ash  : H takeover action: 2
+11-24 11:58:38.161  2862  3684 I PG_ash  : perform H actions: com.huawei.android.totemweather
+11-24 11:58:38.163  1917  3097 I PowerManagerService:  schedul eye detect nextTimeout: 405305831 now: 404714243 mRemainTime: 10000
+11-24 11:58:38.165  2862  3684 I PG_ash  : not perform H_B action:com.huawei.android.totemweather
+11-24 11:58:38.165  2862  3684 I PG_ash  : h takeover P_GPS pkg:com.huawei.android.totemweather
+11-24 11:58:38.166  1917  3097 I PGManagerService: proxyBroadcast:[com.huawei.android.totemweather] proxy:true
+11-24 11:58:38.168  2862  3684 I PG_ash  : P_BC com.huawei.android.totemweather OK ! delayMs:0
+11-24 11:58:38.168  2862  3684 I PG_ash  : perform delay action: com.huawei.android.totemweather
+11-24 11:58:38.168  1504  1520 I Pged-IPgedBinderService: ****action is 1, pid num is 2***
+11-24 11:58:38.168  1504  1520 I Pged-Freezer: freezePids
+11-24 11:58:38.168  1504  1520 I Pged-Freezer: Freeze process: 4484
+11-24 11:58:38.170  1504  1520 I Pged-Freezer: get tgid:4484
+11-24 11:58:38.170  2862  3684 D PgedBinderAdapter: F_Z ok, pid: [4484]
+11-24 11:58:38.171  2862  3684 I PGServer: report state:6 event type:1 pid:0 uid:10072 pkg:com.huawei.android.totemweather to pid: 1917
+11-24 11:58:38.171  2862  3684 I PGServer: report state:100 event type:1 pid:0 uid:10072 pkg:4484 to pid: 1917
+11-24 11:58:38.172  2862  3684 I PG_ash  : F_Z com.huawei.android.totemweather OK ! Type: 21
+11-24 11:58:38.172  2862  3684 I PG_ash  : h takeover P_Sensor pkg:com.huawei.android.totemweather
+11-24 11:58:38.172  1917  3097 I SWAP_Scene: Entering notifySceneData notifySceneData. EventType:FREEZE pkg:com.huawei.android.totemweather uid:10072 pid:0 proc: activity:null
+11-24 11:58:38.173  1917  3097 I PGManagerService: pid:4484 uid:10072 proxy:true
+11-24 11:58:38.174  2862  3684 I PG_ash  : P_wl uids = [10072] pids = [4484]
+11-24 11:58:38.179  1456  1513 D AGPService: AppDynamicFps: SF is ACTIVE, diff 0.0s
+11-24 11:58:38.186  2862  3684 I ActNet  : cSockets for uid : 10072, succ: true spend(ms):10
+11-24 11:58:38.186  2862  3684 I PG_ash  : cSockets >> com.huawei.android.totemweather, uids : [10072]
+11-24 11:58:38.187  1917  3097 I HwNetworkPolicy: onTransact, code = 1002
+11-24 11:58:38.187  2862  3684 I ActNet  : deny network for uid : 10072 succ:true flag:ASH_DENY_FLAG
+11-24 11:58:38.187  2862  3684 I PG_ash  : NetworkRestrict >> com.huawei.android.totemweather, uids : [10072]
+11-24 11:58:38.188  1917  3097 I PowerManagerService:  schedul eye detect nextTimeout: 405305831 now: 404714269 mRemainTime: 10000
+11-24 11:58:38.233  2862  3684 I PG_ash  : com.huawei.ohos.suggestion timeout trigger time sources: BinderCall, triggerTime: 404711320
+11-24 11:58:38.233  2862  3684 I PG_ash  : com.huawei.ohos.suggestion update time, cur: 404714313, trigger: 404711320
+11-24 11:58:38.234  2862  3684 I AppManager: check dependency pid: 24521 is depended by pid: 19048
+11-24 11:58:38.234  2862  3684 I PG_ash  :  can not ignore depended about hide app: com.huawei.ohos.suggestion
+11-24 11:58:38.267 29437 29437 I AwareBitmapCacher: init lrucache size: 4194304 pid=29437
+11-24 11:58:38.383  1456  1513 D AGPService: AppDynamicFps: SF is ACTIVE, diff 0.0s
+11-24 11:58:38.398  1483  1518 I Thermal-daemon:ambient: AmbientSample: write temp 18100 to ambient node
+11-24 11:58:38.419  2862  3684 I PG_ash  : com.tencent.mm timeout trigger time sources: BinderCall, triggerTime: 404684498
+11-24 11:58:38.420  2862  3684 I PG_ash  : com.tencent.mm update time, cur: 404714500, trigger: 404684498
+11-24 11:58:38.421  2862  3684 I PG_ash  : com.tencent.mm skips not important notification
+11-24 11:58:38.422  2862  3684 I APwPowerPolicy: ignore sensor about not never opt app: com.tencent.mm
+11-24 11:58:38.424  2862  3684 I PG_ash  : com.tencent.mm not using media background mode for audio out
+11-24 11:58:38.426  2862  3684 I PG_ash  : com.tencent.mm not using media background mode
+11-24 11:58:38.427  2862  3684 I ash_dh  : com.tencent.mm has data rev, delay to H, count: 1
+11-24 11:58:38.595  1456  1513 D AGPService: AppDynamicFps: SF is ACTIVE, diff 0.2s
+11-24 11:58:38.608  2817  5538 D HwCommBoosterService: reportBoosterPara enter
+11-24 11:58:38.609  2817  5538 D HwCommBoosterManager: reportBoosterPara enter
+11-24 11:58:38.609  2817  5538 D HwCommBoosterManager: pluginId: 2
+11-24 11:58:38.609  2817  3295 D HwCommBoosterManager: handleBoosterMessageSendModuleDataToPlugin enter
+11-24 11:58:38.622  1917  2285 I TrafficMonitor: update:rxPkts:1,txPkts:3,rxBytes:32,txBytes:180
+11-24 11:58:38.622  1917  2285 I TrafficMonitor: gettimer:interval=2000

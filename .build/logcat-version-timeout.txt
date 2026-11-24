@@ -1,0 +1,502 @@
+--------- beginning of main
+11-24 12:22:44.926  1917  2393 I QosMonitor: call ctrlHwWifiNetwork
+11-24 12:22:44.927  1917  2394 I HuaweiWifiWatchdogStateMachine: high data flow: protection_counter = 0,  not_detect_counter = 476
+11-24 12:22:44.927  1917  2394 I HuaweiWifiWatchdogStateMachine: high data flow scenario: 0 --> 0 rx rate =0KB/s
+11-24 12:22:44.928  1917  2393 I QosMonitor: postEventFromNative: msg=100,arg1=4,arg2=10
+11-24 12:22:44.928  1917  2394 I HuaweiWifiWatchdogStateMachine: POta txb txg rxg:0, 10, 0. Lr =0% Totpkt=10
+11-24 12:22:44.930  1917  2393 I QosMonitor: call ctrlHwWifiNetwork
+11-24 12:22:44.930  1917  2393 I QosMonitor: postEventFromNative: msg=100,arg1=0,arg2=10
+11-24 12:22:44.931  1917  2393 I MQoS    : rtt=352,tcpTxPkts=5055202,tcpRxPkts=6710797
+11-24 12:22:44.932  1917 16505 I HwConnectivityServiceEx: set 1000, metered: false, value: false
+11-24 12:22:44.934  1917 16505 E MQoS    : unkown RAT!
+11-24 12:22:44.934  1917 16505 I MQoS    : QOS_level:5(5),wifi-link;use signalLvl:5;RAT:unknownRAT
+11-24 12:22:44.934  1917  2394 I HuaweiWifiWatchdogStateMachine: PTcp RTT:0, rtt pkt=0, tcp_rx=0, tcp_tx=8, tcp_reTran=5, rtRate=0.62
+11-24 12:22:44.935  1917  2394 I HuaweiWifiWatchdogStateMachine: rssi bad, mrssi=-41 < TargetRssi=-43
+11-24 12:22:44.937  1917  2394 I HuaweiWifiWatchdogStateMachine: detectNetworkAvailable: mNetworkDisableCount = 2
+11-24 12:22:44.937  1917  2394 I HuaweiWifiWatchdogStateMachine: maybe no internet REQUEST_WIFI_INET_CHECK.
+11-24 12:22:44.937  1917  2394 D HuaweiWifiWatchdogStateMachine: nothing to do.
+11-24 12:22:44.937  1917  2394 I HuaweiWifiWatchdogStateMachine: sendResultMsgToQM bssid:f4:6d:**:**:65:7a, qoslevel=-103
+11-24 12:22:44.938  1917  2393 I WiFi_PRO_WifiProStateMachine: onNetworkQosChange, currentWifiLevel == -103, wifiNoInternet = false, updateUiOnly = true
+11-24 12:22:44.938  1917  2393 I QosMonitor: resetRtt: rttType = 3
+11-24 12:22:44.938  1917  2393 I QosMonitor: call ctrlHwWifiNetwork
+11-24 12:22:44.938  2817  3295 I OllieMsgCenter: publishEvt=2135097353
+11-24 12:22:44.939  1917  2389 I WiFi_PRO_WifiProStateMachine: isSwitching = false, isDialogDisplayed = false, isAllowWiFiHandoverMobile = true, level = -103
+11-24 12:22:44.939  1917  2389 I WiFi_PRO_WifiProStateMachine: WiFiLinkMonitorState receive wifi Qos currWifiPoorlevel = -103, dialog = false, updateSettings = false
+11-24 12:22:44.940  1917  2389 I WiFi_PRO: start check wifi internet, portal = false, authen = true, wifiBackground =  false
+11-24 12:22:44.940  1917  2393 I WiFi_PRO: MSG_REQUEST_CHECK_NETWORK_PROPERTY received, start to recheck network property
+11-24 12:22:44.940  1917  2393 I WiFi_PRO: MSG_REQUEST_CHECK_NETWORK_PROPERTY mIsNetworkChecking = false
+11-24 12:22:44.941  1917 14655 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:44.942  1917 14655 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 14
+11-24 12:22:44.943  1917 14655 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+--------- beginning of system
+11-24 12:22:44.944  2817  5658 D HwCommBoosterService: reportBoosterPara enter
+11-24 12:22:44.944  2817  5658 D HwCommBoosterManager: reportBoosterPara enter
+11-24 12:22:44.944  2817  5658 D HwCommBoosterManager: pluginId: 2
+11-24 12:22:44.944  2817  3295 D HwCommBoosterManager: handleBoosterMessageSendModuleDataToPlugin enter
+11-24 12:22:44.950  1917 14655 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 14
+11-24 12:22:44.965   869 14658 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x6ff7858600
+11-24 12:22:44.966   869 14659 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x6ff7858600
+11-24 12:22:44.967  1917  2297 D HwConnectivityManagerImpl: getNetworkPolicyFlag flagStr null
+11-24 12:22:44.967  1917  2297 D HwConnectivityManagerImpl: getNetworkPolicyFlag flagStr null
+11-24 12:22:44.975   869 14661 I resolv  : resolv_getaddrinfo: explore_fqdn(): ai_family=0 ai_socktype=1 ai_protocol=6
+11-24 12:22:44.977   869 14662 I resolv  : doQuery: netid: 839 pid: 1917 uid: 1000 type: A
+11-24 12:22:44.977   869 14662 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x6ff7858600
+11-24 12:22:44.980   869 14663 I resolv  : resolv_getaddrinfo: explore_fqdn(): ai_family=0 ai_socktype=1 ai_protocol=6
+11-24 12:22:44.980  1917  2297 D HwConnectivityManagerImpl: getNetworkPolicyFlag flagStr null
+11-24 12:22:44.981   869   913 I libnetd_resolv: ApiCount[0, 6, 11, 3474, 0, 0, 0, 41, 35, 97, 14809, 6801, 3408, 3290, 2474, 12, 2652, 0, 13567, 299612, 18]
+11-24 12:22:44.981   869 14664 I resolv  : doQuery: netid: 839 pid: 1917 uid: 1000 type: A
+11-24 12:22:44.982   869 14664 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x6ff7858600
+11-24 12:22:44.983  1917  2297 D HwConnectivityManagerImpl: getNetworkPolicyFlag flagStr null
+11-24 12:22:45.003 14617 17926 I FwKamsCompat: wait for ams time out for 60000 ms
+11-24 12:22:45.004  1917 14657 I SecurityComp10200303: SecureSSLSocketFactory: createSocket s host port autoClose
+11-24 12:22:45.004  1917 14657 I SecurityComp10200303: SecureSSLSocketFactory: set default protocols
+11-24 12:22:45.004  1917 14657 I SecurityComp10200303: SecureSSLSocketFactory: set default cipher suites
+11-24 12:22:45.031  1917  2285 I WifiNl80211Manager: Noise: -88, Snr: 30, Chload: 50, rssi: -41, txBitrate: 1729, rxBitrate: 1729, frequency: 5180, UlDelay: 1, currentTxBytes: 19727904, currentTxPackets: 72879, currentTxFailed: 0, currentRxBytes: 88161959, currentRxPackets: 169657
+11-24 12:22:45.033  1917  2285 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:45.036  2817  4912 I Booster_Qoe: Ada,index:8,NisPsSlow:0,NProba:303,rsrp(rssi):-41,rsrq(noise):-88,rtt(chload):50,BFH(uldelay):1,BFC(rtt):0 Real:0,0,0,0,0
+11-24 12:22:45.036  2817  4912 I Booster_Qoe: Ada,index:2,NisPsSlow:0,NProba:303,rsrp(rssi):-41,rsrq(noise):-88,rtt(chload):50,BFH(uldelay):1,BFC(rtt):18 Real:0,0,18,0,0
+11-24 12:22:45.049  2817  3295 E Booster_BroadcastProxy: [isDebugModemEnabled]get package info fail.
+11-24 12:22:45.051  1917  2389 I WiFi_PRO_WifiProStateMachine: APP_SERVICE_QOE_NOTIFY Qoe info 10449,4,0,303,1,2,4,0,303,1729400,1729400,11,10,0,5,1,0 CID 2 mMasterWifiRssi -41 mMasterCardAmbr 1000000 mSlaveCardAmbr 1000000
+11-24 12:22:45.052  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:45.053  1917  2389 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 9
+11-24 12:22:45.054  1917  2389 I WiFi_PRO_WifiProStateMachine: isWifi2WifiProcess = false, mIsNeedIgnoreQoeUpdate = false, mIsAppInBlacklist = false, mIsAppInBlacklistFullScreen = false, mIsWiFiNoInternet false, screen on = true, full screen = false, isLandscapeMode = false, mNotifyWifiLinkPoorReason = -1
+11-24 12:22:45.055  1917  2389 I WiFi_PRO_WifiProStateMachine: mChannelQoeBadCnt = 0, mAppQoeBadCnt = 0, mNetworkSlowReason = 0, mNetworkSlowChannelBadCnt = 0
+11-24 12:22:45.056  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:45.082  1917 14655 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:45.082  1917 14655 D ScanResultRecords: getHiLinkAp: bssid is not match
+11-24 12:22:45.083  1917 14655 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:45.084  1917 14655 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:45.084  1917 14655 D ScanResultRecords: getHiLinkAp: bssid is not match
+11-24 12:22:45.084  1917 14655 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 2
+11-24 12:22:45.084  1917 14655 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:45.084  1917 14655 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:45.085  1917 14655 I WiFi_PRO: startSsid = 40DCAADAD1, endSsid = 40DCAADAD1
+11-24 12:22:45.085  1917 14655 I WiFi_PRO: syncNotifyPowerSaveGenie, hasInternetAccess = true, init = false, lastNotifyNetworkType = 101, detailedType = 100
+11-24 12:22:45.085  1917 14655 I WiFi_PRO: notifyNetworkResult, respCode = 204, property = 5
+11-24 12:22:45.086  1917  2393 I WiFi_PRO: sendNetworkLevel, MSG_NETWORK_DETECTION_RESULT, net_type = 1, level = 5
+11-24 12:22:45.086  1917  2393 I WiFi_PRO_WifiProStateMachine: wifi Detection level == 5
+11-24 12:22:45.086  2430  2466 I NcDft_WifiEwpInfoComponent: RecordWifiNetValidateEvent
+11-24 12:22:45.086  1917  2393 I WiFi_PRO: network check thread complete
+11-24 12:22:45.086  1917  2389 I WiFi_PRO_WifiProStateMachine: EVENT_DISPATCH_INTERNET_RESULT in LinkMonitor, level = 5
+11-24 12:22:45.088  1917  2389 I WiFi_PRO_WifiProStateMachine: handleQosLevel, do nothing
+11-24 12:22:45.088  1917  2389 I WiFi_PRO_WifiProStateMachine: handleInternetResultForDisplay, show Immediately:true
+11-24 12:22:45.089  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:45.089  1917  2389 I WiFi_PRO_WifiProStateMachine: wifi lenvel is not change, don't report, lenvel = 5
+11-24 12:22:45.089  2430  2467 E NcDft_Wifi2Component: cannot handle the message1001
+11-24 12:22:45.090  1917  2389 I WiFi_PRO_WifiProStateMachine: WiFiLinkMonitorState : wifiInternetLevel = 5
+11-24 12:22:45.090  2430  2467 E HwWifiCHRStateManager: cannot match the bundle msg id 36
+11-24 12:22:45.091  1917  2389 W ActivityManager: Sending non-protected broadcast huawei.conn.NETWORK_CONDITIONS_MEASURED from system 1917:system/1000 pkg android
+11-24 12:22:45.091  1917  2389 W ActivityManager: Sending non-protected broadcast huawei.conn.NETWORK_CONDITIONS_MEASURED from system 1917:system/1000 pkg android
+11-24 12:22:45.092  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:45.093  1917  2389 I WiFi_PRO: CurrentWiFi QOE level: 3
+11-24 12:22:45.093  1917  1917 E HwDualBandManager: ACTION_NETWORK_CONDITIONS_MEASURED
+11-24 12:22:45.093  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:45.094  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:45.102  1917  2389 I WiFi_PRO_EvaluateController: 40DCAADAD1,crurrent Signal =  4, last  Signal = 4, isSemiAuto, last evaluate is Valid
+11-24 12:22:45.103  1917  2389 I WiFi_PRO_WifiProStateMachine: updateWifiQosLevel, mCurrentSsid: 40DCAADAD1 ,isWiFiNoInternet: false, qosLevel: 3
+11-24 12:22:45.103  1917  2389 I WiFi_PRO_EvaluateController: internetAccessType not change, can not update
+11-24 12:22:45.103  1917  2389 I WiFi_PRO_EvaluateController: updateEvaluate Level  succeed!.new Level = 3
+11-24 12:22:45.104  1917  2389 I WiFi_PRO_WifiProStateMachine: reSetWifiInternetState
+11-24 12:22:45.105  1917  2389 I WiFi_PRO_WifiProStateMachine: setWifiLinkDataMonitorEnabled  is true
+11-24 12:22:45.105  1917  2389 I WiFi_PRO: setMonitorMobileQos,type = WIFI_CONNECT_WITH_DATA_LINK , enabled = true
+11-24 12:22:45.105  1917  2389 I HuaweiWifiWatchdogStateMachine: start VERIFY_WITH_DATA_LINK 
+11-24 12:22:45.105  1917  2389 I ipQos   : startMonitor
+11-24 12:22:45.105  1917  2394 I HuaweiWifiWatchdogStateMachine:  WifiProLinkMonitoringState receive start data link monitor event, ignore.
+11-24 12:22:45.106  1917  2389 I WiFi_PRO_WifiProStateMachine: isSwitching = false, isDialogDisplayed = false, isAllowWiFiHandoverMobile = true, level = 5
+11-24 12:22:45.106  1917  2389 I WiFi_PRO_WifiProStateMachine: WiFiLinkMonitorState receive wifi Qos currWifiPoorlevel = 5, dialog = false, updateSettings = false
+11-24 12:22:45.180  1083  1283 E SurfaceFlinger: Permission Denial: SurfaceFlinger did not recognize request code: 6005
+11-24 12:22:45.181  2862  5818 E ThermalTrace:SystemInfo: binder error
+11-24 12:22:45.182  2862  4183 I PGServer: getThermalInfo. calling pkg: com.huawei.iaware
+11-24 12:22:45.199  6428  6440 D hmi_service: [RecvFromKernel:160] no data, m_netlinkFd: 4
+11-24 12:22:45.300  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-24 12:22:45.301  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-24 12:22:45.301  1917  4207 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795494165301-1795494165301
+11-24 12:22:45.425  2862  3684 I PG_ash  : com.alibaba.android.rimet timeout trigger time sources: BinderCall, triggerTime: 406131469
+11-24 12:22:45.425  2862  3684 I PG_ash  : com.alibaba.android.rimet update time, cur: 406161505, trigger: 406131469
+11-24 12:22:45.431  2862  3684 I PG_ash  : has widget app: com.alibaba.android.rimet
+11-24 12:22:45.432  2862  3684 I PG_ash  : long time no update, active widget app com.alibaba.android.rimet can enter Hibernation state!
+11-24 12:22:45.424  2862  2862 W com.huawei.iaware: type=1400 audit(0.0:467579): avc: granted { getattr } for comm=616374696F6E732068616E646C6572 path="/data/system/users/0/appwidgets.xml" dev="sdd87" ino=871231 scontext=u:r:system_app:s0 tcontext=u:object_r:system_data_file:s0 tclass=file
+11-24 12:22:45.432  2862  3684 I PG_ash  : com.alibaba.android.rimet skips not important notification
+11-24 12:22:45.433  2862  3684 I ash_dh  : Application com.alibaba.android.rimet has bt connected, delay to H!
+11-24 12:22:45.442 26435  2574 I bluetooth: get_connection_state: bd_addr=69:b9:**:**:**:1c
+11-24 12:22:45.442 26435  2574 D hw_bt_btif: HwTwsFindRecord: looking for record 69:b9:**:**:**:1c
+11-24 12:22:45.445 26435  2574 I bluetooth: get_connection_state: bd_addr=24:1a:**:**:**:91
+11-24 12:22:45.445 26435  2574 D hw_bt_btif: HwTwsFindRecord: looking for record 24:1a:**:**:**:91
+11-24 12:22:45.447 26435  2574 I bluetooth: get_connection_state: bd_addr=e2:34:**:**:**:f6
+11-24 12:22:45.447 26435  2574 D hw_bt_btif: HwTwsFindRecord: looking for record e2:34:**:**:**:f6
+11-24 12:22:45.450 26435  2574 I bluetooth: get_connection_state: bd_addr=c6:d1:**:**:**:ba
+11-24 12:22:45.450 26435  2574 D hw_bt_btif: HwTwsFindRecord: looking for record c6:d1:**:**:**:ba
+11-24 12:22:45.452 26435  2574 I bluetooth: get_connection_state: bd_addr=d6:91:**:**:**:d1
+11-24 12:22:45.452 26435  2574 D hw_bt_btif: HwTwsFindRecord: looking for record d6:91:**:**:**:d1
+11-24 12:22:45.455 26435  2574 I bluetooth: get_connection_state: bd_addr=00:1b:**:**:**:07
+11-24 12:22:45.455 26435  2574 D hw_bt_btif: HwTwsFindRecord: looking for record 00:1b:**:**:**:07
+11-24 12:22:45.458 26435  2572 I bluetooth: get_connection_state: bd_addr=ce:3b:**:**:**:d3
+11-24 12:22:45.458 26435  2572 D hw_bt_btif: HwTwsFindRecord: looking for record ce:3b:**:**:**:d3
+11-24 12:22:45.460 26435  2572 I bluetooth: get_connection_state: bd_addr=ac:87:**:**:**:04
+11-24 12:22:45.460 26435  2572 D hw_bt_btif: HwTwsFindRecord: looking for record ac:87:**:**:**:04
+11-24 12:22:45.462 26435  2572 I bluetooth: get_connection_state: bd_addr=00:54:**:**:**:4b
+11-24 12:22:45.462 26435  2572 D hw_bt_btif: HwTwsFindRecord: looking for record 00:54:**:**:**:4b
+11-24 12:22:45.465 26435  2572 I bluetooth: get_connection_state: bd_addr=c4:a9:**:**:**:cb
+11-24 12:22:45.465 26435  2572 D hw_bt_btif: HwTwsFindRecord: looking for record c4:a9:**:**:**:cb
+11-24 12:22:45.467 26435  2572 I bluetooth: get_connection_state: bd_addr=df:1d:**:**:**:0b
+11-24 12:22:45.467  2862  3684 I BluetoothState: has bluetooth device connected
+11-24 12:22:45.467  2862  3684 W BluetoothState: is bluethooth connected from system: true
+11-24 12:22:45.516  2862  3684 I ash_dd  : com.huawei.hilink.framework not ctrl in charging, delay to D!
+11-24 12:22:45.517  2862  3684 I ash_dd  : com.huawei.lbs not ctrl in charging, delay to D!
+11-24 12:22:45.520  2862  3684 I ash_dd  : com.huawei.health not ctrl in charging, delay to D!
+11-24 12:22:45.549  1917  2285 I TrafficMonitor: update:rxPkts:16,txPkts:20,rxBytes:1505,txBytes:2336
+11-24 12:22:45.550  1917  2285 I TrafficMonitor: gettimer:interval=2000
+11-24 12:22:45.709  2817  3295 I SmartDualCardSM: IdleState:got msg.what=68
+11-24 12:22:45.716  2817  3295 I BoosterUtil: getSlaveCardSubId slotId: 1, subId: 6
+11-24 12:22:45.743  2901  3073 W HSM_BG-14.0.0.780: NetAssistantDbManager:get setting column info but empty table
+11-24 12:22:45.760  2901 23721 W HSM_BG-14.0.0.780: NetAssistantDbManager:get setting column info but empty table
+11-24 12:22:45.762  2817  3295 E SmartDualCardTrafficManager: isCustomerApplyTheTrafficPackage:: customer not set the package!
+11-24 12:22:45.768  2817  3295 I TrafficStatisticsBoosterPlugin: handleMessage, msg = 2
+11-24 12:22:45.825  2397  2397 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 12:22:45.825  2397  2397 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 12:22:45.825  2397  2397 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 12:22:45.949  2817  5658 D HwCommBoosterService: reportBoosterPara enter
+11-24 12:22:45.950  2817  5658 D HwCommBoosterManager: reportBoosterPara enter
+11-24 12:22:45.950  2817  5658 D HwCommBoosterManager: pluginId: 2
+11-24 12:22:45.950  2817  3295 D HwCommBoosterManager: handleBoosterMessageSendModuleDataToPlugin enter
+11-24 12:22:46.061  2817  4912 I Booster_Qoe: Ada,index:8,NisPsSlow:0,NProba:303,rsrp(rssi):-41,rsrq(noise):-84,rtt(chload):43,BFH(uldelay):1,BFC(rtt):0 Real:0,0,0,0,0
+11-24 12:22:46.061  2817  4912 I Booster_Qoe: Ada,index:2,NisPsSlow:0,NProba:303,rsrp(rssi):-41,rsrq(noise):-84,rtt(chload):43,BFH(uldelay):1,BFC(rtt):20 Real:0,0,20,0,0
+11-24 12:22:46.064  2817  3295 E Booster_BroadcastProxy: [isDebugModemEnabled]get package info fail.
+11-24 12:22:46.066  1917  3113 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:46.068  1917  3113 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:46.072  1917  2389 I WiFi_PRO_WifiProStateMachine: APP_SERVICE_QOE_NOTIFY Qoe info 10449,4,0,303,1,2,4,0,303,1729400,1729400,11,10,0,15,13,0 CID 2 mMasterWifiRssi -41 mMasterCardAmbr 1000000 mSlaveCardAmbr 1000000
+11-24 12:22:46.073  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:46.074  1917  2389 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 9
+11-24 12:22:46.074  1917  2389 I WiFi_PRO_WifiProStateMachine: isWifi2WifiProcess = false, mIsNeedIgnoreQoeUpdate = false, mIsAppInBlacklist = false, mIsAppInBlacklistFullScreen = false, mIsWiFiNoInternet false, screen on = true, full screen = false, isLandscapeMode = false, mNotifyWifiLinkPoorReason = -1
+11-24 12:22:46.075  1917  2389 I WiFi_PRO_WifiProStateMachine: mChannelQoeBadCnt = 0, mAppQoeBadCnt = 0, mNetworkSlowReason = 0, mNetworkSlowChannelBadCnt = 0
+11-24 12:22:46.076  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:46.140  1083  1478 I VSyncPredictor: setPeriod: 16666666
+11-24 12:22:46.211 26435 26645 D bt_btm  : btm_ble_process_ext_adv_pkt: HwBtmBleProcessAdv 79:af:**:**:**:46
+11-24 12:22:46.212 26435 26645 D bt_btm  : btm_identity_addr_to_random_pseudo
+11-24 12:22:46.212 26435 26645 D bt_btm  : btm_ble_process_adv_addr: bda=79:af:**:**:**:46
+11-24 12:22:46.212 26435 26645 D bt_btm  : btm_ble_resolve_random_addr
+11-24 12:22:46.212 26435 26645 D hw_bt_btm: btm_ble_process_adv_pkt_cont: service_data_len = 65
+11-24 12:22:46.320  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-24 12:22:46.321  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-24 12:22:46.321  1917  4207 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795494166321-1795494166321
+11-24 12:22:46.377  1917  2223 W SensorService: Dropping 1 cached events (300/300) to save 1/1 new events. 36 events previously dropped
+11-24 12:22:46.473  2862  3684 I ash_dd  : com.huawei.systemmanager not ctrl when screen on, delay to D!
+11-24 12:22:46.916 14008 14042 D LogUtil_LogConfig: getLogFile(): logFilePath = /data/user/0/com.huawei.health/files/com.huawei.health/com.huawei.health_PhoneService/
+11-24 12:22:46.922 14008 14042 D LogUtil_LogConfig: acquireMaxLogFileLengthContainsOffset describe: com.huawei.health:PhoneService result:10485760
+11-24 12:22:46.941  2817  3295 I OllieMsgCenter: publishEvt=2135097353
+11-24 12:22:46.957  2817  5658 D HwCommBoosterService: reportBoosterPara enter
+11-24 12:22:46.957  2817  5658 D HwCommBoosterManager: reportBoosterPara enter
+11-24 12:22:46.957  2817  5658 D HwCommBoosterManager: pluginId: 2
+11-24 12:22:46.957  2817  3295 D HwCommBoosterManager: handleBoosterMessageSendModuleDataToPlugin enter
+11-24 12:22:47.085  2817  4912 I Booster_Qoe: Ada,index:8,NisPsSlow:0,NProba:303,rsrp(rssi):-41,rsrq(noise):-84,rtt(chload):43,BFH(uldelay):1,BFC(rtt):0 Real:0,0,0,0,0
+11-24 12:22:47.085  2817  4912 I Booster_Qoe: Ada,index:2,NisPsSlow:0,NProba:303,rsrp(rssi):-41,rsrq(noise):-84,rtt(chload):43,BFH(uldelay):1,BFC(rtt):8 Real:0,0,8,0,0
+11-24 12:22:47.088  2817  3295 E Booster_BroadcastProxy: [isDebugModemEnabled]get package info fail.
+11-24 12:22:47.091  1917  2389 I WiFi_PRO_WifiProStateMachine: APP_SERVICE_QOE_NOTIFY Qoe info 10449,4,0,303,1,2,4,0,303,1729400,1729400,11,10,0,0,1,0 CID 2 mMasterWifiRssi -41 mMasterCardAmbr 1000000 mSlaveCardAmbr 1000000
+11-24 12:22:47.092  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:47.093  1917  2389 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 9
+11-24 12:22:47.093  1917  2389 I WiFi_PRO_WifiProStateMachine: isWifi2WifiProcess = false, mIsNeedIgnoreQoeUpdate = false, mIsAppInBlacklist = false, mIsAppInBlacklistFullScreen = false, mIsWiFiNoInternet false, screen on = true, full screen = false, isLandscapeMode = false, mNotifyWifiLinkPoorReason = -1
+11-24 12:22:47.094  1917  2389 I WiFi_PRO_WifiProStateMachine: mChannelQoeBadCnt = 0, mAppQoeBadCnt = 0, mNetworkSlowReason = 0, mNetworkSlowChannelBadCnt = 0
+11-24 12:22:47.094  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:47.301  2817  3295 I OllieMsgCenter: publishEvt=2131099741
+11-24 12:22:47.306  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-24 12:22:47.306  1917  1917 I MQoS    : onSignal: mSubId=0,currDataSubID=0
+11-24 12:22:47.306  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-24 12:22:47.307  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-24 12:22:47.307  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-24 12:22:47.309  1917  1917 I MQoS    : received cell-signal:5
+11-24 12:22:47.314  2817  2817 D Hicom_TelephonyUtil: onSignalStrengthsChanged
+11-24 12:22:47.314  2817  2817 D Hicom_TelephonyUtil: handleSignalStrengthsChanged slotId:0
+11-24 12:22:47.338  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-24 12:22:47.338  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-24 12:22:47.338  1917  4207 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795494167338-1795494167338
+11-24 12:22:47.557  1917  2285 I TrafficMonitor: update:rxPkts:4,txPkts:3,rxBytes:211,txBytes:163
+11-24 12:22:47.557  1917  2285 I TrafficMonitor: gettimer:interval=2000
+11-24 12:22:47.719  4121  4121 E bms_property: get property vendor.soc_ctrl_mmi_stop fail
+11-24 12:22:47.720  4121  4121 E bms_property: get property vendor.soc_ctrl_cust fail
+11-24 12:22:47.720  4121  4121 E bms_property: get property vendor.soc_ctrl_demo fail
+11-24 12:22:47.960  2817 25788 D HwCommBoosterService: reportBoosterPara enter
+11-24 12:22:47.960  2817 25788 D HwCommBoosterManager: reportBoosterPara enter
+11-24 12:22:47.960  2817 25788 D HwCommBoosterManager: pluginId: 2
+11-24 12:22:47.961  2817  3295 D HwCommBoosterManager: handleBoosterMessageSendModuleDataToPlugin enter
+11-24 12:22:47.981  2862  3853 W AwareLog: UniScheduleDMEPlugin: add load record in temp
+11-24 12:22:47.981  2862  3853 W AwareLog: UniScheduleDMEPlugin: downgradeSwitch is not open.
+11-24 12:22:48.039  1917  2285 I WifiNl80211Manager: Noise: -84, Snr: 42, Chload: 43, rssi: -41, txBitrate: 1729, rxBitrate: 1729, frequency: 5180, UlDelay: 1, currentTxBytes: 19729977, currentTxPackets: 72896, currentTxFailed: 0, currentRxBytes: 88163835, currentRxPackets: 169676
+11-24 12:22:48.045  1917  2285 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:48.109  2817  4912 I Booster_Qoe: Ada,index:8,NisPsSlow:0,NProba:303,rsrp(rssi):-41,rsrq(noise):-84,rtt(chload):43,BFH(uldelay):1,BFC(rtt):0 Real:0,0,0,0,0
+11-24 12:22:48.109  2817  4912 I Booster_Qoe: Ada,index:2,NisPsSlow:0,NProba:303,rsrp(rssi):-41,rsrq(noise):-84,rtt(chload):43,BFH(uldelay):1,BFC(rtt):3 Real:0,0,3,0,0
+11-24 12:22:48.112  2817  3295 E Booster_BroadcastProxy: [isDebugModemEnabled]get package info fail.
+11-24 12:22:48.115  1917  2389 I WiFi_PRO_WifiProStateMachine: APP_SERVICE_QOE_NOTIFY Qoe info 10449,4,0,303,1,2,4,0,303,1729400,1729400,11,10,0,0,1,0 CID 2 mMasterWifiRssi -41 mMasterCardAmbr 1000000 mSlaveCardAmbr 1000000
+11-24 12:22:48.116  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:48.117  1917  2389 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 9
+11-24 12:22:48.118  1917  2389 I WiFi_PRO_WifiProStateMachine: isWifi2WifiProcess = false, mIsNeedIgnoreQoeUpdate = false, mIsAppInBlacklist = false, mIsAppInBlacklistFullScreen = false, mIsWiFiNoInternet false, screen on = true, full screen = false, isLandscapeMode = false, mNotifyWifiLinkPoorReason = -1
+11-24 12:22:48.119  1917  2389 I WiFi_PRO_WifiProStateMachine: mChannelQoeBadCnt = 0, mAppQoeBadCnt = 0, mNetworkSlowReason = 0, mNetworkSlowChannelBadCnt = 0
+11-24 12:22:48.119  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:48.354  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-24 12:22:48.354  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-24 12:22:48.355  1917  4208 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795494168354-1795494168355
+11-24 12:22:48.372  1917  2223 W SensorService: Dropping 1 cached events (300/300) to save 1/1 new events. 36 events previously dropped
+11-24 12:22:48.771  2817  3295 I TrafficStatisticsBoosterPlugin: handleMessage, msg = 2
+11-24 12:22:48.966  2817 25788 D HwCommBoosterService: reportBoosterPara enter
+11-24 12:22:48.967  2817 25788 D HwCommBoosterManager: reportBoosterPara enter
+11-24 12:22:48.967  2817 25788 D HwCommBoosterManager: pluginId: 2
+11-24 12:22:48.969  2817  3295 D HwCommBoosterManager: handleBoosterMessageSendModuleDataToPlugin enter
+11-24 12:22:48.970  2817  3295 I OllieMsgCenter: publishEvt=2135097353
+11-24 12:22:49.006  1917  2394 I WifiNl80211Manager: Noise: -84, Snr: 41, Chload: 43, rssi: -41, txBitrate: 1729, rxBitrate: 1729, frequency: 5180, UlDelay: 1, currentTxBytes: 19729977, currentTxPackets: 72896, currentTxFailed: 0, currentRxBytes: 88163969, currentRxPackets: 169678
+11-24 12:22:49.007  1917  2393 I WiFi_PRO: MSG_RETURN_AP_CURRY_RSSI rssi = -41
+11-24 12:22:49.008  1917  2393 I QosMonitor: queryRtt: rttType = 3
+11-24 12:22:49.008  1917  2393 I QosMonitor: call ctrlHwWifiNetwork
+11-24 12:22:49.008  1917  2389 I HwDualBandManager: handle2gApStrongWifiRssiChange
+11-24 12:22:49.008  1917  2394 I HuaweiWifiWatchdogStateMachine: POta txb txg rxg:0, 33, 0. Lr =0% Totpkt=33
+11-24 12:22:49.009  1917  2393 I QosMonitor: postEventFromNative: msg=100,arg1=4,arg2=10
+11-24 12:22:49.009  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:49.009  1917  2393 I QosMonitor: call ctrlHwWifiNetwork
+11-24 12:22:49.010  1917  2393 I QosMonitor: postEventFromNative: msg=100,arg1=0,arg2=10
+11-24 12:22:49.011  1917  2393 I MQoS    : rtt=176,tcpTxPkts=5055223,tcpRxPkts=6710814
+11-24 12:22:49.011  1917 16505 I HwConnectivityServiceEx: set 1000, metered: false, value: false
+11-24 12:22:49.014  1917 16505 E MQoS    : unkown RAT!
+11-24 12:22:49.014  1917  2394 I HuaweiWifiWatchdogStateMachine: PTcp RTT:176, rtt pkt=5, tcp_rx=17, tcp_tx=21, tcp_reTran=2, rtRate=0.1
+11-24 12:22:49.015  1917 16505 I MQoS    : QOS_level:5(5),wifi-link;use signalLvl:5;RAT:unknownRAT
+11-24 12:22:49.015  1917  2394 I HuaweiWifiWatchdogStateMachine: rssi bad, mrssi=-41 < TargetRssi=-43
+11-24 12:22:49.016  1917  2394 I HuaweiWifiWatchdogStateMachine: start computeQosLevel tcpRtt = 176 ,rssi = -41 ,mBestSpeedInPeriod = 3825
+11-24 12:22:49.017  1917  2394 I HuaweiWifiWatchdogStateMachine: smoothConsecutiveQosResults, currentQosLevel = 3
+11-24 12:22:49.019  1917  2393 I QosMonitor: resetRtt: rttType = 3
+11-24 12:22:49.019  1917  2393 I QosMonitor: call ctrlHwWifiNetwork
+11-24 12:22:49.135  2817  4912 I Booster_Qoe: Ada,index:8,NisPsSlow:0,NProba:303,rsrp(rssi):-40,rsrq(noise):-84,rtt(chload):43,BFH(uldelay):1,BFC(rtt):0 Real:0,0,0,0,0
+11-24 12:22:49.136  2817  4912 I Booster_Qoe: Ada,index:2,NisPsSlow:0,NProba:303,rsrp(rssi):-40,rsrq(noise):-84,rtt(chload):43,BFH(uldelay):1,BFC(rtt):1 Real:0,0,1,0,0
+11-24 12:22:49.139  2817  3295 E Booster_BroadcastProxy: [isDebugModemEnabled]get package info fail.
+11-24 12:22:49.141  1917  2575 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:49.143  1917  2575 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:49.146  1917  2389 I WiFi_PRO_WifiProStateMachine: APP_SERVICE_QOE_NOTIFY Qoe info 10449,4,0,303,1,2,4,0,303,1729400,1729400,11,10,0,0,1,0 CID 2 mMasterWifiRssi -40 mMasterCardAmbr 1000000 mSlaveCardAmbr 1000000
+11-24 12:22:49.147  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:49.148  1917  2389 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 9
+11-24 12:22:49.149  1917  2389 I WiFi_PRO_WifiProStateMachine: isWifi2WifiProcess = false, mIsNeedIgnoreQoeUpdate = false, mIsAppInBlacklist = false, mIsAppInBlacklistFullScreen = false, mIsWiFiNoInternet false, screen on = true, full screen = false, isLandscapeMode = false, mNotifyWifiLinkPoorReason = -1
+11-24 12:22:49.150  1917  2389 I WiFi_PRO_WifiProStateMachine: mChannelQoeBadCnt = 0, mAppQoeBadCnt = 0, mNetworkSlowReason = 0, mNetworkSlowChannelBadCnt = 0
+11-24 12:22:49.150  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:49.169  2862  3684 I PG_ash  : com.google.android.gms timeout trigger time sources: BinderCall, triggerTime: 406135245
+11-24 12:22:49.169  2862  3684 I PG_ash  : com.google.android.gms update time, cur: 406165250, trigger: 406135245
+11-24 12:22:49.170  2862  3684 I AppManager: check dependency pid: 9602 is depended by pid: 1917
+11-24 12:22:49.170  2862  3684 I PG_ash  :  can not ignore depended about hide app: com.google.android.gms
+11-24 12:22:49.224  1917  3113 I PowerManagerService:  schedul eye detect nextTimeout: 406726305 now: 406165304 mRemainTime: 10000
+11-24 12:22:49.233  2817  2817 I OllieModemStatusUnsolInfo: NR RSRP changed :-100  slotId:0
+11-24 12:22:49.234  2817  3295 I OllieMsgCenter: publishEvt=2131231328
+11-24 12:22:49.235  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-24 12:22:49.235  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-24 12:22:49.235  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-24 12:22:49.235  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-24 12:22:49.245  2817  3295 I OllieMsgCenter: publishEvt=2131099741
+11-24 12:22:49.249  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-24 12:22:49.249  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-24 12:22:49.249  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-24 12:22:49.250  1917  1917 I MQoS    : onSignal: mSubId=0,currDataSubID=0
+11-24 12:22:49.256  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-24 12:22:49.257  1917  1917 I MQoS    : received cell-signal:5
+11-24 12:22:49.260  2817  2817 D Hicom_TelephonyUtil: onSignalStrengthsChanged
+11-24 12:22:49.260  2817  2817 D Hicom_TelephonyUtil: handleSignalStrengthsChanged slotId:0
+11-24 12:22:49.373  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-24 12:22:49.373  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-24 12:22:49.374  1917  4207 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795494169373-1795494169374
+11-24 12:22:49.419  1917  3113 I HwConnectivityServiceEx: set 10234, metered: false, value: false
+11-24 12:22:49.426  1917  2575 I PowerManagerService:  schedul eye detect nextTimeout: 406726305 now: 406165506 mRemainTime: 10000
+11-24 12:22:49.429  1917  3113 I PowerManagerService:  schedul eye detect nextTimeout: 406726305 now: 406165510 mRemainTime: 10000
+11-24 12:22:49.442  1917  2575 E AwareLog: HwMtmBroadcastResourceManager: iawareNeedSkipBroadcastSend param error!
+11-24 12:22:49.464  1917  3113 V BroadcastQueue: Finished with ordered broadcast BroadcastRecord{80f9097 u0 null}
+11-24 12:22:49.501  1917  3113 I PowerManagerService:  schedul eye detect nextTimeout: 406726305 now: 406165582 mRemainTime: 10000
+11-24 12:22:49.557  1917  2575 I PowerManagerService:  schedul eye detect nextTimeout: 406726305 now: 406165638 mRemainTime: 10000
+11-24 12:22:49.560  1917  2285 I TrafficMonitor: update:rxPkts:5,txPkts:3,rxBytes:1057,txBytes:160
+11-24 12:22:49.560  1917  2285 I TrafficMonitor: gettimer:interval=2000
+11-24 12:22:49.585  1917  3113 I PowerManagerService:  schedul eye detect nextTimeout: 406726305 now: 406165665 mRemainTime: 10000
+11-24 12:22:49.590  1917  3113 I PowerManagerService:  schedul eye detect nextTimeout: 406726305 now: 406165671 mRemainTime: 10000
+11-24 12:22:49.593  1917  3113 I PowerManagerService:  schedul eye detect nextTimeout: 406726305 now: 406165674 mRemainTime: 10000
+11-24 12:22:49.596  1917  3113 I PowerManagerService:  schedul eye detect nextTimeout: 406726305 now: 406165677 mRemainTime: 10000
+11-24 12:22:49.597  1917  3113 I PowerManagerService:  schedul eye detect nextTimeout: 406726305 now: 406165678 mRemainTime: 10000
+11-24 12:22:49.598  1917  3113 I PowerManagerService:  schedul eye detect nextTimeout: 406726305 now: 406165679 mRemainTime: 10000
+11-24 12:22:49.600  1917  3113 I PowerManagerService:  schedul eye detect nextTimeout: 406726305 now: 406165681 mRemainTime: 10000
+11-24 12:22:49.614  1917  3113 I AlarmManager: remove Alarm{a2a1069 type 2 origWhen 480248956 whenElapsed 480248956 PendingIntent{32251f: PendingIntentRecord{1a3706c com.tencent.mm broadcastIntent}} com.tencent.mm procName com.tencent.mm:push} according to PendingIntent: 60182f0 by reason: 1
+11-24 12:22:49.616  1917  3113 I PowerManagerService:  schedul eye detect nextTimeout: 406726305 now: 406165697 mRemainTime: 10000
+11-24 12:22:49.618  1917  3113 I PowerManagerService:  schedul eye detect nextTimeout: 406726305 now: 406165699 mRemainTime: 10000
+11-24 12:22:49.618  1917  3113 W ProcBatteryStats: timer is running , not start, name: com.tencent.mm, uid: 10234, tag: MicroMsg.PlatformCommC2JavaCallBack
+11-24 12:22:49.625  1917  2575 I AlarmManager: set(PendingIntent{16dfb8f: PendingIntentRecord{e13de1c com.tencent.mm broadcastIntent}}) : type=2 triggerAtTime=480268118 win=0 tElapsed=480268118 maxElapsed=480268118 interval=0 flags=0x9 at=+209992ms uid=10234 count=3
+11-24 12:22:49.626 30759  3486 I mars::stn: [longlink_connect_monitor.cc:551, OnHeartbeatAlarmSet]:longlink_progress on_heartbeat_set, time: 480058127, time interval:210000
+11-24 12:22:49.628  1917  2575 I PowerManagerService:  schedul eye detect nextTimeout: 406726305 now: 406165709 mRemainTime: 10000
+11-24 12:22:49.630  1917  2575 I PowerManagerService:  schedul eye detect nextTimeout: 406726305 now: 406165711 mRemainTime: 10000
+11-24 12:22:49.678  1917  2575 I PowerManagerService:  schedul eye detect nextTimeout: 406726305 now: 406165759 mRemainTime: 10000
+11-24 12:22:49.742  1465  2205 W dubaid  : [SocTempRainflow.cpp] FormatTempData# Matrix index: 2, Point 1: 45.000000, Point 2: 48.000000, Value: 1.000000, range:3.000000, means:46.500000
+11-24 12:22:49.773 30635 30635 I Bitmap  : source bitmap colorspace: Display P3
+11-24 12:22:49.779 30635 30635 I Bitmap  : source bitmap colorspace: sRGB IEC61966-2.1
+11-24 12:22:49.790  1917  2575 I NotificationService: enqueueNotificationInternal: pkg=com.tencent.mm id=1435241097 notification=Notification(channel=message_channel_new_id shortcut=null contentView=null vibrate=null sound=null tick defaults=0x0 flags=0x11 color=0x00000000 category=msg vis=PRIVATE), enqueue time: 480058290
+11-24 12:22:49.790  1917  2575 W HwNotificationManagerServiceEx: isBanNotification control information formats is invalid !
+11-24 12:22:49.790  1917  2575 I [SECURITY]: [HPS][gtoken_log][SeAppPolicyCoreDecorator]: QUERY_POLICY_TYPE
+11-24 12:22:49.790  1917  2575 E SEAPP_C_SeAppPolicyManagerImpl: getPolicyType: ResponseParcel{code=400, message='cannot find seapp policy for policyName=unobtrusive-notification', result={}}
+11-24 12:22:49.790  1917  2575 I [SECURITY]: [HPS][gtoken_log][SeAppPolicyCoreDecorator]: QUERY_POLICY_TYPE
+11-24 12:22:49.791  1917  2575 I [SECURITY]: [HPS][gtoken_log][SeAppPolicyCoreDecorator]: QUERY_STRATEGY
+11-24 12:22:49.792  1917  2575 I NotificationService: enqueueNotificationInternal Channel Info : pkg=com.tencent.mm id=1435241097 importance =2, notification= Notification(channel=message_channel_new_id shortcut=null contentView=null vibrate=null sound=null tick defaults=0x0 flags=0x11 color=0x00000000 category=msg vis=PRIVATE)
+11-24 12:22:49.792  1917  2575 I HwNotificationService: shouldBlockByMediaController : pkgName =com.tencent.mm,isCustomNotification =false,isMediaNotification =false
+11-24 12:22:49.792  1917  2575 I NotificationService: This notification is not used CallStyle
+11-24 12:22:49.792  1917  2575 I NotificationService: checkDisqualifyingFeatures isBlocked=false,isSpecialNotification=false,isAutogroup=false
+11-24 12:22:49.793  1917  1917 E NotificationService: post notification snooze, pkg is com.tencent.mm snooze time 0
+11-24 12:22:49.793  1917  1917 E NotificationService: post notification snooze, pkg is com.tencent.mm contextId null
+11-24 12:22:49.795  1917  1917 I NotificationService: This notification is not used CallStyle
+11-24 12:22:49.795  1917  1917 I NotificationService: blockNotificationByPermission: appBanned=false,isSpecialNotification=false,isGroup=false
+11-24 12:22:49.797  1917  1917 W DevicePolicyManager: Unknown user type: UserInfo{128:分身应用:4000410}
+11-24 12:22:49.797  1917  1917 W DevicePolicyManager: Unknown user type: UserInfo{128:分身应用:4000410}
+11-24 12:22:49.801  1917  1917 I HwNotificationDecisionCenter: getRemindDevice, isPhoneUsing=true, isHeadphoneAvailbale=false, isWatchAvailable=false, decision result=phone,record key=0|com.tencent.mm|1435241097|null|10234
+11-24 12:22:49.802  1917  1917 I HwNotificationService: sbn is from push: false
+11-24 12:22:49.806  1917  1917 I HwNotificationService: specialType is:floating_window_notification ,topFullscreen is:false,isRequestSingleLine :false,HWMULTIWIN_ENABLED is:true
+11-24 12:22:49.806  1917  1917 D HwNotificationService: mGameDndStatus is:false ,isGameDndSwitchOn is:false,isDeferLaunchActivity is:false
+11-24 12:22:49.815  1917  1917 W NotificationHistory: Attempted to add notif for locked/gone/disabled user 0
+11-24 12:22:49.817  2862  3317 I AppManager: app:com.tencent.mm Notification update time:480058318
+11-24 12:22:49.817  2862  3684 I ApplistMgr: health connected device info: [-3,0]
+11-24 12:22:49.825  2504  2504 I NotificationListener: onNotificationPosted: StatusBarNotification(pkg=com.tencent.mm user=UserHandle{0} id=1435241097 tag=null key=0|com.tencent.mm|1435241097|null|10234: Notification(channel=message_channel_new_id shortcut=null contentView=null vibrate=null sound=null tick defaults=0x0 flags=0x11 color=0x00000000 category=msg vis=PRIVATE)) important=2, post=1795494169792, when=1795494169777,showWhen=true, vis=0, userid=0, hasFullScreenIntent=false,style=null, liveType: 0, channelType: 4, isUseSmallIcon: false, isFSWithoutSmallIcon:false
+11-24 12:22:49.844 27638 27638 I CAWARENESS_34472_AwarenessNotificationListenerService: getNotificationContent: get tickerText
+11-24 12:22:49.852 27638 14671 I CAWARENESS_34472_NotificationHelper: publishNotificationContent: has content
+11-24 12:22:49.853  2504  2504 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.tencent.mm|1435241097|null|10234
+11-24 12:22:49.854  2504  2504 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.tencent.mm|1435241097|null|10234
+11-24 12:22:49.865  2504  2504 D HwColumnSystem: normal mode, mWidthPixel: 1260
+11-24 12:22:49.866  2504  2504 I NotifSectionsManager: updateFirstAndLastViewsForAllSections, changed:false
+11-24 12:22:49.867  2504  2504 D StackScrollAlgorithm: liveRowList is empty
+11-24 12:22:49.869  2504  2504 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 12:22:49.869  2504  2504 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 12:22:49.869  2504  2504 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 12:22:49.869  2504  2504 E NotificationContentView: updateSingleLinePinnedState: new=false;old=false, entry:0|com.tencent.mm|1435241097|null|10234
+11-24 12:22:49.869  2504  2504 I NotifContentInflater: cancelContentViewFrees, key : 0|com.tencent.mm|1435241097|null|10234, contentViews : 3
+11-24 12:22:49.870  2504  4884 I HwNotificationEntry: loadLargeIcon: false
+11-24 12:22:49.870  2504  4884 I HwNotificationEntry: loadAppIcon use cache
+11-24 12:22:49.872  2504  4884 I Bitmap  : source bitmap colorspace: sRGB IEC61966-2.1
+11-24 12:22:49.873  2504  4884 I HwNotificationEntry: loadAodIcon source:appIcon, key:0|com.tencent.mm|1435241097|null|10234
+11-24 12:22:49.874  2504  2504 D HwEntryBindHelper: setCustomBackground start.
+11-24 12:22:49.874  2504  2504 D HwEntryBindHelper: setCustomBackground end.
+11-24 12:22:49.875  2504  2504 W HwActivetableNotificationViewImpl: isHeadsup=false, headsupAndPanelshrink=false, 0|com.tencent.mm|1435241097|null|10234, false
+11-24 12:22:49.875  2504  2504 I HwNotificationContentInflater: startInflateViews entry inflate finish: 0|com.tencent.mm|1435241097|null|10234, 3, false
+11-24 12:22:49.876  2504  2504 D HwColumnSystem: normal mode, mWidthPixel: 1260
+11-24 12:22:49.876  2504  2504 D HwNotificationContentView: layoutChild childType[1], child == null
+11-24 12:22:49.876  2504  2504 D HwNotificationContentView: layoutChild childType[2], child == null
+11-24 12:22:49.877  2504  2504 I NotifSectionsManager: updateFirstAndLastViewsForAllSections, changed:false
+11-24 12:22:49.878  2504  2504 D StackScrollAlgorithm: liveRowList is empty
+11-24 12:22:49.932  1917  2575 I PowerManagerService:  schedul eye detect nextTimeout: 406726305 now: 406166013 mRemainTime: 10000
+11-24 12:22:49.971  2817  5658 D HwCommBoosterService: reportBoosterPara enter
+11-24 12:22:49.971  2817  5658 D HwCommBoosterManager: reportBoosterPara enter
+11-24 12:22:49.971  2817  5658 D HwCommBoosterManager: pluginId: 2
+11-24 12:22:49.971  2817  3295 D HwCommBoosterManager: handleBoosterMessageSendModuleDataToPlugin enter
+11-24 12:22:50.118  1917  2465 I PowerManagerService:  schedul eye detect nextTimeout: 406726305 now: 406166199 mRemainTime: 10000
+11-24 12:22:50.147  1917  2285 I AlarmManager: set(listener: cbcdfa1) : type=2 triggerAtTime=480068648 win=7500 tElapsed=480068648 maxElapsed=480076148 interval=0 flags=0x8 at=+10000ms uid=1000 count=52 callingClass=com.android.server.wifi.WifiConfigStore.startBufferedWriteAlarm:502 
+11-24 12:22:50.156  2817  4912 I Booster_Qoe: Ada,index:8,NisPsSlow:0,NProba:303,rsrp(rssi):-41,rsrq(noise):-84,rtt(chload):43,BFH(uldelay):1,BFC(rtt):0 Real:0,0,0,0,0
+11-24 12:22:50.156  2817  4912 I Booster_Qoe: Ada,index:2,NisPsSlow:0,NProba:303,rsrp(rssi):-41,rsrq(noise):-84,rtt(chload):43,BFH(uldelay):1,BFC(rtt):19 Real:0,0,19,0,0
+11-24 12:22:50.159  2817  3295 E Booster_BroadcastProxy: [isDebugModemEnabled]get package info fail.
+11-24 12:22:50.161  1917  2389 I WiFi_PRO_WifiProStateMachine: APP_SERVICE_QOE_NOTIFY Qoe info 10449,4,0,303,1,2,4,0,303,1729400,1921500,11,10,0,15,27,0 CID 2 mMasterWifiRssi -41 mMasterCardAmbr 1000000 mSlaveCardAmbr 1000000
+11-24 12:22:50.162  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:50.163 30635 31882 D HARDCODER: [header.h,genReqPack:46]"getReqPack funcid:1013, dataLen:150 callertid:7890 timestamp:480058663"
+11-24 12:22:50.163 30635 31882 D HARDCODER: [header.h,genReqPack:87]"genReqPack json header len:52, requestid:1795494170163393"
+11-24 12:22:50.163 30635 31882 D HARDCODER: [protocol.h,requestUnifyCpuIOThreadCoreGpu:1190]"requestUnifyCpuIOThreadCoreGpu requestid:1795494170163393, scene:6, action:127040, cpulevel:2, iolevel:2, bindlen:0, gpulevel:1, timeoutms:969"
+11-24 12:22:50.163 30635 31882 D HARDCODER: [com_tencent_mm_hardcoder_HardCoderJNI.cpp,Java_com_tencent_mm_hardcoder_HardCoderJNI_requestUnifyCpuIOThreadCoreGpu:358]"requestUnifyCpuIOThreadCoreGpu, requestId:1795494170163393, scene:6, action:127040, cpulevel:2, iolevel:2, bindtids len:1, " "gpulevel:0 timeout:969 tid:7890 timestamp:" PRId64
+11-24 12:22:50.164  1917  2389 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 9
+11-24 12:22:50.164 30635 31886 D HARDCODER: [localsocket.h,loop:185]"loop, poll success, revents&POLLIN:1, read pipe ret:4"
+11-24 12:22:50.164  1917  2389 I WiFi_PRO_WifiProStateMachine: isWifi2WifiProcess = false, mIsNeedIgnoreQoeUpdate = false, mIsAppInBlacklist = false, mIsAppInBlacklistFullScreen = false, mIsWiFiNoInternet false, screen on = true, full screen = false, isLandscapeMode = false, mNotifyWifiLinkPoorReason = -1
+11-24 12:22:50.164 30635 31886 D HARDCODER: [localsocket.h,checkCanWrite:63]"checkCanWrite poll ret:1 revent&POLLOUT:4, fd:453"
+11-24 12:22:50.164 30635 31886 D HARDCODER: [localsocket.h,loop:160]"loop, send sendPack finish, ret:202, fd:453, len:202, offset:202, queue:0, costtime:0 "
+11-24 12:22:50.165  1917 31887 D GameLocalSocketServer: uid: 10234, pid: 30635, sock: 661, begin: 0x48444352, recv len: 202, updated: 0
+11-24 12:22:50.165  1917  2389 I WiFi_PRO_WifiProStateMachine: mChannelQoeBadCnt = 0, mAppQoeBadCnt = 0, mNetworkSlowReason = 0, mNetworkSlowChannelBadCnt = 0
+11-24 12:22:50.165  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:50.167  2862  3969 E AwareLog: AppDataHandler: AppSdkLog: handleSocketData, not foreground state: 30635
+11-24 12:22:50.203  6428  6440 D hmi_service: [RecvFromKernel:160] no data, m_netlinkFd: 4
+11-24 12:22:50.230  1917  2465 I HwActivityManagerServiceEx: provider is prevented for not-prevent
+11-24 12:22:50.234  2862  3317 E NumberUtils: Number Format err! str: 
+11-24 12:22:50.241  1917  2465 I ContentProviderHelper: Successfully start provider ContentProviderRecord{ebdcb6e u0 com.huawei.android.launcher/.LauncherProvider} launchingApp=null caller pid= 30635
+11-24 12:22:50.247  1917  2465 I HwActivityManagerServiceEx: provider is prevented for not-prevent
+11-24 12:22:50.256  1917  2465 I ContentProviderHelper: Successfully start provider ContentProviderRecord{ebdcb6e u0 com.huawei.android.launcher/.LauncherProvider} launchingApp=null caller pid= 30635
+11-24 12:22:50.261  2397  9724 D HwLauncher: LauncherProvider launcher call - method:setAppBadgeCount arg:nullextras:[app_shortcut_custom_id=null][app_shortcut_class_name=com.tencent.mm.ui.LauncherUI][app_badge_count=58] uid:10234 pid =30635
+11-24 12:22:50.261  2397  3935 D HwLauncher: LauncherProvider launcher call - method:setAppBadgeCount arg:nullextras:[app_shortcut_custom_id=[shortcut_c297c2a44bc2b72f392269124ec2b153c396c3bf1b71c38ec2b37fc294]][app_shortcut_class_name=com.tencent.mm.ui.LauncherUI][app_badge_count=2] uid:10234 pid =30635
+11-24 12:22:50.270  2862  4183 I PGServer: getThermalInfo. calling pkg: com.huawei.iaware
+11-24 12:22:50.345  1080 14928 D AudioPolicyService: getUidState(10234) cacheIter->second.first, return cacheIter->second.second(10)
+11-24 12:22:50.366  1917  2223 W SensorService: Dropping 1 cached events (300/300) to save 1/1 new events. 34 events previously dropped
+11-24 12:22:50.390  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-24 12:22:50.391  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-24 12:22:50.391  1917  4207 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795494170390-1795494170391
+11-24 12:22:50.409  6606  7103 E u4native: [InfoLevelMessage] [INFO:not_a_file.cc(0)] RenderIOThread heartbeat, pid/tid: 6606/7103, interval/index: 30s/108
+11-24 12:22:50.410  6606  7103 E u4native: [InfoLevelMessage] [INFO:not_a_file.cc(0)] BrowserIOThread heartbeat, pid/tid: 6606/7103, interval/index: 30s/109, ucCoreSoImplVersion: 5.12.14.0_260805183910
+11-24 12:22:50.416  6606  7109 E u4native: [InfoLevelMessage] [INFO:not_a_file.cc(0)] NetworkServiceThread heartbeat, pid/tid: 6606/7109, interval/index: 30s/109
+11-24 12:22:50.474  6606  7269 E u4native: [InfoLevelMessage] [INFO:not_a_file.cc(0)] RenderMainThread heartbeat, pid/tid: 6606/7269, interval/index: 30s/108, ucCoreSoImplVersion: 5.12.14.0_260805183910
+11-24 12:22:50.479 26435 26645 D bt_btm  : btm_ble_process_ext_adv_pkt: HwBtmBleProcessAdv 79:af:**:**:**:46
+11-24 12:22:50.480 26435 26645 D bt_btm  : btm_identity_addr_to_random_pseudo
+11-24 12:22:50.480 26435 26645 D bt_btm  : btm_ble_process_adv_addr: bda=79:af:**:**:**:46
+11-24 12:22:50.480 26435 26645 D bt_btm  : btm_ble_resolve_random_addr
+11-24 12:22:50.480 26435 26645 D hw_bt_btm: btm_ble_process_adv_pkt_cont: service_data_len = 65
+11-24 12:22:50.550  1080 14928 D AudioPolicyService: getUidState(10135) cacheIter->second.first, return cacheIter->second.second(19)
+11-24 12:22:50.552  1080 14928 D AudioPolicyService: getUidState(10135) !cacheIter->second.first, return PROCESS_STATE_UNKNOWN
+11-24 12:22:50.555  1917  2285 I TrafficMonitor: expired arrive. level:-1
+11-24 12:22:50.555  1917  2285 I TrafficMonitor: during_ms:2004,period_ms:2000
+11-24 12:22:50.555  1917  2285 I TrafficMonitor: count:691,rx_sum:5,tx_sum:3,rxBytes:1057,during_ms:2004,rx_speed:527.4451097804391,tx_speed:79.84031936127745,rto:1.6666666666666667
+11-24 12:22:50.556  1917  2285 I HuaweiWifiWatchdogStateMachine: Get speed information rx_speed = 527 ,tx_speed = 79 ,isSpeedOk = false ,mBestSpeedInPeriod = 527
+11-24 12:22:50.688  1917  3090 I HwConnectivityServiceEx: set 10238, metered: false, value: false
+11-24 12:22:50.706  1917  3090 I PowerManagerService:  schedul eye detect nextTimeout: 406726305 now: 406166787 mRemainTime: 10000
+11-24 12:22:50.712  1917  3090 W ProcBatteryStats: timer is not running , not stop, name: com.tencent.mm, uid: 10234, tag: MicroMsg.PlatformCommC2JavaCallBack
+11-24 12:22:50.712  1917  3090 I PowerManagerService:  schedul eye detect nextTimeout: 406726305 now: 406166793 mRemainTime: 10000
+11-24 12:22:50.716  1917  3090 I PowerManagerService:  schedul eye detect nextTimeout: 406726305 now: 406166797 mRemainTime: 10000
+11-24 12:22:50.720  1917  2465 I PowerManagerService:  schedul eye detect nextTimeout: 406726305 now: 406166800 mRemainTime: 10000
+11-24 12:22:50.770  1917  2465 I PowerManagerService:  schedul eye detect nextTimeout: 406726305 now: 406166851 mRemainTime: 10000
+11-24 12:22:50.785  2397  3326 I Bitmap  : source bitmap colorspace: sRGB IEC61966-2.1
+11-24 12:22:50.787  2397  3326 D HwLauncher: BubbleTextView setDescriptionForBubbleText shortcutInfo is null
+11-24 12:22:50.788  2397  3326 D HwLauncher: ShortcutIconHelper Unread count doesn't match. UnreadCount:57 unReadNum=58
+11-24 12:22:50.789  2397  3326 I Bitmap  : source bitmap colorspace: sRGB IEC61966-2.1
+11-24 12:22:50.805  2397  3326 I Bitmap  : source bitmap colorspace: sRGB IEC61966-2.1
+11-24 12:22:50.807  2397  3326 I Bitmap  : source bitmap colorspace: sRGB IEC61966-2.1
+11-24 12:22:50.824  2397  3213 D BaseIconCache: Looper.myLooper():Looper (OffloadThread, tid 28) {f8fc122},mBgLooper:Looper (launcher-loader, tid 48) {db1dcc9}
+11-24 12:22:50.917  1080 14928 D AudioPolicyService: getUidState(10040) cacheIter->second.first, return cacheIter->second.second(19)
+11-24 12:22:50.920  1080 14928 D AudioPolicyService: getUidState(10040) !cacheIter->second.first, return PROCESS_STATE_UNKNOWN
+11-24 12:22:50.969  2817  3295 I OllieMsgCenter: publishEvt=2135097353
+11-24 12:22:50.972  2817  5658 D HwCommBoosterService: reportBoosterPara enter
+11-24 12:22:50.973  2817  5658 D HwCommBoosterManager: reportBoosterPara enter
+11-24 12:22:50.973  2817  5658 D HwCommBoosterManager: pluginId: 2
+11-24 12:22:50.973  2817  3295 D HwCommBoosterManager: handleBoosterMessageSendModuleDataToPlugin enter
+11-24 12:22:51.044 26435 26645 D bt_btm  : btm_ble_process_ext_adv_pkt: HwBtmBleProcessAdv 79:af:**:**:**:46
+11-24 12:22:51.044 26435 26645 D bt_btm  : btm_identity_addr_to_random_pseudo
+11-24 12:22:51.044 26435 26645 D bt_btm  : btm_ble_process_adv_addr: bda=79:af:**:**:**:46
+11-24 12:22:51.044 26435 26645 D bt_btm  : btm_ble_resolve_random_addr
+11-24 12:22:51.044 26435 26645 D hw_bt_btm: btm_ble_process_adv_pkt_cont: service_data_len = 65
+11-24 12:22:51.056  1917  2285 I WifiNl80211Manager: Noise: -84, Snr: 42, Chload: 43, rssi: -41, txBitrate: 1729, rxBitrate: 1921, frequency: 5180, UlDelay: 1, currentTxBytes: 19732022, currentTxPackets: 72907, currentTxFailed: 0, currentRxBytes: 88167725, currentRxPackets: 169693
+11-24 12:22:51.062  1917  2285 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:51.166 30635 31882 D HARDCODER: [com_tencent_mm_hardcoder_HardCoderJNI.cpp,Java_com_tencent_mm_hardcoder_HardCoderJNI_cancelCpuCoreForThread:259]"cancelCpuCoreForThread: len:1, tid:31882, timestamp:" PRId64
+11-24 12:22:51.166 30635 31882 D HARDCODER: [header.h,genReqPack:46]"getReqPack funcid:1005, dataLen:75 callertid:31882 timestamp:480059667"
+11-24 12:22:51.166 30635 31882 D HARDCODER: [header.h,genReqPack:87]"genReqPack json header len:52, requestid:1795494171166630"
+11-24 12:22:51.166 30635 31882 D HARDCODER: [protocol.h,cancelCpuCoreForThread:853]"cancelCpuCoreForThread requestid:1795494171166630, unbindlen:1"
+11-24 12:22:51.167 30635 31886 D HARDCODER: [localsocket.h,loop:185]"loop, poll success, revents&POLLIN:1, read pipe ret:4"
+11-24 12:22:51.168 30635 31886 D HARDCODER: [localsocket.h,checkCanWrite:63]"checkCanWrite poll ret:1 revent&POLLOUT:4, fd:453"
+11-24 12:22:51.168 30635 31882 D HARDCODER: [header.h,genReqPack:46]"getReqPack funcid:1007, dataLen:67 callertid:7890 timestamp:480059669"
+11-24 12:22:51.168 30635 31882 D HARDCODER: [header.h,genReqPack:87]"genReqPack json header len:52, requestid:1795494171168772"
+11-24 12:22:51.168 30635 31886 D HARDCODER: [localsocket.h,loop:160]"loop, send sendPack finish, ret:127, fd:453, len:127, offset:127, queue:0, costtime:0 "
+11-24 12:22:51.169 30635 31882 D HARDCODER: [protocol.h,cancelHighIOFreq:922]"cancelHighIOFreq requestid:1795494171168772"
+11-24 12:22:51.169 30635 31882 D HARDCODER: [com_tencent_mm_hardcoder_HardCoderJNI.cpp,Java_com_tencent_mm_hardcoder_HardCoderJNI_cancelHighIOFreq:279]"cancelHighIOFreq, requestId:1795494171168772, tid:7890, timestamp:" PRId64
+11-24 12:22:51.169 30635 31886 D HARDCODER: [localsocket.h,loop:185]"loop, poll success, revents&POLLIN:1, read pipe ret:4"
+11-24 12:22:51.169  1917 31887 D GameLocalSocketServer: uid: 10234, pid: 30635, sock: 661, begin: 0x48444352, recv len: 127, updated: 0
+11-24 12:22:51.169 30635 31886 D HARDCODER: [localsocket.h,checkCanWrite:63]"checkCanWrite poll ret:1 revent&POLLOUT:4, fd:453"
+11-24 12:22:51.169 30635 31886 D HARDCODER: [localsocket.h,loop:160]"loop, send sendPack finish, ret:119, fd:453, len:119, offset:119, queue:0, costtime:0 "
+11-24 12:22:51.170  1917 31887 D GameLocalSocketServer: uid: 10234, pid: 30635, sock: 661, begin: 0x48444352, recv len: 119, updated: 0
+11-24 12:22:51.170  1917 31887 D system_server: iAwareSDK: ReportData failed code=1 resId=3009
+11-24 12:22:51.170 30635 31882 D HARDCODER: [header.h,genReqPack:46]"getReqPack funcid:1003, dataLen:68 callertid:7890 timestamp:480059671"
+11-24 12:22:51.170 30635 31882 D HARDCODER: [header.h,genReqPack:87]"genReqPack json header len:52, requestid:1795494171170816"
+11-24 12:22:51.170 30635 31882 D HARDCODER: [protocol.h,cancelCpuHighFreq:682]"cancelCpuHighFreq requestid:1795494171170816, tid:7890, timestamp:480059671"
+11-24 12:22:51.171 30635 31882 D HARDCODER: [com_tencent_mm_hardcoder_HardCoderJNI.cpp,Java_com_tencent_mm_hardcoder_HardCoderJNI_cancelCpuHighFreq:217]"cancelCpuHighFreq, requestId:1795494171170816, tid:7890, timestamp:" PRId64
+11-24 12:22:51.171 30635 31886 D HARDCODER: [localsocket.h,loop:185]"loop, poll success, revents&POLLIN:1, read pipe ret:4"
+11-24 12:22:51.171 30635 31886 D HARDCODER: [localsocket.h,checkCanWrite:63]"checkCanWrite poll ret:1 revent&POLLOUT:4, fd:453"
+11-24 12:22:51.171  2862  3969 E AwareLog: AppDataHandler: AppSdkLog: handleSocketData, not foreground state: 30635
+11-24 12:22:51.171 30635 31886 D HARDCODER: [localsocket.h,loop:160]"loop, send sendPack finish, ret:120, fd:453, len:120, offset:120, queue:0, costtime:0 "
+11-24 12:22:51.172  1917 31887 D GameLocalSocketServer: uid: 10234, pid: 30635, sock: 661, begin: 0x48444352, recv len: 120, updated: 0
+11-24 12:22:51.173  2862  3969 E AwareLog: AppDataHandler: AppSdkLog: handleSocketData, not foreground state: 30635
+11-24 12:22:51.182  2817  4912 I Booster_Qoe: Ada,index:8,NisPsSlow:0,NProba:303,rsrp(rssi):-41,rsrq(noise):-84,rtt(chload):43,BFH(uldelay):1,BFC(rtt):0 Real:0,0,0,0,0
+11-24 12:22:51.183  2817  4912 I Booster_Qoe: Ada,index:2,NisPsSlow:0,NProba:303,rsrp(rssi):-41,rsrq(noise):-84,rtt(chload):43,BFH(uldelay):1,BFC(rtt):7 Real:0,0,7,0,0
+11-24 12:22:51.185  2817  3295 E Booster_BroadcastProxy: [isDebugModemEnabled]get package info fail.
+11-24 12:22:51.188  1917  2389 I WiFi_PRO_WifiProStateMachine: APP_SERVICE_QOE_NOTIFY Qoe info 10449,4,0,303,1,2,4,0,303,1729400,1921500,11,10,0,0,1,0 CID 2 mMasterWifiRssi -41 mMasterCardAmbr 1000000 mSlaveCardAmbr 1000000
+11-24 12:22:51.189  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:51.190  1917  2389 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 9
+11-24 12:22:51.191  1917  2389 I WiFi_PRO_WifiProStateMachine: isWifi2WifiProcess = false, mIsNeedIgnoreQoeUpdate = false, mIsAppInBlacklist = false, mIsAppInBlacklistFullScreen = false, mIsWiFiNoInternet false, screen on = true, full screen = false, isLandscapeMode = false, mNotifyWifiLinkPoorReason = -1
+11-24 12:22:51.192  1917  2389 I WiFi_PRO_WifiProStateMachine: mChannelQoeBadCnt = 0, mAppQoeBadCnt = 0, mNetworkSlowReason = 0, mNetworkSlowChannelBadCnt = 0
+11-24 12:22:51.192  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:22:51.405  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-24 12:22:51.405  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-24 12:22:51.405  1917  4207 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795494171405-1795494171405
+11-24 12:22:51.564  1917  2285 I TrafficMonitor: update:rxPkts:10,txPkts:8,rxBytes:2529,txBytes:1731
+11-24 12:22:51.564  1917  2285 I TrafficMonitor: gettimer:interval=2000
+11-24 12:22:51.817  2817  3295 I TrafficStatisticsBoosterPlugin: handleMessage, msg = 2
+11-24 12:22:51.980  2817  5658 D HwCommBoosterService: reportBoosterPara enter
+11-24 12:22:51.980  2817  5658 D HwCommBoosterManager: reportBoosterPara enter
+11-24 12:22:51.980  2817  5658 D HwCommBoosterManager: pluginId: 2
+11-24 12:22:51.981  2817  3295 D HwCommBoosterManager: handleBoosterMessageSendModuleDataToPlugin enter

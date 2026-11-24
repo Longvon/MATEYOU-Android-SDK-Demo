@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <!-- 测量项目名，例如「心率 getHeartRate」 -->
+    <TextView
+        android:id="@+id/tvMeasureTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="测量中"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="?android:attr/textColorPrimary" />
+
+    <!-- 状态说明：正在采集 / 未佩戴 / 完成 等 -->
+    <TextView
+        android:id="@+id/tvMeasureHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="正在启动测量…"
+        android:textSize="14sp"
+        android:textColor="?android:attr/textColorSecondary" />
+
+    <!-- 进度条：测量阶段递增，结果阶段保留并拉满至100%，让用户明确看到流程结束 -->
+    <ProgressBar
+        android:id="@+id/pbMeasure"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:max="100"
+        android:progress="0" />
+
+    <TextView
+        android:id="@+id/tvMeasurePercent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="end"
+        android:text="0%"
+        android:textSize="12sp"
+        android:textColor="?android:attr/textColorSecondary" />
+
+    <!-- 最终数值：测量完成后显示，每项一行 -->
+    <TextView
+        android:id="@+id/tvMeasureValue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:background="?android:attr/editTextBackground"
+        android:lineSpacingExtra="4dp"
+        android:minLines="2"
+        android:padding="12dp"
+        android:textSize="15sp"
+        android:textColor="?android:attr/textColorPrimary"
+        android:visibility="gone" />
+
+    <!-- 单按钮：测量中可作「关闭」，完成后作「知道了」 -->
+    <Button
+        android:id="@+id/btnMeasureClose"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="关闭" />
+
+</LinearLayout>

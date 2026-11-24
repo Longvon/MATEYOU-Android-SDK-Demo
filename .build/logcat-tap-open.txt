@@ -1,0 +1,303 @@
+--------- beginning of main
+11-24 12:01:20.623 14617 17130 I RequestManager: [baseinner Looper.java:293] RequestManager handleMessage.
+11-24 12:01:20.623 14617 17130 I HuaweiApi: [baseinner Handler.java:113] onConnected
+11-24 12:01:20.623 14617 17130 I RequestManager: [baseinner null:7] addToConnectedReqMap
+11-24 12:01:20.625 14617 17130 I HmsClient: [baseinner null:7] post msg api_name:tss.getCertificationKey, app_id:10132067|, pkg_name:com.huawei.hwid, sdk_version:61500300, session_id:*, transaction_id:010132067ionKey20261124120120624490157, kitSdkVersion:60900303, apiLevel:1
+11-24 12:01:20.625 14617 17130 I HmsClient: [baseinner SourceFile:19] in baseRequest + uri is :tss.getCertificationKey, transactionId is : 010132067ionKey20261124120120624490157
+11-24 12:01:20.625 14617 17130 I HmsClient: [baseinner SourceFile:19] RespAsyn:true
+11-24 12:01:20.626 14617 17130 I HmsClient: [baseinner SourceFile:47] setResultCallback
+11-24 12:01:20.627 14617 17130 I AIDLInvoke: [HMSCore AIDLInvoke.java:135] <apirouter>Request, URI: tss.getCertificationKey
+11-24 12:01:20.627 14617 17130 I PackageUtils: [HMSCore PackageUtils.java:28] uid:10114, packageName:com.huawei.hwid
+11-24 12:01:20.628 14617  7961 I ScopeCache: [HMSCore ScopeCache.java:78] getAppScope: appId = 10132067; hostAppId = null
+11-24 12:01:20.628 14617  7961 I AppScope: [HMSCore AppScope.java:6] permission not exist:10132067/com.huawei.hms.appservice.cps
+11-24 12:01:20.628 14617  7961 I fwkit_ApiRuleEngine: [fwkit ApiRuleEngine.java:48] bgRules, apiName: tss.getCertificationKey appId: 10132067 permission: null business:Default
+11-24 12:01:20.629 14617  7961 E HwVrServiceManagerImpl: client service is not alive.
+11-24 12:01:20.629 14617  7961 I fwkit_sdk_apiRouter: newApiName is tss.getCertificationKey
+11-24 12:01:20.629 14617  7961 I RuleEngineService: [HMSCore RuleEngineService.java:84] AIDLRequest modify route info,oldApiName:tss.getCertificationKey, newApiName:tss.getCertificationKey
+11-24 12:01:20.629 14617  7961 I AIDLInvoke: [HMSCore AIDLInvoke.java:81] tss.getCertificationKey->tss.getCertificationKey
+11-24 12:01:20.629 14617  7961 I AIDLInvoke: [HMSCore AIDLInvoke.java:60] tss apiLvl:-1,1
+11-24 12:01:20.629 14617  7961 I fwkit_sdk_fd: createRequestFromMessageCenter uri: tss.getCertificationKey
+11-24 12:01:20.629 14617  7961 I fwkit_kims_apidispatcher_fdi: [fwkit DispatcherImpl.java:10] MessageCenter uri: tss.getCertificationKey appId: 10132067 hostAppId: 10132067 apiLevel: 1 runtime api level: 28
+11-24 12:01:20.629 14617  7961 W fwkit_kit_breaker: [fwkit KitBreaker.java:89] infos invalid
+11-24 12:01:20.629 14617  7961 I fwkit_kims_RequestFactory: [fwkit RequestFactory.java:56] No uri matched, choose proxy request as default.
+11-24 12:01:20.629 14617  7961 I KitMessageCenter: [HMSCore KitMessageCenter.java:146] Find makeRequest uri:tss.getCertificationKey cost time: 0ms
+11-24 12:01:20.630 14617  7961 I AIDLInvoke: [HMSCore AIDLInvoke.java:97] Request, URI: tss.getCertificationKey, clientId: {appId: 10132067, hostAppID: 10132067, packageName: com.huawei.hwid, sdkVersion: 61500300, uid: 10114, transactionId: 010132067ionKey20261124120120624490157, apiLevel: 1, uri: tss.getCertificationKey, kitSdkVersion: 60900303}
+11-24 12:01:20.630 14617  7961 I fwkit_ScopeManager: getScope:  appId = 10132067 hostAppId = 
+11-24 12:01:20.630 14617  7961 I ScopeCache: [HMSCore ScopeCache.java:78] getAppScope: appId = 10132067; hostAppId = null
+11-24 12:01:20.630 14617  7961 I fwkit_kims: [fwkit KIMSServiceController.java:127] getKitInfo S: :tss
+11-24 12:01:20.630 14617  7961 I fwkit_kams_stubmanager: [fwkit StubManagerService.java:35] getSPNByComponent:com.huawei.hms.safetydetect, com.huawei.hms.safetydetect, false
+11-24 12:01:20.630 14617  7961 I fwkit_kams_scheduler: [fwkit ProcessScheduler.java:32] RC:com.huawei.hwid
+11-24 12:01:20.630 14617  7961 I fwkit_kams: [fwkit KAMSServiceController.java:209] Assign com.huawei.hwid for tss/com.huawei.hms.safetydetect/com.huawei.hms.safetydetect cost 0ms
+11-24 12:01:20.630 14617  7961 I fwkit_kams_stubmanager: [fwkit StubManagerService.java:35] getSPNByComponent:com.huawei.hms.safetydetect, com.huawei.hms.safetydetect, false
+11-24 12:01:20.631 14617  7961 I fwkit_kams_scheduler: [fwkit ProcessScheduler.java:32] RC:com.huawei.hwid
+11-24 12:01:20.631 14617  7961 I fwkit_msg_request_proxy: [fwkit AIDLRequestLocalProxy.java:34] request:bbbecabe-8a48-454a-b8fe-0b5f00922f30/tss.getCertificationKey
+11-24 12:01:20.634  5932  7962 I fwkit_msg_invoke_remote: [fwkit AIDLInvokeRemote.java:124] execute requestId:bbbecabe-8a48-454a-b8fe-0b5f00922f30 uri:tss.getCertificationKey transactionId:010132067ionKey20261124120120624490157
+11-24 12:01:20.634  5932  7962 I fwkit_msg_fr: [fwkit FinderRemote.java:64] findRequest uri: tss.getCertificationKey apiLevel: 1
+11-24 12:01:20.634  5932  7962 I fwkit_kac_kitloader: [fwkit KitLoaderManager.java:134] kit loaded tss_614000302 already exits, cost :0 ms
+11-24 12:01:20.635  5932  7962 I fwkit_msg_aidl_request: [fwkit AIDLRequest.java:9] execute:010132067ionKey20261124120120624490157
+11-24 12:01:20.635  5932  7962 I GetCertificationKeyHandler: [hmstss GetCertificationKeyHandler.java:3] TSS hms service get certification key begin, appId : 10132067
+11-24 12:01:20.636  5932  7962 I InnerBaseTaskHandler: [hmstss InnerBaseTaskHandler.java:5] TSS inner service InnerGetCertificationKeyHandler begin, appId : 10132067
+11-24 12:01:20.636  5932  7962 I hmstss-HwBuildEx: [hmstss LogHmsTss.java:1] behavior manufacturer is： HUAWEI
+11-24 12:01:20.637  5932  7962 I TeeTaClient: [hmstss TeeTaClient.java:7] begin init tee ta
+11-24 12:01:20.637  5932  7962 D TaPlatform: [hmstss TaPlatform.java:1] hardware is [kirin9000s]
+11-24 12:01:20.637  5932  7962 I hmstss-HwBuildEx: [hmstss LogHmsTss.java:1] behavior manufacturer is： HUAWEI
+11-24 12:01:20.637  5932  7967 I fwkit_CountryCodeBean: [fwkit CountryCodeBean.java:40] countryCode by ro.hw.country is: cn
+11-24 12:01:20.637  5932  7967 I fwkit_CountryCodeBean: [fwkit CountryCodeBean.java:16] get issue_country code from VENDOR_COUNTRY
+11-24 12:01:20.641  5932  7962 I TeeTaFile: [hmstss TeeTaFile.java:2] no need to update ta file, current version 615000300
+11-24 12:01:20.642  5932  7962 D hmstss-CA: Enter CaInitTa
+11-24 12:01:20.642  5932  7962 D hmstss-CA: CaManagerInit, already initialized 
+11-24 12:01:20.642  5932  7962 I hmstss-CA: CaGetTaVersion, start to get version
+11-24 12:01:20.642   680   694 D LibteecGlobal@3.0: invokeCommandHidl: getCallingPid=5932
+11-24 12:01:20.642   680   694 D LibteecGlobal@3.0: ProcessDecodeHidlMemory: opMem is nullptr or size is 0
+11-24 12:01:20.642   680   694 D LibteecGlobal@3.0: AddTidData: tid 694 is sending command to TEE
+11-24 12:01:20.643   680   694 D LibteecGlobal@3.0: CallInvokeCommandProxy: tid 694 return from TEE
+11-24 12:01:20.643   680   694 D LibteecGlobal@3.0: SubInvokeCommand: memory maybe nullptr, status is 0.
+11-24 12:01:20.643   680   694 D LibteecGlobal@3.0: SubInvokeCommand: opMem maybe nullptr or size maybe 0, status is 0.
+11-24 12:01:20.643  5932  7962 I hmstss-CA: invoke CMD_TSS_GET_VERSION success.
+11-24 12:01:20.643  5932  7962 D hmstss-CA: Leave CaSetTaVersion
+11-24 12:01:20.643  5932  7962 D hmstss-CA: Leave CaInitTa
+11-24 12:01:20.643  5932  7962 I TeeTaClient: [hmstss TeeTaClient.java:27] init tee ta success
+11-24 12:01:20.644 14617 18585 I FormalHASDK: HAImpl==> onEvent. tag:HmsProfiler, type:1, eventId:TSS_TA
+11-24 12:01:20.644  5932  7962 I TssLog  : [hmstss HmsTssReporter.java:1] onEvent success
+11-24 12:01:20.644  5932  7962 I hmstss-HwBuildEx: [hmstss LogHmsTss.java:1] behavior manufacturer is： HUAWEI
+11-24 12:01:20.645  5932  7962 I TeeTaClient: [hmstss TeeTaClient.java:10] begin tee ta invoke cmd ta.asymmCrypto
+11-24 12:01:20.646   680   694 D LibteecGlobal@3.0: invokeCommandHidl: getCallingPid=5932
+11-24 12:01:20.646   680   694 D LibteecGlobal@3.0: AddTidData: tid 694 is sending command to TEE
+11-24 12:01:20.665   680   694 D LibteecGlobal@3.0: CallInvokeCommandProxy: tid 694 return from TEE
+11-24 12:01:20.666  5932  7962 I hmstss-CA: invoke 0x40005 success.
+11-24 12:01:20.666  5932  7962 I TeeTaClient: [hmstss TeeTaClient.java:13] tee ta invoke cmd : ta.asymmCrypto success
+11-24 12:01:20.666 14617 18585 I FormalHASDK: HAImpl==> onEvent. tag:HmsProfiler, type:1, eventId:TSS_TA
+11-24 12:01:20.667  5932  7962 I TssLog  : [hmstss HmsTssReporter.java:1] onEvent success
+11-24 12:01:20.667  5932  7962 I hmstss-TaParam: [hmstss LogHmsTss.java:1] ta param reload
+11-24 12:01:20.667  5932  7962 I hmstss-CA: enter 1003
+11-24 12:01:20.667  5932  7962 I hmstss-CA: Parameter transfer success, start call 2003
+11-24 12:01:20.667  5932  7962 I hmstss-CA: start to 2003
+11-24 12:01:20.667  5932  7962 I hmstss-CA: call 1003 ret = 0x0
+11-24 12:01:20.667  5932  7962 I hmstss-CA: enter 1003
+11-24 12:01:20.667  5932  7962 I hmstss-CA: Parameter transfer success, start call 2003
+11-24 12:01:20.667  5932  7962 I hmstss-CA: start to 2003
+11-24 12:01:20.667  5932  7962 I hmstss-CA: call 1003 ret = 0x0
+11-24 12:01:20.667  5932  7962 I InnerBaseTaskHandler: [hmstss InnerBaseTaskHandler.java:9] TSS inner service InnerGetCertificationKeyHandler end, appId : 10132067
+11-24 12:01:20.668  5932  7962 I HmsHandler: [hmstss HmsHandler.java:7] handleSync handler.innerHandleReq(appId, hmsService) success
+11-24 12:01:20.668 14617 18585 I FormalHASDK: HAImpl==> onEvent. tag:HmsProfiler, type:1, eventId:TSS_SERVICE
+11-24 12:01:20.668  5932  7962 I TssLog  : [hmstss TssLog.java:1] onEvent success
+11-24 12:01:20.668 14617 18585 I fwkit_msg_request_proxy: [fwkit AIDLRequestLocalProxy.java:106] AidlCallback:bbbecabe-8a48-454a-b8fe-0b5f00922f30/tss.getCertificationKey
+11-24 12:01:20.668 14617 18585 I fwkit_msg_arw: [fwkit AIDLResponseWrapper.java:14] callJson start
+11-24 12:01:20.668 14617 18585 E fwkit_msg_arw: [fwkit AIDLResponseWrapper.java:34] intent is null
+11-24 12:01:20.669 14617  7817 I fwkit_CountryCodeBean: [fwkit CountryCodeBean.java:40] countryCode by ro.hw.country is: cn
+11-24 12:01:20.669 14617  7817 I fwkit_CountryCodeBean: [fwkit CountryCodeBean.java:16] get issue_country code from VENDOR_COUNTRY
+11-24 12:01:20.669 14617 18585 I AIDLResponseImpl: [HMSCore AIDLResponseImpl.java:124] Response, uri: tss.getCertificationKey, statusCode: 0, errorCode: 0
+11-24 12:01:20.669 14617  7818 I fwkit_HmsProfiler: [fwkit HmsProfiler.java:212] traceApiEvent input : com.huawei.hwid
+11-24 12:01:20.670 14617 18585 I HmsClient: [baseinner null:61] getResult, statusCode:0
+11-24 12:01:20.670 14617 18585 I HmsClient: [baseinner Binder.java:1076] in asnyc callback.
+11-24 12:01:20.671 14617  7970 I HmsClient: [baseinner null:4] baseCallBack.onComplete
+11-24 12:01:20.671  5932  7962 I GetCertificationKeyHandler: [hmstss GetCertificationKeyHandler.java:6] TSS hms service get certification key end, appId : 10132067
+11-24 12:01:20.671 14617  7970 I HmsClient: [baseinner SourceFile:1] receive msg status_code:0, error_code0, api_name:tss.getCertificationKey, app_id:10132067|, pkg_name:com.huawei.hwid, session_id:*, transaction_id:010132067ionKey20261124120120624490157, resolution:null
+11-24 12:01:20.671 14617  7970 I TaskApiCall: [baseinner SourceFile:15] SDK Base inner onResponse: URI:tss.getCertificationKey , transactionId null
+11-24 12:01:20.671  5932  7962 I fwkit_msg_aidl_request: [fwkit AIDLRequest.java:22] onRequest tss.getCertificationKey/010132067ionKey20261124120120624490157 cost 36ms
+11-24 12:01:20.671 14617  7970 I RequestManager: [baseinner SourceFile:2] removeReqByTransId
+11-24 12:01:20.671 14617  7942 I HMSFindNetworkCore_61600330_BaseTssManager: [FindNetwork null:2] the end isGetKeySuccess true
+11-24 12:01:20.672 14617  7942 I HMSFindNetworkCore_61600330_BaseTssManager: [FindNetwork null:2] generateSignedString by rawSK 
+11-24 12:01:20.672 14617  7942 I HMSFindNetworkCore_61600330_DeviceInfoReporter: [FindNetwork null:2] upload2Cloud END
+11-24 12:01:20.672 14617  7972 I HMSFindNetworkCore_61600330_HttpExecute: [FindNetwork null:2] executeSubmit: 202611241201206132527951
+11-24 12:01:20.673 14617  7972 I NetworkSdk_RealHttpClient: [HMSCore NetworkLog.java:1] FindNetwork-Url-64|embedded.a1|6|request: ConnectTimeout:, ConcurrentConnectDelay:，request firstIpv6ClientConcurrentConnectDelay：httpclient: ConnectTimeout:20000, ConcurrentConnectDelay:，httpclient firstIpv6ClientConcurrentConnectDelay：
+11-24 12:01:20.674 14617  7972 I NetworkSdk_CountryCodeBean: [HMSCore NetworkLog.java:1] FindNetwork-Url-64|network.grs.local.model.CountryCodeBean|16|get issue_country code from VENDOR_COUNTRY
+11-24 12:01:20.674 14617  7972 I NetworkSdk_OkReqTsk: [HMSCore NetworkLog.java:1] FindNetwork-Url-64|embedded.j3|296|the request has used the okhttp! 
+11-24 12:01:20.675 14617  7972 I NetworkSdk_DNManager: [HMSCore NetworkLog.java:1] FindNetwork-Url-64|embedded.t|3|nearby-find-api-drcn.hms.dbankcloud.com resolve source:LocalDns,result:{'A', exist, createTime=1795492396045, LocalDns, 1}
+11-24 12:01:20.676   869   913 I libnetd_resolv: ApiCount[0, 6, 11, 3474, 0, 0, 0, 41, 35, 97, 14804, 6800, 3408, 3290, 2474, 12, 2652, 0, 13524, 299212, 18]
+11-24 12:01:20.684  2817  4912 I Booster_Qoe: Ada,index:8,NisPsSlow:0,NProba:285,rsrp(rssi):-49,rsrq(noise):-92,rtt(chload):22,BFH(uldelay):1,BFC(rtt):0 Real:0,0,0,0,0
+11-24 12:01:20.684  2817  4912 I Booster_Qoe: Ada,index:2,NisPsSlow:0,NProba:285,rsrp(rssi):-49,rsrq(noise):-92,rtt(chload):22,BFH(uldelay):1,BFC(rtt):0 Real:0,0,0,0,0
+--------- beginning of system
+11-24 12:01:20.685  2817  3295 E Booster_BroadcastProxy: [isDebugModemEnabled]get package info fail.
+11-24 12:01:20.686  1917  2389 I WiFi_PRO_WifiProStateMachine: APP_SERVICE_QOE_NOTIFY Qoe info 10449,4,0,285,1,2,4,0,285,1361100,1921500,11,10,0,0,0,0 CID 2 mMasterWifiRssi -49 mMasterCardAmbr 1000000 mSlaveCardAmbr 1000000
+11-24 12:01:20.686  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:01:20.686  1917  2389 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 9
+11-24 12:01:20.687  1917  2389 I WiFi_PRO_WifiProStateMachine: isWifi2WifiProcess = false, mIsNeedIgnoreQoeUpdate = false, mIsAppInBlacklist = false, mIsAppInBlacklistFullScreen = false, mIsWiFiNoInternet false, screen on = true, full screen = false, isLandscapeMode = false, mNotifyWifiLinkPoorReason = -1
+11-24 12:01:20.687  1917  2389 I WiFi_PRO_WifiProStateMachine: mChannelQoeBadCnt = 0, mAppQoeBadCnt = 0, mNetworkSlowReason = 0, mNetworkSlowChannelBadCnt = 0
+11-24 12:01:20.687  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:01:20.723 14617  7972 I SecurityComp20000302: SSLFNew: createSocket
+11-24 12:01:20.724 14617  7972 I SecurityComp20000302: SSLFNew: set default protocols
+11-24 12:01:20.724 14617  7972 I SecurityComp20000302: SSLFNew: set default cipher
+11-24 12:01:20.744  2817  7913 I NoRxStatInfo: pingThread, process.waitFor, status = 0
+11-24 12:01:20.745  2817  7913 I NoRxStatInfo: pingThread return is true
+11-24 12:01:20.750  2817  7914 I NoRxStatInfo: pingThread, process.waitFor, status = 0
+11-24 12:01:20.751  2817  7914 I NoRxStatInfo: pingThread return is true
+11-24 12:01:20.771 14617  7972 I SecurityComp20000302: SX509TM: checkServerTrusted begin,size=2,authType=GENERIC
+11-24 12:01:20.772 14617  7972 I SecurityComp20000302: SX509TM: check server i=0
+11-24 12:01:20.772 14617  7972 I SecurityComp20000302: SX509TM: client root ca size=33
+11-24 12:01:20.785 14617  7972 I SecurityComp20000302: SX509TM: checkServerTrusted end, CN=GlobalSign, O=GlobalSign, OU=GlobalSign Root CA - R3
+11-24 12:01:20.867  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-24 12:01:20.868  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-24 12:01:20.868  1917  4207 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795492880867-1795492880868
+11-24 12:01:20.896 14617  7976 I NetworkSdk_Netdiag: [HMSCore NetworkLog.java:1] FindNetwork-Url-64 ->NK_netdiag_410|netdiag.tools.NetDetectAndPolicy|1|the time count will reset!
+11-24 12:01:20.896 14617  7972 I NetworkSdk_InterceptorExecutor: [HMSCore NetworkLog.java:1] FindNetwork-Url-64|embedded.p2|1|response code:200
+11-24 12:01:20.898 14617  7972 I HMSFindNetworkCore_61600330_HttpExecute: [FindNetwork null:2] offline_find_network_cloud.202611241201206132527951 - response ok
+11-24 12:01:20.900 14617  7972 I FormalHASDK: HAImpl==> onEvent. tag:HmsProfiler, type:1, eventId:10023
+11-24 12:01:20.901 14617  7972 I HMSFindNetworkCore_61600330_DeviceInfoReporter: [FindNetwork null:2] upload2NearbyCloud SUCCESS
+11-24 12:01:20.904 14617  7978 W Settings: Setting adb_enabled has moved from android.provider.Settings.Secure to android.provider.Settings.Global.
+11-24 12:01:20.905 14617  7978 I NetworkSdk_Netdiag: [HMSCore NetworkLog.java:1] FindNetwork-Url-64 ->NK_report_408|netdiag.tools.NetDetectAndPolicy|140|the netdiag has collected;and the timeout = true
+11-24 12:01:20.948  2817  3494 D HwCommBoosterService: reportBoosterPara enter
+11-24 12:01:20.948  2817  3494 D HwCommBoosterManager: reportBoosterPara enter
+11-24 12:01:20.949  2817  3494 D HwCommBoosterManager: pluginId: 2
+11-24 12:01:20.949  2817  3295 D HwCommBoosterManager: handleBoosterMessageSendModuleDataToPlugin enter
+11-24 12:01:20.952  2817  3295 I OllieMsgCenter: publishEvt=2135097353
+11-24 12:01:20.975  1456  1513 D AGPService: AppDynamicFps: SF is ACTIVE, diff 0.4s
+11-24 12:01:20.981  2862  4183 I PGServer: getThermalInfo. calling pkg: com.huawei.iaware
+11-24 12:01:20.990  1917  2223 W SensorService: Dropping 1 cached events (300/300) to save 1/1 new events. 34 events previously dropped
+11-24 12:01:21.101  1917  2285 I TrafficMonitor: update:rxPkts:13,txPkts:13,rxBytes:4822,txBytes:4053
+11-24 12:01:21.102  1917  2285 I TrafficMonitor: gettimer:interval=2000
+11-24 12:01:21.195  1456  1513 D AGPService: AppDynamicFps: SF is NOT ACTIVE, diff 0.6s
+11-24 12:01:21.195  1456  1513 I AGPService: AppDynamicFps idle
+11-24 12:01:21.195  1456  1513 I AGPService: AppDynamicFps: change lcd freq to 60 - touch up after 0.6s
+11-24 12:01:21.195  1456  1500 I AGPService: FrameRateManager:[CheckAnimationTimeOut] timeout animation check Before 0, After 0
+11-24 12:01:21.195  1456  1500 I AGPService: FrameRateManager:[HandleFrameRateRefresh] currPkgName: com.longvon.android_sdk_demo, strategyCode 1241: dynamicCode 1, isFactor 0, min 30, max 120, down 120, idle 60
+11-24 12:01:21.195  1456  1500 I AGPService: FrameRateData:[GetUiAnimationData] level unkown pkgName_Uid unkown max fps -2 pkgName  isSurface 1
+11-24 12:01:21.195  1456  1500 I AGPService: FrameRateManager:[JudgeFinalLcdFps] sceneinfo(0, -2, 0, 0);touchinfo(1, 1, 3, 60);isFHF 0 animFps -2 sfFps 0 pkg  isSurface 1
+11-24 12:01:21.195  1456  1500 I AGPService: FrameRateManager:[JudgeFinalLcdFps] Finish judging and final lcd fps: 60
+11-24 12:01:21.195  1456  1500 D AGPService: Bp<- displayGetFps
+11-24 12:01:21.196   940   940 D HW_DISPLAY_TEST: display_get_fps: Get FPS successful
+11-24 12:01:21.196   940   940 D HW_DISPLAY_TEST: display_get_fps: open file /sys/class/graphics/fb0/lcd_fps_scence:current_fps:120;default_fps:120;support_fps_list:30,60,90,120;product_panel_num:1;current_panel_id:0;panel_id:0;panel_type:LTPO2;support_fps:30,60,90,120
+11-24 12:01:21.196   940   940 D HW_DISPLAY_TEST:  success
+11-24 12:01:21.197  1456  1500 I AGPService: display get fps - current_fps:120;default_fps:120;support_fps_list:30,60,90,120;product_panel_num:1;current_panel_id:0;panel_id:0;panel_type:LTPO2;support_fps:30,60,90,120
+11-24 12:01:21.197  1456  1500 D AGPService: FrameRefreshThread: set refreshrate - 60
+11-24 12:01:21.197  1456  1503 I AGPService: FrameRateManager:[SetActiveConfigByFps] reset Pkg isSurface, AnimFps -2, fps to sf 60
+11-24 12:01:21.197  1083  5198 D surfaceflinger: getRefreshRateFromFps: get target refresh rate fps 60
+11-24 12:01:21.197  1083  5198 I SurfaceFlingerEx: SetAGPActiveConfig: agp set fps 60, currentFps 120, hasBuffer 0, isFling 0, packageName 
+11-24 12:01:21.197  1456  1503 I AGPService: FrameRateManager: set active config - fps 60 pkgName  isSurface 1
+11-24 12:01:21.198  1456  1503 I AGPService: ScheduleProxy:[SendSlideRefreshRate] refreshrate - 60
+11-24 12:01:21.198   945   945 I Sched hal: SlideResMng receive currentFps = 60
+11-24 12:01:21.198   945   945 I vendor.huawei.hardware.hwsched@1.0-service: [SlidResMng]: lastFpsAGP is 120: current is 60
+11-24 12:01:21.198   945   945 I vendor.huawei.hardware.hwsched@1.0-service: [SlidResMng]: Ioctl SetPara!
+11-24 12:01:21.199  1456  1503 E AGPService: FrameRateManager: iaware strange app type: -1
+11-24 12:01:21.199  1456  1503 D AGPService: FrameRateManager: NotifyPackageUpdatedToITouch: currPkgName - com.longvon.android_sdk_demo, type - -1, lcdFps - 60
+11-24 12:01:21.199  1456  1503 D ITouchService: GameSceneManager: game scene not changed, set game mode returned
+11-24 12:01:21.199  1456  1503 D ITouchService: itouch OneFrameInfo check OneFrameSence in RefreshRateConfig 1
+11-24 12:01:21.199  1456  1503 E ITouchService: itouch OneFrameDetect instance is nullptr or oneFrameSwitch is not change
+11-24 12:01:21.207  1083  1083 D SurfaceFlinger: getRefreshRateFromFps: get target refresh rate fps 60
+11-24 12:01:21.207  1083  1083 I SurfaceFlinger: changeRefreshRate: new mode 2, fps 60, active display 0
+11-24 12:01:21.207  1083  1083 D DisplayDevice: setDesiredActiveMode({id=2, hwcId=8, width=1260, height=2720, refreshRate=60.00fps, dpiX=444.50, dpiY=442.87, group=0}) on display 0
+11-24 12:01:21.207  1083  1083 I SurfaceFlinger: vsync-sf changed apply
+11-24 12:01:21.207  1083  1083 I SurfaceFlinger: vsync-sf changed apply
+11-24 12:01:21.207  1083  1083 I SurfaceFlinger: vsync-sf changed apply
+11-24 12:01:21.207  1083  1083 I DisplayDevice: initiateModeChange: change to mode 2(60fps) on display 0
+11-24 12:01:21.207   934   934 W HDM[core]: SetActiveAttrId:1459: Attr Id:8, active Fps : 60, Dvfs Fps : 120
+11-24 12:01:21.207  1083  1083 I SurfaceFlinger: vsync-sf changed apply
+11-24 12:01:21.219  1083  1478 I VSyncPredictor: setPeriod: 16666666
+11-24 12:01:21.219  1083  1478 I SurfaceFlinger: vsync-sf changed apply
+11-24 12:01:21.223  1083  1083 D DisplayDevice: setActiveMode: new mode 2, old mode 0, on display 0
+11-24 12:01:21.223  1083  1083 D SurfaceFlinger: getRefreshRateFromFps: get target refresh rate fps 60
+11-24 12:01:21.223  1083  1083 D SurfaceFlinger: performSetActiveMode: already at the requested mode 2 on display 0
+11-24 12:01:21.224  1917  1940 V LocalDisplayAdapter: getDisplayDeviceInfoLocked called,1260x2720, 1260x2720displayCutout DisplayCutout{insets=Rect(0, 130 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(494, 0 - 766, 130), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1260 displayHeight=2720 density={3.25} cutoutSpec={M-136,130l272,0l0,-130l-272,0z} rotation={0} scale={1.0}}}}
+11-24 12:01:21.225  1917  1940 I DisplayDeviceRepository: changed: ddi{内置屏幕,1260x2720,3,1,0,[0, 7, 9],HC{[2, 3],500.0,102.0,1.0},false,false,2000000,15666666,{(0,130-0,0){0,0,0,0}{[(0,0-0,0),(494,0-766,130),(0,0-0,0),(0,0-0,0)]}{{1260,2720,{3.25},{M-136,130l272,0l0,-130l-272,0z},{0},{1.0}}}},1,0,1,2,0.0,1.0,0.4,1,2,4,8}
+11-24 12:01:21.227  1917  1940 I DisplayInfo: diff:131072
+11-24 12:01:21.227  1917  1940 I DisplayManagerService: add only fps displayId:0
+11-24 12:01:21.228  1917  1964 I HwMediaSessionServiceEx: MediaDisplayEventReceiver onDisplayChanged: 0
+11-24 12:01:21.228  1917  1917 I HwMultiDisplayManager: onDisplayChanged: 0
+11-24 12:01:21.229  2504  2504 I HwDisplayInfo: get display Info: display Id: 0, RealSize: Point(1260, 2720), mRotation: 0, mFoldMode: 0, WidthPixels: 1260, HeightPixels: 2720
+11-24 12:01:21.229  2504  2504 I WallpaperService: onDisplayChanged(0), state = 2
+11-24 12:01:21.230  1917  1938 I HwActivityTaskSupervisorEx: handleVrDisplayChanged displayId = 0
+11-24 12:01:21.230  1917  1938 W HwActivityTaskSupervisorEx: handleVrDisplayChanged other vr mode displayId: 0
+11-24 12:01:21.231  1917  1941 D LogicalDisplay: configureDisplayLocked mTempLayerStackRect=Rect(0, 0 - 1260, 2720) mTempDisplayRect=Rect(0, 0 - 1260, 2720) orientation = 0
+11-24 12:01:21.231  1917  1941 I DisplayDevice: setProjectionLocked displayId 0 isDefaultDisplay true orientation(0->0) LayerStackRect(Rect(0, 0 - 1260, 2720)->Rect(0, 0 - 1260, 2720)) DisplayRect(Rect(0, 0 - 1260, 2720)->Rect(0, 0 - 1260, 2720))
+11-24 12:01:21.231  1917  1941 I DisplayDevice: isNeedRefreshOrientaion orientation 0
+11-24 12:01:21.232  1917  2684 I NetworkTimeUpdateService: Display displayState:2
+11-24 12:01:21.295  1080 15962 D AudioPolicyService: getUidState(10238) cacheIter->second.first, return cacheIter->second.second(10)
+11-24 12:01:21.297  1080 15962 D AudioPolicyService: getUidState(10238) !cacheIter->second.first, return PROCESS_STATE_UNKNOWN
+11-24 12:01:21.299  1917  1917 I JobScheduler: Maybe queuing ready jobs size:0,time:1795492881296
+11-24 12:01:21.364 29439  7413 D HwViewRootImpl: [DetectViewsLocationRunner] start to get views' rect, type = SCENE_GESTURE_SINGLE_TAP
+11-24 12:01:21.365 29439  7413 D HwViewRootImpl: [DetectViewsLocationRunner] windowModeType: 1
+11-24 12:01:21.365 29439  7413 D HwViewRootImpl: [DetectViewsLocationRunner] displayPoint: Point(1260, 2720)
+11-24 12:01:21.365 29439  7413 D HwViewRootImpl: [DetectViewsLocationRunner] windowModeType: 1
+11-24 12:01:21.366 29439  7413 D HwViewRootImpl: [DetectViewsLocationRunner] lazyMode:
+11-24 12:01:21.366 29439  7413 D HwViewRootImpl: [DetectViewsLocationRunner] current mode is full screen
+11-24 12:01:21.367 29439 29439 D HwViewRootImpl: [DetectViewsLocationRunner] start to getViewHierarchy
+11-24 12:01:21.382 29439  7413 D HwViewRootImpl: [DetectViewsLocationRunner] deviceOrientation: 0
+11-24 12:01:21.382 29439  7413 D HwViewRootImpl: [DetectViewsLocationRunner-ScreenDirection] ROTATION_0
+11-24 12:01:21.383 29439  7413 D HwViewRootImpl: [DetectViewsLocationRunner] get views' rect = 1, SCENE_GESTURE_SINGLE_TAP#39,351,273,456
+11-24 12:01:21.384   956   956 I TS_Service: hwTsRunCommand
+11-24 12:01:21.384   956   956 E TS_HAL  : huawei_tp_run_command: call
+11-24 12:01:21.385   956   956 E vendor.huawei.hardware.tp@1.0-service: Async
+11-24 12:01:21.385   956   956 I aptouch_daemon: ret = OK
+11-24 12:01:21.385  1173  1419 I aptouch_daemon: begin, cmd[0], flag[17]
+11-24 12:01:21.385  1173  1419 I aptouch_daemon: Excute:86: cmd=TSA_ExecuteCommand, param=THP_UpdateViewsLocation com.longvon.android_sdk_demo#SCENE_GESTURE_SINGLE_TAP#39,351,273,456
+11-24 12:01:21.385  1173  1419 I tpd_client: TSA_ExecuteCommand, THP_UpdateViewsLocation com.longvon.android_sdk_demo#SCENE_GESTURE_SINGLE_TAP#39,351,273,456
+11-24 12:01:21.497  1917  3114 I HwConnectivityServiceEx: set 1000, metered: false, value: false
+11-24 12:01:21.717  1450  1466 E bastetd : [ProxySocket    ] NotifySocketErrState# No record found by comm prop, state=196619
+11-24 12:01:21.719  2817  4912 I Booster_Qoe: Ada,index:8,NisPsSlow:0,NProba:285,rsrp(rssi):-47,rsrq(noise):-92,rtt(chload):22,BFH(uldelay):1,BFC(rtt):0 Real:0,0,0,0,0
+11-24 12:01:21.719  2817  4912 I Booster_Qoe: Ada,index:2,NisPsSlow:0,NProba:285,rsrp(rssi):-47,rsrq(noise):-92,rtt(chload):22,BFH(uldelay):1,BFC(rtt):43 Real:0,0,43,0,0
+11-24 12:01:21.722  2817  3295 E Booster_BroadcastProxy: [isDebugModemEnabled]get package info fail.
+11-24 12:01:21.725  1917  2389 I WiFi_PRO_WifiProStateMachine: APP_SERVICE_QOE_NOTIFY Qoe info 10449,4,0,285,1,2,4,0,285,1470000,1921500,11,10,0,2,2,0 CID 2 mMasterWifiRssi -47 mMasterCardAmbr 1000000 mSlaveCardAmbr 1000000
+11-24 12:01:21.726  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:01:21.727  1917  2389 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 9
+11-24 12:01:21.728  1917  2389 I WiFi_PRO_WifiProStateMachine: isWifi2WifiProcess = false, mIsNeedIgnoreQoeUpdate = false, mIsAppInBlacklist = false, mIsAppInBlacklistFullScreen = false, mIsWiFiNoInternet false, screen on = true, full screen = false, isLandscapeMode = false, mNotifyWifiLinkPoorReason = -1
+11-24 12:01:21.729  1917  2389 I WiFi_PRO_WifiProStateMachine: mChannelQoeBadCnt = 0, mAppQoeBadCnt = 0, mNetworkSlowReason = 0, mNetworkSlowChannelBadCnt = 0
+11-24 12:01:21.729  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:01:21.808  1917  2223 W SensorService: Dropping 1 cached events (984/984) to save 1/1 new events. 30 events previously dropped
+11-24 12:01:21.881  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-24 12:01:21.882  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-24 12:01:21.882  1917  4207 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795492881882-1795492881882
+11-24 12:01:21.954  2817  3494 D HwCommBoosterService: reportBoosterPara enter
+11-24 12:01:21.955  2817  3494 D HwCommBoosterManager: reportBoosterPara enter
+11-24 12:01:21.955  2817  3494 D HwCommBoosterManager: pluginId: 2
+11-24 12:01:21.955  2817  3295 D HwCommBoosterManager: handleBoosterMessageSendModuleDataToPlugin enter
+11-24 12:01:22.005  2862  3853 W AwareLog: UniScheduleDMEPlugin: add load record in temp
+11-24 12:01:22.006  2862  3853 W AwareLog: UniScheduleDMEPlugin: downgradeSwitch is not open.
+11-24 12:01:22.230  1917  2215 I HwBatteryService: power_ui state= 1 mQuickChargeStatus=1
+11-24 12:01:22.231  1917  2215 I HwBatteryService: handleWirelessTxStatus
+11-24 12:01:22.231  1917  2215 I HwBatteryService: switch not open, return, mWirelessTxFlag : 0
+11-24 12:01:22.231  1917  2215 D HwBatteryService: setHwChargeTimeRemaining, time = 0 String time: 1426063360
+11-24 12:01:22.232  1917  2215 I HwBatteryService: IS_WATCH : false
+11-24 12:01:22.234  1917  2340 I BatteryService: Processing new values: info={.chargerAcOnline = true, .chargerUsbOnline = false, .chargerWirelessOnline = false, .maxChargingCurrent = 0, .maxChargingVoltage = 0, .batteryStatus = FULL, .batteryHealth = GOOD, .batteryPresent = true, .batteryLevel = 100, .batteryVoltage = 4241, .batteryTemperature = 320, .batteryCurrent = 0, .batteryCycleCount = 1283, .batteryFullCharge = 3542, .batteryChargeCounter = 1000, .batteryTechnology = Li-poly}, mBatteryLevelCritical=false, mPlugType=1, batteryStatus=5
+11-24 12:01:22.234  1917  2340 E BatteryService: no autopoweroff in settings
+11-24 12:01:22.671  7991  7991 D HiTraceC: entered HiTraceInit, Log Registered: 1
+11-24 12:01:22.678  1083  5198 I SurfaceFlinger: hasCaptureBlackoutContentPermission: pid 7991, uid 2000, checkPermissionResult is false
+11-24 12:01:22.678  1083  5198 I SurfaceFlinger: captureDisplay: end, status 0
+11-24 12:01:22.684   565   565 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+11-24 12:01:22.685  7991  7994 I Gralloc4: mapper 4.x is not supported
+11-24 12:01:22.685   565   565 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+11-24 12:01:22.686  7991  7994 W Gralloc3: mapper 3.x is not supported
+11-24 12:01:22.732  2817  4912 I Booster_Qoe: Ada,index:8,NisPsSlow:0,NProba:303,rsrp(rssi):-46,rsrq(noise):-88,rtt(chload):39,BFH(uldelay):1,BFC(rtt):0 Real:0,0,0,0,0
+11-24 12:01:22.733  2817  4912 I Booster_Qoe: Ada,index:2,NisPsSlow:0,NProba:303,rsrp(rssi):-46,rsrq(noise):-88,rtt(chload):39,BFH(uldelay):1,BFC(rtt):30 Real:0,0,30,0,0
+11-24 12:01:22.735  2817  3295 E Booster_BroadcastProxy: [isDebugModemEnabled]get package info fail.
+11-24 12:01:22.736  1917  3114 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:01:22.738  1917  3114 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:01:22.741  1917  2389 I WiFi_PRO_WifiProStateMachine: APP_SERVICE_QOE_NOTIFY Qoe info 10449,4,0,303,1,2,4,0,303,1470000,1729400,11,10,0,30,38,0 CID 2 mMasterWifiRssi -46 mMasterCardAmbr 1000000 mSlaveCardAmbr 1000000
+11-24 12:01:22.742  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:01:22.743  1917  2389 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 9
+11-24 12:01:22.743  1917  2389 I WiFi_PRO_WifiProStateMachine: isWifi2WifiProcess = false, mIsNeedIgnoreQoeUpdate = false, mIsAppInBlacklist = false, mIsAppInBlacklistFullScreen = false, mIsWiFiNoInternet false, screen on = true, full screen = false, isLandscapeMode = false, mNotifyWifiLinkPoorReason = -1
+11-24 12:01:22.744  1917  2389 I WiFi_PRO_WifiProStateMachine: mChannelQoeBadCnt = 0, mAppQoeBadCnt = 0, mNetworkSlowReason = 0, mNetworkSlowChannelBadCnt = 0
+11-24 12:01:22.744  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:01:22.820  1917  3114 I PowerManagerService:  schedul eye detect nextTimeout: 405469636 now: 404878901 mRemainTime: 10000
+11-24 12:01:22.825  2817  2817 I OllieModemStatusUnsolInfo: NR RSRP changed :-103  slotId:0
+11-24 12:01:22.826  2817  3295 I OllieMsgCenter: publishEvt=2131231328
+11-24 12:01:22.826  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-24 12:01:22.826  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-24 12:01:22.826  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-24 12:01:22.826  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-24 12:01:22.880  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-24 12:01:22.881  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-24 12:01:22.881  1917  4208 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795492881882-1795492882881
+11-24 12:01:22.881  1917  4207 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795492881882-1795492882881
+11-24 12:01:22.955  2817  3295 I OllieMsgCenter: publishEvt=2135097353
+11-24 12:01:22.960  2817  4615 D HwCommBoosterService: reportBoosterPara enter
+11-24 12:01:22.961  2817  4615 D HwCommBoosterManager: reportBoosterPara enter
+11-24 12:01:22.961  2817  4615 D HwCommBoosterManager: pluginId: 2
+11-24 12:01:22.961  2817  3295 D HwCommBoosterManager: handleBoosterMessageSendModuleDataToPlugin enter
+11-24 12:01:23.005  1917  2223 W SensorService: Dropping 1 cached events (300/300) to save 1/1 new events. 36 events previously dropped
+11-24 12:01:23.030  1917  3114 I PowerManagerService:  schedul eye detect nextTimeout: 405469636 now: 404879111 mRemainTime: 10000
+11-24 12:01:23.095  1917  2285 I WifiNl80211Manager: Noise: -88, Snr: 40, Chload: 39, rssi: -46, txBitrate: 1361, rxBitrate: 1729, frequency: 5180, UlDelay: 1, currentTxBytes: 18515543, currentTxPackets: 67785, currentTxFailed: 0, currentRxBytes: 84968995, currentRxPackets: 160766
+11-24 12:01:23.101  1917  2285 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-24 12:01:23.107  1917  2285 I TrafficMonitor: update:rxPkts:1,txPkts:2,rxBytes:40,txBytes:100
+11-24 12:01:23.107  1917  2285 I TrafficMonitor: gettimer:interval=2000
+11-24 12:01:23.125  2504  2504 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 12:01:23.125  2504  2504 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 12:01:23.126  2504  2504 D DynamicRefreshRateHelper: decisionRefreshRate called, curr priorityMap = [{}]
+11-24 12:01:23.150  1083  1478 I VSyncPredictor: setPeriod: 16666666
+11-24 12:01:23.252  2862  2878 W System  : A resource failed to call close. 
+11-24 12:01:23.253  2862  2878 W System  : A resource failed to call close. 
+11-24 12:01:23.253  2862  2878 W System  : A resource failed to call close. 
+11-24 12:01:23.253  2862  2878 W System  : A resource failed to call close. 
+11-24 12:01:23.253  2862  2878 W System  : A resource failed to call close. 
+11-24 12:01:23.253  2862  2878 W System  : A resource failed to call close. 
+11-24 12:01:23.253  2862  2878 W System  : A resource failed to call close. 
+11-24 12:01:23.253  2862  2878 W System  : A resource failed to call close. 
