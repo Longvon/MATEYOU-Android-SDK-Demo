@@ -2,7 +2,30 @@
 
 > 由 `scripts/bump-version.cjs` 从 `version.json` 生成，请勿手工编辑。版本号唯一真相源：`version.json`。
 
-当前版本：**1.2.3 (9)** · 发布日期：2026-11-24 · 对应 SDK：**0.2.8**
+当前版本：**1.3.1 (11)** · 发布日期：2026-11-24 · 对应 SDK：**0.2.9**
+
+## 1.3.1 (11) — 2026-11-24
+
+- 自动重连失败后继续退避
+- EN: Keep backoff after failed auto-reconnect
+
+- 自动重连时若蓝牙暂未恢复或戒指未就绪（open/connect 失败），继续退避重试而非只试一次即放弃
+  - EN: Auto-reconnect now keeps backing off when Bluetooth is temporarily off or connect fails
+
+## 1.3.0 (10) — 2026-11-24
+
+- 蓝牙连接稳定性专项修复
+- EN: Bluetooth connection stability fixes
+
+- SDK 升级到 0.2.9：呼吸率 0x5C 纳入长测量超时（修复测完必断连）；命令超时/脏包从物理断连改为会话软复位（保持 GATT 连接，可立即重试）
+- SDK 扫描增加设备名前缀/ServiceData 兜底，缓解戒指广播不稳定导致的漏扫
+- Demo 新增非主动断连自动重连（1s/2s/4s 退避，最多3次），主动断开/重建不触发
+- 扫描零结果弹窗新增「直连上次设备」按钮，绕过不稳定的广播
+  - EN: SDK 0.2.9: respiration 0x5C added to long timeout list
+  - EN: timeout/dirty frames soft-reset instead of physical disconnect
+  - EN: Scan fallback by device name/service data
+  - EN: Demo auto-reconnect on passive disconnect with backoff
+  - EN: Direct-connect-last-device button in scan no-result dialog
 
 ## 1.2.3 (9) — 2026-11-24
 

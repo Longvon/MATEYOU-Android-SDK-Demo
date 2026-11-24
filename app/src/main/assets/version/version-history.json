@@ -1,11 +1,44 @@
 {
   "schemaVersion": 1,
   "generatedBy": "scripts/bump-version.cjs",
-  "currentVersion": "1.2.3",
-  "currentCode": 9,
+  "currentVersion": "1.3.1",
+  "currentCode": 11,
   "releasedAt": "2026-11-24",
-  "sdkVersion": "0.2.8",
+  "sdkVersion": "0.2.9",
   "history": [
+    {
+      "versionName": "1.3.1",
+      "versionCode": 11,
+      "date": "2026-11-24",
+      "summary": "自动重连失败后继续退避",
+      "summaryEn": "Keep backoff after failed auto-reconnect",
+      "changes": [
+        "自动重连时若蓝牙暂未恢复或戒指未就绪（open/connect 失败），继续退避重试而非只试一次即放弃"
+      ],
+      "changesEn": [
+        "Auto-reconnect now keeps backing off when Bluetooth is temporarily off or connect fails"
+      ]
+    },
+    {
+      "versionName": "1.3.0",
+      "versionCode": 10,
+      "date": "2026-11-24",
+      "summary": "蓝牙连接稳定性专项修复",
+      "summaryEn": "Bluetooth connection stability fixes",
+      "changes": [
+        "SDK 升级到 0.2.9：呼吸率 0x5C 纳入长测量超时（修复测完必断连）；命令超时/脏包从物理断连改为会话软复位（保持 GATT 连接，可立即重试）",
+        "SDK 扫描增加设备名前缀/ServiceData 兜底，缓解戒指广播不稳定导致的漏扫",
+        "Demo 新增非主动断连自动重连（1s/2s/4s 退避，最多3次），主动断开/重建不触发",
+        "扫描零结果弹窗新增「直连上次设备」按钮，绕过不稳定的广播"
+      ],
+      "changesEn": [
+        "SDK 0.2.9: respiration 0x5C added to long timeout list",
+        "timeout/dirty frames soft-reset instead of physical disconnect",
+        "Scan fallback by device name/service data",
+        "Demo auto-reconnect on passive disconnect with backoff",
+        "Direct-connect-last-device button in scan no-result dialog"
+      ]
+    },
     {
       "versionName": "1.2.3",
       "versionCode": 9,

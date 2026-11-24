@@ -218,6 +218,18 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * 待重连目标：断连后自动恢复使用。
+     * 保存最近一次成功连接的 MAC，非主动断连（超时/对端断开/信号丢失）时自动重连。
+     */
+    private var pendingAutoReconnect = false
+    private var autoReconnectAttempts = 0
+    private val autoReconnectHandler = Handler(Looper.getMainLooper())
+    private var autoReconnectRunnable: Runnable? = null
+
+    /** 记录主动断连：用户点“断开连接”/“重建实例”时抑制自动重连。 */
+    private var manualDisconnect = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
@@ -409,6 +421,8 @@ class MainActivity : AppCompatActivity() {
     /** 销毁时彻底回收SDK、GATT、扫描、Handler与弹窗，避免旧Activity被回调持有或戒指被占死。 */
     override fun onDestroy() {
         scanStopRunnable?.let { mainHandler.removeCallbacks(it) }
+        cancelAutoReconnect()
+        autoReconnectHandler.removeCallbacksAndMessages(null)
         mainHandler.removeCallbacksAndMessages(null)
         activeCommand = null
         cleanupInFlight = false
@@ -646,7 +660,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     /** adb直连验证入口；权限就绪后由 onCreate 或 onRequestPermissionsResult 调用。 */
-    private fun doConnectMac(mac: String) {
+    private fun doConnectMac(mac: String, isAutoRetry: Boolean = false) {
         manager.open { err ->
             if (err.isEmpty()) manager.connect(mac) { connErr ->
                 appendLog("[连接验证] 连接结果：${if (connErr.isEmpty()) "成功" else connErr}")
@@ -657,9 +671,47 @@ class MainActivity : AppCompatActivity() {
                     readBatteryAfterConnect()
                     readVersionInfoAfterConnect()
                     refreshUi()
+                } else if (isAutoRetry) {
+                    // 自动重连失败（如蓝牙暂时关闭/戒指未就绪）：继续退避重试。
+                    scheduleAutoReconnect()
                 }
-            } else appendLog("[连接验证] open 失败：$err")
+            } else {
+                appendLog("[连接验证] open 失败：$err")
+                // 蓝牙尚未恢复等场景：自动重连上下文下继续退避，而不是只试一次就放弃。
+                if (isAutoRetry) scheduleAutoReconnect()
+            }
         }
+    }
+
+    /**
+     * 断连自动重连：对端主动断开 / 信号丢失 / GATT 异常后，用最近一次连接目标恢复。
+     * 递增退避（1s/2s/4s），最多 3 次；用户主动断开、重新扫描或重连成功后取消。
+     * 命令超时与脏包在 SDK 0.2.9 已改为会话软复位、不再物理断连，不触发此路径。
+     */
+    private fun scheduleAutoReconnect() {
+        val target = lastConnectTarget ?: return
+        if (autoReconnectRunnable != null) return // 已在重连编排中
+        if (autoReconnectAttempts >= 3) {
+            appendLog("[自动重连] 已达上限(3次)，停止；可点「扫描」或手动重连")
+            toast("自动重连未成功，请重试")
+            return
+        }
+        val delayMs = 1000L * (1 shl autoReconnectAttempts) // 1s → 2s → 4s
+        autoReconnectAttempts++
+        appendLog("[自动重连] ${autoReconnectAttempts}/3，${delayMs}ms 后重连 $target")
+        tvStatus.text = "状态：连接断开，${delayMs / 1000}s 后自动重连"
+        autoReconnectRunnable = Runnable {
+            autoReconnectRunnable = null
+            if (manualDisconnect || isFinishing || connectedId != null) return@Runnable
+            doConnectMac(target, isAutoRetry = true)
+        }.also { autoReconnectHandler.postDelayed(it, delayMs) }
+    }
+
+    /** 取消待执行的自动重连，并复位尝试计数（连接成功/主动断开/重建实例时调用）。 */
+    private fun cancelAutoReconnect() {
+        autoReconnectRunnable?.let { autoReconnectHandler.removeCallbacks(it) }
+        autoReconnectRunnable = null
+        autoReconnectAttempts = 0
     }
 
     /**
@@ -739,7 +791,7 @@ class MainActivity : AppCompatActivity() {
      */
     private fun showScanNoResultHint() {
         appendLog("[扫描] 30 秒内未发现任何戒指广播；可用「⑧ 诊断工具」无过滤扫描区分手机BLE异常与戒指未广播")
-        AlertDialog.Builder(this)
+        val builder = AlertDialog.Builder(this)
             .setTitle(L10n.t("未发现戒指", "No ring found"))
             .setMessage(
                 L10n.t(
@@ -748,19 +800,31 @@ class MainActivity : AppCompatActivity() {
                         "② 戒指平放未佩戴，部分固件会停止广播\n" +
                         "③ 广播间隔长或信号弱\n\n" +
                         "排查建议：\n" +
+                        "• 戒指广播不稳定时直连往往仍然有效——若有上次连接的设备，点下方「直连上次设备」\n" +
                         "• 用「⑧ 诊断工具」无过滤扫描确认周围 BLE 环境（能发现 20+ 台设备说明手机扫描正常）\n" +
-                        "• 已知戒指 MAC 时可跳过扫描直连（真机验证有效）：\n" +
-                        "adb shell am start -n com.longvon.android_sdk_demo/.MainActivity --es connect_mac <MAC>",
+                        "• 首次使用可用 adb 传入 MAC：--es connect_mac <MAC>",
                     "No ring advertisement found in 30s. The ring may be in the charging case, not worn, or advertising weakly. " +
-                        "Use the unfiltered diagnostic scan to verify phone BLE. With a known MAC, direct-connect works: " +
-                        "adb shell am start -n com.longvon.android_sdk_demo/.MainActivity --es connect_mac <MAC>"
+                        "Direct connect often still works even when advertising is unstable - tap 'Connect Last Device' below. " +
+                        "Use the unfiltered diagnostic scan to verify phone BLE."
                 )
             )
-            .setPositiveButton(L10n.t("知道了", "OK"), null)
+        // 有历史连接目标时提供一键直连（绕过不稳定的广播）。
+        val last = lastConnectTarget
+        if (last != null) {
+            builder.setNeutralButton(L10n.t("直连上次设备", "Connect Last Device")) { _, _ ->
+                manualDisconnect = false
+                cancelAutoReconnect()
+                doConnectMac(last)
+            }
+        }
+        builder.setPositiveButton(L10n.t("知道了", "OK"), null)
             .show()
     }
 
     private fun doDisconnect() {
+        // 主动断开：抑制自动重连，避免用户刚断开又被拉回。
+        manualDisconnect = true
+        cancelAutoReconnect()
         applyButtonState(btnDisconnect, ButtonState.BUSY)
         manager.disconnect { err ->
             if (err.isEmpty()) {
@@ -1307,6 +1371,8 @@ class MainActivity : AppCompatActivity() {
 
             state == "ready" || state == "READY" -> {
                 connecting = false
+                cancelAutoReconnect()
+                manualDisconnect = false
                 // SDK可能在传输层自愈重试后直接恢复到ready，不再走connect(done)；
                 // 此时用最近一次连接目标恢复UI，避免命令按钮永久置灰。
                 if (connectedId == null && lastConnectTarget != null) {
@@ -1318,6 +1384,7 @@ class MainActivity : AppCompatActivity() {
             }
             state == "disconnected" -> {
                 connecting = false
+                val wasConnected = connectedId != null
                 connectedId = null
                 // GATT断开后数据流必然停止，不能保留紫色「流已开启」假象。
                 realtimeStreamOn = false
@@ -1327,6 +1394,9 @@ class MainActivity : AppCompatActivity() {
                 resetBatteryDisplay()
                 resetVersionDisplay()
                 deviceButtons.values.forEach { applyButtonState(it, ButtonState.IDLE) }
+                // 非主动断连（对端断开/信号丢失/GATT异常）自动重连最近目标，
+                // 恢复连接稳定性；命令超时/脏包已在 SDK 0.2.9 软复位、不再走到这里。
+                if (wasConnected && !manualDisconnect) scheduleAutoReconnect()
             }
 
             state.startsWith("FAILED:") -> connecting = false

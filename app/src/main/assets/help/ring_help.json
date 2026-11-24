@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sdkVersion": "0.2.8",
+  "sdkVersion": "0.2.9",
   "generatedBy": "scripts/sync-help-docs.cjs",
   "sources": [
     "v19sdk/native/android/src/main/kotlin/com/v19/ring/RingProtocol.kt",
@@ -63,11 +63,13 @@
       "response": "扫描期间日志窗口持续输出设备；30 秒后自动停止并复位按钮状态。",
       "notes": [
         "戒指若已连接其他手机或处于睡眠状态，可能不广播，此时扫描列表为空。",
+        "SDK 0.2.9 扫描增加兜底：目标 ServiceUUID 未广播时，用设备名前缀（V19/Ring）与 ServiceData UUID 命中，缓解「戒指在旁边却扫不到」。",
         "扫描不到时可点「诊断:无过滤扫描12s」确认手机 BLE 是否正常。",
-        "30 秒零结果时自动弹出排查指引（充电盒/未佩戴/信号弱三种原因 + 诊断与直连建议）。"
+        "30 秒零结果时自动弹出排查指引，若有历史连接设备可直接点「直连上次设备」绕过广播。"
       ],
       "tips": [
-        "已知 MAC 时可用 adb 启动参数 connect_mac 跳过扫描直连（真机验证有效：戒指不广播时直连仍可 500ms 内就绪）。"
+        "真机验证：戒指广播不稳定时直连仍可 500ms 内就绪；零结果弹窗的「直连上次设备」按钮即走该路径。",
+        "首次使用可用 adb 启动参数 --es connect_mac <MAC> 直连。"
       ],
       "sdkMethod": "RingSdk.scan",
       "sdkSignature": "RingSdk.scan(durationMs: Long = 10000, done: (String) -> Unit)",
@@ -345,8 +347,12 @@
       "intro": "发起一次呼吸率测量，弹窗显示进度和结果。",
       "params": "无",
       "response": "呼吸率数值与测量状态。",
-      "notes": [],
-      "tips": [],
+      "notes": [
+        "SDK 0.2.9 修复：呼吸率 0x5C 已纳入长测量超时（默认 75 秒），此前误用 10 秒超时导致测完必断连。"
+      ],
+      "tips": [
+        "测量过程中可点「停止当前测量」中止；测量完成自动保持连接。"
+      ],
       "sdkMethod": "RingSdk.commands.getRespiration",
       "sdkSignature": "RingCommands.getRespiration()",
       "command": "AA 5C 00",
@@ -653,7 +659,7 @@
       "notes": [
         "实时流与普通单次测量共用会话，不能同时跑。",
         "设备发全 255 停止帧时快照状态变为 stopped 并保留最后数值。",
-        "已知固件行为（真机 2026-11-24 验证）：单独发送 AA 85 01 不回 ACK，SDK 等满 10 秒超时会物理断连；Demo 检测到该超时后自动重连并提示改用 OSA 路径。"
+        "已知固件行为：单独发送 AA 85 01 不回 ACK；SDK 0.2.9 起命令超时改为会话软复位、不再物理断连（连接保持），Demo 提示改用 OSA 路径获取实时数据。"
       ],
       "tips": [
         "固件仅在 OSA 模式（AA EE 00 之后）才确认 0x85 命令；要稳定获取实时数据请用「开启OSA持续监测(10h)」。"

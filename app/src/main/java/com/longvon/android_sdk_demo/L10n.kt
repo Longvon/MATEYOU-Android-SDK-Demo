@@ -48,6 +48,7 @@ object L10n {
         "扫描 30s" to "Scan 30s",
         "停止扫描" to "Stop Scan",
         "断开连接" to "Disconnect",
+        "直连上次设备" to "Connect Last Device",
         "重建 SDK 实例" to "Reset SDK Instance",
         "连接优先级 setConnectionPriority" to "Connection Priority setConnectionPriority",
         // 设备信息
