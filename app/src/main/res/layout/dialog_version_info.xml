@@ -2,6 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@null"
     android:orientation="vertical"
     android:padding="20dp">
 
@@ -11,6 +12,7 @@
         android:layout_height="wrap_content"
         android:paddingBottom="10dp"
         android:text="版本信息"
+        android:textColor="@color/ios_label"
         android:textSize="20sp"
         android:textStyle="bold" />
 
@@ -25,6 +27,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:lineSpacingExtra="3dp"
+            android:textColor="@color/ios_label"
             android:textSize="13sp" />
     </ScrollView>
 
@@ -39,6 +42,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:layout_margin="3dp"
             android:text="刷新固件版本"
             android:textAllCaps="false"
             android:textSize="12sp" />
@@ -48,6 +52,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:layout_margin="3dp"
             android:text="检测 0x73"
             android:textAllCaps="false"
             android:textSize="12sp" />
@@ -57,6 +62,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:layout_margin="3dp"
             android:text="读取DIS版本"
             android:textAllCaps="false"
             android:textSize="12sp" />

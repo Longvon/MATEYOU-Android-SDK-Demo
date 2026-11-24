@@ -1,16 +1,41 @@
 <resources>
-    <!-- 科技 / 医疗 / 健康管理风格：深蓝主色 + 青绿辅助色，浅色内容区 -->
-    <style name="Theme.AndroidSDKDemo" parent="Theme.MaterialComponents.Light.NoActionBar">
-        <item name="colorPrimary">#0C2C44</item>
-        <item name="colorPrimaryVariant">#082033</item>
-        <item name="colorOnPrimary">#FFFFFF</item>
-        <item name="colorSecondary">#0F8F86</item>
-        <item name="colorSecondaryVariant">#0B6E67</item>
-        <item name="colorOnSecondary">#FFFFFF</item>
-        <item name="android:statusBarColor">#0C2C44</item>
-        <!-- 允许内容绘制到刘海/挖孔区域（配合代码里的 inset 避让，页眉渐变延伸到状态栏后面） -->
+    <!--
+      iOS HIG 风格基础主题：系统动态语义色 + 半透明材质。
+      页面背景由 AmbientBackgroundDrawable 绘制柔和弥散色斑，卡片由 GlassMaterialDrawable
+      采样该底层并做真实高斯模糊，区别于单纯降低透明度。
+    -->
+    <style name="Theme.AndroidSDKDemo" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/ios_tint</item>
+        <item name="colorPrimaryDark">@color/ios_bg</item>
+        <item name="colorAccent">@color/ios_tint</item>
+        <item name="android:colorForeground">@color/ios_label</item>
+        <item name="android:colorBackground">@color/ios_bg</item>
+        <item name="android:textColorPrimary">@color/ios_label</item>
+        <item name="android:textColorSecondary">@color/ios_secondary_label</item>
+        <item name="android:textColorTertiary">@color/ios_tertiary_label</item>
+
+        <item name="android:statusBarColor">@color/ios_bg</item>
+        <item name="android:navigationBarColor">@color/ios_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <!-- 内容延伸到刘海/挖孔区域，具体避让由 MainActivity.applyEdgeToEdgeInsets 处理 -->
         <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
-        <item name="android:windowBackground">#F2F7FA</item>
+        <item name="android:windowBackground">@color/ios_bg</item>
         <item name="android:fontFamily">sans</item>
+
+        <item name="android:alertDialogTheme">@style/Theme.V19.IosDialog</item>
+        <item name="alertDialogTheme">@style/Theme.V19.IosDialog</item>
+        <item name="materialAlertDialogTheme">@style/Theme.V19.IosDialog</item>
+    </style>
+
+    <!-- iOS 风格弹窗：柔和模糊底 + 大连续圆角，无厚重描边 -->
+    <style name="Theme.V19.IosDialog" parent="Theme.MaterialComponents.DayNight.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/bg_dialog</item>
+        <item name="android:backgroundDimAmount">0.26</item>
+        <item name="android:windowMinWidthMajor">84%</item>
+        <item name="android:windowMinWidthMinor">84%</item>
+        <item name="android:textColorPrimary">@color/ios_label</item>
+        <item name="android:textColorSecondary">@color/ios_secondary_label</item>
+        <item name="colorPrimary">@color/ios_tint</item>
     </style>
 </resources>

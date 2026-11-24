@@ -3,6 +3,7 @@ package com.longvon.android_sdk_demo
 import android.content.Context
 import com.v19.ring.RingConfig
 import com.v19.ring.RingDeviceInfoStrings
+import com.v19.ring.RingFirmwareInfo
 import com.v19.ring.RingPacket
 import com.v19.ring.RingSdk
 
@@ -224,12 +225,119 @@ class RingManager(context: Context) {
         }
     }
 
+    // ---------------------------------------------------------------------
+    // 睡眠功能（依据 v19sdk 文档：设备端只提供原始历史与模式开关，分期/报告由云端算法计算）
+    // ---------------------------------------------------------------------
+
+    /**
+     * 睡眠历史条数：AA 62 00 的 historyCounts 包中 sleep 字段（第 6 组 u16）。
+     * 只做字段投影，不把条数当成已分期的睡眠记录数。
+     */
+    fun readSleepHistoryCount(done: (count: Int?, error: String?) -> Unit) {
+        request("睡眠历史条数 getHistoryCounts", sdk.commands.getHistoryCounts(), done = { packets, failure ->
+            if (failure != null) { log("✗ 睡眠历史条数读取失败: $failure"); done(null, failure); return@request }
+            val count = packets?.firstOrNull { it.kind == "historyCounts" }?.values?.get("sleep")?.toInt()
+            if (count == null) {
+                log("✗ 睡眠历史条数：应答缺少 sleep 字段")
+                done(null, "SLEEP_COUNT_UNAVAILABLE")
+            } else {
+                log("← 睡眠历史条数：$count 条")
+                done(count, null)
+            }
+        })
+    }
+
+    /**
+     * 睡眠原始历史：AA 61 35（type=0x35 睡眠原始体动＋心率）。
+     * SDK 一次请求自动收齐全部分包后返回；当前配置 historyLayout=raw，
+     * 载荷含义未最终确认，按原始字节展示，不推断睡眠分期或时长。
+     */
+    fun readSleepRawHistory(done: (packets: List<RingPacket>?, error: String?) -> Unit) {
+        request("睡眠原始历史 getHistory(0x35)", sdk.commands.getHistory(0x35), done = done)
+    }
+
+    /**
+     * 睡眠检测开关状态：AA 66 00 的 measurementModes 包第 5 位 sleep（1=开启）。
+     */
+    fun readSleepMode(done: (enabled: Boolean?, error: String?) -> Unit) {
+        request("读取睡眠模式 getMeasurementModes", sdk.commands.getMeasurementModes(), done = { packets, failure ->
+            if (failure != null) { log("✗ 睡眠模式读取失败: $failure"); done(null, failure); return@request }
+            val flag = packets?.firstOrNull { it.kind == "measurementModes" }?.values?.get("sleep")
+            if (flag == null) {
+                log("✗ 睡眠模式：应答缺少 sleep 字段")
+                done(null, "SLEEP_MODE_UNAVAILABLE")
+            } else {
+                val enabled = flag >= 1.0
+                log("← 睡眠检测模式：${if (enabled) "已开启" else "已关闭"}（原始值 ${flag.toLong()}）")
+                done(enabled, null)
+            }
+        })
+    }
+
+    /**
+     * 开/关睡眠检测：先读回当前 7 位模式，只改写第 5 位 sleep，其余 6 位原样写回。
+     * 不能直接发「全开/全关」，否则会误改心率、血氧、体温等测量开关。
+     * 0x67 应答语义在 V08 中标注为有歧义，因此写回后再读一次确认。
+     */
+    fun setSleepMode(enabled: Boolean, done: (error: String?) -> Unit) {
+        log("→ 设置睡眠检测：${if (enabled) "开启" else "关闭"}（保留其他 6 位）")
+        request("读取当前模式 getMeasurementModes", sdk.commands.getMeasurementModes(), done = { packets, failure ->
+            if (failure != null) { log("✗ 睡眠模式设置失败（读当前模式）: $failure"); done(failure); return@request }
+            val p = packets?.firstOrNull { it.kind == "measurementModes" }
+            val names = listOf("activity", "heartRate", "spo2", "respiration", "sleep", "temperature", "hrv")
+            if (p == null || names.any { p.values[it] == null }) {
+                log("✗ 睡眠模式设置失败：当前模式 7 位不完整")
+                done("SLEEP_MODE_UNAVAILABLE")
+                return@request
+            }
+            val flags = names.map { name ->
+                if (name == "sleep") (if (enabled) 1 else 0) else p.values[name]!!.toInt()
+            }
+            log("  当前模式=${flags.joinToString("")}，写回 sleep=${if (enabled) 1 else 0}")
+            request("设置睡眠模式 setMeasurementModes", sdk.commands.setMeasurementModes(flags), done = { _, writeErr ->
+                if (writeErr != null) { log("✗ 睡眠模式写回失败: $writeErr"); done(writeErr); return@request }
+                // 0x67 ACK 语义有歧义，读回确认最终状态
+                request("复核睡眠模式 getMeasurementModes", sdk.commands.getMeasurementModes(), done = { checkPackets, checkErr ->
+                    val actual = checkPackets?.firstOrNull { it.kind == "measurementModes" }?.values?.get("sleep")?.toInt()
+                    if (checkErr != null || actual == null) {
+                        log("✗ 睡眠模式复核失败: ${checkErr ?: "应答缺少 sleep 字段"}")
+                        done(checkErr ?: "SLEEP_MODE_UNAVAILABLE")
+                    } else if ((actual >= 1) != enabled) {
+                        log("✗ 睡眠模式写回未生效：期望 ${if (enabled) 1 else 0}，实际 $actual")
+                        done("SLEEP_MODE_WRITE_NOT_EFFECTIVE")
+                    } else {
+                        log("✓ 睡眠检测已${if (enabled) "开启" else "关闭"}，其他 6 位保持不变")
+                        done(null)
+                    }
+                })
+            })
+        })
+    }
+
     /** 判断是否为测量进行中的进度包（不是最终结果） */
     private fun isProgressPacket(p: RingPacket): Boolean = when {
         p.status == "noData" || p.status == "measuring" -> true
         // 体温：0 值是进度（电流/预热阶段），不是有效温度
         p.kind == "temperature" && (p.values["celsius"] ?: -1.0) == 0.0 -> true
         else -> false
+    }
+
+    /**
+     * 读取戒指固件版本：SDK 的 getFirmwareVersion() 发私有命令 AA 64 00，
+     * 从设备信息应答第19～22字节解析 4 段版本号。替换旧版直接 getDeviceInfo() 后
+     * 手工解析 firmware0-3 字段的做法，统一走 SDK 对外方法。
+     * 需已连接；失败返回错误文本。
+     */
+    fun getFirmwareVersion(done: (info: RingFirmwareInfo?, error: String?) -> Unit) {
+        log("→ getFirmwareVersion()（私有命令 AA 64 00）")
+        sdk.getFirmwareVersion { info, err ->
+            if (info != null) {
+                log("← 戒指固件版本：${info.version}（原始字节 ${RingProtocolHex.hex(info.serial)}）")
+            } else {
+                log("✗ 戒指固件版本读取失败: $err")
+            }
+            done(info, err)
+        }
     }
 
     /**

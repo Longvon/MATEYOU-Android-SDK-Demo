@@ -19,7 +19,7 @@ import android.widget.TextView
  *
  * fwRevStr 属于云端设备列表字段，BLE 侧无对应命令，这里只标注来源，避免误把它当作 0x73 的结果。
  */
-class VersionInfoDialog(context: Context) : Dialog(context) {
+class VersionInfoDialog(context: Context) : Dialog(context, R.style.Theme_V19_IosDialog) {
 
     /** 弹窗内容快照；Activity 持有同一实例，异步命令回包后更新并调用 update 重绘。 */
     data class Info(

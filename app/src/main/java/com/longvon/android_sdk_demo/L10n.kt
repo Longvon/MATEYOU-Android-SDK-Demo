@@ -96,6 +96,13 @@ object L10n {
         "停止OSA持续监测" to "Stop OSA Monitor",
         "读取OSA监测状态(同步)" to "Read OSA Monitor Status",
         "演示实时波形" to "Demo Live Waveform",
+        // 睡眠监测
+        "睡眠历史条数" to "Sleep History Count",
+        "睡眠原始历史 0x35" to "Sleep Raw History 0x35",
+        "读取睡眠检测开关" to "Read Sleep Switch",
+        "开启睡眠检测" to "Enable Sleep Detection",
+        "关闭睡眠检测" to "Disable Sleep Detection",
+        "睡眠数据与报告说明" to "Sleep Data & Report Notes",
         // 设备动作 / 诊断
         "飞行模式 flightMode" to "Flight Mode",
         "解除绑定 unbind" to "Unbind",
@@ -108,12 +115,13 @@ object L10n {
         "④ 活动与历史" to "④ Activity & History",
         "⑤ 测量模式与场景" to "⑤ Modes & Scenarios",
         "⑥ 数据流（持续回包）" to "⑥ Data Streams",
-        "⑦ 设备动作（谨慎）" to "⑦ Device Actions (Caution)",
-        "⑧ 诊断工具（无过滤扫描）" to "⑧ Diagnostics",
+        "⑦ 睡眠监测（原始历史 · 检测开关）" to "⑦ Sleep Monitoring (Raw History · Switch)",
+        "⑧ 设备动作（谨慎）" to "⑧ Device Actions (Caution)",
+        "⑨ 诊断工具（无过滤扫描）" to "⑨ Diagnostics",
         // 版本管理
         "版本详情" to "Version Details",
         "版本历史" to "Version History",
         "刷新戒指固件" to "Refresh Ring Firmware",
-        "⑨ 版本管理" to "⑨ Version Management"
+        "⑩ 版本管理" to "⑩ Version Management"
     )
 }

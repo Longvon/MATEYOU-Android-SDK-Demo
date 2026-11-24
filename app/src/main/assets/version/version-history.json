@@ -1,11 +1,164 @@
 {
   "schemaVersion": 1,
   "generatedBy": "scripts/bump-version.cjs",
-  "currentVersion": "1.3.1",
-  "currentCode": 11,
-  "releasedAt": "2026-11-24",
+  "currentVersion": "1.5.0",
+  "currentCode": 19,
+  "releasedAt": "2026-11-25",
   "sdkVersion": "0.2.9",
   "history": [
+    {
+      "versionName": "1.5.0",
+      "versionCode": 19,
+      "date": "2026-11-25",
+      "summary": "新增睡眠监测模块（依据 V08 文档调用 SDK）",
+      "summaryEn": "Add sleep monitoring module per V08 docs",
+      "changes": [
+        "新增睡眠监测二级页：睡眠历史条数(AA 62 00 sleep 字段)、睡眠原始体动+心率历史(AA 61 35)、睡眠检测开关读取(AA 66 00 第5位)与开/关(保留其余6位写回并复核)",
+        "结果弹窗增强 history 分包载荷展示",
+        "明确设备端原始历史与云端睡眠分期/报告的能力边界",
+        "补充中英文标签、6个按钮帮助条目与说明弹窗",
+        "分组编号顺延调整"
+      ],
+      "changesEn": [
+        "New sleep monitoring page: sleep history count (AA 62 00 sleep field), raw motion+HR history (AA 61 35), detection switch read (AA 66 00 bit5) and on/off (preserve other 6 bits, verify after write)",
+        "history packet payload display in result dialog",
+        "clarify device raw history vs cloud sleep staging/report boundary",
+        "add bilingual labels, 6 help entries and guide dialog",
+        "renumber sections"
+      ]
+    },
+    {
+      "versionName": "1.4.6",
+      "versionCode": 18,
+      "date": "2026-11-25",
+      "summary": "首页模块导航隐藏 04/05 并重新连续编号",
+      "summaryEn": "Hide modules 04/05 on dashboard and renumber remaining cards",
+      "changes": [
+        "首页模块导航隐藏原 04 活动与历史、05 测量模式两张卡片",
+        "其余 6 张卡片按原顺序重新连续编号 02~07（数据流 04、设备动作 05、诊断工具 06、版本管理 07）",
+        "仅隐藏导航入口，二级页功能与模块索引映射保持不变"
+      ],
+      "changesEn": [
+        "Hide original module 04 (Activity & History) and 05 (Modes) cards on dashboard",
+        "Remaining 6 cards renumbered consecutively 02-07 in original order",
+        "Only dashboard entries hidden",
+        "secondary pages and module index mapping unchanged"
+      ]
+    },
+    {
+      "versionName": "1.4.5",
+      "versionCode": 17,
+      "date": "2026-11-24",
+      "summary": "适配 V08 固件版本号（getFirmwareVersion / AA 64 00）",
+      "summaryEn": "Adapt V08 firmware version via getFirmwareVersion (AA 64 00)",
+      "changes": [
+        "戒指固件数据源改用 SDK getFirmwareVersion()（私有命令 AA 64 00），替换旧的手工解析",
+        "按 V08 协议 2.14 第291行：应答 #19~#22 为 4 段固件版本号，取前 3 段各补零两位显示为 01.08.05，全 0 按无数据处理",
+        "帮助文档与运行时元数据同步更新为 getFirmwareVersion 来源说明",
+        "SDK 解析位置经协议核对无误，无需改动 SDK/AAR"
+      ],
+      "changesEn": [
+        "Switch ring firmware source to SDK getFirmwareVersion() (private command AA 64 00), replacing manual parsing",
+        "Per V08 protocol 2.14 line 291: response bytes #19-#22 are 4-segment firmware version",
+        "display first 3 segments zero-padded as 01.08.05, all-zero means no data",
+        "Help docs and runtime metadata updated to getFirmwareVersion source",
+        "SDK parsing verified correct against protocol, no SDK/AAR change needed"
+      ]
+    },
+    {
+      "versionName": "1.4.4",
+      "versionCode": 16,
+      "date": "2026-11-24",
+      "summary": "扫描无广播时自动直连上次设备",
+      "summaryEn": "Auto direct-connect last device when scan finds no advertisement",
+      "changes": [
+        "扫描 30 秒无结果且存在历史 MAC 且当前未连接时，自动直连上次设备（静默恢复），仅直连失败才弹排查指引；避免戒指不广播固件顽疾导致扫不到就没辙",
+        "修复扫描结束状态被回退覆盖：状态文案复位改在连接决策之前执行",
+        "新增中英文提示文案",
+        "扫描帮助条目与 README 同步自动直连说明"
+      ],
+      "changesEn": [
+        "When 30s scan finds nothing with a known MAC and not connected, silently direct-connect the last device",
+        "only show troubleshooting if direct-connect also fails",
+        "Fix scan-end status being overwritten by idle reset: move status reset before connection decision",
+        "Add bilingual toast messages",
+        "Sync scan help entry and README"
+      ]
+    },
+    {
+      "versionName": "1.4.3",
+      "versionCode": 15,
+      "date": "2026-11-24",
+      "summary": "走查优化：按钮低对比 tinted 风格与细节修整",
+      "summaryEn": "UI review fixes: low-contrast tinted buttons and detail polish",
+      "changes": [
+        "会话控制与命令按钮改为 iOS tinted 风格（淡彩背景+语义文字），浅色/深色双主题低对比更克制",
+        "帮助弹窗分节标题改动态主文字色、代码块改柔和语义色、标题换行不再孤立",
+        "分组标题 MODULE NAVIGATION/DATA PANEL 改为中文模块导航/数据面板并修正英文对应",
+        "日志终端 macOS 三色圆点降低饱和度",
+        "保留图例饱和色点便于状态辨识"
+      ],
+      "changesEn": [
+        "Session/command buttons switched to iOS tinted style with soft tinted backgrounds and semantic text in both themes",
+        "Help dialog section titles use dynamic label color, code blocks use soft semantic colors, title no longer wraps awkwardly",
+        "Group titles localized (Modules/Data Panel), fixing missing Chinese",
+        "Log terminal macOS dots desaturated",
+        "Legend keeps saturated dots for state clarity"
+      ]
+    },
+    {
+      "versionName": "1.4.2",
+      "versionCode": 14,
+      "date": "2026-11-24",
+      "summary": "页面整体重构为 iOS HIG 磨砂玻璃风格",
+      "summaryEn": "Rebuild UI in iOS HIG frosted glass style",
+      "changes": [
+        "以 iOS 原生 Material 为基准重构首页、二级页与弹窗：底层弥散色采样后做真实高斯近似模糊，叠加半透明磨砂填充；采用连续大圆角、系统动态文字色、低对比中性色，移除实线描边、浓重渐变和立体高光",
+        "按钮改为 iOS 语义色胶囊样式并支持浅色/深色双模式",
+        "图表与日志配色改为系统动态语义色"
+      ],
+      "changesEn": [
+        "Rebuild dashboard, module pages and dialogs with iOS-style material: sample ambient backdrop and apply real Gaussian-approx blur under translucent fill",
+        "Use continuous large corners, dynamic text colors, low-contrast neutrals",
+        "remove heavy strokes, gradients and emboss",
+        "Buttons use iOS semantic capsule styles with light/dark modes",
+        "Chart and log colors follow dynamic semantic resources"
+      ]
+    },
+    {
+      "versionName": "1.4.1",
+      "versionCode": 13,
+      "date": "2026-11-24",
+      "summary": "修复冷启动后直连上次设备按钮不显示",
+      "summaryEn": "Fix connect-last-device button missing after cold start",
+      "changes": [
+        "扫描零结果弹窗的「直连上次设备」按钮原先只读本次会话的 lastConnectTarget，冷启动后为空导致按钮不显示；改为回退到持久化的 rememberedMac，重启后仍可一键直连最近戒指"
+      ],
+      "changesEn": [
+        "Scan no-result dialog now falls back to persisted rememberedMac when lastConnectTarget is null after cold start"
+      ]
+    },
+    {
+      "versionName": "1.4.0",
+      "versionCode": 12,
+      "date": "2026-11-24",
+      "summary": "会话控制首页化与扫描智能连接",
+      "summaryEn": "Home session control and smart scan connect",
+      "changes": [
+        "会话控制（权限/扫描/断开/连接优先级+设备列表）从二级页移到首页常驻，首页模块导航改为8个卡片",
+        "二级页支持右→左滑动返回首页，首页禁用滑动防止误退",
+        "扫描结束智能连接：仅1台自动连、多台优先连最近用过的、全新设备列表手选；手动点设备先断开旧设备再连接新设备，历史MAC持久化",
+        "SDK 0.2.9 与 Demo 对接文档整理为带版本号的总览文档"
+      ],
+      "changesEn": [
+        "Session control moved to home dashboard",
+        "module nav reduced to 8 cards",
+        "Swipe right-to-left to return on subpages, disabled on home",
+        "Smart scan connect: auto-connect single device, prefer last-used among multiple, manual pick for all-new",
+        "tap device switches after disconnecting old, MAC persisted",
+        "Versioned SDK/Demo integration overview doc"
+      ]
+    },
     {
       "versionName": "1.3.1",
       "versionCode": 11,

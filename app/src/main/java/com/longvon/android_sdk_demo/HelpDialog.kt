@@ -2,7 +2,6 @@ package com.longvon.android_sdk_demo
 
 import android.app.Dialog
 import android.content.Context
-import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Bundle
 import android.text.SpannableStringBuilder
@@ -16,6 +15,7 @@ import android.view.Window
 import android.view.WindowManager
 import android.widget.Button
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 
 /**
  * 按钮帮助弹窗。
@@ -23,7 +23,7 @@ import android.widget.TextView
  * 内容完全来自 HelpDocRepository（assets/help/ring_help.json），
  * 不在代码里硬编码功能说明，方便 SDK 调整后由同步脚本统一更新。
  */
-class HelpDialog(context: Context) : Dialog(context) {
+class HelpDialog(context: Context) : Dialog(context, R.style.Theme_V19_IosDialog) {
 
     private lateinit var tvTitle: TextView
     private lateinit var tvMeta: TextView
@@ -114,7 +114,11 @@ class HelpDialog(context: Context) : Dialog(context) {
         builder.append("\n$title\n")
         val end = builder.length
         builder.setSpan(StyleSpan(Typeface.BOLD), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-        builder.setSpan(ForegroundColorSpan(Color.parseColor("#FF1565C0")), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        // iOS 风格：分节标题用动态主文字色，不用刺眼高饱和蓝。
+        builder.setSpan(
+            ForegroundColorSpan(ContextCompat.getColor(context, R.color.ios_label)),
+            start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+        )
     }
 
     private fun body(builder: SpannableStringBuilder, value: String) {
@@ -126,7 +130,14 @@ class HelpDialog(context: Context) : Dialog(context) {
         builder.append("  $value  \n")
         val end = builder.length
         builder.setSpan(TypefaceSpan("monospace"), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-        builder.setSpan(ForegroundColorSpan(Color.parseColor("#FF00695C")), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-        builder.setSpan(BackgroundColorSpan(Color.parseColor("#FFF0F4F8")), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        // 代码块用低对比语义色与淡背景，深浅模式自动适配。
+        builder.setSpan(
+            ForegroundColorSpan(ContextCompat.getColor(context, R.color.ios_code_fg)),
+            start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+        )
+        builder.setSpan(
+            BackgroundColorSpan(ContextCompat.getColor(context, R.color.ios_code_bg)),
+            start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+        )
     }
 }
