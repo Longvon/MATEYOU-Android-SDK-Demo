@@ -3,7 +3,7 @@
     android:id="@+id/rootContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F2F7FA">
+    android:background="@color/ios_bg">
 
     <!-- 二级模块页面：顶部导航 + 功能按钮 + 底部数据面板 -->
     <LinearLayout
@@ -13,14 +13,16 @@
         android:orientation="vertical"
         android:visibility="gone">
 
-        <LinearLayout
+        <com.longvon.android_sdk_demo.GlassHeaderLayout
             android:id="@+id/moduleHeader"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_header_gradient"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="12dp">
+            android:paddingStart="16dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="12dp">
 
             <TextView
                 android:id="@+id/btnBackDashboard"
@@ -29,9 +31,9 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:paddingEnd="12dp"
-                android:text="←"
-                android:textColor="#FFFFFF"
-                android:textSize="22sp" />
+                android:text="‹"
+                android:textColor="@color/ios_tint"
+                android:textSize="30sp" />
 
             <TextView
                 android:id="@+id/tvModuleTitle"
@@ -39,7 +41,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="Session Control"
-                android:textColor="#FFFFFF"
+                android:textColor="@color/ios_label"
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
@@ -65,7 +67,7 @@
                 android:padding="8dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_terminal" />
-        </LinearLayout>
+        </com.longvon.android_sdk_demo.GlassHeaderLayout>
 
         <ScrollView
             android:id="@+id/pageScroll"
@@ -92,7 +94,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="状态：未初始化"
-                        android:textColor="#0C2C44"
+                        android:textColor="@color/ios_label"
                         android:textSize="17sp"
                         android:textStyle="bold" />
 
@@ -102,7 +104,7 @@
                         android:layout_height="wrap_content"
                         android:paddingStart="8dp"
                         android:text="电量：--"
-                        android:textColor="#0F8F86"
+                        android:textColor="@color/ios_tint"
                         android:textSize="13sp" />
                 </LinearLayout>
 
@@ -112,7 +114,7 @@
                     android:layout_height="wrap_content"
                     android:paddingBottom="4dp"
                     android:text="设备：未连接"
-                    android:textColor="#37536B"
+                    android:textColor="@color/ios_secondary_label"
                     android:textSize="13sp" />
 
                 <TextView
@@ -134,8 +136,6 @@
                     android:textSize="10sp"
                     android:typeface="monospace" />
 
-                <LinearLayout android:id="@+id/sectionSession" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
-                <LinearLayout android:id="@+id/sectionDevices" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
                 <LinearLayout android:id="@+id/sectionBasic" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
                 <LinearLayout android:id="@+id/sectionRealtime" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
                 <LinearLayout android:id="@+id/sectionActivity" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
@@ -143,6 +143,7 @@
                 <LinearLayout android:id="@+id/sectionStream" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
                 <LinearLayout android:id="@+id/sectionDanger" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
                 <LinearLayout android:id="@+id/sectionDiag" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+                <LinearLayout android:id="@+id/sectionSleep" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
                 <LinearLayout android:id="@+id/sectionVersion" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
 
                 <TextView
@@ -151,19 +152,21 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:textSize="10sp"
-                    android:textColor="#78909C"
+                    android:textColor="@color/ios_tertiary_label"
                     android:text="每个按钮右侧「?」查看 SDK 调用说明；数据详情与动态图表显示在底部面板。" />
             </LinearLayout>
         </ScrollView>
 
         <!-- 底部数据面板：命令详情 + SDK 调用路径 + 实时动态图表 -->
-        <LinearLayout
+        <com.longvon.android_sdk_demo.GlassDockLayout
             android:id="@+id/dataDock"
             android:layout_width="match_parent"
             android:layout_height="230dp"
-            android:background="@drawable/bg_dock"
             android:orientation="vertical"
-            android:layout_margin="6dp">
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="10dp"
+            android:layout_marginBottom="8dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -176,8 +179,8 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="DATA PANEL"
-                    android:textColor="#0C2C44"
+                    android:text="@string/label_data_panel"
+                    android:textColor="@color/ios_label"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
@@ -189,7 +192,7 @@
                     android:focusable="true"
                     android:padding="6dp"
                     android:text="▾"
-                    android:textColor="#0F8F86"
+                    android:textColor="@color/ios_tint"
                     android:textSize="16sp" />
             </LinearLayout>
 
@@ -207,7 +210,7 @@
                     android:maxLines="3"
                     android:ellipsize="end"
                     android:text="SDK: --"
-                    android:textColor="#0F8F86"
+                    android:textColor="@color/ios_tint"
                     android:textSize="11sp"
                     android:typeface="monospace" />
 
@@ -219,7 +222,7 @@
                     android:maxLines="4"
                     android:ellipsize="end"
                     android:text="等待命令数据…"
-                    android:textColor="#37536B"
+                    android:textColor="@color/ios_secondary_label"
                     android:textSize="11sp"
                     android:typeface="monospace" />
 
@@ -229,7 +232,7 @@
                     android:layout_height="96dp"
                     android:visibility="gone" />
             </LinearLayout>
-        </LinearLayout>
+        </com.longvon.android_sdk_demo.GlassDockLayout>
     </LinearLayout>
 
     <!-- 首页：页眉（与二级页同款样式）+ 模块导航 -->
@@ -237,17 +240,19 @@
         android:id="@+id/dashboard"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#F2F7FA"
+        android:background="@null"
         android:orientation="vertical">
 
-        <LinearLayout
+        <com.longvon.android_sdk_demo.GlassHeaderLayout
             android:id="@+id/dashHeader"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_header_gradient"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="12dp">
+            android:paddingStart="16dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="12dp">
 
             <TextView
                 android:id="@+id/tvDashHeaderTitle"
@@ -255,7 +260,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="V19 智能戒指 · 开发者工作台"
-                android:textColor="#FFFFFF"
+                android:textColor="@color/ios_label"
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
@@ -281,7 +286,7 @@
                 android:padding="8dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_terminal" />
-        </LinearLayout>
+        </com.longvon.android_sdk_demo.GlassHeaderLayout>
 
         <ScrollView
             android:layout_width="match_parent"
@@ -301,14 +306,13 @@
                 android:layout_height="wrap_content"
                 android:paddingBottom="12dp"
                 android:text="BLE SDK 验证 · 实时数据可视化 · SDK 调用追踪"
-                android:textColor="#607D8B"
+                android:textColor="@color/ios_secondary_label"
                 android:textSize="12sp" />
 
-            <LinearLayout
+            <com.longvon.android_sdk_demo.GlassCardLayout
                 android:id="@+id/dashboardStatusCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_metric_card"
                 android:orientation="vertical">
 
                 <TextView
@@ -316,7 +320,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="状态：未初始化"
-                    android:textColor="#0C2C44"
+                    android:textColor="@color/ios_label"
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
@@ -325,7 +329,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="电量：--"
-                    android:textColor="#0F8F86"
+                    android:textColor="@color/ios_tint"
                     android:textSize="13sp" />
 
                 <TextView
@@ -333,9 +337,23 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="戒指固件：-- · SDK -- · Demo --"
-                    android:textColor="#37536B"
+                    android:textColor="@color/ios_secondary_label"
                     android:textSize="12sp" />
-            </LinearLayout>
+            </com.longvon.android_sdk_demo.GlassCardLayout>
+
+            <!-- ① 会话控制：从二级页移到首页，扫描/连接/断开等操作直接在首页完成 -->
+            <com.longvon.android_sdk_demo.GlassCardLayout
+                android:id="@+id/sectionSession"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="8dp" />
+            <com.longvon.android_sdk_demo.GlassCardLayout
+                android:id="@+id/sectionDevices"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone" />
 
             <TextView
                 android:id="@+id/tvDashModulesLabel"
@@ -343,8 +361,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="6dp"
-                android:text="MODULE NAVIGATION"
-                android:textColor="#0F8F86"
+                android:text="@string/label_module_nav"
+                android:textColor="@color/ios_secondary_label"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
@@ -360,7 +378,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
                 android:text="提示：先连接戒指，再进入对应模块操作；底部数据面板展示单次数据详情与连续数据图表。"
-                android:textColor="#78909C"
+                android:textColor="@color/ios_tertiary_label"
                 android:textSize="11sp" />
         </LinearLayout>
         </ScrollView>

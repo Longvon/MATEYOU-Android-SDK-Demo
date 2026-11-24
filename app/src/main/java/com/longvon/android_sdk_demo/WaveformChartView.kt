@@ -11,6 +11,7 @@ import android.os.Handler
 import android.os.Looper
 import android.util.AttributeSet
 import android.view.View
+import androidx.core.content.ContextCompat
 import kotlin.math.roundToInt
 
 /**
@@ -35,18 +36,18 @@ class WaveformChartView @JvmOverloads constructor(
     var pulseMode: Boolean = false
 
     private val gridPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#E3EDF3")
+        color = ContextCompat.getColor(context, R.color.ios_chart_grid)
         strokeWidth = 1f
     }
     private val hrPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#0FA89A")
+        color = ContextCompat.getColor(context, R.color.ios_chart_hr)
         strokeWidth = 3f
         style = Paint.Style.STROKE
         strokeJoin = Paint.Join.ROUND
         strokeCap = Paint.Cap.ROUND
     }
     private val spo2Paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#F39C3D")
+        color = ContextCompat.getColor(context, R.color.ios_chart_spo2)
         strokeWidth = 2f
         style = Paint.Style.STROKE
         strokeJoin = Paint.Join.ROUND
@@ -54,14 +55,15 @@ class WaveformChartView @JvmOverloads constructor(
     }
     private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
     private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#78909C")
+        color = ContextCompat.getColor(context, R.color.ios_chart_axis)
         textSize = 26f
     }
     private val valuePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#0B6E67")
+        color = ContextCompat.getColor(context, R.color.ios_chart_hr)
         textSize = 30f
         isFakeBoldText = true
     }
+    private val chartFillColor = ContextCompat.getColor(context, R.color.ios_chart_fill)
 
     private val tick = object : Runnable {
         override fun run() {
@@ -105,7 +107,7 @@ class WaveformChartView @JvmOverloads constructor(
         val h = height.toFloat()
         if (w <= 0 || h <= 0) return
 
-        canvas.drawColor(Color.parseColor("#F7FBFC"))
+        canvas.drawColor(ContextCompat.getColor(context, R.color.ios_bg_elevated))
         // 医疗监护风格网格：横向 4 格、纵向 8 格
         for (i in 1..4) {
             val y = h * i / 5f
@@ -162,8 +164,10 @@ class WaveformChartView @JvmOverloads constructor(
             fillPath.lineTo(lastX, h)
             fillPath.lineTo(0f, h)
             fillPath.close()
+            val fillTop = chartFillColor
+            val fillBottom = chartFillColor and 0x00FFFFFF
             fillPaint.shader = LinearGradient(0f, 0f, 0f, h,
-                Color.parseColor("#3310A89A"), Color.parseColor("#0010A89A"), Shader.TileMode.CLAMP)
+                fillTop, fillBottom, Shader.TileMode.CLAMP)
             canvas.drawPath(fillPath, fillPaint)
         }
         canvas.drawPath(path, paint)

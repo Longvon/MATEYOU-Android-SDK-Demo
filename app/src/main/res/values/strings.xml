@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">V19 戒指测试</string>
+    <string name="label_module_nav">模块导航</string>
+    <string name="label_data_panel">数据面板</string>
+    <string name="toast_autodirect_try">未发现广播，正在直连上次设备…</string>
+    <string name="toast_autodirect_ok">已直连上次设备（戒指当前未广播）</string>
 </resources>

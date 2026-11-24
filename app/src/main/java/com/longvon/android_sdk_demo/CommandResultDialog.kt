@@ -17,7 +17,7 @@ import java.util.Locale
  * 设备信息/时间等非测量命令原本只在日志窗口输出结果，用户点击后看不到数值。
  * 本弹窗在 runCommand 完成时展示解析后的字段和原始帧；日志路径完全不变。
  */
-class CommandResultDialog(context: Context) : Dialog(context) {
+class CommandResultDialog(context: Context) : Dialog(context, R.style.Theme_V19_IosDialog) {
 
     private lateinit var tvTitle: TextView
     private lateinit var tvMeta: TextView
@@ -110,6 +110,19 @@ class CommandResultDialog(context: Context) : Dialog(context) {
         }
 
         "historyCounts" -> p.values.entries.joinToString("\n") { (k, v) -> "$k  ${fmt(v)} 条" }
+
+        "history" -> buildString {
+            val count = p.values["packetCount"]?.toLong() ?: -1
+            val index = p.values["packetIndex"]?.toLong() ?: -1
+            val length = p.values["packetLength"]?.toLong() ?: -1
+            append("历史分包：第 $index / $count 包，载荷长度 $length 字节\n")
+            append("状态：${p.status}\n")
+            if (p.status == "empty") append("设备无该类型历史记录。\n")
+            if (p.payload.isNotEmpty()) {
+                append("载荷（${p.payload.size} 字节）：${RingProtocolHex.hex(p.payload)}\n")
+                append("说明：当前 historyLayout=raw，载荷含义未最终确认；按原始字节展示，不推断睡眠分期或时长。\n")
+            }
+        }
 
         "ack" -> "状态：${p.status}${if (p.status == "success") "（命令已执行）" else ""}"
 

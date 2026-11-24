@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 兼容旧代码中的基础色 -->
     <color name="purple_200">#FFBB86FC</color>
     <color name="purple_500">#FF6200EE</color>
     <color name="purple_700">#FF3700B3</color>
@@ -8,27 +9,90 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- 测试面板按钮状态色：蓝=可操作，橙=进行中，绿=已连接/成功，灰=不可用，红=危险 -->
-    <color name="state_idle">#FF1565C0</color>
-    <color name="state_busy">#FFEF6C00</color>
-    <color name="state_success">#FF2E7D32</color>
-    <color name="state_disabled">#FF9E9E9E</color>
-    <color name="state_danger">#FFC62828</color>
-    <color name="state_streaming">#FF6A1B9A</color>
+    <!--
+      iOS HIG 语义色（浅色）。
+      文字使用系统动态层级：primary / secondary / tertiary，深色模式在 values-night/colors.xml 覆盖。
+    -->
+    <color name="ios_bg">#FFF2F3F7</color>
+    <color name="ios_bg_elevated">#FFF7F8FB</color>
+    <color name="ios_label">#FF1C1C1E</color>
+    <color name="ios_secondary_label">#FF6E6E73</color>
+    <color name="ios_tertiary_label">#FFAEAEB2</color>
+    <color name="ios_separator">#1A3C3C43</color>
 
-    <!-- 终端风格日志窗口（参照 macOS Terminal / Linux 控制台 ANSI 语义配色） -->
-    <color name="terminal_bg">#FF07100C</color>
-    <color name="terminal_bar">#FF1B2620</color>
-    <color name="terminal_border">#FF2C4235</color>
-    <color name="terminal_text">#FF6DF28B</color>
-    <color name="terminal_text_dim">#FF789985</color>
-    <color name="terminal_error">#FFFF6B6B</color>
-    <color name="terminal_warn">#FFFFD166</color>
-    <color name="terminal_info">#FF67D8EF</color>
-    <!-- 命令分类语义色：→命令=青 ←回包=蓝 [包]=紫 [状态]=亮白 [诊断]=洋红 HEX帧=琥珀 -->
-    <color name="terminal_rx">#FF82AAFF</color>
-    <color name="terminal_packet">#FFC792EA</color>
-    <color name="terminal_state">#FFE8F3EC</color>
-    <color name="terminal_diag">#FFEF8BFF</color>
-    <color name="terminal_hex">#FFF2A25C</color>
+    <!-- Material 磨砂材质：半透明填充，由 GlassMaterialDrawable 叠加真实高斯模糊背景 -->
+    <color name="ios_glass_fill">#99FFFFFF</color>
+    <color name="ios_glass_fill_strong">#E6FFFFFF</color>
+    <color name="ios_glass_header">#B3F7F8FA</color>
+    <color name="ios_glass_icon">#4DFFFFFF</color>
+    <color name="ios_glass_help">#4A007AFF</color>
+
+    <!-- iOS 系统 tint 与状态色 -->
+    <color name="ios_tint">#FF007AFF</color>
+    <color name="ios_green">#FF34C759</color>
+    <color name="ios_orange">#FFFF9500</color>
+    <color name="ios_red">#FFFF3B30</color>
+    <color name="ios_purple">#FFAF52DE</color>
+    <color name="ios_gray">#FF8E8E93</color>
+    <color name="ios_on_tint">#FFFFFFFF</color>
+
+    <!-- 环境底色：柔和、低对比度的弥散色斑，供毛玻璃下方真实模糊采样 -->
+    <color name="ios_ambient_base">#FFF2F3F7</color>
+    <color name="ios_ambient_blue">#142E8CFF</color>
+    <color name="ios_ambient_teal">#1434C759</color>
+    <color name="ios_ambient_purple">#125F5AE0</color>
+
+    <!-- 图表（浅色） -->
+    <color name="ios_chart_grid">#FFE3E7ED</color>
+    <color name="ios_chart_hr">#FF34C759</color>
+    <color name="ios_chart_spo2">#FFFF9500</color>
+    <color name="ios_chart_axis">#FF8E8E93</color>
+    <color name="ios_chart_fill">#1434C759</color>
+
+    <!-- 帮助文档代码块 -->
+    <color name="ios_code_fg">#FF1A7F3C</color>
+    <color name="ios_code_bg">#FFF1F4F6</color>
+
+    <!-- 测试面板按钮状态色（图例圆点用饱和语义色） -->
+    <color name="state_idle">@color/ios_tint</color>
+    <color name="state_busy">@color/ios_orange</color>
+    <color name="state_success">@color/ios_green</color>
+    <color name="state_disabled">@color/ios_gray</color>
+    <color name="state_danger">@color/ios_red</color>
+    <color name="state_streaming">@color/ios_purple</color>
+
+    <!--
+      iOS tinted 按钮：淡彩背景 + 语义前景，低对比、柔和克制。
+      大面板里多个按钮同时出现时不会像纯色填充那样刺眼。
+    -->
+    <color name="state_idle_bg">#FFE8F2FF</color>
+    <color name="state_idle_fg">#FF0062CC</color>
+    <color name="state_busy_bg">#FFFFF2E0</color>
+    <color name="state_busy_fg">#FF9A5B00</color>
+    <color name="state_success_bg">#FFE7F7EC</color>
+    <color name="state_success_fg">#FF1A7F3C</color>
+    <color name="state_disabled_bg">#FFECEEF2</color>
+    <color name="state_disabled_fg">#FF83858B</color>
+    <color name="state_danger_bg">#FFFFECEA</color>
+    <color name="state_danger_fg">#FFC62828</color>
+    <color name="state_streaming_bg">#FFF1EAFB</color>
+    <color name="state_streaming_fg">#FF7B3FB5</color>
+
+    <!-- 终端风格日志窗口：保留开发者日志语义配色，仅用于独立终端页 -->
+    <color name="terminal_bg">#FFF7F8FA</color>
+    <color name="terminal_bar">#FFECEEF3</color>
+    <color name="terminal_border">#141C1C1E</color>
+    <color name="terminal_text">#FF1C1C1E</color>
+    <color name="terminal_text_dim">#FF6E6E73</color>
+    <color name="terminal_error">#FFFF3B30</color>
+    <color name="terminal_warn">#FFFF9500</color>
+    <color name="terminal_info">#FF007AFF</color>
+    <color name="terminal_rx">#FF2E7D32</color>
+    <color name="terminal_packet">#FFAF52DE</color>
+    <color name="terminal_state">#FF1C1C1E</color>
+    <color name="terminal_diag">#FFD14DB0</color>
+    <color name="terminal_hex">#FFB26A00</color>
+    <color name="terminal_dot_1">#FFD6D9DE</color>
+    <color name="terminal_dot_2">#FFE7DFD0</color>
+    <color name="terminal_dot_3">#FFD3E4D8</color>
 </resources>

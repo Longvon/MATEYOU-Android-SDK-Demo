@@ -10,7 +10,7 @@ import android.widget.Button
 import android.widget.TextView
 
 /** 版本历史弹窗：读取构建时生成的 version-history.json，展示 Demo 每次递增记录。 */
-class VersionHistoryDialog(context: Context) : Dialog(context) {
+class VersionHistoryDialog(context: Context) : Dialog(context, R.style.Theme_V19_IosDialog) {
 
     private lateinit var tvTitle: TextView
     private lateinit var tvCurrent: TextView
