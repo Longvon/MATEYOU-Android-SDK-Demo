@@ -2,7 +2,186 @@
 
 > 由 `scripts/bump-version.cjs` 从 `version.json` 生成，请勿手工编辑。版本号唯一真相源：`version.json`。
 
-当前版本：**1.5.0 (19)** · 发布日期：2026-11-25 · 对应 SDK：**0.2.9**
+当前版本：**1.9.7 (38)** · 发布日期：2026-11-25 · 对应 SDK：**0.3.4**
+
+## 1.9.7 (38) — 2026-11-25
+
+- 隐藏设备信息弹窗原始固件段
+- EN: Hide raw firmware segments in device-info dialog
+
+- 设备信息结果弹窗不再显示未定义编码的 AA6400 原始 0.0.0.0，仅保留同源固件版本与原始载荷
+  - EN: Device-info dialog no longer shows undefined raw 0.0.0.0 segments
+  - EN: keeps confirmed firmware and raw payload
+
+## 1.9.6 (37) — 2026-11-25
+
+- 设备信息弹窗固件版本与首页同源
+- EN: Align device-info dialog firmware with home summary
+
+- 设备信息结果弹窗不再拼接 AA6400 原始 0.0.0.0，改显示首页已确认固件版本并保留原始段
+  - EN: Device-info result dialog now shows homepage-confirmed firmware instead of raw 0.0.0.0, keeping raw segments for reference
+
+## 1.9.5 (36) — 2026-11-25
+
+- 读取时间增加时区与本地时间显示
+- EN: Show timezone and local time in read-time result
+
+- getTime/getDeviceTime 结果弹窗保留 Unix 秒时间戳，新增本机时区(含UTC偏移)、转换后本地时间与UTC时间
+  - EN: Read-time dialog keeps Unix seconds and adds device timezone with UTC offset, converted local time and UTC time
+
+## 1.9.4 (35) — 2026-11-25
+
+- 全量测试：UI编号一致性与状态图例换行修复
+- EN: Full QA: unify UI section numbers and fix legend wrapping
+
+- 二级页section标题编号与首页导航统一为01-09；状态图例分两行避免末项断字
+  - EN: Align secondary-page section numbers with home navigation (01-09)
+  - EN: wrap state legend into two lines to avoid broken text
+
+## 1.9.3 (34) — 2026-11-25
+
+- 补充 OSA 模块帮助文档
+- EN: Complete OSA module help documentation
+
+- help_entries 中进入/退出OSA、模式历史归入 OSA 分组，新增 OSA持续监测模块 使用说明并同步运行时与开发帮助文档
+  - EN: Group OSA buttons and add module-level help entry, sync runtime and developer docs
+
+## 1.9.2 (33) — 2026-11-25
+
+- 新测量启动时清除旧图表与详情
+- EN: Clear stale chart and detail when a new measurement starts
+
+- startMeasure 统一入口先清空 WaveformChartView 缓冲并重置数据面板详情，演示波形同时停止
+  - EN: startMeasure now clears chart buffer and resets dock detail before each new measurement, also stops demo waveform
+
+## 1.9.1 (32) — 2026-11-25
+
+- 修复全屏标题栏被状态栏遮挡
+- EN: Fix fullscreen dock title bar hidden behind status bar
+
+- 全屏模式将数据面板顶部内边距设置为状态栏/挖孔安全区高度，窗口/折叠按钮可点击
+  - EN: Apply status-bar inset as data dock top padding in fullscreen so Window/collapse controls stay tappable
+
+## 1.9.0 (31) — 2026-11-25
+
+- OSA四色动态图表与全屏数据面板
+- EN: Four-color OSA live chart and fullscreen data dock
+
+- 动态图表按固件协议2.32绘制HR/SpO2/运动量/PI四条彩色曲线，各自量纲归一化并在图例显示当前值
+  - EN: Live chart plots all four AA8500 fields (HR/SpO2/motion/PI) in distinct colors with per-unit normalization and value legend
+
+## 1.8.1 (30) — 2026-11-25
+
+- OSA实时数据面板补齐运动量与PI
+- EN: Show all four OSA realtime fields in data dock
+
+- 按固件协议2.32节，实时帧AA 85 00含心率/血氧/运动量/PI四项，Demo数据面板与图表数值区原只显示前两项，现补齐
+- OSA说明弹窗与帮助文档同步
+  - EN: Firmware protocol 2.32 defines four realtime fields (HR, SpO2, motion, PI)
+  - EN: demo dock and chart showed only two, now all four are displayed
+  - EN: Sync OSA guide and help docs
+
+## 1.8.0 (29) — 2026-11-25
+
+- 新增OSA独立监测模块并实测SDK能力
+- EN: Add standalone OSA monitoring module exercising SDK capabilities
+
+- 首页模块导航新增OSA监测独立模块，集中调用SDK现有enterOsahs/exitOsahs/getCurrentMode/getModeHistory/startOsaRealtime/stopOsaRealtime/状态读取
+- 帮助文档与中英文标签同步
+  - EN: Add standalone OSA monitoring module to home navigation calling existing SDK OSA methods
+  - EN: sync help docs and i18n labels
+
+## 1.7.0 (28) — 2026-11-25
+
+- 睡眠云端上传与报告查询
+- EN: Sleep cloud upload and report query
+
+- 睡眠模块新增手机号/日期控件、0x35转type=4基础数据上传、业务后台sleep-data报告查询代理与结果弹窗
+- 更新帮助文档与版本历史
+  - EN: Sleep module adds phone/date controls, 0x35 to type=4 base-data upload, backend sleep-data query proxy and result dialog
+  - EN: Sync help docs and version history
+
+## 1.6.5 (27) — 2026-11-25
+
+- 适配 SDK 0.3.4 历史帧头判断修复
+- EN: Adapt SDK 0.3.4 history frame-header fix
+
+- SDK 0.3.4：历史帧布局自动判断改为校验完整帧头AA61/AAEB，修复数据段含AA导致的误切分与PROTOCOL_ERROR；四端同步并补充回归用例。
+  - EN: SDK 0.3.4: history layout detection now checks full AA61/AAEB frame header instead of single AA byte
+  - EN: fixes mis-split when payload contains AA. Four-platform sync with regression test.
+
+## 1.6.4 (26) — 2026-11-25
+
+- 适配 SDK 0.3.3 历史分页修复
+- EN: Adapt SDK 0.3.3 history pagination fix
+
+- SDK 0.3.3：真机固件一次历史读取只回一包，SDK 自动续取分页并重置每页超时，上限count+3防死循环；四端同步并新增回归测试。Demo 引用更新。
+  - EN: SDK 0.3.3: firmware returns one history packet per command
+  - EN: SDK now auto-requests subsequent pages with per-page timeout and count+3 cap
+  - EN: synced four platforms with regression test.
+
+## 1.6.3 (25) — 2026-11-25
+
+- 适配 SDK 0.3.2 历史帧兼容修复
+- EN: Adapt SDK 0.3.2 history frame compatibility
+
+- SDK 0.3.2：真机固件01.08.05睡眠历史帧为214字节(#6数据段长度+14字节头)，旧逻辑按+6切分导致尾部残留与PROTOCOL_ERROR；四端兼容两种布局，分片上限放宽至214，新增回归用例。Demo 构建引用更新。
+  - EN: SDK 0.3.2: firmware 01.08.05 sleep history frame is 214 bytes (#6 data length + 14-byte header)
+  - EN: legacy +6 split left residual bytes and raised PROTOCOL_ERROR. Both layouts now supported on all four platforms, framer limit raised to 214, regression test added.
+
+## 1.6.2 (24) — 2026-11-25
+
+- 修正 SDK 版本标签与拒绝原因展示
+- EN: Fix SDK version label and rejection reason display
+
+- 帮助文档重新同步使顶部SDK版本标签从0.3.0更新为0.3.1；RingManager包格式化增加errorName中文原因输出，设备拒绝帧不再只显示errorCode=254。
+  - EN: Re-sync help docs so SDK label updates 0.3.0 to 0.3.1
+  - EN: RingManager packet formatting now includes errorName so rejection frames show a readable reason instead of only errorCode=254.
+
+## 1.6.1 (23) — 2026-11-25
+
+- 正式版发布前全量验证修复
+- EN: Pre-release full validation fixes
+
+- SDK 升级 0.3.1：识别真机固件01.08.05对未开启/不支持功能返回的AA <cmd> FE拒绝帧，原先误判PROTOCOL_ERROR并软复位会话；四端同步（UTS真相源/Android AAR/Harmony派生/iOS Swift）并新增回归测试；测试基线连接默认值同步8000/1。Demo：版本展示改为私有命令AA6400优先、DIS固件字符串自动兜底（真机DIS读到01.08.05），两个来源在详情分别标注；SDK结构化日志同时输出logcat便于正式版现场取证；修复帮助文档与插件漂移。
+  - EN: SDK 0.3.1: recognize AA <cmd> FE rejection frames returned by firmware 01.08.05 for disabled/unsupported features (previously misreported as PROTOCOL_ERROR causing session soft-reset)
+  - EN: synced across UTS/Android/Harmony/iOS with regression test
+  - EN: test baseline updated to 8000/1. Demo: version display prefers private AA6400 with DIS firmware string auto fallback (real device DIS reads 01.08.05), sources labeled separately in details
+  - EN: SDK structured logs also emitted to logcat for field diagnostics.
+
+## 1.6.0 (22) — 2026-11-25
+
+- 适配 SDK 0.3.0：四维蓝牙优化
+- EN: Adapt SDK 0.3.0: four-dimension Bluetooth optimization
+
+- SDK 升级到 0.3.0(AAR 替换)：扫描兜底回写真相源修复副本漂移；连接超时分阶段(GATT/发现/订阅 60/20/20 各计各的)替代单一12s；connectTimeoutMs默认12000→8000、connectRetries默认2→1(最坏36s→16s)并在配置模板与Demo assets显式化；传输层写看门狗不再自行物理断连、延后2.5s让会话软复位先处理，新增 RingBle.cancelWrite() 由 RingSdk softFail/close 调用消除 COMMAND_TIMEOUT+GATT_TIMEOUT 互殴；AAR connect 回调新增 epoch 校验防止旧回调污染新会话；ring-config.json 显式化连接参数。Demo 构建引用改为 0.3.0 AAR
+  - EN: Upgrade SDK to 0.3.0 (AAR replaced): scan fallback synced back to source of truth fixing copy drift
+  - EN: staged connect timeout (GATT/discovery/subscribe 60/20/20) replaces single 12s
+  - EN: connectTimeoutMs 12000→8000, connectRetries 2→1 (worst 36s→16s) explicit in config templates and Demo assets
+  - EN: transport write watchdog no longer physically disconnects, delayed 2.5s so session soft-reset handles first, new RingBle.cancelWrite() called by RingSdk softFail/close eliminates COMMAND_TIMEOUT+GATT_TIMEOUT clash
+  - EN: AAR connect callback adds epoch guard against stale callback polluting new session
+  - EN: Demo build references 0.3.0 AAR
+
+## 1.5.2 (21) — 2026-11-25
+
+- 修复直连失败后自动重连抢占导致不回退扫描
+- EN: Fix auto-reconnect stealing session after direct-connect failure
+
+- 真机调试发现扫描/连接会话内直连失败时，SDK的disconnected回调触发自动重连抢占会话，导致回退扫描不执行且形成重连死循环(每轮3次超时共36秒)。新增suppressAutoReconnectForScanSession标志：会话直连失败时抑制自动重连，交给会话回退扫描处理；ready/主动断开/adb直连/扫描收尾时复位；相关状态日志可追溯
+  - EN: Real-device debug found that within scan/connect session a failed direct-connect triggers SDK disconnected callback which starts auto-reconnect, stealing the session so scan fallback never runs and forms a reconnect loop. Add suppressAutoReconnectForScanSession flag to suppress auto-reconnect during that session and let it fall back to scan
+  - EN: reset on ready/manual disconnect/adb connect/scan finish
+
+## 1.5.1 (20) — 2026-11-25
+
+- 优化扫描连接：有历史MAC优先直连，直连失败才回退扫描
+- EN: Optimize scan/connect: direct-connect known MAC first, fall back to scan only on failure
+
+- 修复扫描连接慢/扫不到戒指：扫描/连接按钮改为有历史MAC且未连接时立即直连(戒指固件常不广播但直连秒通)，不再空等30秒扫描窗口；直连失败才回退12秒扫描窗口；扫描发现首台设备后2秒提前收尾；统一finishScan保证连接决策只执行一次，增加会话直连标志避免重复直连；扫描窗口30s缩短为12s；更新排查指引、按钮文案(扫描/连接戒指)中英文标签与帮助文档
+  - EN: Fix slow scan / ring not found: scan-connect button now direct-connects known MAC immediately (ring firmware often skips advertising but direct connect is fast) instead of waiting 30s
+  - EN: falls back to a 12s scan window only if direct connect fails
+  - EN: finish scan 2s after first device found
+  - EN: unify finishScan to decide connection once and add session direct-connect flag to avoid duplicate tries
+  - EN: update guide, bilingual label and help docs
 
 ## 1.5.0 (19) — 2026-11-25
 

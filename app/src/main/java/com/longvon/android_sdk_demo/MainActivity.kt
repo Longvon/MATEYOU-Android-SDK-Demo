@@ -2,6 +2,7 @@ package com.longvon.android_sdk_demo
 
 import android.Manifest
 import android.app.AlertDialog
+import android.app.DatePickerDialog
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.content.res.ColorStateList
@@ -11,6 +12,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.text.InputType
 import android.text.SpannableStringBuilder
 import android.text.style.ForegroundColorSpan
 import android.view.GestureDetector
@@ -18,9 +20,12 @@ import android.view.Gravity
 import android.view.MotionEvent
 import android.view.animation.DecelerateInterpolator
 import android.widget.Button
+import android.widget.DatePicker
+import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.ImageButton
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -29,14 +34,16 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import com.v19.ring.RingPacket
+import java.time.LocalDate
+import java.time.ZoneId
 import kotlin.math.abs
 
 /**
  * 戒指 SDK 测试面板。
  *
  * 使用顺序：
- * 1) 点「申请权限」→ 2) 点「Open 蓝牙」→ 3) 点「扫描 30s」→
- * 4) 在设备列表点目标戒指连接 → 5) 点击下方任意命令按钮测试 →
+ * 1) 点「申请权限」→ 2) 点「Open 蓝牙」→ 3) 点「扫描/连接戒指」（有历史MAC优先直连，否则扫描12s）→
+ * 4) 在设备列表点目标戒指连接（如需切换）→ 5) 点击下方任意命令按钮测试 →
  * 过程中所有回包和错误都会打印在独立的终端风格日志窗口。
  *
  * 按钮颜色约定：
@@ -98,6 +105,16 @@ class MainActivity : AppCompatActivity() {
     private lateinit var dashboardCards: LinearLayout
     private var currentModule = -1
     private var dockExpanded = true
+    /** 数据面板全屏态：仅隐藏页眉/按钮区并放大图表，BLE 会话与其他 UI 状态保持不变。 */
+    private var chartFullscreen = false
+    private var savedDockHeight = 0
+    private var savedDockMargins = intArrayOf(0, 0, 0, 0)
+    private var savedDockPadding = intArrayOf(0, 0, 0, 0)
+    private var savedChartHeight = 0
+    private var savedDetailHeight = 0
+    private var savedDetailWeight = 0f
+    private var savedScrollVisibility = android.view.View.VISIBLE
+    private var savedHeaderVisibility = android.view.View.VISIBLE
     private var demoWaveRunning = false
     private var lastStatusLabel = "未初始化"
     private var lastDockSdk = ""
@@ -118,7 +135,7 @@ class MainActivity : AppCompatActivity() {
     // 会话控制 sectionSession/sectionDevices 已移到首页，不参与二级页显隐切换。
     private val allSectionIds = listOf(
         R.id.sectionBasic, R.id.sectionRealtime,
-        R.id.sectionActivity, R.id.sectionMode, R.id.sectionStream, R.id.sectionDanger, R.id.sectionDiag,
+        R.id.sectionActivity, R.id.sectionMode, R.id.sectionStream, R.id.sectionOsa, R.id.sectionDanger, R.id.sectionDiag,
         R.id.sectionSleep, R.id.sectionVersion
     )
 
@@ -128,8 +145,9 @@ class MainActivity : AppCompatActivity() {
         ModuleDef("实时测量", "Spot Measurement", "03", "心率 · 血氧 · 体温 · 单次数据详情", "HR, SpO2, temperature, spot details", listOf(R.id.sectionRealtime), false),
         ModuleDef("活动与历史", "Activity & History", "04", "活动 · 心率/血氧/温度历史 · OSA", "Activity, history, OSA", listOf(R.id.sectionActivity), false, hiddenOnDashboard = true),
         ModuleDef("测量模式", "Modes & Scenarios", "05", "运动 · OSA · 模式配置", "Sport, OSA, mode config", listOf(R.id.sectionMode), false, hiddenOnDashboard = true),
-        ModuleDef("数据流", "Data Streams", "06", "实时流 · OSA 持续监测 · 动态图表", "Realtime, OSA monitoring, live chart", listOf(R.id.sectionStream), true),
-        ModuleDef("睡眠监测", "Sleep Monitoring", "07", "睡眠历史 · 检测开关 · 云端报告说明", "Sleep history, detection switch, cloud report", listOf(R.id.sectionSleep), false),
+        ModuleDef("数据流", "Data Streams", "06", "实时流 · 绿光流 · 动态图表", "Realtime, green-light stream, live chart", listOf(R.id.sectionStream), true),
+        ModuleDef("OSA监测", "OSA Monitoring", "07", "进入/退出 · 持续监测 · 状态 · 历史", "Enter/exit, continuous monitor, status, history", listOf(R.id.sectionOsa), true),
+        ModuleDef("睡眠监测", "Sleep Monitoring", "08", "睡眠历史 · 检测开关 · 云端报告说明", "Sleep history, detection switch, cloud report", listOf(R.id.sectionSleep), false),
         ModuleDef("设备动作", "Device Actions", "08", "飞行模式 · 解绑 · 恢复出厂", "Flight mode, unbind, factory reset", listOf(R.id.sectionDanger), false),
         ModuleDef("诊断工具", "Diagnostics", "09", "无过滤 BLE 扫描与日志", "Unfiltered BLE scan and logs", listOf(R.id.sectionDiag), false),
         ModuleDef("版本管理", "Version Management", "10", "版本详情 · 版本历史 · 递增规则", "Version details, history, bump rules", listOf(R.id.sectionVersion), false)
@@ -146,6 +164,17 @@ class MainActivity : AppCompatActivity() {
     private lateinit var devicePrefs: SharedPreferences
     private val knownDevices = LinkedHashSet<String>()
     private var rememberedMac: String? = null
+
+    // 睡眠云端接入：手机号仅用于结果查询；Token 与设备 MAC 用于上传。
+    private lateinit var sleepPrefs: SharedPreferences
+    private lateinit var etSleepPhone: EditText
+    private lateinit var etSleepToken: EditText
+    private lateinit var etSleepGateway: EditText
+    private lateinit var etSleepApiBase: EditText
+    private lateinit var sleepDateButton: Button
+    private lateinit var btnSleepQuery: Button
+    private var sleepDate: LocalDate = LocalDate.now()
+    private var sleepQueryBusy = false
 
     // 命令按钮登记，便于统一按连接状态/忙碌状态着色
     private val commandButtons = mutableListOf<CommandButton>()
@@ -191,6 +220,18 @@ class MainActivity : AppCompatActivity() {
 
     private val mainHandler = Handler(Looper.getMainLooper())
     private var scanStopRunnable: Runnable? = null
+    /** 发现首台设备后提前结束扫描窗口的定时器，避免干等满时长。 */
+    private var earlyFinishRunnable: Runnable? = null
+    /** 本次扫描窗口的连接决策是否已执行；手动停止/提前收尾/超时三路共用，保证只决策一次。 */
+    private var scanDecisionDone = false
+    /** 本次「扫描/连接」会话是否已尝试过直连；避免直连失败→回退扫描→0结果又直连的重复循环。 */
+    private var sessionDirectConnectAttempted = false
+    /**
+     * 当前连接由「扫描/连接」会话发起且失败后要走回退扫描时置 true。
+     * 用于在该会话的 disconnected 回调里抑制自动重连，避免它抢占会话导致回退扫描不执行、
+     * 甚至形成「自动重连失败→再重连」死循环。ready 或主动断开时复位。
+     */
+    private var suppressAutoReconnectForScanSession = false
     private val permissionRequestCode = 1001
 
     /**
@@ -286,6 +327,7 @@ class MainActivity : AppCompatActivity() {
         rememberedMac = devicePrefs.getString("last_mac", null)
         devicePrefs.getStringSet("known_devices", null)?.let { knownDevices.addAll(it) }
         rememberedMac?.let { knownDevices.add(it) }
+        sleepPrefs = getSharedPreferences("v19_sleep_cloud", MODE_PRIVATE)
 
         tvStatus = findViewById(R.id.tvStatus)
         tvDevice = findViewById(R.id.tvDevice)
@@ -350,7 +392,12 @@ class MainActivity : AppCompatActivity() {
             android.util.Log.d(DIAG_TAG, "SDK $it")
         }
         // SDK 0.2.4 起输出结构化内部日志；原 manager.onLog 保留，二者都进同一个终端窗口。
-        manager.onSdkLog = { scope, message -> appendLog("[SDK:$scope] $message") }
+        manager.onSdkLog = { scope, message ->
+            appendLog("[SDK:$scope] $message")
+            // 结构化日志同时进 logcat：正式版现场排障需要原始字节与协议失败原因，
+            // 仅在应用内终端可见时无法通过 adb 取证。
+            android.util.Log.d(DIAG_TAG, "SDK [$scope] $message")
+        }
         // OSA持续监测结束（自动到点/手动/断连）：复位紫色流状态并刷新按钮。
         manager.onOsaRealtimeEnd = { reason ->
             appendLog("[OSA持续监测] 结束($reason)，按钮状态已复位")
@@ -388,15 +435,20 @@ class MainActivity : AppCompatActivity() {
             if (connectedId != null && packet.kind == "battery" && packet.status == "data") {
                 updateBatteryDisplay(packet)
             }
-            // 实时流 / OSA 持续监测：持续数据进入动态图表，不打断日志输出
+            // 实时流 / OSA 持续监测：协议 §2.32 的 4 项数据全部展示，不打断日志输出
             if (packet.kind == "realtime" && packet.status != "stopped") {
                 val bpm = packet.values["bpm"]?.toFloat()
                 val spo2 = packet.values["spo2"]?.toFloat()
-                chartView.addSample(bpm, spo2)
+                val motion = packet.values["motion"]?.toFloat()
+                val pi = packet.values["perfusionIndex"]?.toFloat()
+                chartView.addSample(bpm, spo2, motion, pi)
                 if (currentModule >= 0 && modules[currentModule].stream) {
+                    // 数据面板完整输出文档定义的四项：心率、血氧、运动量、PI 灌注指数。
                     lastDockDetail = L10n.t(
-                        "实时：HR ${bpm?.toInt() ?: "--"} bpm · SpO₂ ${spo2?.toInt() ?: "--"}% · seq ${packet.sequence}",
-                        "Live: HR ${bpm?.toInt() ?: "--"} bpm · SpO2 ${spo2?.toInt() ?: "--"}% · seq ${packet.sequence}"
+                        "实时：HR ${bpm?.toInt() ?: "--"} bpm · SpO₂ ${spo2?.toInt() ?: "--"}% · " +
+                            "运动量 ${motion?.toInt() ?: "--"} · PI ${pi?.let { "%.2f".format(it) } ?: "--"} · seq ${packet.sequence}",
+                        "Live: HR ${bpm?.toInt() ?: "--"} bpm · SpO2 ${spo2?.toInt() ?: "--"}% · " +
+                            "Motion ${motion?.toInt() ?: "--"} · PI ${pi?.let { "%.2f".format(it) } ?: "--"} · seq ${packet.sequence}"
                     )
                     tvDockDetail.text = lastDockDetail
                 }
@@ -407,6 +459,15 @@ class MainActivity : AppCompatActivity() {
             if (id !in foundDevices) {
                 foundDevices[id] = name
                 addDeviceButton(id, name, rssi)
+                // 发现首台设备后再给 2s 收集其它设备，然后提前结束扫描窗口并决策，
+                // 不再让用户干等满 12s；若期间又发现更多设备则顺延窗口。
+                if (scanning && !scanDecisionDone && earlyFinishRunnable == null) {
+                    earlyFinishRunnable = Runnable {
+                        earlyFinishRunnable = null
+                        appendLog("[扫描] 已发现 ${foundDevices.size} 台设备，提前结束扫描窗口")
+                        finishScan()
+                    }.also { mainHandler.postDelayed(it, EARLY_FINISH_DELAY_MS) }
+                }
             }
         }
 
@@ -435,7 +496,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         // 支持 adb 自动触发 SDK 原生扫描：am start --ez auto_sdk_scan true
-        // 复用与手动点击「扫描 30s」完全相同的路径（含设备列表添加逻辑）
+        // 复用与手动点击「扫描/连接戒指」完全相同的路径（含优先直连与设备列表添加逻辑）
         if (intent.getBooleanExtra("auto_sdk_scan", false)) {
             appendLog("[对比测试] 由 adb 触发 SDK 原生扫描")
             doScan()
@@ -470,7 +531,7 @@ class MainActivity : AppCompatActivity() {
 
     /** 销毁时彻底回收SDK、GATT、扫描、Handler与弹窗，避免旧Activity被回调持有或戒指被占死。 */
     override fun onDestroy() {
-        scanStopRunnable?.let { mainHandler.removeCallbacks(it) }
+        cancelScanTimers()
         cancelAutoReconnect()
         autoReconnectHandler.removeCallbacksAndMessages(null)
         mainHandler.removeCallbacksAndMessages(null)
@@ -544,10 +605,10 @@ class MainActivity : AppCompatActivity() {
     private fun buildButtons() {
         // 按钮lambda在点击时才通过 sdk getter 取当前实例；"重建SDK"后不会指向已释放的旧命令工厂。
         // 会话控制
-        section(R.id.sectionSession, "① 会话控制") {
+        section(R.id.sectionSession, "01 会话控制") {
             btnPermission = button("申请权限") { requestBluetoothPermissions() }
             btnOpen = button("Open 蓝牙") { doOpen() }
-            btnScan = button("扫描 30s") { doScan() }
+            btnScan = button("扫描/连接戒指") { doScan() }
             btnStopScan = button("停止扫描") { stopScan() }
             btnDisconnect = button("断开连接") { doDisconnect() }
             btnDispose = button("重建 SDK 实例") { doDispose() }
@@ -556,7 +617,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         // 设备信息 / 时间
-        section(R.id.sectionBasic, "② 设备信息与时间") {
+        section(R.id.sectionBasic, "02 设备信息与时间") {
             // 集中查看戒指/SDK/Demo 三类版本；固件版本在连接成功后已自动读取。
             button("版本信息") { openVersionDialog() }
             // 手动读电量时同步刷新顶部电量显示（自动读取发生在连接成功时）
@@ -577,7 +638,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         // 实时测量：点击弹窗显示进度条，读到结果后显示数值
-        section(R.id.sectionRealtime, "③ 实时测量（单次·弹窗显示进度与数值）") {
+        section(R.id.sectionRealtime, "03 实时测量（单次·弹窗显示进度与数值）") {
             measureButton("心率 getHeartRate") { sdk.getHeartRate() }
             measureButton("血氧 getSpO2") { sdk.getSpO2() }
             measureButton("呼吸率 getRespiration") { sdk.getRespiration() }
@@ -612,7 +673,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         // 数据流
-        section(R.id.sectionStream, "⑥ 数据流（持续回包）") {
+        section(R.id.sectionStream, "04 数据流（持续回包）") {
             cmdButton(
                 "开启实时流 startRealtime",
                 streamKey = STREAM_REALTIME,
@@ -648,7 +709,20 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
             }
-            // OSA 持续监测：独立编排方法，默认 10 小时自动关闭，支持手动关闭
+            // 本地演示波形：戒指不回 ACK 时也能验证动态图表渲染，不调用 SDK
+            button("演示实时波形") { demoLiveWave() }
+        }
+
+        // OSA 独立监测模块：全部按钮直接调用现有 SDK 已实现的 OSA 能力。
+        // - 底层命令：enterOsahs / exitOsahs / getCurrentMode / getModeHistory
+        // - 独立会话：startOsaRealtime（10h 自动关）/ stopOsaRealtime / 状态读取
+        section(R.id.sectionOsa, "05 OSA持续监测（SDK独立能力）") {
+            // —— SDK 底层 OSA 模式命令 ——
+            cmdButton("进入OSA enterOsahs") { sdk.enterOsahs() }
+            cmdButton("退出OSA exitOsahs") { sdk.exitOsahs() }
+            cmdButton("当前模式 getCurrentMode") { sdk.getCurrentMode() }
+            cmdButton("模式/OSA历史 getModeHistory") { sdk.getModeHistory() }
+            // —— SDK 独立 OSA 持续监测会话（进入 OSA + 开 0x85 实时流，10h 自动关）——
             command("开启OSA持续监测(10h)", streamKey = STREAM_OSA) { btn ->
                 runAsyncAction(btn, "开启OSA持续监测(10h)") { finish ->
                     manager.startOsaRealtime { err ->
@@ -666,12 +740,13 @@ class MainActivity : AppCompatActivity() {
                 }
             }
             button("读取OSA监测状态(同步)") { manager.readOsaRealtimeStatus() }
-            // 本地演示波形：戒指不回 ACK 时也能验证动态图表渲染，不调用 SDK
-            button("演示实时波形") { demoLiveWave() }
+            button("OSA功能与SDK说明") { showOsaSdkGuide() }
         }
 
-        // 睡眠监测：依据 v19sdk 文档，设备端提供原始历史/条数/模式开关，分期与报告由云端算法计算
-        section(R.id.sectionSleep, "⑦ 睡眠监测（原始历史 · 检测开关）") {
+        // 睡眠监测：设备端原始历史/开关 + Demo 侧基础数据转换上传 + 业务后台报告查询
+        section(R.id.sectionSleep, "06 睡眠监测（原始历史 · 检测开关）", { container ->
+            addSleepCloudFields(container)
+        }) {
             command("睡眠历史条数") { btn ->
                 runAsyncAction(btn, "睡眠历史条数") { finish ->
                     manager.readSleepHistoryCount { count, error ->
@@ -731,23 +806,29 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
             }
+            command("上传睡眠基础数据") { btn -> uploadSleepBase(btn) }
+            btnSleepQuery = button("查询睡眠报告") { querySleepReport() }
+            button("保存云端配置") {
+                saveSleepCloudConfigFromUi()
+                toast(L10n.t("云端配置已保存", "Cloud settings saved"))
+            }
             button("睡眠数据与报告说明") { showSleepDataGuide() }
         }
 
         // 危险操作
-        section(R.id.sectionDanger, "⑧ 设备动作（谨慎）") {
+        section(R.id.sectionDanger, "07 设备动作（谨慎）") {
             cmdButton("飞行模式 flightMode", danger = true, bytes = { sdk.flightMode() })
             cmdButton("解除绑定 unbind", danger = true, bytes = { sdk.unbind() })
             cmdButton("恢复出厂 factoryReset", danger = true, bytes = { sdk.factoryReset() })
         }
 
         // 诊断：无过滤扫描，定位戒指扫不到的问题
-        section(R.id.sectionDiag, "⑨ 诊断工具（无过滤扫描）") {
+        section(R.id.sectionDiag, "08 诊断工具（无过滤扫描）") {
             btnDiagnostic = button("诊断:无过滤扫描12s") { diagnostic.start(12000) }
         }
 
         // 版本管理：当前版本集中查看 + 构建时生成的版本历史 + 手动刷新戒指固件
-        section(R.id.sectionVersion, "⑩ 版本管理") {
+        section(R.id.sectionVersion, "09 版本管理") {
             button("版本详情") { openVersionDialog() }
             button("版本历史") { openVersionHistoryDialog() }
             button("刷新戒指固件") { refreshVersionInfo() }
@@ -773,6 +854,7 @@ class MainActivity : AppCompatActivity() {
 
     /** adb直连验证入口；权限就绪后由 onCreate 或 onRequestPermissionsResult 调用。 */
     private fun doConnectMac(mac: String, isAutoRetry: Boolean = false) {
+        if (!isAutoRetry) suppressAutoReconnectForScanSession = false
         manager.open { err ->
             if (err.isEmpty()) manager.connect(mac) { connErr ->
                 appendLog("[连接验证] 连接结果：${if (connErr.isEmpty()) "成功" else connErr}")
@@ -797,26 +879,30 @@ class MainActivity : AppCompatActivity() {
     }
 
     /**
-     * 扫描无结果后自动直连上次设备：戒指固件偶发不广播（真机验证直连仍有效），
-     * 静默直连让用户在广播不稳时无感恢复；仅当直连也失败时才弹排查指引。
+     * 直连上次设备：戒指固件偶发不广播（真机验证直连仍有效），直连是扫不到时最可靠的手段。
+     * @param fallbackToScan 直连失败后是否回退到扫描窗口；扫描前直连为 true（扫描尚未真正尝试），
+     *                       扫描 0 结果为 false（已等待过窗口，避免反复直连死循环）。
      */
-    private fun autoDirectConnect(mac: String) {
-        appendLog("[扫描] 0 台广播，按已知固件行为自动直连上次设备 $mac（绕过不稳定的广播）")
-        toast(L10n.t("未发现广播，正在直连上次设备…", "No advertisement, direct-connecting last device..."))
+    private fun autoDirectConnect(mac: String, fallbackToScan: Boolean = false) {
+        appendLog("[直连] 按已知固件行为直连上次设备 $mac（绕过不稳定的广播）")
+        toast(L10n.t("正在直连上次设备…", "Direct-connecting last device..."))
         manualDisconnect = false
         cancelAutoReconnect()
+        // 会话直连失败要走回退扫描：抑制 disconnected 回调里的自动重连，避免抢占会话/死循环。
+        suppressAutoReconnectForScanSession = fallbackToScan
         connecting = true
         refreshUi()
         manager.open { openErr ->
             if (openErr.isNotEmpty()) {
                 connecting = false
-                appendLog("[自动直连] open 失败：$openErr")
-                showScanNoResultHint()
+                appendLog("[直连] open 失败：$openErr")
+                if (fallbackToScan) startScanWindow() else showScanNoResultHint()
                 return@open
             }
             manager.connect(mac) { connErr ->
                 connecting = false
                 if (connErr.isEmpty()) {
+                    suppressAutoReconnectForScanSession = false
                     connectedId = mac
                     lastConnectTarget = mac
                     rememberConnectedDevice(mac)
@@ -825,11 +911,11 @@ class MainActivity : AppCompatActivity() {
                     readBatteryAfterConnect()
                     readVersionInfoAfterConnect()
                     refreshUi()
-                    appendLog("[自动直连] 成功连接 $mac；戒指当前未广播，直连恢复了会话")
+                    appendLog("[直连] 成功连接 $mac；戒指当前未广播，直连恢复了会话")
                     toast(L10n.t("已直连上次设备（戒指当前未广播）", "Connected to last device (ring not advertising)"))
                 } else {
-                    appendLog("[自动直连] 连接失败：$connErr，弹出排查指引")
-                    showScanNoResultHint()
+                    appendLog("[直连] 连接失败：$connErr${if (fallbackToScan) "，回退扫描（已抑制自动重连）" else "，弹出排查指引"}")
+                    if (fallbackToScan) startScanWindow() else showScanNoResultHint()
                 }
             }
         }
@@ -898,10 +984,11 @@ class MainActivity : AppCompatActivity() {
     private fun decideScanConnection() {
         when {
             foundDevices.isEmpty() -> {
-                // 已知固件行为：戒指偶发不广播但直连有效。有历史 MAC 且未连接时，
-                // 先静默直连上次设备；成功则无感恢复，失败再弹排查指引，避免扫不到就没辙。
+                // 扫描 0 结果：若本次会话还没直连过（首次使用、无历史 MAC 时不适用），
+                // 才尝试最后一次直连；若已在扫描前直连失败过，直接弹指引避免重复直连。
                 val last = lastConnectTarget ?: rememberedMac
-                if (last != null && connectedId == null && !connecting) {
+                if (last != null && connectedId == null && !connecting && !sessionDirectConnectAttempted) {
+                    sessionDirectConnectAttempted = true
                     autoDirectConnect(last)
                 } else {
                     showScanNoResultHint()
@@ -981,6 +1068,12 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * 「扫描/连接」统一入口。真机验证戒指固件常不广播、但直连秒通：
+     * - 有历史 MAC 且当前未连接：优先直连（跳过扫描空等），直连失败才回退扫描窗口；
+     * - 无历史 MAC（首次使用）：走扫描窗口发现设备。
+     * 这样既解决「扫描很慢」（不再空等 30s），也解决「扫不到」（直连不依赖广播）。
+     */
     private fun doScan() {
         if (!hasPermissions()) {
             toast("请先申请权限")
@@ -996,17 +1089,32 @@ class MainActivity : AppCompatActivity() {
                 return
             }
         }
+        // 直连/扫描进行中再点会与在途 BLE 会话冲突（SDK connect 占用 GATT，scan 会 BLE_BUSY），直接拦截。
+        if (connecting || scanning) {
+            appendLog("[扫描/连接] 已有连接/扫描在途，忽略本次点击")
+            return
+        }
+        cancelScanTimers()
+        sessionDirectConnectAttempted = false
+        val last = lastConnectTarget ?: rememberedMac
+        if (last != null && connectedId == null) {
+            sessionDirectConnectAttempted = true
+            appendLog("[扫描/连接] 发现历史设备 $last，优先直连（戒指常不广播，避免扫描空等）")
+            autoDirectConnect(last, fallbackToScan = true)
+        } else {
+            startScanWindow()
+        }
+    }
+
+    /** 真正启动 BLE 扫描窗口（12s）；发现首台设备后提前收尾，不再干等满时长。 */
+    private fun startScanWindow() {
         scanning = true
+        scanDecisionDone = false
         applyButtonState(btnScan, ButtonState.BUSY)
-        scanStopRunnable?.let { mainHandler.removeCallbacks(it) }
+        cancelScanTimers()
         scanStopRunnable = Runnable {
-            scanning = false
-            appendLog("[扫描] 30 秒扫描窗口已结束")
-            // SDK 没有为扫描超时单独发 idle 状态：先回退顶部文案，再执行连接决策，
-            // 否则 decideScanConnection 内的自动直连/自动连接所设置的状态会被这里覆盖回 idle。
-            tvStatus.text = idleStatusText()
-            decideScanConnection()
-            refreshUi()
+            appendLog("[扫描] ${SCAN_DURATION_MS / 1000} 秒扫描窗口已结束")
+            finishScan()
         }.also { mainHandler.postDelayed(it, SCAN_DURATION_MS) }
         manager.open { err ->
             if (err.isEmpty()) {
@@ -1014,7 +1122,7 @@ class MainActivity : AppCompatActivity() {
                 manager.scan(SCAN_DURATION_MS) { }
             } else {
                 scanning = false
-                scanStopRunnable?.let { mainHandler.removeCallbacks(it) }
+                cancelScanTimers()
                 tvStatus.text = idleStatusText()
                 toast("蓝牙未就绪：$err")
                 refreshUi()
@@ -1022,9 +1130,36 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * 扫描窗口统一收尾：超时 / 发现设备提前结束 两条路径都走这里，
+     * 用 scanDecisionDone 保证 decideScanConnection 只执行一次（否则会重复连接/重复弹窗）。
+     */
+    private fun finishScan() {
+        if (scanDecisionDone) return
+        scanDecisionDone = true
+        scanning = false
+        suppressAutoReconnectForScanSession = false
+        cancelScanTimers()
+        manager.stopScan()
+        // SDK 没有为扫描超时单独发 idle 状态：先回退顶部文案，再执行连接决策，
+        // 否则 decideScanConnection 内的自动直连/自动连接所设置的状态会被这里覆盖回 idle。
+        tvStatus.text = idleStatusText()
+        decideScanConnection()
+        refreshUi()
+    }
+
+    /** 取消扫描超时与提前收尾两个定时器（手动停止/重新扫描/重建时调用）。 */
+    private fun cancelScanTimers() {
+        scanStopRunnable?.let { mainHandler.removeCallbacks(it) }
+        scanStopRunnable = null
+        earlyFinishRunnable?.let { mainHandler.removeCallbacks(it) }
+        earlyFinishRunnable = null
+    }
+
     private fun stopScan() {
         scanning = false
-        scanStopRunnable?.let { mainHandler.removeCallbacks(it) }
+        scanDecisionDone = true
+        cancelScanTimers()
         manager.stopScan()
         tvStatus.text = idleStatusText()
         refreshUi()
@@ -1036,22 +1171,22 @@ class MainActivity : AppCompatActivity() {
      * 避免用户反复点扫描却不知道下一步该做什么。
      */
     private fun showScanNoResultHint() {
-        appendLog("[扫描] 30 秒内未发现任何戒指广播；可用「⑧ 诊断工具」无过滤扫描区分手机BLE异常与戒指未广播")
+        appendLog("[扫描] ${SCAN_DURATION_MS / 1000} 秒内未发现任何戒指广播，且直连未成功；可用「08 诊断工具」无过滤扫描区分手机BLE异常与戒指未广播")
         val builder = AlertDialog.Builder(this)
             .setTitle(L10n.t("未发现戒指", "No ring found"))
             .setMessage(
                 L10n.t(
-                    "30 秒扫描未发现戒指广播。常见原因：\n\n" +
-                        "① 戒指在充电盒内（取出后等待片刻）\n" +
+                    "扫描与直连都未成功连接戒指。常见原因：\n\n" +
+                        "① 戒指在充电盒内或电量耗尽\n" +
                         "② 戒指平放未佩戴，部分固件会停止广播\n" +
-                        "③ 广播间隔长或信号弱\n\n" +
+                        "③ 上次连接的戒指已更换 / MAC 变化\n\n" +
                         "排查建议：\n" +
+                        "• 用「08 诊断工具」无过滤扫描确认周围 BLE 环境（能发现 20+ 台设备说明手机扫描正常）\n" +
                         "• 戒指广播不稳定时直连往往仍然有效——若有上次连接的设备，点下方「直连上次设备」\n" +
-                        "• 用「⑧ 诊断工具」无过滤扫描确认周围 BLE 环境（能发现 20+ 台设备说明手机扫描正常）\n" +
                         "• 首次使用可用 adb 传入 MAC：--es connect_mac <MAC>",
-                    "No ring advertisement found in 30s. The ring may be in the charging case, not worn, or advertising weakly. " +
-                        "Direct connect often still works even when advertising is unstable - tap 'Connect Last Device' below. " +
-                        "Use the unfiltered diagnostic scan to verify phone BLE."
+                    "Neither scan nor direct connect could reach the ring. It may be in the charging case, out of battery, not worn, or the last device was replaced. " +
+                        "Use the unfiltered diagnostic scan to verify phone BLE. " +
+                        "Direct connect often still works when advertising is unstable - tap 'Connect Last Device' below."
                 )
             )
         // 有历史连接目标时提供一键直连（绕过不稳定的广播）。
@@ -1071,6 +1206,7 @@ class MainActivity : AppCompatActivity() {
     private fun doDisconnect() {
         // 主动断开：抑制自动重连，避免用户刚断开又被拉回。
         manualDisconnect = true
+        suppressAutoReconnectForScanSession = false
         cancelAutoReconnect()
         applyButtonState(btnDisconnect, ButtonState.BUSY)
         manager.disconnect { err ->
@@ -1122,7 +1258,7 @@ class MainActivity : AppCompatActivity() {
         tvDevice.text = "设备：未连接"
         resetBatteryDisplay()
         resetVersionDisplay()
-        scanStopRunnable?.let { mainHandler.removeCallbacks(it) }
+        cancelScanTimers()
         refreshUi()
     }
 
@@ -1187,7 +1323,8 @@ class MainActivity : AppCompatActivity() {
             val cmd = bytes()
             runCommand(btn, text, cmd, onDone = { packets, failure ->
                 onDone?.invoke(packets, failure)
-                if (showResult) commandResultDialog.show(text, cmd, packets, failure)
+                // 设备信息弹窗与首页摘要共用同一固件版本来源（getFirmwareVersion + DIS 兜底）
+                if (showResult) commandResultDialog.show(text, cmd, packets, failure, versionInfo.firmware)
             })
         }
 
@@ -1222,6 +1359,23 @@ class MainActivity : AppCompatActivity() {
     }
 
     /**
+     * 开始新测量前清掉上一次的展示残留：
+     * - 图表缓冲区清空，回到实时/OSA 模块时不再看到上次测量的旧曲线；
+     * - 数据面板详情改为“等待结果”，避免上次测量数值一直挂着；
+     * - 本地演示波形会持续写图表与详情，启动真实测量时一并停止。
+     */
+    private fun clearPreviousMeasurementDisplay() {
+        if (demoWaveRunning) {
+            demoWaveRunning = false
+            appendLog("[演示波形] 已停止（开始新测量）")
+        }
+        chartView.clear()
+        lastDockDetail = L10n.t("新测量已开始，等待结果…", "New measurement started, waiting for result...")
+        tvDockDetail.text = lastDockDetail
+        appendLog("[数据面板] 已清除上次测量数据与旧图表")
+    }
+
+    /**
      * 发起一次测量：弹窗显示进度条 → 进度包推进 → 最终结果展示数值。
      *
      * 测量请求完成即代表设备已返回最终回包（进度包不会提前结束 request），
@@ -1233,6 +1387,7 @@ class MainActivity : AppCompatActivity() {
      */
     private fun startMeasure(button: Button, label: String, makeBytes: () -> List<Int>) {
         if (!beginBusy(label)) return
+        clearPreviousMeasurementDisplay()
         val stopType = stopTypeForMeasure(label)
         val token = ++measurementToken
         activeMeasurementLabel = label
@@ -1467,8 +1622,19 @@ class MainActivity : AppCompatActivity() {
 
     /** 创建一个分组容器，加入标题和按行排布的按钮 */
     private fun section(containerId: Int, title: String, body: ButtonCollector.() -> Unit) {
+        section(containerId, title, {}, body)
+    }
+
+    /** 支持在标题与按钮之间插入自定义控件（例如睡眠模块的云端配置行）。 */
+    private fun section(
+        containerId: Int,
+        title: String,
+        headerExtras: (LinearLayout) -> Unit,
+        body: ButtonCollector.() -> Unit
+    ) {
         val container = findViewById<LinearLayout>(containerId)
         addSectionTitle(container, title)
+        headerExtras(container)
         val collector = ButtonCollector().apply(body)
         var row: LinearLayout? = null
         collector.buttons.forEachIndexed { index, entry ->
@@ -1596,6 +1762,8 @@ class MainActivity : AppCompatActivity() {
         addDot(R.color.state_idle, L10n.t("可操作", "Ready"))
         addDot(R.color.state_busy, L10n.t("进行中", "Busy"))
         addDot(R.color.state_success, L10n.t("已连接/成功", "Connected/OK"))
+        // 窄屏上 6 项一字排开会把末项「数据流中」拆断，改为两行各组三项。
+        builder.append("\n  ")
         addDot(R.color.state_disabled, L10n.t("不可用", "Disabled"))
         addDot(R.color.state_danger, L10n.t("危险操作", "Danger"))
         addDot(R.color.state_streaming, L10n.t("数据流中", "Streaming"))
@@ -1638,7 +1806,12 @@ class MainActivity : AppCompatActivity() {
                 deviceButtons.values.forEach { applyButtonState(it, ButtonState.IDLE) }
                 // 非主动断连（对端断开/信号丢失/GATT异常）自动重连最近目标，
                 // 恢复连接稳定性；命令超时/脏包已在 SDK 0.2.9 软复位、不再走到这里。
-                if (wasConnected && !manualDisconnect) scheduleAutoReconnect()
+                // 扫描/连接会话内的直连失败由该会话自己回退扫描处理，抑制自动重连避免抢占/死循环。
+                if (suppressAutoReconnectForScanSession) {
+                    appendLog("[自动重连] 扫描/连接会话内断开，交给会话回退逻辑处理，不触发自动重连")
+                } else if (wasConnected && !manualDisconnect) {
+                    scheduleAutoReconnect()
+                }
             }
 
             state.startsWith("FAILED:") -> connecting = false
@@ -1656,7 +1829,7 @@ class MainActivity : AppCompatActivity() {
     private fun refreshUi() {
         applyButtonState(btnPermission, if (hasPermissions()) ButtonState.SUCCESS else ButtonState.IDLE)
         applyButtonState(btnOpen, if (bluetoothOpen) ButtonState.SUCCESS else ButtonState.IDLE)
-        applyButtonState(btnScan, if (!hasPermissions()) ButtonState.DISABLED else if (scanning) ButtonState.BUSY else ButtonState.IDLE)
+        applyButtonState(btnScan, if (!hasPermissions()) ButtonState.DISABLED else if (scanning || connecting) ButtonState.BUSY else ButtonState.IDLE)
         applyButtonState(btnStopScan, if (scanning) ButtonState.DANGER else ButtonState.DISABLED)
         applyButtonState(btnDisconnect, if (connectedId != null) ButtonState.IDLE else ButtonState.DISABLED)
         applyButtonState(btnDispose, ButtonState.IDLE)
@@ -1836,6 +2009,38 @@ class MainActivity : AppCompatActivity() {
             versionInfo.connected = true
             renderVersionSummary()
             versionDialog.update(versionInfo)
+            // 真机验证：部分固件 AA 64 00 的版本段全 0，但 GATT DIS 0x2A26 返回正确版本
+            // （如 01.08.05）。连接后自动补读 DIS；仅当私有命令无有效值时用它兜底摘要展示，
+            // 两个来源在详情弹窗中仍分别标注，避免互相冒充。
+            fetchDisVersions(auto = true)
+        }
+    }
+
+    /**
+     * 读取 GATT DIS 版本字符串。auto=true 为连接后的自动兜底读取，
+     * 只在私有命令未给出有效固件版本时更新顶部摘要；手动点击时只写详情段落。
+     */
+    private fun fetchDisVersions(auto: Boolean, onDone: ((String?) -> Unit)? = null) {
+        manager.getDeviceInfoStrings { info, err ->
+            if (connectedId == null) { onDone?.invoke("DISCONNECTED"); return@getDeviceInfoStrings }
+            if (info != null) {
+                versionInfo.disFirmware = info.firmwareRevision
+                versionInfo.disHardware = info.hardwareRevision
+                versionInfo.disSoftware = info.softwareRevision
+                appendLog("[版本信息] DIS直读：固件=${info.firmwareRevision} 硬件=${info.hardwareRevision} 软件=${info.softwareRevision}")
+                val privateInvalid = versionInfo.firmware.isBlank() || versionInfo.firmware == "未读取" ||
+                    versionInfo.firmware == "无数据" || versionInfo.firmware.startsWith("读取失败")
+                if (auto && privateInvalid && info.firmwareRevision.isNotBlank()) {
+                    versionInfo.firmware = info.firmwareRevision
+                    appendLog("[版本信息] AA 64 00 版本段无效，摘要改显示 DIS 固件 ${info.firmwareRevision}（来源已在详情标注）")
+                }
+            } else {
+                appendLog("[版本信息] DIS直读失败：$err")
+                if (!auto) toast("DIS版本直读失败：$err")
+            }
+            renderVersionSummary()
+            versionDialog.update(versionInfo)
+            onDone?.invoke(if (info != null) null else ((err ?: "").ifBlank { "DIS读取失败" }))
         }
     }
 
@@ -1890,18 +2095,9 @@ class MainActivity : AppCompatActivity() {
         val label = "DIS版本直读 getDeviceInfoStrings"
         if (!beginBusy(label)) return
         applyButtonState(button, ButtonState.BUSY)
-        manager.getDeviceInfoStrings { info, err ->
-            if (info != null) {
-                versionInfo.disFirmware = info.firmwareRevision
-                versionInfo.disHardware = info.hardwareRevision
-                versionInfo.disSoftware = info.softwareRevision
-                appendLog("[版本信息] DIS直读：固件=${info.firmwareRevision} 硬件=${info.hardwareRevision} 软件=${info.softwareRevision}")
-            } else {
-                appendLog("[版本信息] DIS直读失败：$err")
-                toast("DIS版本直读失败：$err")
-            }
-            versionDialog.update(versionInfo)
-            finishBusy(button, label, if (info != null) null else (err ?: "DIS读取失败"))
+        fetchDisVersions(auto = false) { error ->
+            // 手动点击不改变摘要来源，只把 DIS 三段写入详情
+            finishBusy(button, label, error)
         }
     }
 
@@ -1978,38 +2174,301 @@ class MainActivity : AppCompatActivity() {
         versionDialog.update(versionInfo)
     }
 
+    // ---------------------------------------------------------------------
+    // 睡眠云端接入：配置 / 上传 / 查询
+    // ---------------------------------------------------------------------
+
+    /** 在睡眠分组标题与按钮之间插入云端配置和日期选择控件。 */
+    private fun addSleepCloudFields(container: LinearLayout) {
+        container.addView(TextView(this).apply {
+            text = L10n.t(
+                "云端接入：手机号只用于查询；上传使用用户 Token + 设备 MAC。",
+                "Cloud: phone is only for query; upload uses user token + device MAC."
+            )
+            textSize = 12f
+            setTextColor(ContextCompat.getColor(context, R.color.ios_secondary_label))
+            setPadding(0, 4, 0, 8)
+        })
+
+        etSleepPhone = makeSleepEdit(
+            container,
+            L10n.t("手机号 / 用户唯一标识", "Phone / user ID"),
+            L10n.t("与获取用户 Token 的 username 明文一致", "Must match the Token username"),
+            sleepPrefs.getString("phone", "") ?: "",
+            InputType.TYPE_CLASS_TEXT
+        )
+        etSleepToken = makeSleepEdit(
+            container,
+            L10n.t("用户 Token", "User token"),
+            L10n.t("由合作方后台换取，仅保存在本机", "Issued by your backend; stored locally"),
+            sleepPrefs.getString("token", "") ?: "",
+            InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+        )
+        etSleepGateway = makeSleepEdit(
+            container,
+            L10n.t("查询网关地址", "Query gateway"),
+            L10n.t("例如 http://127.0.0.1:8787", "e.g. http://127.0.0.1:8787"),
+            sleepPrefs.getString("gateway", "") ?: "",
+            InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
+        )
+        etSleepApiBase = makeSleepEdit(
+            container,
+            L10n.t("上传 API 地址", "Upload API base URL"),
+            L10n.t("默认 https://api.longvon.com", "Default https://api.longvon.com"),
+            sleepPrefs.getString("apiBase", "https://api.longvon.com") ?: "https://api.longvon.com",
+            InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
+        )
+
+        val dateRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+        }
+        dateRow.addView(TextView(this).apply {
+            text = L10n.t("查询日期", "Date")
+            textSize = 13f
+            setTextColor(ContextCompat.getColor(context, R.color.ios_label))
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+        })
+        sleepDateButton = makeButton("").apply {
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.6f)
+            setOnClickListener { showSleepDatePicker() }
+        }
+        dateRow.addView(sleepDateButton)
+        container.addView(dateRow)
+        updateSleepDateButton()
+    }
+
+    private fun makeSleepEdit(
+        container: LinearLayout,
+        label: String,
+        hint: String,
+        value: String,
+        inputType: Int
+    ): EditText {
+        container.addView(TextView(this).apply {
+            text = label
+            textSize = 12f
+            setTextColor(ContextCompat.getColor(context, R.color.ios_secondary_label))
+            setPadding(0, 4, 0, 2)
+        })
+        return EditText(this).apply {
+            this.hint = hint
+            setText(value)
+            this.inputType = inputType
+            textSize = 13f
+            setTextColor(ContextCompat.getColor(context, R.color.ios_label))
+            setHintTextColor(ContextCompat.getColor(context, R.color.ios_tertiary_label))
+            setBackgroundResource(R.drawable.bg_input)
+            setPadding(dp(10), dp(8), dp(10), dp(8))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { setMargins(0, 0, 0, 6) }
+            container.addView(this)
+        }
+    }
+
+    private fun updateSleepDateButton() {
+        if (!::sleepDateButton.isInitialized) return
+        sleepDateButton.text = L10n.t("日期", "Date") + " " + sleepDate.toString()
+    }
+
+    private fun showSleepDatePicker() {
+        DatePickerDialog(
+            this,
+            { _: DatePicker, year: Int, month: Int, day: Int ->
+                sleepDate = LocalDate.of(year, month + 1, day)
+                updateSleepDateButton()
+                appendLog("[睡眠云] 选择日期：$sleepDate，devTime=${SleepCloudClient.devTimeMillis(sleepDate)}")
+            },
+            sleepDate.year, sleepDate.monthValue - 1, sleepDate.dayOfMonth
+        ).show()
+    }
+
+    private fun saveSleepCloudConfigFromUi() {
+        if (!::etSleepPhone.isInitialized) return
+        sleepPrefs.edit()
+            .putString("phone", etSleepPhone.text.toString().trim())
+            .putString("token", etSleepToken.text.toString().trim())
+            .putString("gateway", etSleepGateway.text.toString().trim())
+            .putString("apiBase", etSleepApiBase.text.toString().trim())
+            .apply()
+    }
+
+    private fun sleepCloudSettings(): SleepCloudSettings {
+        saveSleepCloudConfigFromUi()
+        return SleepCloudSettings(
+            phonenumber = etSleepPhone.text.toString().trim(),
+            userToken = etSleepToken.text.toString().trim(),
+            queryGateway = etSleepGateway.text.toString().trim(),
+            apiBaseUrl = etSleepApiBase.text.toString().trim().ifBlank { "https://api.longvon.com" },
+            appVersion = demoVersionText()
+        )
+    }
+
+    /** 读取 0x35 → 转换 type=4 → RingCloud 上传；网络动作在工作线程，按钮占用由 runAsyncAction 管理。 */
+    private fun uploadSleepBase(button: Button) {
+        val label = "上传睡眠基础数据"
+        runAsyncAction(button, label) { finish ->
+            val mac = connectedId
+            if (mac == null) {
+                toast(L10n.t("请先连接戒指", "Connect a ring first"))
+                finish(false)
+                return@runAsyncAction
+            }
+            val settings = sleepCloudSettings()
+            manager.readSleepRawHistory { packets, error ->
+                if (error != null || packets.isNullOrEmpty()) {
+                    appendLog("[睡眠云] 读取睡眠原始历史失败：${error ?: "无数据"}")
+                    toast(L10n.t("读取睡眠历史失败：$error", "Sleep history read failed: $error"))
+                    finish(false)
+                    return@readSleepRawHistory
+                }
+                appendLog("[睡眠云] 读取 ${packets.size} 包 0x35 历史，转换为 type=4 后上传")
+                SleepCloudClient(settings).uploadBase(mac, packets, versionInfo.firmware) { ok, message ->
+                    appendLog("[睡眠云] $message")
+                    if (ok) showSleepCloudResult(L10n.t("上传成功", "Upload OK"), message)
+                    else toast(L10n.t("上传失败：$message", "Upload failed: $message"))
+                    finish(ok)
+                }
+            }
+        }
+    }
+
+    /** 通过业务后台代理查询指定日期睡眠报告；手机号来自输入框，渠道密钥不下发 App。 */
+    private fun querySleepReport() {
+        if (sleepQueryBusy) return
+        val settings = sleepCloudSettings()
+        val day = sleepDate
+        val maskedPhone = if (settings.phonenumber.length > 4) {
+            settings.phonenumber.take(2) + "****" + settings.phonenumber.takeLast(2)
+        } else "****"
+        appendLog(
+            "[睡眠云] 查询 ${day} devTime=${SleepCloudClient.devTimeMillis(day)} " +
+                "phone=$maskedPhone gateway=${settings.queryGateway}"
+        )
+        sleepQueryBusy = true
+        btnSleepQuery.isEnabled = false
+        SleepCloudClient(settings).querySleep(day) { ok, message ->
+            sleepQueryBusy = false
+            btnSleepQuery.isEnabled = true
+            appendLog("[睡眠云] $message")
+            if (ok) showSleepCloudResult(L10n.t("睡眠报告", "Sleep Report"), message)
+            else toast(L10n.t("查询失败：$message", "Query failed: $message"))
+        }
+    }
+
+    private fun showSleepCloudResult(title: String, message: String) {
+        val textView = TextView(this).apply {
+            text = message
+            textSize = 12f
+            setTextColor(ContextCompat.getColor(context, R.color.ios_label))
+            setPadding(dp(12), dp(12), dp(12), dp(12))
+        }
+        val scroll = ScrollView(this).apply { addView(textView) }
+        val dialog = androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle(title)
+            .setView(scroll)
+            .setPositiveButton(L10n.t("知道了", "OK"), null)
+            .create()
+        DialogStyling.apply(dialog)
+        dialog.show()
+    }
+
     /**
-     * 睡眠数据与报告说明：依据 v19sdk 文档明确设备端与云端的职责边界。
-     * 设备端只有原始体动+心率历史（0x35/type=0x35）、条数与检测开关；
-     * 睡眠分期/评分/AI 报告由云端对 type=4 基础数据做异步计算，AAR 不内置，
-     * 因此这里不展示任何本地推算的"深睡/浅睡时长"，避免伪造健康结论。
+     * OSA 独立监测模块说明：本模块每个按钮都直接调用现有 SDK 已实现的方法，
+     * SDK 负责会话编排（epoch 防串扰、10h 自动关、断连清理），Demo 只做触发与展示。
+     * 医学算法/报告不在 SDK，历史字段投影在 App 侧，报告由云端计算。
+     */
+    private fun showOsaSdkGuide() {
+        val body = L10n.t(
+            "【本模块可调的 SDK 方法（均为现有能力）】\n" +
+                "· 进入OSA enterOsahs：AA EE 00，进入 OSA 监测模式。\n" +
+                "· 退出OSA exitOsahs：AA ED 00，退出 OSA 监测模式。\n" +
+                "· 当前模式 getCurrentMode：读取设备当前 7 位测量模式。\n" +
+                "· 模式/OSA历史 getModeHistory：AA EB 00，SDK 一次请求自动收齐多包。\n" +
+                "· 开启OSA持续监测(10h)：SDK startOsaRealtime，内部组合 AA EE 00 + AA 85 01，" +
+                "数据经实时包持续输出，默认 10 小时到点由 SDK 自动下发关闭。\n" +
+                "· 停止OSA持续监测：SDK stopOsaRealtime，AA 85 02 + AA ED 00。\n" +
+                "· 读取OSA监测状态(同步)：SDK isOsaRealtimeActive / osaRealtimeRemainingMs，" +
+                "只反映本 SDK 会话，不代表设备模式位。\n\n" +
+                "【结束原因回调】\n" +
+                "· onOsaRealtimeEnd 回传 auto（到点自动关）/ manual（主动关）/ disconnected（断连）。\n\n" +
+                "【实时输出字段（固件协议 §2.32，AA 85 00）】\n" +
+                "· 共 4 项：心率 bpm、血氧 SpO₂、运动量 motion、PI 灌注指数（4 字节浮点）。\n" +
+                "· 数据面板与动态图表完整显示 4 项：绿=HR、橙=SpO₂、紫=运动量、青=PI，各自按量纲归一化。\n" +
+                "· 面板标题栏「全屏/窗口」可切换图表尺寸，便于实时查看；返回键先退出全屏。\n\n" +
+                "【边界】\n" +
+                "· SDK 不内置 OSA 医学算法与报告；历史字段投影在 App 侧，报告由云端计算。" +
+                "OSA 持续监测期间实时包会持续回传，故本模块使用动态图表展示。",
+            "【SDK methods callable here (all existing capabilities)】\n" +
+                "· Enter OSA enterOsahs: AA EE 00, enter OSA monitoring mode.\n" +
+                "· Exit OSA exitOsahs: AA ED 00, exit OSA monitoring mode.\n" +
+                "· Current mode getCurrentMode: read the device 7-bit measurement mode.\n" +
+                "· Mode/OSA history getModeHistory: AA EB 00; SDK auto-reassembles all packets in one request.\n" +
+                "· Start OSA monitor (10h): SDK startOsaRealtime, internally AA EE 00 + AA 85 01," +
+                " data streams continuously via realtime packets, auto-stopped by SDK after 10 hours.\n" +
+                "· Stop OSA monitor: SDK stopOsaRealtime, AA 85 02 + AA ED 00.\n" +
+                "· Read OSA monitor status: SDK isOsaRealtimeActive / osaRealtimeRemainingMs," +
+                " reflects this SDK session only, not the device mode bit.\n\n" +
+                "【End-reason callback】\n" +
+                "· onOsaRealtimeEnd returns auto (timeout) / manual (stopped) / disconnected.\n\n" +
+                "【Realtime fields (firmware protocol §2.32, AA 85 00)】\n" +
+                "· Four values: HR bpm, SpO2, motion, and PI (perfusion index, 4-byte float).\n" +
+                "· The data dock and live chart show all four: green=HR, orange=SpO2, purple=motion, cyan=PI, each normalized by its own unit.\n" +
+                "· Use Full/Window in the dock title bar to resize the chart; Back exits fullscreen first.\n\n" +
+                "【Boundary】\n" +
+                "· The SDK has no built-in OSA medical algorithm or report; history field projection is app-side," +
+                " reports are computed in the cloud. Realtime packets stream continuously during OSA monitoring," +
+                " so this module uses the live chart."
+        )
+        val dialog = androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle(L10n.t("OSA功能与SDK说明", "OSA Features & SDK Notes"))
+            .setMessage(body)
+            .setPositiveButton(L10n.t("知道了", "OK"), null)
+            .create()
+        DialogStyling.apply(dialog)
+        dialog.show()
+    }
+
+    /**
+     * 睡眠数据与报告说明：设备端只给原始历史，Demo 负责转换为 type=4 并上传，
+     * 分期/评分/AI 报告由云端算法异步生成后再通过业务后台查询。
      */
     private fun showSleepDataGuide() {
         val body = L10n.t(
-            "【设备端（本模块按钮）】\n" +
+            "【设备端】\n" +
                 "· 睡眠历史条数：AA 62 00 应答的 sleep 字段，仅表示原始记录条数。\n" +
                 "· 睡眠原始历史：AA 61 35 读取 type=0x35 原始体动＋心率，SDK 多包收齐后一次性返回。\n" +
-                "· 检测开关：AA 66 00 读取第 5 位 sleep；开启/关闭会保留其余 6 位后写回并复核。\n\n" +
-                "【云端（本 Demo 不实现）】\n" +
-                "· 上传睡眠基础数据：POST /api/system/baseDataRecord/batchInsert，type 固定为 \"4\"，" +
-                "dataValue 高 8 位静息心率、低 24 位体动量；上传成功仅代表受理，计算异步完成。\n" +
-                "· 获取睡眠报告：POST /api/system/v1/channel/health-data/sleep-data，返回深睡/浅睡/REM、" +
-                "睡眠评分、睡眠分期明细等算法结果。\n\n" +
+                "· 检测开关：AA 66 00 读取第 5 位 sleep；开启/关闭保留其余 6 位后写回并复核。\n\n" +
+                "【Demo 上传】\n" +
+                "· 把 0x35 的 14 字节业务头 + N×4 字节小端样本转换为 type=4 基础数据；" +
+                "dataValue 高 8 位静息心率、低 24 位体动量。\n" +
+                "· POST /api/system/baseDataRecord/batchInsert；Token 决定用户，devMac 决定设备，不传手机号。\n" +
+                "· 上传成功仅代表受理，云端算法异步完成，不立即生成报告。\n\n" +
+                "【报告查询】\n" +
+                "· 手机号手工输入，日期控件选择某天；查询条件为 phonenumber + devTime（当天 00:00 的 13 位毫秒串）。\n" +
+                "· App 调业务后台代理，后台用渠道密钥调 sleep-data；渠道密钥不下发 App。\n" +
+                "· 单次最多 10 条，后台代理已用 lastVersion 合并分页。\n\n" +
                 "【边界】\n" +
-                "原生 AAR 不提供睡眠报告算法与睡眠基础数据转换工具，当前 historyLayout=raw，" +
-                "原始载荷含义未最终确认，故仅展示原始字节，不推断分期或时长。",
-            "【On-device (buttons in this module)】\n" +
+                "Demo 不本地推算深睡/浅睡时长；所有健康结论以云端 sleep-data 返回为准。",
+            "【On-device】\n" +
                 "· Sleep history count: the sleep field of AA 62 00, raw record count only.\n" +
                 "· Sleep raw history: AA 61 35 reads type=0x35 raw motion + heart rate; SDK reassembles all packets.\n" +
                 "· Detection switch: AA 66 00 reads the 5th bit (sleep); on/off preserves the other 6 bits and verifies.\n\n" +
-                "【Cloud (not implemented in this Demo)】\n" +
-                "· Upload sleep base data: POST /api/system/baseDataRecord/batchInsert, type must be \"4\"," +
-                " dataValue packs resting HR in the high 8 bits and motion in the low 24 bits; success means accepted, computation is async.\n" +
-                "· Fetch sleep report: POST /api/system/v1/channel/health-data/sleep-data returns deep/light/REM sleep," +
-                " sleep score and stage details.\n\n" +
+                "【Demo upload】\n" +
+                "· Converts the 14-byte header + N×4-byte little-endian samples into type=4 rows; " +
+                "dataValue packs resting HR in the high 8 bits and motion in the low 24 bits.\n" +
+                "· POST /api/system/baseDataRecord/batchInsert; token identifies the user, devMac the device; no phone number.\n" +
+                "· Upload success only means accepted; cloud computation is asynchronous.\n\n" +
+                "【Report query】\n" +
+                "· Enter the phone manually and pick a date; query uses phonenumber + devTime (13-digit ms at local 00:00).\n" +
+                "· The app calls your backend proxy; the backend holds channel keys and calls sleep-data.\n" +
+                "· The API returns at most 10 rows per page; the proxy merges pages by lastVersion.\n\n" +
                 "【Boundary】\n" +
-                "The native AAR has no sleep report algorithm or base-data converter; historyLayout=raw means raw payload" +
-                " semantics are unconfirmed, so only raw bytes are shown with no inferred stages or durations."
+                "The Demo never infers sleep stages locally; health results come only from cloud sleep-data."
         )
         androidx.appcompat.app.AlertDialog.Builder(this)
             .setTitle(L10n.t("睡眠数据与报告说明", "Sleep Data & Report Notes"))
@@ -2186,13 +2645,102 @@ class MainActivity : AppCompatActivity() {
         findViewById<ImageButton>(R.id.btnDashLogIcon).setOnClickListener { terminalLog.show() }
         val dockToggle = findViewById<TextView>(R.id.btnDockToggle)
         dockToggle.setOnClickListener {
+            // 折叠前先退出全屏，避免高度互相覆盖。
+            if (chartFullscreen) exitChartFullscreen()
             dockExpanded = !dockExpanded
             dockBody.visibility = if (dockExpanded) android.view.View.VISIBLE else android.view.View.GONE
             val lp = dataDock.layoutParams
-            lp.height = if (dockExpanded) dp(230) else dp(42)
+            lp.height = if (dockExpanded) dp(260) else dp(42)
             dataDock.layoutParams = lp
             dockToggle.text = if (dockExpanded) "▾" else "▴"
         }
+        findViewById<TextView>(R.id.btnChartFullscreen).setOnClickListener {
+            toggleChartFullscreen()
+        }
+    }
+
+    /** 数据面板全屏/窗口切换：只改布局，不重建页面或触碰 BLE 会话。 */
+    private fun toggleChartFullscreen() {
+        if (chartFullscreen) exitChartFullscreen() else enterChartFullscreen()
+    }
+
+    private fun enterChartFullscreen() {
+        val header = findViewById<android.view.View>(R.id.moduleHeader)
+        val scroll = findViewById<ScrollView>(R.id.pageScroll)
+        val dockLp = dataDock.layoutParams as LinearLayout.LayoutParams
+        val chartLp = chartView.layoutParams as LinearLayout.LayoutParams
+        val detailLp = tvDockDetail.layoutParams as LinearLayout.LayoutParams
+        savedDockHeight = dockLp.height
+        savedDockMargins = intArrayOf(dockLp.leftMargin, dockLp.topMargin, dockLp.rightMargin, dockLp.bottomMargin)
+        savedDockPadding = intArrayOf(dataDock.paddingLeft, dataDock.paddingTop, dataDock.paddingRight, dataDock.paddingBottom)
+        savedChartHeight = chartLp.height
+        savedDetailHeight = detailLp.height
+        savedDetailWeight = detailLp.weight
+        savedScrollVisibility = scroll.visibility
+        savedHeaderVisibility = header.visibility
+
+        chartFullscreen = true
+        dockExpanded = true
+        dockBody.visibility = android.view.View.VISIBLE
+        findViewById<TextView>(R.id.btnDockToggle).text = "▾"
+        header.visibility = android.view.View.GONE
+        scroll.visibility = android.view.View.GONE
+        dockLp.height = LinearLayout.LayoutParams.MATCH_PARENT
+        dockLp.setMargins(0, 0, 0, 0)
+        dataDock.layoutParams = dockLp
+        // 页眉隐藏后由面板顶替状态栏区域：把状态栏/挖孔高度转成面板上内边距，
+        // 保证「数据面板 / 窗口 / 折叠」标题栏不被系统状态栏盖住。
+        val topInset = (header.paddingTop - dp(12)).coerceAtLeast(0)
+        dataDock.setPadding(
+            savedDockPadding[0], topInset, savedDockPadding[2], savedDockPadding[3]
+        )
+        // 详情文本固定高度，剩余空间全部给图表。
+        detailLp.height = LinearLayout.LayoutParams.WRAP_CONTENT
+        detailLp.weight = 0f
+        tvDockDetail.layoutParams = detailLp
+        chartLp.height = 0
+        chartLp.weight = 1f
+        chartView.layoutParams = chartLp
+        updateFullscreenButtonText()
+        chartView.invalidate()
+        appendLog("[数据面板] 已切换全屏图表，四色曲线：HR/SpO₂/运动量/PI")
+    }
+
+    private fun exitChartFullscreen() {
+        if (!chartFullscreen) return
+        val header = findViewById<android.view.View>(R.id.moduleHeader)
+        val scroll = findViewById<ScrollView>(R.id.pageScroll)
+        val dockLp = dataDock.layoutParams as LinearLayout.LayoutParams
+        val chartLp = chartView.layoutParams as LinearLayout.LayoutParams
+        val detailLp = tvDockDetail.layoutParams as LinearLayout.LayoutParams
+        dockLp.height = savedDockHeight
+        dockLp.setMargins(savedDockMargins[0], savedDockMargins[1], savedDockMargins[2], savedDockMargins[3])
+        dataDock.layoutParams = dockLp
+        dataDock.setPadding(
+            savedDockPadding[0], savedDockPadding[1], savedDockPadding[2], savedDockPadding[3]
+        )
+        detailLp.height = savedDetailHeight
+        detailLp.weight = savedDetailWeight
+        tvDockDetail.layoutParams = detailLp
+        chartLp.height = savedChartHeight
+        chartLp.weight = 0f
+        chartView.layoutParams = chartLp
+        header.visibility = savedHeaderVisibility
+        scroll.visibility = savedScrollVisibility
+        chartFullscreen = false
+        updateFullscreenButtonText()
+        chartView.invalidate()
+        appendLog("[数据面板] 已恢复窗口模式")
+    }
+
+    private fun updateFullscreenButtonText() {
+        findViewById<TextView>(R.id.btnChartFullscreen).text =
+            L10n.t(if (chartFullscreen) "窗口" else "全屏", if (chartFullscreen) "Window" else "Full")
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onBackPressed() {
+        if (chartFullscreen) exitChartFullscreen() else super.onBackPressed()
     }
 
     /** 首页模块卡片：每个卡片进入一个二级页面，只显示该模块的按钮与数据形态。 */
@@ -2228,6 +2776,7 @@ class MainActivity : AppCompatActivity() {
         if (index !in modules.indices) return
         // 会话控制常驻首页，不提供二级页
         if (modules[index].onDashboard) return
+        exitChartFullscreen()
         currentModule = index
         val m = modules[index]
         dashboard.visibility = android.view.View.GONE
@@ -2239,9 +2788,12 @@ class MainActivity : AppCompatActivity() {
         }
         // 连续数据模块显示动态图表；单次数据模块显示详情文本
         chartView.visibility = if (m.stream) android.view.View.VISIBLE else android.view.View.GONE
+        findViewById<TextView>(R.id.btnChartFullscreen).visibility =
+            if (m.stream) android.view.View.VISIBLE else android.view.View.GONE
         if (m.stream) tvDockDetail.text = lastDockDetail else chartView.clear()
         findViewById<android.widget.ScrollView>(R.id.pageScroll).scrollTo(0, 0)
         val sdkLabel = when {
+            R.id.sectionOsa in m.sections -> "startOsaRealtime / enterOsahs"
             m.stream -> "开启实时流 startRealtime"
             R.id.sectionVersion in m.sections -> "版本详情"
             else -> "设备信息 getDeviceInfo"
@@ -2251,7 +2803,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun backToDashboard() {
+        exitChartFullscreen()
         currentModule = -1
+        findViewById<TextView>(R.id.btnChartFullscreen).visibility = android.view.View.GONE
         modulePage.visibility = android.view.View.GONE
         dashboard.visibility = android.view.View.VISIBLE
         renderStatusText()
@@ -2292,6 +2846,7 @@ class MainActivity : AppCompatActivity() {
         tvDockTitle.text = L10n.t("数据面板", "DATA PANEL")
         btnOpenLog.text = L10n.t("日志终端", "Log Terminal")
         allButtons.forEach { it.button.text = L10n.label(it.label) }
+        updateSleepDateButton()
         sectionTitleViews.forEach { (zh, tv) -> tv.text = L10n.label(zh) }
         findViewById<TextView>(R.id.tvModuleHint).text = L10n.t(
             "每个按钮右侧「?」查看 SDK 调用说明；数据详情与动态图表显示在底部面板。",
@@ -2308,6 +2863,9 @@ class MainActivity : AppCompatActivity() {
         else tvDockSdk.text = L10n.t("SDK: --", "SDK: --")
         tvDockDetail.text = lastDockDetail
         chartView.emptyText = L10n.t("等待实时数据…", "Waiting for stream data...")
+        chartView.motionLabel = L10n.t("运动量", "Motion")
+        updateFullscreenButtonText()
+        chartView.invalidate()
         buildLegend()
     }
 
@@ -2409,10 +2967,12 @@ class MainActivity : AppCompatActivity() {
                 val t = index++ * 0.16
                 val bpm = (72 + 11 * kotlin.math.sin(t) + 3 * kotlin.math.sin(t * 3.3)).toFloat()
                 val spo2 = (96 + 2 * kotlin.math.sin(t * 0.6)).toFloat()
-                chartView.addSample(bpm, spo2)
+                val motion = (20 + 15 * kotlin.math.abs(kotlin.math.sin(t * 0.5))).toFloat()
+                val pi = (1.8f + 0.6f * kotlin.math.sin(t * 0.3).toFloat())
+                chartView.addSample(bpm, spo2, motion, pi)
                 lastDockDetail = L10n.t(
-                    "演示波形：HR ${bpm.toInt()} bpm · SpO₂ ${spo2.toInt()}%（本地模拟，非 SDK 数据）",
-                    "Demo: HR ${bpm.toInt()} bpm · SpO2 ${spo2.toInt()}% (simulated, not SDK)"
+                    "演示波形：HR ${bpm.toInt()} bpm · SpO₂ ${spo2.toInt()}% · 运动量 ${motion.toInt()} · PI ${"%.2f".format(pi)}（本地模拟，非 SDK 数据）",
+                    "Demo: HR ${bpm.toInt()} bpm · SpO2 ${spo2.toInt()}% · Motion ${motion.toInt()} · PI ${"%.2f".format(pi)} (simulated, not SDK)"
                 )
                 tvDockDetail.text = lastDockDetail
                 mainHandler.postDelayed(this, 120L)
@@ -2424,7 +2984,11 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         const val DIAG_TAG = "V19DIAG"
-        const val SCAN_DURATION_MS = 30000L
+        // 扫描窗口：真机验证戒指常不广播，30s 空等太久；缩短到 12s，
+        // 且已知历史 MAC 时改走「优先直连」，不依赖这个窗口。
+        const val SCAN_DURATION_MS = 12000L
+        // 发现首台设备后，再给广播 2s 收集窗口以尽量覆盖多设备，然后提前结束扫描并决策。
+        const val EARLY_FINISH_DELAY_MS = 2000L
         const val STREAM_REALTIME = "realtime"
         const val STREAM_GREEN = "green"
         const val STREAM_OSA = "osaRealtime"

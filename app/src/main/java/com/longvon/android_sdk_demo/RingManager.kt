@@ -401,6 +401,8 @@ class RingManager(context: Context) {
             val preview = p.samples.take(8).joinToString(",")
             parts += "samples=[${preview}${if (p.samples.size > 8) ",…共${p.samples.size}" else ""}]"
         }
+        // 异常码/设备拒绝帧的中文原因必须可见，否则只看到 errorCode=254 无法判断业务含义。
+        if (p.errorName.isNotBlank()) parts += "原因:${p.errorName}"
         if (p.warning.isNotBlank()) parts += "注意:${p.warning.take(40)}"
         return parts.joinToString("  ")
     }

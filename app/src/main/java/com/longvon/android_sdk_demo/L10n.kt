@@ -45,7 +45,7 @@ object L10n {
         // 会话控制
         "申请权限" to "Grant Permissions",
         "Open 蓝牙" to "Open Bluetooth",
-        "扫描 30s" to "Scan 30s",
+        "扫描/连接戒指" to "Scan / Connect Ring",
         "停止扫描" to "Stop Scan",
         "断开连接" to "Disconnect",
         "直连上次设备" to "Connect Last Device",
@@ -95,6 +95,7 @@ object L10n {
         "开启OSA持续监测(10h)" to "Start OSA Monitor (10h)",
         "停止OSA持续监测" to "Stop OSA Monitor",
         "读取OSA监测状态(同步)" to "Read OSA Monitor Status",
+        "OSA功能与SDK说明" to "OSA Features & SDK Notes",
         "演示实时波形" to "Demo Live Waveform",
         // 睡眠监测
         "睡眠历史条数" to "Sleep History Count",
@@ -102,6 +103,10 @@ object L10n {
         "读取睡眠检测开关" to "Read Sleep Switch",
         "开启睡眠检测" to "Enable Sleep Detection",
         "关闭睡眠检测" to "Disable Sleep Detection",
+        "上传睡眠基础数据" to "Upload Sleep Base Data",
+        "查询睡眠报告" to "Query Sleep Report",
+        "保存云端配置" to "Save Cloud Settings",
+        "云端配置已保存" to "Cloud settings saved",
         "睡眠数据与报告说明" to "Sleep Data & Report Notes",
         // 设备动作 / 诊断
         "飞行模式 flightMode" to "Flight Mode",
@@ -109,19 +114,20 @@ object L10n {
         "恢复出厂 factoryReset" to "Factory Reset",
         "诊断:无过滤扫描12s" to "Diag: Unfiltered Scan 12s",
         // 分组标题
-        "① 会话控制" to "① Session Control",
-        "② 设备信息与时间" to "② Device Info & Time",
-        "③ 实时测量（单次·弹窗显示进度与数值）" to "③ Spot Measurement",
+        "01 会话控制" to "01 Session Control",
+        "02 设备信息与时间" to "02 Device Info & Time",
+        "03 实时测量（单次·弹窗显示进度与数值）" to "03 Spot Measurement",
         "④ 活动与历史" to "④ Activity & History",
         "⑤ 测量模式与场景" to "⑤ Modes & Scenarios",
-        "⑥ 数据流（持续回包）" to "⑥ Data Streams",
-        "⑦ 睡眠监测（原始历史 · 检测开关）" to "⑦ Sleep Monitoring (Raw History · Switch)",
-        "⑧ 设备动作（谨慎）" to "⑧ Device Actions (Caution)",
-        "⑨ 诊断工具（无过滤扫描）" to "⑨ Diagnostics",
+        "04 数据流（持续回包）" to "04 Data Streams",
+        "05 OSA持续监测（SDK独立能力）" to "05 OSA Monitoring (SDK Capabilities)",
+        "06 睡眠监测（原始历史 · 检测开关）" to "06 Sleep Monitoring (Raw History · Switch)",
+        "07 设备动作（谨慎）" to "07 Device Actions (Caution)",
+        "08 诊断工具（无过滤扫描）" to "08 Diagnostics",
         // 版本管理
         "版本详情" to "Version Details",
         "版本历史" to "Version History",
         "刷新戒指固件" to "Refresh Ring Firmware",
-        "⑩ 版本管理" to "⑩ Version Management"
+        "09 版本管理" to "09 Version Management"
     )
 }

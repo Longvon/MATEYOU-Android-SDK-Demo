@@ -5,6 +5,8 @@
   "writeType": "write",
   "temperatureCommand": 81,
   "timeoutMs": 10000,
+  "connectTimeoutMs": 8000,
+  "connectRetries": 1,
   "measurementTimeoutMs": 75000,
   "maxWriteBytes": 20,
   "historyLayout": "raw",
