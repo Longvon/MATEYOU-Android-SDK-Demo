@@ -1,8 +1,12 @@
 package com.longvon.android_sdk_demo
 
 import android.content.Context
+import com.v19.ring.HistorySyncReport
+import com.v19.ring.HistoryUploadKind
+import com.v19.ring.RingCloud
 import com.v19.ring.RingConfig
 import com.v19.ring.RingDeviceInfoStrings
+import com.v19.ring.RingHistoryUploader
 import com.v19.ring.RingFirmwareInfo
 import com.v19.ring.RingPacket
 import com.v19.ring.RingSdk
@@ -114,6 +118,21 @@ class RingManager(context: Context) {
         sdk.disconnect { err ->
             log(if (err.isEmpty()) "✓ 已断开" else "✗ 断开: $err")
             done?.invoke(err)
+        }
+    }
+
+    /** 解除系统蓝牙配对（不等于云端解绑、不关闭 GATT）。 */
+    fun removePairing(mac: String, done: (String) -> Unit) {
+        log("→ removePairing($mac)")
+        try {
+            sdk.removePairing(mac) { err ->
+                log(if (err.isEmpty()) "✓ 系统配对已清除：$mac" else "✗ 清除系统配对失败: $err")
+                done(err)
+            }
+        } catch (e: Exception) {
+            val err = e.message ?: "REMOVE_PAIRING_FAILED"
+            log("✗ 清除系统配对失败: $err")
+            done(err)
         }
     }
 
@@ -254,6 +273,23 @@ class RingManager(context: Context) {
      */
     fun readSleepRawHistory(done: (packets: List<RingPacket>?, error: String?) -> Unit) {
         request("睡眠原始历史 getHistory(0x35)", sdk.commands.getHistory(0x35), done = done)
+    }
+
+    /**
+     * SDK 0.3.6 起提供、0.3.7 修复云端错误提示：历史数据读取 + 云端上传编排。
+     * BLE 命令仍由本封装层打日志，读取/转换/上传由 AAR 的 RingHistoryUploader 串行执行。
+     */
+    fun syncHistory(
+        cloud: RingCloud,
+        mac: String,
+        firmwareVersion: String,
+        deviceName: String,
+        kinds: List<HistoryUploadKind>,
+        progress: (String) -> Unit,
+        done: (HistorySyncReport) -> Unit
+    ) {
+        log("→ 历史数据同步 ${kinds.joinToString(",") { it.name }} devMac=$mac")
+        RingHistoryUploader(sdk, cloud, mac, firmwareVersion, deviceName).sync(kinds, progress, done)
     }
 
     /**

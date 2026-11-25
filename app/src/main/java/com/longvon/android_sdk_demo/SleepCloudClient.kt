@@ -9,6 +9,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
+import javax.net.ssl.HttpsURLConnection
 import java.time.LocalDate
 import java.time.ZoneId
 import java.util.concurrent.Executors
@@ -21,7 +22,9 @@ data class SleepCloudSettings(
     val apiBaseUrl: String,
     val appName: String = "MATEYOU",
     val timeZone: String = "Asia/Shanghai",
-    val tokenMinutes: Int = 60,
+    /** 官方 get-token 响应 expires_in 单位为分钟（示例 10080 = 7 天），不能固定写 60。 */
+    val tokenMinutes: Int = 10080,
+    val language: String = "zh",
     val appVersion: String = ""
 )
 
@@ -55,10 +58,10 @@ class SleepCloudClient(private val settings: SleepCloudSettings) {
                     settings.appName.trim().ifBlank { "MATEYOU" },
                     settings.timeZone.trim().ifBlank { "Asia/Shanghai" },
                     settings.appVersion,
-                    "zh",
+                    settings.language.trim().ifBlank { "zh" },
                     15000
                 )
-                cloud.setUserToken(settings.userToken.trim(), settings.tokenMinutes.coerceIn(1, 1440))
+                cloud.setUserToken(settings.userToken.trim(), settings.tokenMinutes.coerceIn(1, 10080 * 10))
                 // 先确保设备属于当前 Token 用户；重复绑定失败时上传也没有正确归属，直接报错。
                 cloud.bindDevice(mac)
                 val reply = cloud.upload(RingUpload.BASE, mac, rows, firmwareVersion, true)
@@ -68,6 +71,136 @@ class SleepCloudClient(private val settings: SleepCloudSettings) {
                 }
             } catch (e: Exception) {
                 main.post { done(false, e.message ?: "睡眠基础数据上传失败") }
+            }
+        }
+    }
+
+    /** 云端设备绑定：确保当前 Token 用户拥有该戒指。复用睡眠配置中的 API 地址与 Token。 */
+    fun bindDevice(mac: String, done: (Boolean, String) -> Unit) = cloudDeviceAction("绑定戒指", done) {
+        it.bindDevice(mac)
+    }
+
+    /** 云端设备解绑：只清云端归属，不操作戒指、不清系统配对。 */
+    fun unbindDevice(mac: String, done: (Boolean, String) -> Unit) = cloudDeviceAction("云端解绑", done) {
+        it.unbindDevice(mac)
+    }
+
+    /**
+     * 账号密码登录。
+     *
+     * 依据 `APP_API_DOC.md` / `LOGIN_API_DOC.md`：
+     * - App 推荐 POST /dev-api/auth/mLogin（appName=MATEYOU，tenantCode=LF）；
+     * - SDK 兼容 POST /api/auth/get-token（appName=JM，密码字段可能被忽略）；
+     * - username/password 在客户端用公钥做 RSA/ECB/PKCS1Padding + Base64(NO_WRAP)，密码明文不落盘；
+     * - expires_in 在两份文档中分别为秒/分钟，这里按数值自动识别并统一返回分钟。
+     */
+    fun loginByPassword(
+        loginUrl: String,
+        username: String,
+        password: String,
+        accessKey: String,
+        accessSecret: String,
+        appName: String,
+        tenantCode: String,
+        timeZone: String,
+        language: String,
+        done: (Boolean, String, Int?, String) -> Unit
+    ) {
+        executor.execute {
+            var connection: HttpsURLConnection? = null
+            try {
+                val url = loginUrl.trim()
+                if (!url.startsWith("https://")) {
+                    throw IllegalArgumentException("登录地址必须以 https:// 开头")
+                }
+                if (username.isBlank() || password.isEmpty()) {
+                    throw IllegalArgumentException("请输入账号和密码")
+                }
+                if (!Regex("^[A-Za-z0-9]{1,50}$").matches(username.trim())) {
+                    throw IllegalArgumentException("账号须为 1–50 位字母或数字")
+                }
+                val body = JSONObject()
+                    .put("username", CloudRsa.encrypt(username.trim()))
+                    .put("password", CloudRsa.encrypt(password))
+                if (tenantCode.isNotBlank()) body.put("tenantCode", tenantCode.trim())
+
+                connection = URL(url).openConnection() as HttpsURLConnection
+                connection.apply {
+                    requestMethod = "POST"; doOutput = true
+                    connectTimeout = 15000; readTimeout = 30000
+                    setRequestProperty("Content-Type", "application/json; charset=utf-8")
+                    setRequestProperty("My-Language", language.trim().ifBlank { "zh" })
+                    setRequestProperty("system", "Android")
+                    setRequestProperty("devTime", System.currentTimeMillis().toString())
+                    setRequestProperty("TimeZone", timeZone.trim().ifBlank { "Asia/Shanghai" })
+                    if (appName.isNotBlank()) setRequestProperty("appName", appName.trim())
+                    if (tenantCode.isNotBlank()) setRequestProperty("tenantCode", tenantCode.trim())
+                    if (accessKey.isNotBlank()) setRequestProperty("accessKey", accessKey.trim())
+                    if (accessSecret.isNotBlank()) setRequestProperty("accessSecret", accessSecret.trim())
+                }
+                connection.outputStream.use { it.write(body.toString().toByteArray(Charsets.UTF_8)) }
+                val status = connection.responseCode
+                val stream = if (status in 200..299) connection.inputStream else (connection.errorStream ?: connection.inputStream)
+                val text = stream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+                val reply = runCatching { JSONObject(text) }.getOrElse {
+                    throw IllegalStateException("HTTP $status 响应不是 JSON：$text")
+                }
+                val code = reply.optInt("code", 0)
+                if (status !in 200..299 || code != 200) {
+                    throw IllegalStateException("服务端 HTTP $status / code=$code：${reply.optString("msg")}")
+                }
+                val data = reply.optJSONObject("data")
+                val token = data?.optString("access_token", "").orEmpty()
+                if (token.isBlank()) throw IllegalStateException("响应缺少 data.access_token：${reply.optString("msg")}")
+
+                val raw = data?.opt("expires_in")?.toString()?.trim().orEmpty()
+                val rawNumber = raw.toLongOrNull() ?: 10080
+                val secondsDetected = rawNumber >= 100000L
+                val minutes = (if (secondsDetected) rawNumber / 60L else rawNumber)
+                    .coerceIn(1L, 100800L).toInt()
+                val detail = if (raw.isEmpty()) {
+                    "expires_in 缺失，按 10080 分钟处理"
+                } else {
+                    "expires_in=$raw（${if (secondsDetected) "按秒换算" else "按分钟"}，保存 $minutes 分钟）"
+                }
+                main.post { done(true, token, minutes, detail) }
+            } catch (e: Exception) {
+                main.post { done(false, e.message ?: "账号密码登录失败", null, "") }
+            } finally {
+                connection?.disconnect()
+            }
+        }
+    }
+
+    /** 固件升级包地址查询（纯查询，不下载/不烧录）。返回空 firmwareUrl 表示无可用升级包。 */
+    fun queryFirmwarePath(version: String, hardware: String, done: (Boolean, String) -> Unit) =
+        cloudDeviceAction("固件升级包查询", done) {
+            val reply = it.getFirmwareDownloadPath(version, hardware)
+            val url = reply.optJSONObject("data")?.optString("firmwareUrl", "") ?: ""
+            if (url.isEmpty()) "FIRMWARE_PATH_EMPTY" else url
+        }
+
+    /** 统一的云端设备管理调用：工作线程执行、Token/API 来自睡眠配置、回调切主线程。 */
+    private fun cloudDeviceAction(
+        label: String,
+        done: (Boolean, String) -> Unit,
+        action: (RingCloud) -> Any
+    ) {
+        executor.execute {
+            try {
+                val cloud = RingCloud(
+                    settings.apiBaseUrl.trim(),
+                    settings.appName.trim().ifBlank { "MATEYOU" },
+                    settings.timeZone.trim().ifBlank { "Asia/Shanghai" },
+                    settings.appVersion,
+                    settings.language.trim().ifBlank { "zh" },
+                    15000
+                )
+                cloud.setUserToken(settings.userToken.trim(), settings.tokenMinutes.coerceIn(1, 10080 * 10))
+                val result = action(cloud)
+                main.post { done(true, "$label 成功：$result") }
+            } catch (e: Exception) {
+                main.post { done(false, "$label 失败：${e.message ?: "未知错误"}") }
             }
         }
     }
@@ -150,7 +283,8 @@ class SleepCloudClient(private val settings: SleepCloudSettings) {
             val rows = JSONArray()
             for (packet in history) {
                 val b = packet.raw
-                val newLayout = b.size >= 15 && b[10] == b.size - 14 && b[11] in 1..120
+                // 真机 01.08.05：b[5] 为 b[14] 起数据段长度，b[11] 为采样间隔。
+                val newLayout = b.size >= 15 && b[5] == b.size - 14 && b[11] in 1..120
                 val startSeconds: Long
                 val intervalMinutes: Long
                 val payload: List<Int>

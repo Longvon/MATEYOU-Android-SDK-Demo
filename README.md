@@ -1,13 +1,13 @@
 # V19 智能戒指 SDK 测试 Demo
 
-一个基于 `v19-ring-sdk-0.3.4.aar` 的原生 Android 测试 App，用来在真机上验证戒指 SDK 的全部主要能力。采用科技 / 医疗 / 健康管理风格：**首页常驻「会话控制」（权限 / Open / 扫描 / 断开 / 重建 / 连接优先级）与设备列表**，其余 8 个模块以导航卡片呈现，点击进入二级页面；二级页支持右→左滑动返回首页，首页禁用滑动防误退。单次命令在底部数据面板显示字段详情与原始帧，连续数据（实时流 / OSA）显示动态折线图表；页面同时展示 SDK 调用路径与介绍，并支持中英文一键切换。连接后顶部显示电量与「戒指固件 / SDK / Demo」版本摘要，按钮按状态着色，日志仍在独立终端窗口。扫描按设备数量智能连接（1 台自动连、多台优先连最近用过的），手动点击设备自动切换。新增「版本管理」模块集中查看版本详情与历史；根目录 `version.json` 是版本号唯一真相源，每次更新必须递增版本并记录变更。
+一个基于 `v19-ring-sdk-0.3.9.aar` 的原生 Android 测试 App，用来在真机上验证戒指 SDK 的全部主要能力。采用科技 / 医疗 / 健康管理风格：**首页常驻「会话控制」（权限 / Open / 扫描 / 断开 / 重建 / 连接优先级）与设备列表**，其余 10 个模块以导航卡片呈现（含云端设备管理、高级命令），点击进入二级页面；二级页支持右→左滑动返回首页，首页禁用滑动防误退。单次命令在底部数据面板显示字段详情与原始帧，连续数据（实时流 / OSA）显示动态折线图表；页面同时展示 SDK 调用路径与介绍，并支持中英文一键切换。连接后顶部显示电量与「戒指固件 / SDK / Demo」版本摘要，按钮按状态着色，日志仍在独立终端窗口。扫描按设备数量智能连接（1 台自动连、多台优先连最近用过的），手动点击设备自动切换。新增「版本管理」模块集中查看版本详情与历史；根目录 `version.json` 是版本号唯一真相源，每次更新必须递增版本并记录变更。
 
 ## 一、它是什么
 
 - 工程：原生 Android（Kotlin），AGP 9.2.1 / Gradle 9.4.1 / JDK 21。
-- SDK：`app/libs/v19-ring-sdk-0.3.4.aar`，通过 `implementation(files(...))` 引入。
+- SDK：`app/libs/v19-ring-sdk-0.3.9.aar`，通过 `implementation(files(...))` 引入。
 - 配置：`app/src/main/assets/ring-config.json`（复制自 SDK 交付包，UUID 需与真实戒指一致）。
-- 定位：SDK 功能验证工具，不是正式产品 App；V1 只做 BLE 与命令测试，不含云端上传与登录。
+- 定位：SDK 功能验证工具，不是正式产品 App；覆盖 BLE/命令测试，并提供睡眠上传、云端绑定、官方 get-token 手动调试入口（凭证由使用者输入，Demo 不内置）。
 
 ## 二、目录结构
 
@@ -64,7 +64,7 @@ scripts/
 
 - **权限**：Android 12+ 申请 `BLUETOOTH_SCAN/CONNECT`；Android 11 及以下申请定位且需打开定位开关。
 - **设备电量**：连接成功后自动调用 `getBattery()`（`AA 0D 00`）一次，顶部状态条显示 `percent`、电压和充电状态；点「电量 getBattery」可手动刷新。断开或重建 SDK 后电量复位为 `--`。
-- **版本信息**：连接成功后自动调用 `getDeviceInfo()`（`AA 64 00`）一次，顶部显示「戒指固件 / SDK 0.3.4 / Demo 当前版本」摘要（版本由 `version.json` 运行时读取）（Demo 版本由 `version.json` 提供）；点摘要或「版本信息」按钮打开详情弹窗，集中查看固件字段 `firmware0..3`、SDK 版本（来自 `package.json` 同步元数据）、Demo 版本（`versionName/versionCode`）以及 `fwRevStr` 来源说明。`AA 73 00` 已知真机不回包，只在弹窗内二次确认后手动检测；断连后戒指版本清空，重新连接自动读取。
+- **版本信息**：连接成功后自动调用 `getDeviceInfo()`（`AA 64 00`）一次，顶部显示「戒指固件 / SDK 0.3.9 / Demo 当前版本」摘要（版本由 `version.json` 运行时读取）（Demo 版本由 `version.json` 提供）；点摘要或「版本信息」按钮打开详情弹窗，集中查看固件字段 `firmware0..3`、SDK 版本（来自 `package.json` 同步元数据）、Demo 版本（`versionName/versionCode`）以及 `fwRevStr` 来源说明。`AA 73 00` 已知真机不回包，只在弹窗内二次确认后手动检测；断连后戒指版本清空，重新连接自动读取。
 - **连接优先级（0.2.7）**：「01 会话控制」新增「连接优先级 setConnectionPriority」按钮，三档选择 HIGH（高吞吐低延迟）/ BALANCED（默认）/ LOW_POWER（低功耗），对应 SDK `RingSdk.setConnectionPriority(level)`，底层走 `BluetoothGatt.requestConnectionPriority()`。建议开实时流/OSA 持续监测前设为 HIGH。
 - **DIS 版本直读（0.2.7）**：「02 设备信息与时间」新增「DIS版本直读 getDeviceInfoStrings」按钮，直读 GATT 标准 DIS 服务（`0x180A`）的 `0x2A26/0x2A27/0x2A28` 固件/硬件/软件修订字符串，结果写入版本信息弹窗的 DIS 段落（弹窗内也有「读取DIS版本」按钮）。与 `0x64` 命令的 4 段整数来源不同，二者不可互相冒充。
 - **单次命令**：电量、版本、设备信息、时间、校时、心率、血氧、呼吸、HRV、加速度、触摸、体温、快检、活动数据等。
@@ -78,7 +78,7 @@ scripts/
 - **测量结束清理**：测量 `request` 完成（拿到最终回包）即代表固件测量已自然结束，此时**不再自动补发 stopMeasurement，保持连接不断开**——真机固件对测量结束后的 `0x70` 停止命令常不回 ACK，自动补发会等满超时触发 `COMMAND_TIMEOUT` 并被 SDK 物理断开 GATT（即"每次测完就断连"的根因）。测量中需要中止时：点「停止当前测量」或「关闭并中止测量」会先断开连接立即取消在途测量，再自动重连并补发停止命令（此路径固件处于测量中，会正常回 ACK）；结果页打开时点「停止当前测量」或「知道了」则直接关闭并释放按钮。SDK 的停止类型覆盖心率(1)、血氧(2)、呼吸率(3)、RRI/HRV(4)、快检(6)；加速度、触摸、体温没有专用停止类型，中断时通过断开重连终止会话。
 - **实时快照**：开启实时流并收到 `0x85` 回包后，点「读取实时快照(同步)」可立即拿到最新一帧（bpm/spo2/motion/PI/状态/接收时刻/原始帧），对应 SDK 的 `getRealtimeSnapshot()`；无需在 `onPacket` 里自行缓存。设备发全 255 停止帧后状态显示"已停止"并保留最后数值，断连后返回 null。
 - **OSA 持续监测（0.2.6）**：「开启OSA持续监测(10h)」调用 SDK 独立方法，内部按 `AA EE 00` → `AA 85 01` 开启，默认 10 小时到点自动关闭；「停止OSA持续监测」按 `AA 85 02` → `AA ED 00` 无 ACK 写入关闭，避免固件不回 ACK 导致超时断连；「读取OSA监测状态(同步)」显示是否激活与剩余时间。结束原因通过 `onOsaRealtimeEnd` 回调区分为 `auto/manual/disconnected`。
-- **固件版本 fwRevStr（重要）**：根据 `v19sdk/docs/SDK_API对外接口文档.md`，`fwRevStr` 是**数据上传接口的 HTTP Header**（服务端转换为 `firmwareVersion`），其值来自云端已绑定设备列表 `POST /api/system/sdk/devInfo/myDevList` 的 `data[].fwRevStr`；它不是 BLE 命令返回值。本机「版本 getVersion」下发 `AA 73 00`，按 v19app《安卓源码功能对照与SDK缺口》只对应 GATT DIS 软件版本 0x2A28 且明确标注「不等价」，当前真机固件不响应该命令，会 `COMMAND_TIMEOUT` 并断连，这是文档记录的既有缺口，不是取值错误。需要固件版本时，应先在 v19app 点「刷新」取得 `fwRevStr`，再用于 `queryFirmware()` 与上传 Header；空版本号会触发服务端 `TooManyResults(500)`。本 Demo 是 BLE SDK 测试工具，不含云端登录/设备列表能力，因此不展示 `fwRevStr`。
+- **固件版本 fwRevStr（重要）**：根据 `v19sdk/docs/SDK_API对外接口文档.md`，`fwRevStr` 是**数据上传接口的 HTTP Header**（服务端转换为 `firmwareVersion`），其值来自云端已绑定设备列表 `POST /api/system/sdk/devInfo/myDevList` 的 `data[].fwRevStr`；它不是 BLE 命令返回值。本机「版本 getVersion」下发 `AA 73 00`，按 v19app《安卓源码功能对照与SDK缺口》只对应 GATT DIS 软件版本 0x2A28 且明确标注「不等价」，当前真机固件不响应该命令，会 `COMMAND_TIMEOUT` 并断连，这是文档记录的既有缺口，不是取值错误。需要固件版本时，应先在 v19app 点「刷新」取得 `fwRevStr`，再用于 `queryFirmware()` 与上传 Header；空版本号会触发服务端 `TooManyResults(500)`。本 Demo 1.10.11 已提供账号密码登录（凭据由使用方自行填写、App 不内置演示账号/密码、本地 RSA 加密）、统一 Token 会话与退出登录，并通过 SDK 0.3.9 的 `RingHistoryUploader` 提供历史数据读取上传；但不含云端设备列表查询，因此仍不展示 `fwRevStr`；上传 Header 的固件值使用本 Demo 已读取的同源固件版本。
 - **危险操作**：飞行模式、解绑、恢复出厂，测试时谨慎。
 
 ### 模块导航与数据面板
@@ -204,5 +204,5 @@ scripts/
 ## 七、从 Demo 到正式 App
 
 - 保留 `RingManager` 的封装思路（单实例、回调主线程、逐包检查 status）。
-- 把按钮式测试替换为业务流程页面，接入_login Token_ 后可启用 SDK 的 `RingCloud` 做设备绑定与数据上传（注意：云端方法都是阻塞式 HTTP，必须放工作线程）。
+- 把按钮式测试替换为业务流程页面；当前「账号密码登录」的账号/密码由使用方自行填写，App 不内置演示凭据，提交后换取 Token（参考 `LongvonSDKAndroid/APP_API_DOC.md`，App mLogin 推荐、SDK get-token 兼容）。Token 通过 `CloudSession` 持久化，绑定/解绑/上传/OTA 查询统一从 `CloudSession.snapshot()` 读取；「退出登录」只清本机 Token 与有效期，云端设备绑定保持不变。睡眠/上传流程见 `docs/SDK-Demo对接总览-v1.10.11.md`；SDK 0.3.9 新增的历史数据同步在「08 云端设备管理 → 历史数据同步上传」中勾选类型后串行读取并上报（注意：云端方法都是阻塞式 HTTP，必须放工作线程）。
 - 超时/协议错误统一走 `断开 → 重连 → 重发`，命令队列不会自动续传。

@@ -117,6 +117,16 @@
                     android:textColor="@color/ios_secondary_label"
                     android:textSize="13sp" />
 
+                <!-- 串码：AA 64 00 应答的 15 字节番号字段，协议未定义字符集，按 HEX 展示；与 MAC 同页 -->
+                <TextView
+                    android:id="@+id/tvSerial"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="4dp"
+                    android:text="串码：--"
+                    android:textColor="@color/ios_secondary_label"
+                    android:textSize="13sp" />
+
                 <TextView
                     android:id="@+id/tvVersion"
                     android:layout_width="match_parent"
@@ -143,6 +153,8 @@
                 <LinearLayout android:id="@+id/sectionStream" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
                 <LinearLayout android:id="@+id/sectionOsa" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
                 <LinearLayout android:id="@+id/sectionDanger" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+                <LinearLayout android:id="@+id/sectionCloud" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+                <LinearLayout android:id="@+id/sectionAdvanced" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
                 <LinearLayout android:id="@+id/sectionDiag" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
                 <LinearLayout android:id="@+id/sectionSleep" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
                 <LinearLayout android:id="@+id/sectionVersion" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />

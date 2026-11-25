@@ -1,6 +1,7 @@
 package com.longvon.android_sdk_demo
 
 import android.Manifest
+import android.bluetooth.BluetoothAdapter
 import android.app.AlertDialog
 import android.app.DatePickerDialog
 import android.content.SharedPreferences
@@ -19,13 +20,17 @@ import android.view.GestureDetector
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.animation.DecelerateInterpolator
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.DatePicker
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.ScrollView
+import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -33,6 +38,9 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import com.v19.ring.HistorySyncReport
+import com.v19.ring.HistoryUploadKind
+import com.v19.ring.RingCloud
 import com.v19.ring.RingPacket
 import java.time.LocalDate
 import java.time.ZoneId
@@ -69,6 +77,8 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var tvStatus: TextView
     private lateinit var tvDevice: TextView
+    /** 串码行：AA 64 00 应答的 15 字节番号字段，与 MAC 同页展示。 */
+    private lateinit var tvSerial: TextView
     private lateinit var tvLegend: TextView
     /** 连接成功后展示的当前设备电量（电压/充电状态一并按协议值显示）。 */
     private lateinit var tvBattery: TextView
@@ -136,7 +146,7 @@ class MainActivity : AppCompatActivity() {
     private val allSectionIds = listOf(
         R.id.sectionBasic, R.id.sectionRealtime,
         R.id.sectionActivity, R.id.sectionMode, R.id.sectionStream, R.id.sectionOsa, R.id.sectionDanger, R.id.sectionDiag,
-        R.id.sectionSleep, R.id.sectionVersion
+        R.id.sectionSleep, R.id.sectionVersion, R.id.sectionCloud, R.id.sectionAdvanced
     )
 
     private val modules = listOf(
@@ -149,8 +159,10 @@ class MainActivity : AppCompatActivity() {
         ModuleDef("OSA监测", "OSA Monitoring", "07", "进入/退出 · 持续监测 · 状态 · 历史", "Enter/exit, continuous monitor, status, history", listOf(R.id.sectionOsa), true),
         ModuleDef("睡眠监测", "Sleep Monitoring", "08", "睡眠历史 · 检测开关 · 云端报告说明", "Sleep history, detection switch, cloud report", listOf(R.id.sectionSleep), false),
         ModuleDef("设备动作", "Device Actions", "08", "飞行模式 · 解绑 · 恢复出厂", "Flight mode, unbind, factory reset", listOf(R.id.sectionDanger), false),
-        ModuleDef("诊断工具", "Diagnostics", "09", "无过滤 BLE 扫描与日志", "Unfiltered BLE scan and logs", listOf(R.id.sectionDiag), false),
-        ModuleDef("版本管理", "Version Management", "10", "版本详情 · 版本历史 · 递增规则", "Version details, history, bump rules", listOf(R.id.sectionVersion), false)
+        ModuleDef("云端设备管理", "Cloud Device", "08", "绑定 · 云端解绑 · 系统配对 · OTA 地址查询", "Bind, cloud unbind, system pairing, OTA path", listOf(R.id.sectionCloud), false),
+        ModuleDef("高级命令", "Advanced", "09", "删除历史 · 血糖 · PPG · 运动继承", "Delete history, glucose, PPG, activity inherit", listOf(R.id.sectionAdvanced), false),
+        ModuleDef("诊断工具", "Diagnostics", "10", "无过滤 BLE 扫描与日志", "Unfiltered BLE scan and logs", listOf(R.id.sectionDiag), false),
+        ModuleDef("版本管理", "Version Management", "11", "版本详情 · 版本历史 · 递增规则", "Version details, history, bump rules", listOf(R.id.sectionVersion), false)
     )
 
     // 当前已连接设备 id，命令按钮依赖它
@@ -166,15 +178,21 @@ class MainActivity : AppCompatActivity() {
     private var rememberedMac: String? = null
 
     // 睡眠云端接入：手机号仅用于结果查询；Token 与设备 MAC 用于上传。
-    private lateinit var sleepPrefs: SharedPreferences
+    // Token 及云端配置统一由 CloudSession 持久化，其他模块调用 CloudSession.snapshot()。
     private lateinit var etSleepPhone: EditText
     private lateinit var etSleepToken: EditText
+    private lateinit var etSleepTokenMinutes: EditText
+    private lateinit var etSleepAppName: EditText
+    private lateinit var etSleepTimeZone: EditText
+    private lateinit var etSleepLanguage: EditText
     private lateinit var etSleepGateway: EditText
     private lateinit var etSleepApiBase: EditText
     private lateinit var sleepDateButton: Button
     private lateinit var btnSleepQuery: Button
     private var sleepDate: LocalDate = LocalDate.now()
     private var sleepQueryBusy = false
+    /** 历史数据同步（BLE 读取 + 云端上传）串行保护，避免与其他历史命令抢会话。 */
+    private var historySyncBusy = false
 
     // 命令按钮登记，便于统一按连接状态/忙碌状态着色
     private val commandButtons = mutableListOf<CommandButton>()
@@ -327,10 +345,11 @@ class MainActivity : AppCompatActivity() {
         rememberedMac = devicePrefs.getString("last_mac", null)
         devicePrefs.getStringSet("known_devices", null)?.let { knownDevices.addAll(it) }
         rememberedMac?.let { knownDevices.add(it) }
-        sleepPrefs = getSharedPreferences("v19_sleep_cloud", MODE_PRIVATE)
+        CloudSession.init(this)
 
         tvStatus = findViewById(R.id.tvStatus)
         tvDevice = findViewById(R.id.tvDevice)
+        tvSerial = findViewById(R.id.tvSerial)
         tvLegend = findViewById(R.id.tvLegend)
         tvBattery = findViewById(R.id.tvBattery)
         tvVersion = findViewById(R.id.tvVersion)
@@ -458,6 +477,7 @@ class MainActivity : AppCompatActivity() {
             android.util.Log.d(DIAG_TAG, "SDK_DEVICE $name [$id] ${rssi}dBm")
             if (id !in foundDevices) {
                 foundDevices[id] = name
+                if (id == connectedId) renderSerialLine()
                 addDeviceButton(id, name, rssi)
                 // 发现首台设备后再给 2s 收集其它设备，然后提前结束扫描窗口并决策，
                 // 不再让用户干等满 12s；若期间又发现更多设备则顺延窗口。
@@ -822,13 +842,39 @@ class MainActivity : AppCompatActivity() {
             cmdButton("恢复出厂 factoryReset", danger = true, bytes = { sdk.factoryReset() })
         }
 
+        // 云端设备管理：全部复用睡眠监测模块的云端配置（Token / API 地址），不另行内置密钥。
+        // 三段解绑：云端解绑（本节）→ 设备解绑 AA DE（设备动作节）→ 系统配对清除（本节）。
+        section(R.id.sectionCloud, "08 云端设备管理（复用睡眠云端配置）") {
+            button("账号密码登录") { showAccountLoginDialog() }
+            button("退出登录") { logoutCloud() }
+            button("云端绑定戒指") { cloudBindDevice() }
+            button("历史数据同步上传") { showHistorySyncDialog() }
+            button("云端解绑戒指") { cloudUnbindDevice() }
+            button("清除系统蓝牙配对") { removeSystemPairing() }
+            button("OTA固件地址查询") { queryFirmwarePath() }
+            button("云端设备管理说明") { showCloudDeviceGuide() }
+        }
+
+        // 高级命令：SDK 已实现但此前 Demo 未暴露的设备侧能力。
+        section(R.id.sectionAdvanced, "09 高级命令（SDK 已实现）") {
+            cmdButton("删除心率历史") { sdk.deleteHistory(0x01) }
+            cmdButton("删除血氧历史") { sdk.deleteHistory(0x02) }
+            cmdButton("血糖:启动采集命令") { sdk.startBloodGlucose() }
+            cmdButton("血糖:查询条数") { sdk.getBloodGlucoseCount() }
+            cmdButton("血糖:取样本") { sdk.getBloodGlucoseSample() }
+            cmdButton("停止PPG stopPpg") { sdk.stopPpg() }
+            cmdButton("PPG文件列表 getPpgFiles") { sdk.getPpgFiles() }
+            cmdButton("OTA后运动数据继承", showResult = true) { sdk.inheritActivity(100.0, 0.5, 20.0) }
+            button("高级命令与OTA说明") { showAdvancedGuide() }
+        }
+
         // 诊断：无过滤扫描，定位戒指扫不到的问题
-        section(R.id.sectionDiag, "08 诊断工具（无过滤扫描）") {
+        section(R.id.sectionDiag, "10 诊断工具（无过滤扫描）") {
             btnDiagnostic = button("诊断:无过滤扫描12s") { diagnostic.start(12000) }
         }
 
         // 版本管理：当前版本集中查看 + 构建时生成的版本历史 + 手动刷新戒指固件
-        section(R.id.sectionVersion, "09 版本管理") {
+        section(R.id.sectionVersion, "11 版本管理") {
             button("版本详情") { openVersionDialog() }
             button("版本历史") { openVersionHistoryDialog() }
             button("刷新戒指固件") { refreshVersionInfo() }
@@ -1826,7 +1872,37 @@ class MainActivity : AppCompatActivity() {
         else -> "状态：未初始化"
     }
 
+    /**
+     * 首页串码行：与 MAC 同页展示。
+     * 串码来自 BLE 广播名后缀（如 MATEYOU_3B410007 → 3B410007），不是 AA 64 00 应答的
+     * 15 字节番号字段（后者字符集未定义，仅作协议原始载荷记录在日志中）。
+     * 广播名优先取扫描阶段写入 foundDevices 的名字；直连/自动重连不走扫描，
+     * 兜底从系统 BluetoothDevice.name 读缓存名（真机日志可见 MATEYOU_3B410007）。
+     */
+    private fun deviceSerialFromName(name: String?): String {
+        if (name.isNullOrBlank()) return ""
+        val idx = name.lastIndexOf('_')
+        if (idx < 0 || idx == name.length - 1) return ""
+        val tail = name.substring(idx + 1)
+        // 真机广播名格式为 MATEYOU_<8位HEX串码>；只接受 6 位以上 HEX，避免把 MAC 或裸名称误当串码。
+        return if (tail.matches(Regex("[0-9A-Fa-f]{6,}"))) tail else ""
+    }
+
+    /** 系统侧设备名兜底：直连/自动重连不经扫描时，foundDevices 无记录，改读 BluetoothDevice.name。 */
+    private fun systemDeviceName(mac: String): String? = try {
+        if (hasPermissions()) BluetoothAdapter.getDefaultAdapter()?.getRemoteDevice(mac)?.name else null
+    } catch (_: Exception) { null }
+
+    private fun renderSerialLine() {
+        val mac = connectedId
+        val name = mac?.let { foundDevices[it] ?: systemDeviceName(it) }
+        val serial = deviceSerialFromName(name)
+        val value = if (mac != null && serial.isNotBlank()) serial else "--"
+        tvSerial.text = L10n.t("串码：$value", "Serial: $value")
+    }
+
     private fun refreshUi() {
+        renderSerialLine()
         applyButtonState(btnPermission, if (hasPermissions()) ButtonState.SUCCESS else ButtonState.IDLE)
         applyButtonState(btnOpen, if (bluetoothOpen) ButtonState.SUCCESS else ButtonState.IDLE)
         applyButtonState(btnScan, if (!hasPermissions()) ButtonState.DISABLED else if (scanning || connecting) ButtonState.BUSY else ButtonState.IDLE)
@@ -2000,8 +2076,9 @@ class MainActivity : AppCompatActivity() {
                 val display = seg.take(3)
                 versionInfo.firmware = if (display.isEmpty() || display.all { it == 0 }) "无数据"
                     else display.joinToString(".") { "%02d".format(it) }
+                // 番号字段是协议原始载荷（字符集未定义），仅作诊断记录；设备串码另取 BLE 广播名后缀。
                 versionInfo.firmwareRaw = RingProtocolHex.hex(info.serial)
-                appendLog("[版本信息] 戒指固件版本(AA 64 00, getFirmwareVersion)：${versionInfo.firmware} · 原始4段 ${seg.joinToString(".")} · 番号字段 ${versionInfo.firmwareRaw}")
+                appendLog("[版本信息] 戒指固件版本(AA 64 00, getFirmwareVersion)：${versionInfo.firmware} · 原始4段 ${seg.joinToString(".")} · 番号字段(非串码) ${versionInfo.firmwareRaw}")
             } else {
                 versionInfo.firmware = if (failure.isNullOrEmpty()) "无数据" else "读取失败：$failure"
                 appendLog("[版本信息] 固件版本读取失败：$failure")
@@ -2013,6 +2090,8 @@ class MainActivity : AppCompatActivity() {
             // （如 01.08.05）。连接后自动补读 DIS；仅当私有命令无有效值时用它兜底摘要展示，
             // 两个来源在详情弹窗中仍分别标注，避免互相冒充。
             fetchDisVersions(auto = true)
+            // 直连不经扫描时系统设备名缓存可能晚于连接就绪，延时补绘一次串码行。
+            mainHandler.postDelayed({ renderSerialLine() }, 800L)
         }
     }
 
@@ -2171,6 +2250,7 @@ class MainActivity : AppCompatActivity() {
         versionInfo.disSoftware = "未读取"
         versionInfo.connected = false
         renderVersionSummary()
+        renderSerialLine()
         versionDialog.update(versionInfo)
     }
 
@@ -2182,8 +2262,8 @@ class MainActivity : AppCompatActivity() {
     private fun addSleepCloudFields(container: LinearLayout) {
         container.addView(TextView(this).apply {
             text = L10n.t(
-                "云端接入：手机号只用于查询；上传使用用户 Token + 设备 MAC。",
-                "Cloud: phone is only for query; upload uses user token + device MAC."
+                "云端接入：手机号只用于查询；绑定/上传使用用户 Token + 设备 MAC。Token 有效期、appName、时区按官方文档手动填写。",
+                "Cloud: phone is only for query; bind/upload use user token + device MAC. Token validity, appName and timezone follow the official doc."
             )
             textSize = 12f
             setTextColor(ContextCompat.getColor(context, R.color.ios_secondary_label))
@@ -2194,28 +2274,56 @@ class MainActivity : AppCompatActivity() {
             container,
             L10n.t("手机号 / 用户唯一标识", "Phone / user ID"),
             L10n.t("与获取用户 Token 的 username 明文一致", "Must match the Token username"),
-            sleepPrefs.getString("phone", "") ?: "",
+            CloudSession.phone(),
             InputType.TYPE_CLASS_TEXT
         )
         etSleepToken = makeSleepEdit(
             container,
             L10n.t("用户 Token", "User token"),
             L10n.t("由合作方后台换取，仅保存在本机", "Issued by your backend; stored locally"),
-            sleepPrefs.getString("token", "") ?: "",
+            CloudSession.token(),
             InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+        )
+        etSleepTokenMinutes = makeSleepEdit(
+            container,
+            L10n.t("Token 有效期（分钟）", "Token validity (minutes)"),
+            L10n.t("官方 expires_in 示例 10080 = 7 天", "Official expires_in 10080 = 7 days"),
+            CloudSession.tokenMinutes().toString(),
+            InputType.TYPE_CLASS_NUMBER
+        )
+        etSleepAppName = makeSleepEdit(
+            container,
+            L10n.t("appName（与换取 Token 时一致）", "appName (same as token request)"),
+            L10n.t("默认 MATEYOU", "Default MATEYOU"),
+            CloudSession.appName(),
+            InputType.TYPE_CLASS_TEXT
+        )
+        etSleepTimeZone = makeSleepEdit(
+            container,
+            L10n.t("TimeZone（Java 时区 ID）", "TimeZone (Java zone ID)"),
+            L10n.t("例如 Asia/Shanghai", "e.g. Asia/Shanghai"),
+            CloudSession.timeZone(),
+            InputType.TYPE_CLASS_TEXT
+        )
+        etSleepLanguage = makeSleepEdit(
+            container,
+            L10n.t("My-Language", "My-Language"),
+            L10n.t("zh 或 en", "zh or en"),
+            CloudSession.language(),
+            InputType.TYPE_CLASS_TEXT
         )
         etSleepGateway = makeSleepEdit(
             container,
             L10n.t("查询网关地址", "Query gateway"),
             L10n.t("例如 http://127.0.0.1:8787", "e.g. http://127.0.0.1:8787"),
-            sleepPrefs.getString("gateway", "") ?: "",
+            CloudSession.queryGateway(),
             InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
         )
         etSleepApiBase = makeSleepEdit(
             container,
             L10n.t("上传 API 地址", "Upload API base URL"),
             L10n.t("默认 https://api.longvon.com", "Default https://api.longvon.com"),
-            sleepPrefs.getString("apiBase", "https://api.longvon.com") ?: "https://api.longvon.com",
+            CloudSession.apiBase(),
             InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
         )
 
@@ -2289,23 +2397,601 @@ class MainActivity : AppCompatActivity() {
 
     private fun saveSleepCloudConfigFromUi() {
         if (!::etSleepPhone.isInitialized) return
-        sleepPrefs.edit()
-            .putString("phone", etSleepPhone.text.toString().trim())
-            .putString("token", etSleepToken.text.toString().trim())
-            .putString("gateway", etSleepGateway.text.toString().trim())
-            .putString("apiBase", etSleepApiBase.text.toString().trim())
-            .apply()
+        CloudSession.saveConfig(
+            phone = etSleepPhone.text.toString(),
+            token = etSleepToken.text.toString(),
+            tokenMinutes = etSleepTokenMinutes.text.toString(),
+            appName = etSleepAppName.text.toString(),
+            timeZone = etSleepTimeZone.text.toString(),
+            language = etSleepLanguage.text.toString(),
+            gateway = etSleepGateway.text.toString(),
+            apiBase = etSleepApiBase.text.toString()
+        )
     }
 
+    /** 所有云端能力的统一配置入口：先同步 UI 输入，再从 CloudSession 读取持久化快照。 */
     private fun sleepCloudSettings(): SleepCloudSettings {
         saveSleepCloudConfigFromUi()
-        return SleepCloudSettings(
-            phonenumber = etSleepPhone.text.toString().trim(),
-            userToken = etSleepToken.text.toString().trim(),
-            queryGateway = etSleepGateway.text.toString().trim(),
-            apiBaseUrl = etSleepApiBase.text.toString().trim().ifBlank { "https://api.longvon.com" },
-            appVersion = demoVersionText()
+        return CloudSession.snapshot(appVersion = demoVersionText())
+    }
+
+    // ---------------------------------------------------------------------
+    // 云端设备管理：复用 sleepCloudSettings()，不单独持有渠道密钥
+    // ---------------------------------------------------------------------
+
+    private fun requireCloudMac(): String? {
+        val mac = connectedId
+        if (mac == null) toast(L10n.t("请先连接戒指", "Connect a ring first"))
+        return mac
+    }
+
+    private fun cloudBindDevice() = showCloudBindDialog()
+
+    /** 云端绑定请求字段全部可手动修改，避免隐式使用睡眠页缓存或错误的有效期。 */
+    private fun showCloudBindDialog() {
+        val settings = sleepCloudSettings()
+        val container = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(8), dp(20), dp(4))
+        }
+        val etMac = cloudDialogInput(
+            container, L10n.t("devMac（设备 MAC，可手动修改）", "devMac (editable)"),
+            "AA:BB:CC:DD:EE:FF", connectedId ?: "", InputType.TYPE_CLASS_TEXT
         )
+        val etBase = cloudDialogInput(
+            container, L10n.t("API 地址", "API base URL"), "https://api.longvon.com",
+            settings.apiBaseUrl, InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
+        )
+        val etToken = cloudDialogInput(
+            container, L10n.t("用户 Token", "User token"),
+            L10n.t("Bearer 后面的完整 token", "Full token after Bearer"),
+            settings.userToken, InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+        )
+        val etMinutes = cloudDialogInput(
+            container, L10n.t("Token 有效期（分钟）", "Token validity (minutes)"), "10080",
+            settings.tokenMinutes.toString(), InputType.TYPE_CLASS_NUMBER
+        )
+        val etApp = cloudDialogInput(
+            container, L10n.t("appName（与获取 Token 时一致）", "appName (same as token request)"),
+            "MATEYOU", settings.appName, InputType.TYPE_CLASS_TEXT
+        )
+        val etZone = cloudDialogInput(
+            container, L10n.t("TimeZone（Java 时区 ID）", "TimeZone (Java zone ID)"),
+            "Asia/Shanghai", settings.timeZone, InputType.TYPE_CLASS_TEXT
+        )
+        val etLang = cloudDialogInput(
+            container, L10n.t("My-Language", "My-Language"), "zh", settings.language,
+            InputType.TYPE_CLASS_TEXT
+        )
+        val preview = TextView(this).apply {
+            textSize = 11f
+            setTextColor(ContextCompat.getColor(context, R.color.ios_secondary_label))
+            setPadding(0, dp(8), 0, 0)
+        }
+        container.addView(preview)
+
+        fun refreshPreview() {
+            preview.text = L10n.t(
+                "请求：POST ${etBase.text.toString().trim().ifBlank { "https://api.longvon.com" }}/api/system/sdk/devInfo/bindDevByMac\n" +
+                    "Headers：Content-Type: application/json · Authorization: Bearer **** · TimeZone: ${etZone.text.toString().trim()} · My-Language: ${etLang.text.toString().trim()}\n" +
+                    "Body：{\"devMac\":\"${etMac.text.toString().trim().uppercase()}\"}\n" +
+                    "Token 有效期仅用于本地判断是否过期，不会发送到服务端。",
+                "POST ${etBase.text.toString().trim().ifBlank { "https://api.longvon.com" }}/api/system/sdk/devInfo/bindDevByMac\n" +
+                    "Headers: Content-Type: application/json · Authorization: Bearer **** · TimeZone: ${etZone.text.toString().trim()} · My-Language: ${etLang.text.toString().trim()}\n" +
+                    "Body: {\"devMac\":\"${etMac.text.toString().trim().uppercase()}\"}\n" +
+                    "Token validity is local-only; it is never sent to the server."
+            )
+        }
+        listOf(etMac, etBase, etZone, etLang).forEach { edit ->
+            edit.addTextChangedListener(object : android.text.TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = refreshPreview()
+                override fun afterTextChanged(s: android.text.Editable?) = Unit
+            })
+        }
+        refreshPreview()
+
+        val dialog = androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle(L10n.t("云端绑定戒指（手动核对字段）", "Cloud bind ring (verify fields)"))
+            .setView(ScrollView(this).apply { addView(container) })
+            .setNegativeButton(L10n.t("取消", "Cancel"), null)
+            .setPositiveButton(L10n.t("确认绑定", "Bind"), null)
+            .create()
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val mac = etMac.text.toString().trim().uppercase()
+                if (!Regex("(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}").matches(mac)) {
+                    toast(L10n.t("devMac 格式应为 AA:BB:CC:DD:EE:FF", "devMac must be AA:BB:CC:DD:EE:FF"))
+                    return@setOnClickListener
+                }
+                val base = etBase.text.toString().trim()
+                if (!base.startsWith("https://")) {
+                    toast(L10n.t("API 地址必须以 https:// 开头", "API base URL must start with https://"))
+                    return@setOnClickListener
+                }
+                val token = etToken.text.toString().trim()
+                if (token.isEmpty() || token.any(Char::isWhitespace)) {
+                    toast(L10n.t("请输入完整且无空格的用户 Token", "Enter a complete token without spaces"))
+                    return@setOnClickListener
+                }
+                val minutes = etMinutes.text.toString().trim().toIntOrNull()
+                if (minutes == null || minutes <= 0) {
+                    toast(L10n.t("Token 有效期必须是正整数分钟", "Token validity must be a positive integer"))
+                    return@setOnClickListener
+                }
+                val zone = etZone.text.toString().trim().ifBlank { "Asia/Shanghai" }
+                val validZone = runCatching { ZoneId.of(zone) }.isSuccess
+                if (!validZone) {
+                    toast(L10n.t("TimeZone 不是合法 Java 时区 ID", "TimeZone is not a valid Java zone ID"))
+                    return@setOnClickListener
+                }
+                val edited = settings.copy(
+                    userToken = token,
+                    apiBaseUrl = base,
+                    appName = etApp.text.toString().trim().ifBlank { "MATEYOU" },
+                    timeZone = zone,
+                    tokenMinutes = minutes.coerceIn(1, 10080 * 10),
+                    language = etLang.text.toString().trim().ifBlank { "zh" }
+                )
+                saveSleepCloudConfigFromUi()
+                CloudSession.saveLogin(token, minutes, edited.appName, zone, edited.language, base)
+                etSleepToken.setText(token)
+                etSleepTokenMinutes.setText(minutes.toString())
+                etSleepAppName.setText(edited.appName)
+                etSleepTimeZone.setText(zone)
+                etSleepLanguage.setText(edited.language)
+                etSleepApiBase.setText(base)
+                dialog.dismiss()
+                appendLog("[云端设备] 绑定 $mac · appName=${edited.appName} · TimeZone=$zone · tokenTTL=${minutes}分钟")
+                SleepCloudClient(edited).bindDevice(mac) { ok, message ->
+                    appendLog("[云端设备] $message")
+                    toast(if (ok) message else L10n.t("绑定失败：$message", "Bind failed: $message"))
+                }
+            }
+        }
+        dialog.show()
+    }
+
+    private fun cloudDialogInput(
+        container: LinearLayout,
+        label: String,
+        hint: String,
+        value: String,
+        inputType: Int
+    ): EditText {
+        container.addView(TextView(this).apply {
+            text = label
+            textSize = 12f
+            setTextColor(ContextCompat.getColor(context, R.color.ios_secondary_label))
+            setPadding(0, 6, 0, 2)
+        })
+        return EditText(this).apply {
+            this.hint = hint
+            setText(value)
+            this.inputType = inputType
+            textSize = 13f
+            setTextColor(ContextCompat.getColor(context, R.color.ios_label))
+            setHintTextColor(ContextCompat.getColor(context, R.color.ios_tertiary_label))
+            setBackgroundResource(R.drawable.bg_input)
+            setPadding(dp(10), dp(8), dp(10), dp(8))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { setMargins(0, 0, 0, 4) }
+            container.addView(this)
+        }
+    }
+
+    /** 账号密码登录：按参考 App 文档走 mLogin，同时保留 SDK get-token 兼容模式。 */
+    private fun showAccountLoginDialog() {
+        // 正式版不内置任何账号/密码，凭据由用户在输入框中自行填写；不写日志/SharedPreferences。
+        val settings = sleepCloudSettings()
+        val container = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(8), dp(20), dp(4))
+        }
+        container.addView(TextView(this).apply {
+            text = L10n.t("登录方式", "Login mode")
+            textSize = 12f
+            setTextColor(ContextCompat.getColor(context, R.color.ios_secondary_label))
+            setPadding(0, 6, 0, 2)
+        })
+        val modes = arrayOf(
+            L10n.t("App mLogin（账号密码，推荐）", "App mLogin (account/password, recommended)"),
+            L10n.t("SDK get-token（兼容）", "SDK get-token (compatible)")
+        )
+        val spinner = Spinner(this).apply {
+            adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_spinner_dropdown_item, modes)
+        }
+        container.addView(spinner)
+
+        val etLoginUrl = cloudDialogInput(
+            container, L10n.t("登录地址（完整 URL）", "Login URL (full URL)"),
+            "https://admin.longvon.com/dev-api/auth/mLogin",
+            "https://admin.longvon.com/dev-api/auth/mLogin",
+            InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
+        )
+        val etUser = cloudDialogInput(
+            container, L10n.t("账号", "Account"),
+            L10n.t("1–50 位字母或数字", "1-50 letters or digits"), "", InputType.TYPE_CLASS_TEXT
+        )
+        val etPass = cloudDialogInput(
+            container, L10n.t("密码", "Password"),
+            L10n.t("本地 RSA 加密后发送，不写日志", "RSA encrypted locally; never logged"),
+            "", InputType.TYPE_CLASS_TEXT
+        )
+        val etKey = cloudDialogInput(
+            container, "accessKey", L10n.t("服务方分配，SDK 模式必填", "Issued by vendor; required for SDK mode"), "",
+            InputType.TYPE_CLASS_TEXT
+        )
+        val etSecret = cloudDialogInput(
+            container, "accessSecret", L10n.t("服务方分配，不保存", "Issued by vendor; not stored"), "",
+            InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+        )
+        val etApp = cloudDialogInput(
+            container, "appName", L10n.t("App=MATEYOU / SDK=JM", "App=MATEYOU / SDK=JM"),
+            "MATEYOU", InputType.TYPE_CLASS_TEXT
+        )
+        val etTenant = cloudDialogInput(
+            container, "tenantCode", L10n.t("参考文档默认 LF", "Default LF in reference doc"),
+            "LF", InputType.TYPE_CLASS_TEXT
+        )
+        val etZone = cloudDialogInput(
+            container, L10n.t("TimeZone（Java 时区 ID）", "TimeZone (Java zone ID)"),
+            "Asia/Shanghai", settings.timeZone, InputType.TYPE_CLASS_TEXT
+        )
+        val etLang = cloudDialogInput(
+            container, "My-Language", "zh", settings.language, InputType.TYPE_CLASS_TEXT
+        )
+        container.addView(TextView(this).apply {
+            text = L10n.t(
+                "账号与密码由使用方自行填写，App 不内置任何演示凭据；在本机用内置公钥做 RSA/ECB/PKCS1Padding 加密后发送，私钥只在服务端。\n" +
+                    "密码只保存在当前输入框，不写入日志或偏好；关闭弹窗即丢弃。\n" +
+                    "expires_in 在两份文档中分别为秒/分钟：大于等于 100000 按秒换算，否则按分钟。绑定/上传 API 地址仍取睡眠页配置。",
+                "Account and password must be entered by the user; no demo credentials are bundled in the App. " +
+                    "They are encrypted locally with RSA/ECB/PKCS1Padding and the private key stays on the server.\n" +
+                    "The password lives only in the current input field, never in logs or preferences, and is discarded when the dialog closes.\n" +
+                    "expires_in is seconds in one doc and minutes in another: >=100000 is converted from seconds, " +
+                    "otherwise treated as minutes. Bind/upload API base still comes from the sleep settings."
+            )
+            textSize = 11f
+            setTextColor(ContextCompat.getColor(context, R.color.ios_secondary_label))
+            setPadding(0, dp(8), 0, 0)
+        })
+
+        spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: android.view.View?, position: Int, id: Long) {
+                if (position == 0) {
+                    etLoginUrl.setText("https://admin.longvon.com/dev-api/auth/mLogin")
+                    etApp.setText("MATEYOU")
+                } else {
+                    etLoginUrl.setText("https://api.longvon.com/api/auth/get-token")
+                    etApp.setText("JM")
+                }
+            }
+            override fun onNothingSelected(parent: AdapterView<*>?) = Unit
+        }
+
+        val dialog = androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle(L10n.t("账号密码登录（手动字段）", "Account/password login (manual fields)"))
+            .setView(ScrollView(this).apply { addView(container) })
+            .setNegativeButton(L10n.t("取消", "Cancel"), null)
+            .setPositiveButton(L10n.t("登录并保存", "Login and save"), null)
+            .create()
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val url = etLoginUrl.text.toString().trim()
+                if (!url.startsWith("https://")) {
+                    toast(L10n.t("登录地址必须以 https:// 开头", "Login URL must start with https://"))
+                    return@setOnClickListener
+                }
+                val user = etUser.text.toString().trim()
+                if (!Regex("^[A-Za-z0-9]{1,50}$").matches(user)) {
+                    toast(L10n.t("账号须为 1–50 位字母或数字", "Account must be 1-50 letters or digits"))
+                    return@setOnClickListener
+                }
+                val password = etPass.text.toString()
+                if (password.isEmpty()) {
+                    toast(L10n.t("请输入密码", "Enter the password"))
+                    return@setOnClickListener
+                }
+                val app = etApp.text.toString().trim().ifBlank { "MATEYOU" }
+                val zone = etZone.text.toString().trim().ifBlank { "Asia/Shanghai" }
+                if (runCatching { ZoneId.of(zone) }.isFailure) {
+                    toast(L10n.t("TimeZone 不是合法 Java 时区 ID", "TimeZone is not a valid Java zone ID"))
+                    return@setOnClickListener
+                }
+                val tenant = etTenant.text.toString().trim()
+                val key = etKey.text.toString()
+                val secret = etSecret.text.toString()
+                val language = etLang.text.toString().trim().ifBlank { "zh" }
+                dialog.dismiss()
+                appendLog("[云端设备] 账号密码登录 · $url · appName=$app · tenantCode=$tenant（密码不写日志）")
+                SleepCloudClient(settings).loginByPassword(
+                    url, user, password, key, secret, app, tenant, zone, language
+                ) { ok, message, minutes, detail ->
+                    if (!ok) {
+                        appendLog("[云端设备] 登录失败：$message")
+                        toast(L10n.t("登录失败：$message", "Login failed: $message"))
+                        return@loginByPassword
+                    }
+                    val ttl = minutes ?: 10080
+                    val masked = if (message.length <= 10) message else message.take(6) + "****" + message.takeLast(4)
+                    CloudSession.saveLogin(message, ttl, app, zone, language, settings.apiBaseUrl)
+                    if (::etSleepToken.isInitialized) etSleepToken.setText(message)
+                    if (::etSleepTokenMinutes.isInitialized) etSleepTokenMinutes.setText(ttl.toString())
+                    if (::etSleepAppName.isInitialized) etSleepAppName.setText(app)
+                    if (::etSleepTimeZone.isInitialized) etSleepTimeZone.setText(zone)
+                    if (::etSleepLanguage.isInitialized) etSleepLanguage.setText(language)
+                    val success = L10n.t(
+                        "登录成功：$masked\n$detail\n本地保存有效期 $ttl 分钟；绑定/上传地址 ${settings.apiBaseUrl}",
+                        "Login succeeded: $masked\n$detail\nSaved validity $ttl minutes; bind/upload base ${settings.apiBaseUrl}"
+                    )
+                    appendLog("[云端设备] $success")
+                    appendLog("[云端设备] Token 已写回云端绑定/上传配置，可继续执行云端绑定、解绑与数据上传")
+                    androidx.appcompat.app.AlertDialog.Builder(this)
+                        .setTitle(L10n.t("登录成功", "Login succeeded"))
+                        .setMessage(success)
+                        .setPositiveButton(L10n.t("知道了", "OK"), null)
+                        .show()
+                }
+            }
+        }
+        dialog.show()
+    }
+
+    /** 退出登录：只清本机 Token 会话，不解绑云端设备、不操作戒指。 */
+    private fun logoutCloud() {
+        val token = CloudSession.token()
+        if (token.isBlank()) {
+            toast(L10n.t("当前未登录，无需退出", "Not logged in"))
+            return
+        }
+        val masked = if (token.length <= 10) token else token.take(6) + "****" + token.takeLast(4)
+        androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle(L10n.t("退出登录确认", "Confirm logout"))
+            .setMessage(L10n.t(
+                "将清除本机 Token（$masked）与有效期；云端设备绑定与戒指连接保持不变。其他需要 Token 的云端操作需重新登录。",
+                "Clear local token ($masked) and validity. Cloud device binding and ring connection remain unchanged. Sign in again before other cloud operations."
+            ))
+            .setNegativeButton(L10n.t("取消", "Cancel"), null)
+            .setPositiveButton(L10n.t("退出登录", "Log out")) { _, _ ->
+                CloudSession.clearLogin()
+                if (::etSleepToken.isInitialized) etSleepToken.setText("")
+                if (::etSleepTokenMinutes.isInitialized) etSleepTokenMinutes.setText("10080")
+                appendLog("[云端设备] 已退出登录，本机 Token 已清除；云端设备绑定保持不变")
+                toast(L10n.t("已退出登录，本机 Token 已清除", "Logged out; local token cleared"))
+            }
+            .show()
+    }
+
+    private fun cloudUnbindDevice() {
+        val mac = requireCloudMac() ?: return
+        androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle(L10n.t("云端解绑确认", "Confirm cloud unbind"))
+            .setMessage(L10n.t(
+                "解除 $mac 的云端绑定？只清云端归属，不会断开戒指，也不会清除系统配对。",
+                "Unbind $mac from cloud? Only clears cloud ownership; ring stays connected and system pairing remains."
+            ))
+            .setNegativeButton(L10n.t("取消", "Cancel"), null)
+            .setPositiveButton(L10n.t("确认解绑", "Unbind")) { _, _ ->
+                appendLog("[云端设备] 云端解绑 $mac")
+                SleepCloudClient(sleepCloudSettings()).unbindDevice(mac) { ok, message ->
+                    appendLog("[云端设备] $message")
+                    toast(if (ok) message else L10n.t("解绑失败：$message", "Unbind failed: $message"))
+                }
+            }.show()
+    }
+
+    /**
+     * SDK 0.3.6 起提供、0.3.7 修复云端错误提示：从戒指读取历史并上传官方云端接口。
+     * 选用项默认全开；任一类型失败不影响其余类型继续同步，结果统一汇总。
+     */
+    private fun showHistorySyncDialog() {
+        val mac = requireCloudMac() ?: return
+        if (historySyncBusy) {
+            toast(L10n.t("历史同步正在进行中", "History sync is running"))
+            return
+        }
+        val settings = sleepCloudSettings()
+        if (settings.userToken.isBlank()) {
+            toast(L10n.t("请先登录后获取 Token", "Sign in to get a token first"))
+            return
+        }
+        val kinds = HistoryUploadKind.values()
+        val container = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(4), dp(20), dp(4))
+        }
+        val boxes = kinds.map { kind ->
+            CheckBox(this).apply {
+                text = L10n.t("${kind.label}\n${kind.description}", "${kind.label}\n${kind.description}")
+                isChecked = true
+                textSize = 13f
+                setTextColor(ContextCompat.getColor(context, R.color.ios_label))
+                setPadding(0, dp(4), 0, dp(4))
+            }.also { container.addView(it) }
+        }
+        container.addView(TextView(this).apply {
+            text = L10n.t(
+                "从戒指逐类读取历史并按官方接口上传。上传成功后不会自动删除戒指历史；单批超过 500 条会中止并提示分批。",
+                "Read each history type from the ring and upload via the official API. Device history is never deleted automatically; batches over 500 rows are rejected."
+            )
+            textSize = 11f
+            setTextColor(ContextCompat.getColor(context, R.color.ios_secondary_label))
+            setPadding(0, dp(8), 0, 0)
+        })
+        androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle(L10n.t("历史数据同步上传", "Sync ring history"))
+            .setView(ScrollView(this).apply { addView(container) })
+            .setNegativeButton(L10n.t("取消", "Cancel"), null)
+            .setPositiveButton(L10n.t("开始同步", "Start sync")) { _, _ ->
+                val selected = kinds.filterIndexed { index, _ -> boxes[index].isChecked }
+                if (selected.isEmpty()) {
+                    toast(L10n.t("请至少选择一项", "Select at least one item"))
+                    return@setPositiveButton
+                }
+                startHistorySync(mac, settings, selected)
+            }
+            .show()
+    }
+
+    private fun startHistorySync(
+        mac: String,
+        settings: SleepCloudSettings,
+        kinds: List<HistoryUploadKind>
+    ) {
+        val cloud = try {
+            RingCloud(
+                settings.apiBaseUrl.trim(),
+                settings.appName.trim().ifBlank { "MATEYOU" },
+                settings.timeZone.trim().ifBlank { "Asia/Shanghai" },
+                settings.appVersion,
+                settings.language.trim().ifBlank { "zh" },
+                15000
+            ).also {
+                it.setUserToken(settings.userToken.trim(), settings.tokenMinutes.coerceIn(1, 10080 * 10))
+            }
+        } catch (e: Exception) {
+            toast(L10n.t("云端配置无效：${e.message}", "Invalid cloud settings: ${e.message}"))
+            return
+        }
+        val name = foundDevices[mac] ?: ""
+        historySyncBusy = true
+        appendLog("[历史同步] 开始：${kinds.joinToString("、") { it.label }} · devMac=$mac")
+        manager.syncHistory(
+            cloud = cloud,
+            mac = mac,
+            firmwareVersion = versionInfo.firmware,
+            deviceName = name,
+            kinds = kinds,
+            progress = { message -> appendLog("[历史同步] $message") },
+            done = { report -> onHistorySyncDone(report) }
+        )
+    }
+
+    private fun onHistorySyncDone(report: HistorySyncReport) {
+        historySyncBusy = false
+        val detail = "${report.summary()}\n合计 ${report.totalRows} 条上传记录"
+        appendLog("[历史同步] 完成：${if (report.success) "全部成功" else "存在失败"}\n$detail")
+        if (report.success) {
+            showSleepCloudResult(L10n.t("历史同步完成", "History sync complete"), detail)
+        } else {
+            toast(L10n.t("历史同步存在失败，详见日志", "History sync had failures; see log"))
+        }
+    }
+
+    private fun removeSystemPairing() {
+        val mac = requireCloudMac() ?: return
+        androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle(L10n.t("清除系统配对确认", "Confirm remove pairing"))
+            .setMessage(L10n.t(
+                "清除 $mac 的系统蓝牙配对？仅作用于系统配对表，不断开当前连接、不影响云端绑定。部分机型会拒绝该操作。",
+                "Remove system Bluetooth pairing for $mac? Only affects the OS pairing table; does not disconnect or unbind in cloud. Some devices reject this."
+            ))
+            .setNegativeButton(L10n.t("取消", "Cancel"), null)
+            .setPositiveButton(L10n.t("确认清除", "Remove")) { _, _ ->
+                appendLog("[云端设备] 清除系统配对 $mac")
+                manager.removePairing(mac) { err ->
+                    val ok = err.isEmpty()
+                    val message = if (ok) "系统配对已清除：$mac" else "清除失败：$err"
+                    appendLog("[云端设备] $message")
+                    toast(message)
+                }
+            }.show()
+    }
+
+    private fun queryFirmwarePath() {
+        val version = versionInfo.firmware
+            .takeIf { it !in listOf("", "未读取", "无数据") && !it.startsWith("读取失败") }
+        if (version == null) {
+            toast(L10n.t("请先读取戒指固件版本", "Read ring firmware version first"))
+            return
+        }
+        appendLog("[云端设备] 查询固件升级包路径 version=$version")
+        SleepCloudClient(sleepCloudSettings()).queryFirmwarePath(version, "") { ok, message ->
+            appendLog("[云端设备] $message")
+            toast(if (ok) message else L10n.t("查询失败：$message", "Query failed: $message"))
+        }
+    }
+
+    private fun showCloudDeviceGuide() {
+        val body = L10n.t(
+                "【官方接口（SDK_API对外接口文档 2026-11-15）】\n" +
+                    "· 账号密码登录（参考 APP_API_DOC.md）：App 推荐 POST /dev-api/auth/mLogin（appName=MATEYOU、tenantCode=LF），" +
+                    "SDK 兼容 POST /api/auth/get-token（appName=JM）。账号/密码在本机用内置公钥 RSA 加密后发送，密码不保存。\n" +
+                    "· Demo「账号密码登录」弹窗可手填登录地址、账号、密码、accessKey/accessSecret、appName、tenantCode、TimeZone；" +
+                    "expires_in 按秒/分钟自动识别后写回睡眠配置。接口需服务端加入网关认证白名单。\n" +
+                    "· Token 持久化：登录后由 CloudSession 统一保存到本机，绑定/解绑/上传/OTA 查询均从 CloudSession.snapshot() 读取；" +
+                    "「退出登录」只清本机 Token 与有效期，不解绑云端设备。\n" +
+                    "· 绑定戒指：POST /api/system/sdk/devInfo/bindDevByMac，Body 仅 devMac；" +
+                    "重复绑定不保证成功。Demo「云端绑定戒指」弹窗可手动核对 devMac、Token、有效期、appName、TimeZone、My-Language，并显示实际请求预览。\n" +
+                    "· 健康数据上传：baseDataRecord/batchInsert（type=4 睡眠 / type=5 RRI）、" +
+                    "血氧/体温/步数/OSA 五类，见睡眠监测模块。\n\n" +
+                    "【渠道私有接口（官方文档未列，需向服务方确认后再用）】\n" +
+                    "· 云端解绑：POST /api/system/sdk/devInfo/removeDev（渠道 SDK 专有路径）。\n" +
+                    "· OTA 固件地址查询：POST /api/system/sdk/devInfo/firmware-update（渠道 SDK 专有路径）。\n" +
+                    "官方文档全文未包含解绑与固件升级接口；这两个按钮仅演示渠道 SDK 的调用方式，" +
+                    "不保证在官方环境可用。SDK 不内置 DFU 烧录，Demo 不伪造升级成功。\n\n" +
+                    "【本地操作】\n" +
+                    "· 设备解绑：AA DE（设备动作模块）。\n" +
+                    "· 清除系统配对：SDK removePairing() 走系统隐藏 API，仅清配对表，部分机型会拒绝。\n" +
+                    "完整三段解绑：云端解绑（渠道私有） → 设备解绑 AA DE → 清除系统配对。",
+                "【Official API (SDK_API doc 2026-11-15)】\n" +
+                    "· Account/password login (per APP_API_DOC.md): App uses POST /dev-api/auth/mLogin " +
+                    "(appName=MATEYOU, tenantCode=LF); SDK-compatible mode uses POST /api/auth/get-token (appName=JM). " +
+                    "Account/password are RSA-encrypted locally with the built-in public key; password is never stored.\n" +
+                    "· The demo dialog lets you edit login URL, account, password, accessKey/accessSecret, appName, " +
+                    "tenantCode and TimeZone. expires_in is auto-detected as seconds/minutes and written back. " +
+                    "The endpoint must be whitelisted on the gateway.\n" +
+                    "· Token persistence: login stores the token via CloudSession; bind/unbind/upload/OTA query all read " +
+                    "CloudSession.snapshot(). Log out clears only the local token and TTL, not the cloud binding.\n" +
+                    "· Cloud bind: POST /api/system/sdk/devInfo/bindDevByMac, body only devMac; " +
+                    "repeated binding is not guaranteed to succeed. The bind dialog lets you edit devMac, token, TTL, " +
+                    "appName, TimeZone and My-Language, and previews the exact request.\n" +
+                    "· Health uploads: baseDataRecord/batchInsert (type=4 sleep / type=5 RRI) plus " +
+                    "SpO2/temperature/steps/OSA; see the Sleep Monitoring module.\n\n" +
+                    "【Channel-private endpoints (NOT in the official doc; confirm with the vendor)】\n" +
+                    "· Cloud unbind: POST /api/system/sdk/devInfo/removeDev (channel SDK only).\n" +
+                    "· OTA path query: POST /api/system/sdk/devInfo/firmware-update (channel SDK only).\n" +
+                    "The official document contains no unbind or firmware-upgrade endpoint; these two buttons " +
+                    "only demonstrate the channel SDK call and are not guaranteed to work on the official environment. " +
+                    "The SDK has no DFU engine and the demo never fakes an upgrade.\n\n" +
+                    "【Local actions】\n" +
+                    "· Device unbind: AA DE (Device Actions module).\n" +
+                    "· Remove system pairing: SDK removePairing() uses a hidden OS API; some devices reject it.\n" +
+                    "Full three-step unbind: cloud unbind (private) -> device unbind AA DE -> remove system pairing."
+        )
+        androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle(L10n.t("云端设备管理说明", "Cloud Device Management"))
+            .setMessage(body)
+            .setPositiveButton(L10n.t("知道了", "OK"), null)
+            .show()
+    }
+
+    private fun showAdvancedGuide() {
+        val body = L10n.t(
+                "这些命令是 SDK 已实现、此前 Demo 未暴露的设备侧能力：\n" +
+                    "· 删除历史：AA 62 + 类型，设备侧物理删除，不可恢复。\n" +
+                    "· 血糖三命令：AA 54 启动 / AA AA 00 查条数 / AA AA 01 取样本，只返回原始特征，不输出血糖浓度。" +
+                    "连续采集请用 SDK collectBloodGlucose()（UTS 层，AAR 暂未暴露）。\n" +
+                    "· 停止 PPG：AA DC，关闭 PPG 采集。\n" +
+                    "· PPG 文件列表：AA DB 01，真机可能返回 FE 拒绝帧。\n" +
+                    "· OTA 后运动数据继承：AA 87，写入步数/公里/卡路里，不是固件升级传输。\n\n" +
+                    "部分命令在真机上返回 FE 拒绝帧（功能未开启或固件不支持），属设备侧限制，不是 SDK 错误。",
+                "Commands already implemented in the SDK but not previously exposed in the demo:\n" +
+                    "· Delete history: AA 62 + type; irreversible on-device deletion.\n" +
+                    "· Glucose: AA 54 start / AA AA 00 count / AA AA 01 sample; raw features only, no concentration.\n" +
+                    "· Stop PPG: AA DC.\n" +
+                    "· PPG file list: AA DB 01; may return FE rejected on real hardware.\n" +
+                    "· Activity inherit after OTA: AA 87; writes steps/km/kcal, not firmware flashing.\n\n" +
+                    "Some commands return FE rejected on real hardware (feature disabled or unsupported firmware); " +
+                    "that is a device-side limitation, not an SDK error."
+        )
+        androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle(L10n.t("高级命令说明", "Advanced Commands"))
+            .setMessage(body)
+            .setPositiveButton(L10n.t("知道了", "OK"), null)
+            .show()
     }
 
     /** 读取 0x35 → 转换 type=4 → RingCloud 上传；网络动作在工作线程，按钮占用由 runAsyncAction 管理。 */
@@ -2858,6 +3544,7 @@ class MainActivity : AppCompatActivity() {
         }
         renderStatusText()
         renderVersionSummary()
+        renderSerialLine()
         localizeDeviceAndBattery()
         if (lastSdkLabel.isNotBlank()) showSdkInfo(lastSdkLabel)
         else tvDockSdk.text = L10n.t("SDK: --", "SDK: --")

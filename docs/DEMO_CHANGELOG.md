@@ -2,7 +2,174 @@
 
 > 由 `scripts/bump-version.cjs` 从 `version.json` 生成，请勿手工编辑。版本号唯一真相源：`version.json`。
 
-当前版本：**1.9.7 (38)** · 发布日期：2026-11-25 · 对应 SDK：**0.3.4**
+当前版本：**1.10.11 (53)** · 发布日期：2026-11-25 · 对应 SDK：**0.3.9**
+
+## 1.10.11 (53) — 2026-11-25
+
+- 移除预填演示凭据并全面测试
+- EN: Remove prefilled demo credentials and full test pass
+
+- 移除演示账号密码预填
+- 正式版登录凭据由用户自行输入
+- 全面测试通过
+  - EN: Remove prefilled demo credentials
+  - EN: credentials entered by user
+  - EN: full test pass
+
+## 1.10.10 (52) — 2026-11-25
+
+- 历史上传自动分批与OSA错误明确化
+- EN: Auto-batch history upload and explicit OSA errors
+
+- SDK 0.3.9历史上传超过500条自动顺序分批
+- OSA校验失败返回明确错误码
+- 真机血氧/体温/运动已上传成功
+  - EN: SDK 0.3.9 auto-batches history uploads above 500 rows
+  - EN: OSA validation returns explicit codes
+  - EN: real-device SpO2/temperature/activity uploads succeeded
+
+## 1.10.9 (51) — 2026-11-25
+
+- 修正真机历史帧长度字段
+- EN: Fix real-device history frame length field
+
+- SDK 0.3.8修正历史帧长度字段为b[5]，真机14字节头布局可通过校验
+- 睡眠Demo上传转换同步修正
+- 继续验证五类历史读取上传
+  - EN: SDK 0.3.8 reads history length from b[5]
+  - EN: real-device 14-byte header now passes
+  - EN: sleep upload conversion updated
+  - EN: continue five-kind history upload verification
+
+## 1.10.8 (50) — 2026-11-25
+
+- 修复历史同步云端绑定提示
+- EN: Improve history sync cloud binding feedback
+
+- SDK 0.3.7透传云端msg
+- 同类型设备已绑定时继续按devMac上传并给出最终上传结果
+- 修复真机绑定code=500提示不可见的问题
+  - EN: SDK 0.3.7 surfaces cloud msg
+  - EN: same-type-device binding warning no longer blocks upload
+  - EN: fixes invisible code=500 binding error on device
+
+## 1.10.7 (49) — 2026-11-25
+
+- SDK新增历史数据读取上传
+- EN: SDK adds history read and upload
+
+- SDK 0.3.6新增RingHistoryUploader，串行读取戒指历史并上传官方云端接口
+- 支持睡眠基础/血氧/体温/运动三合一/OSA五类历史，复用CloudSession Token
+- 云端设备管理新增历史数据同步上传弹窗与汇总结果
+- 帮助81到82条，总览与验证报告同步
+  - EN: SDK 0.3.6 adds RingHistoryUploader for serialized ring history read and cloud upload
+  - EN: Supports sleep base, SpO2, temperature, activity and OSA history with unified token
+  - EN: Cloud device page adds history sync dialog and result summary
+  - EN: Help 81 to 82
+  - EN: overview and validation report updated
+
+## 1.10.6 (48) — 2026-11-25
+
+- 新增云端退出登录与统一Token会话
+- EN: Add cloud logout and unified token session
+
+- 新增CloudSession统一持久化Token与云端配置，所有需要Token的模块从snapshot读取
+- 云端设备管理新增退出登录按钮，仅清本机Token与有效期
+- 帮助新增退出登录条目并整理Token调用点，帮助80到81条
+- 睡眠页与云端弹窗Token状态保持同步
+  - EN: Add CloudSession as the single persistent token/config source
+  - EN: Add logout button clearing only local token and validity
+  - EN: Add logout help and document token consumers, help 80 to 81
+  - EN: Keep sleep settings and cloud dialogs token state in sync
+
+## 1.10.5 (47) — 2026-11-25
+
+- 登录弹窗预填演示账号密码并直接提交
+- EN: Login dialog prefills demo credentials for direct submission
+
+- 账号密码登录弹窗预填用户提供的演示账号与密码，输入框可见且可修改
+- 提交时直接使用输入框当前值进行RSA加密并获取Token
+- Token成功后写回云端绑定/上传配置，日志提示可继续后续业务
+- 帮助说明标注演示凭据仅用于调试，正式交付前移除
+  - EN: Prefill provided demo account and password in login dialog and keep them editable
+  - EN: Submit current input values with local RSA encryption and fetch token
+  - EN: Write token back to bind/upload settings with follow-up log
+  - EN: Help notes mark demo credentials as debug-only and to be removed before production
+
+## 1.10.4 (46) — 2026-11-25
+
+- 云端登录改为账号密码方式
+- EN: Cloud login switched to account/password
+
+- 新增本地RSA公钥加密工具，账号/密码明文输入后加密发送，私钥不落客户端
+- 按APP_API_DOC实现App mLogin并保留SDK get-token兼容模式
+- 自动识别expires_in秒/分钟并统一保存分钟
+- 登录弹窗支持登录地址/appName/tenantCode手填，密码不保存
+  - EN: Add local RSA public-key helper
+  - EN: encrypt account/password before sending
+  - EN: Implement App mLogin per APP_API_DOC and keep SDK get-token compatible
+  - EN: Auto-detect expires_in seconds/minutes and save minutes
+  - EN: Manual login URL/appName/tenantCode fields
+  - EN: password never stored
+
+## 1.10.3 (45) — 2026-11-25
+
+- 云端绑定字段可手动输入并补齐官方获取Token流程
+- EN: Cloud binding fields editable and official token flow added
+
+- 新增获取用户Token弹窗：accessKey/accessSecret/appName/RSA加密username/tenantCode手动输入，凭证不落盘
+- 云端绑定弹窗：devMac/Token/有效期/appName/TimeZone/My-Language可编辑并预览请求
+- Token有效期默认按官方文档10080分钟，不再固定60分钟
+- 帮助80条与云端说明同步
+  - EN: Add manual get-token dialog with one-time credentials
+  - EN: Make cloud bind request fields editable with request preview
+  - EN: Use official expires_in minutes default 10080
+  - EN: Sync help catalog to 80 entries
+
+## 1.10.2 (44) — 2026-11-25
+
+- 按官方 API 文档标注云端接口归属与边界
+- EN: Align cloud endpoint labels with the official API document
+
+- 云端设备管理说明按 SDK_API对外接口文档(2026-11-15)区分官方接口(get-token/bindDevByMac/5类上传)与渠道私有接口(removeDev/firmware-update)，帮助条目同步；标注 HTTP 域名与 HTTPS 配置的差异。
+
+## 1.10.1 (43) — 2026-11-25
+
+- 统一新增模块编号与帮助条目 section
+- EN: Align new module numbers with help entries
+
+- 云端设备管理 08、高级命令 09、诊断 10、版本管理 11，与首页卡片连续编号一致；帮助条目同步。
+
+## 1.10.0 (42) — 2026-11-25
+
+- 补齐 SDK 未暴露能力：云端绑定/解绑、系统配对、OTA地址查询、高级设备命令
+- EN: Expose remaining SDK capabilities: cloud bind/unbind, pairing, OTA path, advanced commands
+
+- SDK 0.3.5 AAR 补齐 RingCloud.unbindDevice/getFirmwareDownloadPath 与 RingSdk.removePairing；Demo 新增云端设备管理、高级命令两个模块，复用睡眠云端配置。
+
+## 1.9.10 (41) — 2026-11-25
+
+- 修复直连/自动重连路径串码显示 -- 补系统设备名兜底
+- EN: Fix serial on direct-connect path via system device name fallback
+
+- 真机调试发现直连（不经扫描）时 foundDevices 无设备名，串码显示 --。renderSerialLine 增加 BluetoothAdapter.getRemoteDevice(mac).name 兜底，并在固件读取完成后延时补绘。扫描与直连两条路径真机均显示 3B410007。
+
+## 1.9.9 (40) — 2026-11-25
+
+- 修正串码来源：改从 BLE 广播名 MATEYOU_XXXXXXXX 提取
+- EN: Fix serial: read from BLE advertising name MATEYOU_XXXXXXXX
+
+- 串码不再取 AA 64 00 应答的 15 字节番号字段（字符集未定义，非串码），改为从扫描到的广播名后缀提取，真机如 MATEYOU_3B410007 → 3B410007；番号字段保留在日志与版本弹窗中作协议原始载荷记录。
+
+## 1.9.8 (39) — 2026-11-25
+
+- 首页设备行下方新增串码显示，与 MAC 同页
+- EN: Show device serial next to MAC on home page
+
+- 首页 MAC 地址下方新增串码行，展示 AA 64 00 应答的 15 字节番号字段（协议未定义字符集，按 HEX 展示），与固件版本异步读取后自动刷新；断连/换设备时清空，中英文标签同步。
+- 版本信息弹窗将该字段标签由「原始载荷」明确为「串码(15字节番号字段，HEX)」，与首页口径一致。
+  - EN: Home page now shows the device serial right below the MAC address, sourced from the 15-byte serial field in the AA 64 00 response (HEX, charset undefined); refreshed asynchronously with firmware info, cleared on disconnect, bilingual label synced.
+  - EN: Version dialog relabels that field from raw payload to serial (15-byte, HEX) to match the home page.
 
 ## 1.9.7 (38) — 2026-11-25
 

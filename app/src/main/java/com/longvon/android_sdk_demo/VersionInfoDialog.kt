@@ -94,8 +94,8 @@ class VersionInfoDialog(context: Context) : Dialog(context, R.style.Theme_V19_Io
         tvContent.text = buildString {
             append("【戒指 · BLE 固件版本】\n")
             append("固件字段(AA 64 00)：${info.firmware}\n")
-            if (info.firmwareRaw.isNotBlank()) append("原始载荷：${info.firmwareRaw}\n")
-            append("说明：firmware0..3 是 0x64 设备信息包的 4 个原始字节，SDK 未定义其编码规则。\n")
+            if (info.firmwareRaw.isNotBlank()) append("番号字段(15字节，HEX，非设备串码)：${info.firmwareRaw}\n")
+            append("说明：firmware0..3 是 0x64 设备信息包的 4 个原始字节，SDK 未定义其编码规则；番号字段字符集同样未定义，仅按原始 HEX 记录。设备串码取自 BLE 广播名 MATEYOU_<串码>（如 3B410007），与番号字段不同。\n")
 
             append("\n【戒指 · 厂商软件版本】\n")
             append("软件版本(AA 73 00)：${info.software}\n")

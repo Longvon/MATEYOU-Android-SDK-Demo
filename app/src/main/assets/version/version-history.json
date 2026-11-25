@@ -1,11 +1,248 @@
 {
   "schemaVersion": 1,
   "generatedBy": "scripts/bump-version.cjs",
-  "currentVersion": "1.9.7",
-  "currentCode": 38,
+  "currentVersion": "1.10.11",
+  "currentCode": 53,
   "releasedAt": "2026-11-25",
-  "sdkVersion": "0.3.4",
+  "sdkVersion": "0.3.9",
   "history": [
+    {
+      "versionName": "1.10.11",
+      "versionCode": 53,
+      "date": "2026-11-25",
+      "summary": "移除预填演示凭据并全面测试",
+      "summaryEn": "Remove prefilled demo credentials and full test pass",
+      "changes": [
+        "移除演示账号密码预填",
+        "正式版登录凭据由用户自行输入",
+        "全面测试通过"
+      ],
+      "changesEn": [
+        "Remove prefilled demo credentials",
+        "credentials entered by user",
+        "full test pass"
+      ]
+    },
+    {
+      "versionName": "1.10.10",
+      "versionCode": 52,
+      "date": "2026-11-25",
+      "summary": "历史上传自动分批与OSA错误明确化",
+      "summaryEn": "Auto-batch history upload and explicit OSA errors",
+      "changes": [
+        "SDK 0.3.9历史上传超过500条自动顺序分批",
+        "OSA校验失败返回明确错误码",
+        "真机血氧/体温/运动已上传成功"
+      ],
+      "changesEn": [
+        "SDK 0.3.9 auto-batches history uploads above 500 rows",
+        "OSA validation returns explicit codes",
+        "real-device SpO2/temperature/activity uploads succeeded"
+      ]
+    },
+    {
+      "versionName": "1.10.9",
+      "versionCode": 51,
+      "date": "2026-11-25",
+      "summary": "修正真机历史帧长度字段",
+      "summaryEn": "Fix real-device history frame length field",
+      "changes": [
+        "SDK 0.3.8修正历史帧长度字段为b[5]，真机14字节头布局可通过校验",
+        "睡眠Demo上传转换同步修正",
+        "继续验证五类历史读取上传"
+      ],
+      "changesEn": [
+        "SDK 0.3.8 reads history length from b[5]",
+        "real-device 14-byte header now passes",
+        "sleep upload conversion updated",
+        "continue five-kind history upload verification"
+      ]
+    },
+    {
+      "versionName": "1.10.8",
+      "versionCode": 50,
+      "date": "2026-11-25",
+      "summary": "修复历史同步云端绑定提示",
+      "summaryEn": "Improve history sync cloud binding feedback",
+      "changes": [
+        "SDK 0.3.7透传云端msg",
+        "同类型设备已绑定时继续按devMac上传并给出最终上传结果",
+        "修复真机绑定code=500提示不可见的问题"
+      ],
+      "changesEn": [
+        "SDK 0.3.7 surfaces cloud msg",
+        "same-type-device binding warning no longer blocks upload",
+        "fixes invisible code=500 binding error on device"
+      ]
+    },
+    {
+      "versionName": "1.10.7",
+      "versionCode": 49,
+      "date": "2026-11-25",
+      "summary": "SDK新增历史数据读取上传",
+      "summaryEn": "SDK adds history read and upload",
+      "changes": [
+        "SDK 0.3.6新增RingHistoryUploader，串行读取戒指历史并上传官方云端接口",
+        "支持睡眠基础/血氧/体温/运动三合一/OSA五类历史，复用CloudSession Token",
+        "云端设备管理新增历史数据同步上传弹窗与汇总结果",
+        "帮助81到82条，总览与验证报告同步"
+      ],
+      "changesEn": [
+        "SDK 0.3.6 adds RingHistoryUploader for serialized ring history read and cloud upload",
+        "Supports sleep base, SpO2, temperature, activity and OSA history with unified token",
+        "Cloud device page adds history sync dialog and result summary",
+        "Help 81 to 82",
+        "overview and validation report updated"
+      ]
+    },
+    {
+      "versionName": "1.10.6",
+      "versionCode": 48,
+      "date": "2026-11-25",
+      "summary": "新增云端退出登录与统一Token会话",
+      "summaryEn": "Add cloud logout and unified token session",
+      "changes": [
+        "新增CloudSession统一持久化Token与云端配置，所有需要Token的模块从snapshot读取",
+        "云端设备管理新增退出登录按钮，仅清本机Token与有效期",
+        "帮助新增退出登录条目并整理Token调用点，帮助80到81条",
+        "睡眠页与云端弹窗Token状态保持同步"
+      ],
+      "changesEn": [
+        "Add CloudSession as the single persistent token/config source",
+        "Add logout button clearing only local token and validity",
+        "Add logout help and document token consumers, help 80 to 81",
+        "Keep sleep settings and cloud dialogs token state in sync"
+      ]
+    },
+    {
+      "versionName": "1.10.5",
+      "versionCode": 47,
+      "date": "2026-11-25",
+      "summary": "登录弹窗预填演示账号密码并直接提交",
+      "summaryEn": "Login dialog prefills demo credentials for direct submission",
+      "changes": [
+        "账号密码登录弹窗预填用户提供的演示账号与密码，输入框可见且可修改",
+        "提交时直接使用输入框当前值进行RSA加密并获取Token",
+        "Token成功后写回云端绑定/上传配置，日志提示可继续后续业务",
+        "帮助说明标注演示凭据仅用于调试，正式交付前移除"
+      ],
+      "changesEn": [
+        "Prefill provided demo account and password in login dialog and keep them editable",
+        "Submit current input values with local RSA encryption and fetch token",
+        "Write token back to bind/upload settings with follow-up log",
+        "Help notes mark demo credentials as debug-only and to be removed before production"
+      ]
+    },
+    {
+      "versionName": "1.10.4",
+      "versionCode": 46,
+      "date": "2026-11-25",
+      "summary": "云端登录改为账号密码方式",
+      "summaryEn": "Cloud login switched to account/password",
+      "changes": [
+        "新增本地RSA公钥加密工具，账号/密码明文输入后加密发送，私钥不落客户端",
+        "按APP_API_DOC实现App mLogin并保留SDK get-token兼容模式",
+        "自动识别expires_in秒/分钟并统一保存分钟",
+        "登录弹窗支持登录地址/appName/tenantCode手填，密码不保存"
+      ],
+      "changesEn": [
+        "Add local RSA public-key helper",
+        "encrypt account/password before sending",
+        "Implement App mLogin per APP_API_DOC and keep SDK get-token compatible",
+        "Auto-detect expires_in seconds/minutes and save minutes",
+        "Manual login URL/appName/tenantCode fields",
+        "password never stored"
+      ]
+    },
+    {
+      "versionName": "1.10.3",
+      "versionCode": 45,
+      "date": "2026-11-25",
+      "summary": "云端绑定字段可手动输入并补齐官方获取Token流程",
+      "summaryEn": "Cloud binding fields editable and official token flow added",
+      "changes": [
+        "新增获取用户Token弹窗：accessKey/accessSecret/appName/RSA加密username/tenantCode手动输入，凭证不落盘",
+        "云端绑定弹窗：devMac/Token/有效期/appName/TimeZone/My-Language可编辑并预览请求",
+        "Token有效期默认按官方文档10080分钟，不再固定60分钟",
+        "帮助80条与云端说明同步"
+      ],
+      "changesEn": [
+        "Add manual get-token dialog with one-time credentials",
+        "Make cloud bind request fields editable with request preview",
+        "Use official expires_in minutes default 10080",
+        "Sync help catalog to 80 entries"
+      ]
+    },
+    {
+      "versionName": "1.10.2",
+      "versionCode": 44,
+      "date": "2026-11-25",
+      "summary": "按官方 API 文档标注云端接口归属与边界",
+      "summaryEn": "Align cloud endpoint labels with the official API document",
+      "changes": [
+        "云端设备管理说明按 SDK_API对外接口文档(2026-11-15)区分官方接口(get-token/bindDevByMac/5类上传)与渠道私有接口(removeDev/firmware-update)，帮助条目同步；标注 HTTP 域名与 HTTPS 配置的差异。"
+      ],
+      "changesEn": []
+    },
+    {
+      "versionName": "1.10.1",
+      "versionCode": 43,
+      "date": "2026-11-25",
+      "summary": "统一新增模块编号与帮助条目 section",
+      "summaryEn": "Align new module numbers with help entries",
+      "changes": [
+        "云端设备管理 08、高级命令 09、诊断 10、版本管理 11，与首页卡片连续编号一致；帮助条目同步。"
+      ],
+      "changesEn": []
+    },
+    {
+      "versionName": "1.10.0",
+      "versionCode": 42,
+      "date": "2026-11-25",
+      "summary": "补齐 SDK 未暴露能力：云端绑定/解绑、系统配对、OTA地址查询、高级设备命令",
+      "summaryEn": "Expose remaining SDK capabilities: cloud bind/unbind, pairing, OTA path, advanced commands",
+      "changes": [
+        "SDK 0.3.5 AAR 补齐 RingCloud.unbindDevice/getFirmwareDownloadPath 与 RingSdk.removePairing；Demo 新增云端设备管理、高级命令两个模块，复用睡眠云端配置。"
+      ],
+      "changesEn": []
+    },
+    {
+      "versionName": "1.9.10",
+      "versionCode": 41,
+      "date": "2026-11-25",
+      "summary": "修复直连/自动重连路径串码显示 -- 补系统设备名兜底",
+      "summaryEn": "Fix serial on direct-connect path via system device name fallback",
+      "changes": [
+        "真机调试发现直连（不经扫描）时 foundDevices 无设备名，串码显示 --。renderSerialLine 增加 BluetoothAdapter.getRemoteDevice(mac).name 兜底，并在固件读取完成后延时补绘。扫描与直连两条路径真机均显示 3B410007。"
+      ],
+      "changesEn": []
+    },
+    {
+      "versionName": "1.9.9",
+      "versionCode": 40,
+      "date": "2026-11-25",
+      "summary": "修正串码来源：改从 BLE 广播名 MATEYOU_XXXXXXXX 提取",
+      "summaryEn": "Fix serial: read from BLE advertising name MATEYOU_XXXXXXXX",
+      "changes": [
+        "串码不再取 AA 64 00 应答的 15 字节番号字段（字符集未定义，非串码），改为从扫描到的广播名后缀提取，真机如 MATEYOU_3B410007 → 3B410007；番号字段保留在日志与版本弹窗中作协议原始载荷记录。"
+      ],
+      "changesEn": []
+    },
+    {
+      "versionName": "1.9.8",
+      "versionCode": 39,
+      "date": "2026-11-25",
+      "summary": "首页设备行下方新增串码显示，与 MAC 同页",
+      "summaryEn": "Show device serial next to MAC on home page",
+      "changes": [
+        "首页 MAC 地址下方新增串码行，展示 AA 64 00 应答的 15 字节番号字段（协议未定义字符集，按 HEX 展示），与固件版本异步读取后自动刷新；断连/换设备时清空，中英文标签同步。",
+        "版本信息弹窗将该字段标签由「原始载荷」明确为「串码(15字节番号字段，HEX)」，与首页口径一致。"
+      ],
+      "changesEn": [
+        "Home page now shows the device serial right below the MAC address, sourced from the 15-byte serial field in the AA 64 00 response (HEX, charset undefined); refreshed asynchronously with firmware info, cleared on disconnect, bilingual label synced.",
+        "Version dialog relabels that field from raw payload to serial (15-byte, HEX) to match the home page."
+      ]
+    },
     {
       "versionName": "1.9.7",
       "versionCode": 38,
