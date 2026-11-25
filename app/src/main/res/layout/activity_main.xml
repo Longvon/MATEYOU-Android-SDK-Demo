@@ -141,6 +141,7 @@
                 <LinearLayout android:id="@+id/sectionActivity" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
                 <LinearLayout android:id="@+id/sectionMode" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
                 <LinearLayout android:id="@+id/sectionStream" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+                <LinearLayout android:id="@+id/sectionOsa" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
                 <LinearLayout android:id="@+id/sectionDanger" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
                 <LinearLayout android:id="@+id/sectionDiag" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
                 <LinearLayout android:id="@+id/sectionSleep" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
@@ -161,7 +162,7 @@
         <com.longvon.android_sdk_demo.GlassDockLayout
             android:id="@+id/dataDock"
             android:layout_width="match_parent"
-            android:layout_height="230dp"
+            android:layout_height="260dp"
             android:orientation="vertical"
             android:layout_marginStart="10dp"
             android:layout_marginTop="4dp"
@@ -181,6 +182,18 @@
                     android:layout_weight="1"
                     android:text="@string/label_data_panel"
                     android:textColor="@color/ios_label"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnChartFullscreen"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:padding="6dp"
+                    android:text="全屏"
+                    android:textColor="@color/ios_tint"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
@@ -229,7 +242,7 @@
                 <com.longvon.android_sdk_demo.WaveformChartView
                     android:id="@+id/chartView"
                     android:layout_width="match_parent"
-                    android:layout_height="96dp"
+                    android:layout_height="130dp"
                     android:visibility="gone" />
             </LinearLayout>
         </com.longvon.android_sdk_demo.GlassDockLayout>

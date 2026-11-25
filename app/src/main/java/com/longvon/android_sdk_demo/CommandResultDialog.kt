@@ -9,6 +9,10 @@ import android.view.WindowManager
 import android.widget.Button
 import android.widget.TextView
 import com.v19.ring.RingPacket
+import java.time.Instant
+import java.time.ZoneId
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 /**
@@ -22,6 +26,9 @@ class CommandResultDialog(context: Context) : Dialog(context, R.style.Theme_V19_
     private lateinit var tvTitle: TextView
     private lateinit var tvMeta: TextView
     private lateinit var tvContent: TextView
+
+    /** 首页已确认的戒指固件版本（getFirmwareVersion + DIS 兜底），由调用方传入。 */
+    private var deviceFirmware: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,8 +55,15 @@ class CommandResultDialog(context: Context) : Dialog(context, R.style.Theme_V19_
         }
     }
 
-    fun show(label: String, bytes: List<Int>, packets: List<RingPacket>?, failure: String?) {
+    fun show(
+        label: String,
+        bytes: List<Int>,
+        packets: List<RingPacket>?,
+        failure: String?,
+        firmware: String? = null
+    ) {
         if (isShowing) dismiss()
+        deviceFirmware = firmware
         show()
         tvTitle.text = label
         tvMeta.text = buildString {
@@ -100,13 +114,12 @@ class CommandResultDialog(context: Context) : Dialog(context, R.style.Theme_V19_
             "电量：$percent %\n电压：$voltage mV\n充电状态：$chargeText"
         }
 
-        "time" -> "设备时间戳：${p.values["timestampSeconds"]?.toLong() ?: "-"} 秒"
+        "time" -> formatDeviceTime(p.values["timestampSeconds"]?.toLong())
 
         "deviceInfo" -> buildString {
-            append("固件版本字段：")
-            append((0..3).map { p.values["firmware$it"]?.toLong()?.toString() ?: "-" }.joinToString("."))
-            append("\n设备信息原始载荷：${RingProtocolHex.hex(p.payload)}")
-            append("\n（序列号编码固件未最终定义，请以原始字节为准）")
+            append("固件版本：${effectiveFirmware(p)}\n")
+            append("设备信息原始载荷：${RingProtocolHex.hex(p.payload)}\n")
+            append("（与首页同口径：getFirmwareVersion 解析前 3 段，无效时取 GATT DIS）")
         }
 
         "historyCounts" -> p.values.entries.joinToString("\n") { (k, v) -> "$k  ${fmt(v)} 条" }
@@ -120,7 +133,7 @@ class CommandResultDialog(context: Context) : Dialog(context, R.style.Theme_V19_
             if (p.status == "empty") append("设备无该类型历史记录。\n")
             if (p.payload.isNotEmpty()) {
                 append("载荷（${p.payload.size} 字节）：${RingProtocolHex.hex(p.payload)}\n")
-                append("说明：当前 historyLayout=raw，载荷含义未最终确认；按原始字节展示，不推断睡眠分期或时长。\n")
+                append("说明：此处按 historyLayout=raw 展示原始载荷；「上传睡眠基础数据」按钮会按 14 字节业务头另行转换为 type=4。\n")
             }
         }
 
@@ -136,6 +149,48 @@ class CommandResultDialog(context: Context) : Dialog(context, R.style.Theme_V19_
 
         else -> p.values.entries.joinToString("\n") { (k, v) -> "$k  ${fmt(v)}" }
             .ifBlank { "收到数据帧，但无可展示字段（kind=${p.kind}）" }
+    }
+
+    /** 与首页摘要同源：优先用 Activity 已确认的固件版本，缺省时按原始段解析。 */
+    private fun effectiveFirmware(p: RingPacket): String {
+        val cached = deviceFirmware?.trim()
+        if (!cached.isNullOrEmpty() && cached != "未读取" && cached != "无数据" &&
+            !cached.startsWith("读取失败")
+        ) return cached
+        val segments = (0..2).map { p.values["firmware$it"]?.toLong() ?: -1L }
+        return if (segments.all { it in 0..255 } && segments.any { it != 0L }) {
+            segments.joinToString(".") { "%02d".format(it) }
+        } else {
+            "无数据"
+        }
+    }
+
+    /**
+     * AA 52 01 回包只有 u32 Unix 秒级时间戳，不含时区字段。
+     * 保留原始秒数便于开发者核对，同时按本机时区与 UTC 各给出一份可读时间。
+     */
+    private fun formatDeviceTime(seconds: Long?): String {
+        if (seconds == null || seconds <= 0 || seconds > 4_102_444_799L) {
+            return "设备时间戳：${seconds?.toString() ?: "-"} 秒（Unix UTC）\n转换时间：-（时间戳为空或超出可转换范围）"
+        }
+        val instant = Instant.ofEpochSecond(seconds)
+        val zone = ZoneId.systemDefault()
+        val local = instant.atZone(zone)
+        val offset = local.offset
+        val offsetText = if (offset == ZoneOffset.UTC) "UTC" else buildString {
+            append("UTC")
+            append(if (offset.totalSeconds >= 0) "+" else "-")
+            val total = Math.abs(offset.totalSeconds)
+            append(String.format(Locale.US, "%02d:%02d", total / 3600, (total % 3600) / 60))
+        }
+        val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss", Locale.US)
+        return buildString {
+            append("设备时间戳：$seconds 秒（Unix UTC）\n")
+            append("本机时区：${zone.id}（$offsetText）\n")
+            append("转换时间：${formatter.format(local)}（$offsetText）\n")
+            append("UTC 时间：${formatter.format(instant.atZone(ZoneOffset.UTC))}\n")
+            append("说明：设备回包不含时区字段，按本机时区换算；Demo 校时写入 UTC+08:00。")
+        }
     }
 
     private fun fmt(value: Double): String =

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- iOS 动态色：深色模式 -->
+    <color name="ios_bg">#FF0B0D12</color>
+    <color name="ios_bg_elevated">#FF161920</color>
+    <color name="ios_label">#FFF5F5F7</color>
+    <color name="ios_secondary_label">#FFAEAEB2</color>
+    <color name="ios_tertiary_label">#FF636366</color>
+    <color name="ios_separator">#29545458</color>
+
+    <color name="ios_glass_fill">#661C1C1E</color>
+    <color name="ios_glass_fill_strong">#B31C1C1E</color>
+    <color name="ios_glass_header">#99111116</color>
+    <color name="ios_glass_icon">#33FFFFFF</color>
+    <color name="ios_glass_help">#660A84FF</color>
+
+    <color name="ios_tint">#FF0A84FF</color>
+    <color name="ios_green">#FF30D158</color>
+    <color name="ios_orange">#FFFF9F0A</color>
+    <color name="ios_red">#FFFF453E</color>
+    <color name="ios_purple">#FFBF5AF2</color>
+    <color name="ios_gray">#FF98989D</color>
+
+    <color name="ios_ambient_base">#FF0B0D12</color>
+    <color name="ios_ambient_blue">#1A0A84FF</color>
+    <color name="ios_ambient_teal">#1430D158</color>
+    <color name="ios_ambient_purple">#162E22D0</color>
+
+    <color name="ios_chart_grid">#FF2C2C30</color>
+    <color name="ios_chart_hr">#FF30D158</color>
+    <color name="ios_chart_spo2">#FFFF9F0A</color>
+    <color name="ios_chart_motion">#FFBF5AF2</color>
+    <color name="ios_chart_pi">#FF64D2FF</color>
+    <color name="ios_chart_axis">#FF98989D</color>
+    <color name="ios_chart_fill">#1A30D158</color>
+
+    <!-- 帮助文档代码块 -->
+    <color name="ios_code_fg">#FF5CD67B</color>
+    <color name="ios_code_bg">#FF171B21</color>
+
+    <!-- iOS tinted 按钮（深色）：深色淡彩背景 + 高亮语义前景 -->
+    <color name="state_idle">@color/ios_tint</color>
+    <color name="state_busy">@color/ios_orange</color>
+    <color name="state_success">@color/ios_green</color>
+    <color name="state_disabled">@color/ios_gray</color>
+    <color name="state_danger">@color/ios_red</color>
+    <color name="state_streaming">@color/ios_purple</color>
+    <color name="state_idle_bg">#FF15293F</color>
+    <color name="state_idle_fg">#FF6CB6FF</color>
+    <color name="state_busy_bg">#FF3A2B12</color>
+    <color name="state_busy_fg">#FFFFB74D</color>
+    <color name="state_success_bg">#FF123527</color>
+    <color name="state_success_fg">#FF5CD67B</color>
+    <color name="state_disabled_bg">#FF2A2C31</color>
+    <color name="state_disabled_fg">#FF9A9AA0</color>
+    <color name="state_danger_bg">#FF3A1E1E</color>
+    <color name="state_danger_fg">#FFFF7A72</color>
+    <color name="state_streaming_bg">#FF2E2140</color>
+    <color name="state_streaming_fg">#FFC792EA</color>
+
+    <color name="terminal_bg">#FF111319</color>
+    <color name="terminal_bar">#FF1C1F27</color>
+    <color name="terminal_border">#1AF5F5F7</color>
+    <color name="terminal_text">#FFF5F5F7</color>
+    <color name="terminal_text_dim">#FFAEAEB2</color>
+    <color name="terminal_error">#FFFF453E</color>
+    <color name="terminal_warn">#FFFF9F0A</color>
+    <color name="terminal_info">#FF0A84FF</color>
+    <color name="terminal_rx">#FF5DD67B</color>
+    <color name="terminal_packet">#FFBF5AF2</color>
+    <color name="terminal_state">#FFF5F5F7</color>
+    <color name="terminal_diag">#FFFF7ACB</color>
+    <color name="terminal_hex">#FFFFD60A</color>
+    <color name="terminal_dot_1">#FFFF6B6E</color>
+    <color name="terminal_dot_2">#FFFFD60A</color>
+    <color name="terminal_dot_3">#FF5DD67B</color>
+</resources>

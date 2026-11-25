@@ -46,6 +46,8 @@
     <color name="ios_chart_grid">#FFE3E7ED</color>
     <color name="ios_chart_hr">#FF34C759</color>
     <color name="ios_chart_spo2">#FFFF9500</color>
+    <color name="ios_chart_motion">#FF5E5CE6</color>
+    <color name="ios_chart_pi">#FF32ADE6</color>
     <color name="ios_chart_axis">#FF8E8E93</color>
     <color name="ios_chart_fill">#1434C759</color>
 

@@ -2,7 +2,6 @@ package com.longvon.android_sdk_demo
 
 import android.content.Context
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
@@ -17,8 +16,9 @@ import kotlin.math.roundToInt
 /**
  * 轻量动态数据图表：环形缓冲 + 定时重绘，无第三方依赖。
  *
- * 心率使用青绿色主曲线（40~180 bpm 自适应），血氧使用橙色次曲线（80~100%）。
- * 实时流 / OSA 持续监测期间持续调用 add() 即可形成滚动折线；无数据时显示提示文本。
+ * 依据固件协议 §2.32，实时帧 AA 85 00 含 4 个字段：心率、血氧、运动量、PI 灌注指数。
+ * 四项均绘制滚动折线，分别使用绿 / 橙 / 紫 / 青四色，并按各自量纲归一化到同一绘图区，
+ * 左上角图例同步显示当前值，便于 OSA 持续监测时一眼区分。
  */
 class WaveformChartView @JvmOverloads constructor(
     context: Context, attrs: AttributeSet? = null
@@ -28,11 +28,15 @@ class WaveformChartView @JvmOverloads constructor(
     private val capacity = 180
     private val hr = FloatArray(capacity) { Float.NaN }
     private val spo2 = FloatArray(capacity) { Float.NaN }
+    private val motionData = FloatArray(capacity) { Float.NaN }
+    private val piData = FloatArray(capacity) { Float.NaN }
     private var cursor = -1
     private var running = false
 
     var emptyText: String = "Waiting for stream data..."
-    /** ECG 风格脉冲模式：在心率和血氧曲线之上叠加与心率间隔对应的尖峰。 */
+    /** 运动量标签，由 Activity 按当前语言设置。 */
+    var motionLabel: String = "运动量"
+    /** ECG 风格脉冲模式：保留接口兼容，四色曲线本身已足以区分各字段。 */
     var pulseMode: Boolean = false
 
     private val gridPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -46,22 +50,20 @@ class WaveformChartView @JvmOverloads constructor(
         strokeJoin = Paint.Join.ROUND
         strokeCap = Paint.Cap.ROUND
     }
-    private val spo2Paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.ios_chart_spo2)
-        strokeWidth = 2f
-        style = Paint.Style.STROKE
-        strokeJoin = Paint.Join.ROUND
-        strokeCap = Paint.Cap.ROUND
-    }
+    private val spo2Paint = linePaint(R.color.ios_chart_spo2, 2.5f)
+    private val motionPaint = linePaint(R.color.ios_chart_motion, 2.5f)
+    private val piPaint = linePaint(R.color.ios_chart_pi, 2.5f)
     private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
     private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = ContextCompat.getColor(context, R.color.ios_chart_axis)
         textSize = 26f
     }
-    private val valuePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.ios_chart_hr)
-        textSize = 30f
+    private val legendTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        textSize = 23f
         isFakeBoldText = true
+    }
+    private val legendDotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.FILL
     }
     private val chartFillColor = ContextCompat.getColor(context, R.color.ios_chart_fill)
 
@@ -73,11 +75,25 @@ class WaveformChartView @JvmOverloads constructor(
         }
     }
 
-    fun addSample(hrValue: Float?, spo2Value: Float?) {
-        if (hrValue == null && spo2Value == null) return
+    private fun linePaint(colorRes: Int, width: Float) = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = ContextCompat.getColor(context, colorRes)
+        strokeWidth = width
+        style = Paint.Style.STROKE
+        strokeJoin = Paint.Join.ROUND
+        strokeCap = Paint.Cap.ROUND
+    }
+
+    fun addSample(hrValue: Float?, spo2Value: Float?) =
+        addSample(hrValue, spo2Value, null, null)
+
+    /** 协议 §2.32 实时帧的四个字段，全部进入折线缓冲；无值的字段写 NaN 断线。 */
+    fun addSample(hrValue: Float?, spo2Value: Float?, motionValue: Float?, piValue: Float?) {
+        if (hrValue == null && spo2Value == null && motionValue == null && piValue == null) return
         cursor = (cursor + 1) % capacity
         hr[cursor] = hrValue ?: Float.NaN
         spo2[cursor] = spo2Value ?: Float.NaN
+        motionData[cursor] = motionValue ?: Float.NaN
+        piData[cursor] = piValue ?: Float.NaN
     }
 
     fun hasData(): Boolean = cursor >= 0
@@ -85,6 +101,8 @@ class WaveformChartView @JvmOverloads constructor(
     fun clear() {
         hr.fill(Float.NaN)
         spo2.fill(Float.NaN)
+        motionData.fill(Float.NaN)
+        piData.fill(Float.NaN)
         cursor = -1
         invalidate()
     }
@@ -124,26 +142,59 @@ class WaveformChartView @JvmOverloads constructor(
             return
         }
 
-        drawSeries(canvas, hr, 40f, 180f, hrPaint, w, h, fillIt = true)
-        drawSeries(canvas, spo2, 80f, 100f, spo2Paint, w, h, fillIt = false)
+        // 图例占据顶部，曲线从图例下方开始，避免文字与折线互相遮挡。
+        val plotTop = if (h < 400f) 70f else 62f
+        val motionMax = maxOf(255f, maxValue(motionData) * 1.15f)
+        val piMax = maxOf(10f, maxValue(piData) * 1.2f)
+        drawSeries(canvas, hr, 40f, 180f, hrPaint, w, h, plotTop, fillIt = true)
+        drawSeries(canvas, spo2, 80f, 100f, spo2Paint, w, h, plotTop, fillIt = false)
+        drawSeries(canvas, motionData, 0f, motionMax, motionPaint, w, h, plotTop, fillIt = false)
+        drawSeries(canvas, piData, 0f, piMax, piPaint, w, h, plotTop, fillIt = false)
+        drawLegend(canvas, w)
+    }
 
-        val lastIndex = (cursor + capacity) % capacity
-        val lastHr = hr[lastIndex]
-        val lastSpo2 = spo2[lastIndex]
-        val value = buildString {
-            if (!lastHr.isNaN()) append("HR ${lastHr.roundToInt()} bpm")
-            if (!lastSpo2.isNaN()) {
-                if (isNotEmpty()) append("   ")
-                append("SpO₂ ${lastSpo2.roundToInt()}%")
-            }
+    private fun drawLegend(canvas: Canvas, w: Float) {
+        val col2 = w / 2f + 4f
+        drawLegendItem(canvas, 12f, 28f, hrPaint.color,
+            "HR ${lastValue(hr)?.roundToInt() ?: "--"} bpm")
+        drawLegendItem(canvas, col2, 28f, spo2Paint.color,
+            "SpO₂ ${lastValue(spo2)?.roundToInt() ?: "--"}%")
+        drawLegendItem(canvas, 12f, 58f, motionPaint.color,
+            "$motionLabel ${lastValue(motionData)?.roundToInt() ?: "--"}")
+        drawLegendItem(canvas, col2, 58f, piPaint.color,
+            "PI ${lastValue(piData)?.let { "%.2f".format(it) } ?: "--"}")
+    }
+
+    private fun drawLegendItem(canvas: Canvas, x: Float, y: Float, color: Int, text: String) {
+        legendDotPaint.color = color
+        canvas.drawCircle(x + 5f, y - 8f, 5f, legendDotPaint)
+        legendTextPaint.color = color
+        canvas.drawText(text, x + 16f, y, legendTextPaint)
+    }
+
+    private fun maxValue(data: FloatArray): Float {
+        var max = 0f
+        for (v in data) if (!v.isNaN() && v > max) max = v
+        return max
+    }
+
+    private fun lastValue(data: FloatArray): Float? {
+        if (cursor < 0) return null
+        for (i in 0 until capacity) {
+            val index = (cursor - i + capacity) % capacity
+            val value = data[index]
+            if (!value.isNaN()) return value
         }
-        canvas.drawText(value, 12f, 34f, valuePaint)
+        return null
     }
 
     private fun drawSeries(
         canvas: Canvas, data: FloatArray, min: Float, max: Float,
-        paint: Paint, w: Float, h: Float, fillIt: Boolean
+        paint: Paint, w: Float, h: Float, plotTop: Float, fillIt: Boolean
     ) {
+        val span = max - min
+        if (span <= 0f) return
+        val usableHeight = (h - plotTop - 12f).coerceAtLeast(10f)
         val path = Path()
         var started = false
         var lastX = 0f
@@ -152,8 +203,8 @@ class WaveformChartView @JvmOverloads constructor(
             val value = data[(cursor + 1 + i) % capacity]
             if (value.isNaN()) continue
             val x = i * w / (capacity - 1).toFloat()
-            val normalized = ((value - min) / (max - min)).coerceIn(0f, 1f)
-            val y = h - 12f - normalized * (h - 28f)
+            val normalized = ((value - min) / span).coerceIn(0f, 1f)
+            val y = h - 12f - normalized * usableHeight
             if (!started) { path.moveTo(x, y); started = true } else path.lineTo(x, y)
             lastX = x
             lastY = y
@@ -164,10 +215,8 @@ class WaveformChartView @JvmOverloads constructor(
             fillPath.lineTo(lastX, h)
             fillPath.lineTo(0f, h)
             fillPath.close()
-            val fillTop = chartFillColor
-            val fillBottom = chartFillColor and 0x00FFFFFF
-            fillPaint.shader = LinearGradient(0f, 0f, 0f, h,
-                fillTop, fillBottom, Shader.TileMode.CLAMP)
+            fillPaint.shader = LinearGradient(0f, plotTop, 0f, h,
+                chartFillColor, chartFillColor and 0x00FFFFFF, Shader.TileMode.CLAMP)
             canvas.drawPath(fillPath, fillPaint)
         }
         canvas.drawPath(path, paint)
