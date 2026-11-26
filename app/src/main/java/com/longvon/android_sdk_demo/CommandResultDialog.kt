@@ -74,6 +74,15 @@ class CommandResultDialog(context: Context) : Dialog(context, R.style.Theme_V19_
         tvContent.text = buildContent(label, packets, failure)
     }
 
+    /** 展示非命令类纯文本结果（如渠道算法数据查询的 JSON），复用同一弹窗外壳。 */
+    fun showText(label: String, meta: String, text: String) {
+        if (isShowing) dismiss()
+        show()
+        tvTitle.text = label
+        tvMeta.text = meta
+        tvContent.text = text
+    }
+
     private fun buildContent(label: String, packets: List<RingPacket>?, failure: String?): String {
         if (!failure.isNullOrEmpty()) {
             return buildString {

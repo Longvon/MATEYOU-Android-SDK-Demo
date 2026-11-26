@@ -2,7 +2,57 @@
 
 > 由 `scripts/bump-version.cjs` 从 `version.json` 生成，请勿手工编辑。版本号唯一真相源：`version.json`。
 
-当前版本：**1.10.11 (53)** · 发布日期：2026-11-25 · 对应 SDK：**0.3.9**
+当前版本：**1.11.0 (57)** · 发布日期：2026-11-26 · 对应 SDK：**0.3.12**
+
+## 1.11.0 (57) — 2026-11-26
+
+- 新增渠道数据获取：页面输入机构参数换取渠道Token并查询九类算法结果
+- EN: Add channel data access: enter institution params to get channel token and query 9 algorithm datasets
+
+- 新增「渠道数据获取」独立分组：页面输入渠道 API 地址、accessKey/accessSecret、渠道账号/密码、RSA 公钥、用户唯一标识、时间与数据类型
+- 新增 ChannelDataClient：渠道 Token 换取（RSA 加密账号密码）+ 九类服务端算法结果查询（心率/体温/血氧/步数/睡眠/压力/OSA/体动量/RRI）
+- 支持 lastVersion 增量游标（BigInteger 比较避免精度丢失）、满批续查、仅 HTTPS 且禁止重定向，渠道凭证不落盘不写日志
+- CloudRsa 增加 encryptWithKey 支持自定义渠道公钥，保留原有用户 Token 登录行为
+- 原有单用户历史数据上传逻辑完全保留，未改动 RingCloud/RingHistoryUploader 路径
+  - EN: Add an independent Channel Data section with inputs for channel API base, accessKey/secret, channel account/password, RSA public key, user ID, time and dataset
+  - EN: Add ChannelDataClient: channel token issuance (RSA-encrypted credentials) plus 9 server-computed dataset queries
+  - EN: Support lastVersion cursor (BigInteger), full-page continuation, HTTPS-only with redirects disabled; credentials never persisted
+  - EN: CloudRsa gains encryptWithKey for custom channel keys while preserving user-token login behavior
+  - EN: Existing single-user history upload logic is untouched
+
+## 1.10.14 (56) — 2026-11-26
+
+- SDK 0.3.12补OSA逐秒回调
+- EN: SDK 0.3.12 adds OSA per-second callback
+
+- SDK 0.3.12在Android AAR新增onOsaRealtimeData逐秒回调与RingOsaRealtimeSample,1s节流
+- 仅Android AAR行为变更,其他端仅版本同步
+  - EN: SDK 0.3.12 adds onOsaRealtimeData per-second callback and RingOsaRealtimeSample in Android AAR with 1s throttle
+  - EN: Android-only behavior change
+
+## 1.10.13 (55) — 2026-11-26
+
+- SDK 0.3.11四端扫描回连优化
+- EN: SDK 0.3.11 cross-platform scan and reconnect optimization
+
+- SDK 0.3.11共享核心新增扫描前系统已连接外设找回与默认自动重连
+- iOS RingBle补retrieveConnectedPeripherals、无过滤扫描软件过滤与已连接直入服务发现
+- 原生Swift Package补有界自动重连
+  - EN: SDK 0.3.11 adds shared scan recovery and default auto-reconnect
+  - EN: iOS RingBle gains retrieveConnectedPeripherals, unfiltered scan with software filter and already-connected fast path
+  - EN: native Swift Package gains bounded auto-reconnect
+
+## 1.10.12 (54) — 2026-11-26
+
+- 历史同步新增心率RRI上传
+- EN: History sync adds heart-rate RRI upload
+
+- SDK 0.3.10新增0x8A RRI历史读取与baseDataRecord type=5上传
+- 历史同步弹窗自动显示心率历史(RRI)勾选项
+- 真机RRI读取23包，首轮上传1479条、1.10.12正式包复验1543条，均code=200
+  - EN: SDK 0.3.10 adds 0x8A RRI history read and type=5 upload
+  - EN: history sync dialog shows heart-rate checkbox
+  - EN: real-device 23 RRI packets, 1479 rows first pass and 1543 rows on 1.10.12 final APK, both code=200
 
 ## 1.10.11 (53) — 2026-11-25
 

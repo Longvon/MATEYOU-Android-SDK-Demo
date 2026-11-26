@@ -8,6 +8,7 @@ import com.v19.ring.RingConfig
 import com.v19.ring.RingDeviceInfoStrings
 import com.v19.ring.RingHistoryUploader
 import com.v19.ring.RingFirmwareInfo
+import com.v19.ring.RingOsaRealtimeSample
 import com.v19.ring.RingPacket
 import com.v19.ring.RingSdk
 
@@ -32,6 +33,8 @@ class RingManager(context: Context) {
     var onSdkLog: ((String, String) -> Unit)? = null
     /** OSA 持续监测结束原因：auto / manual / disconnected。 */
     var onOsaRealtimeEnd: ((String) -> Unit)? = null
+    /** OSA 实时数据逐秒样本（SDK 0.3.12 新回调）：开启实时流后约每秒一条。 */
+    var onOsaRealtimeData: ((RingOsaRealtimeSample) -> Unit)? = null
 
     // 当前正在等待进度的命令字（由 request 设置/清除）
     private var progressCommand: Int? = null
@@ -54,6 +57,10 @@ class RingManager(context: Context) {
         sdk.onOsaRealtimeEnd = { reason ->
             log("[OSA持续监测] 结束：$reason")
             onOsaRealtimeEnd?.invoke(reason)
+        }
+        sdk.onOsaRealtimeData = { s ->
+            log("[OSA实时秒数据] 心率=${s.bpm.toInt()} 血氧=${s.spo2.toInt()} 运动=${s.motion.toInt()} PI=${"%.2f".format(s.perfusionIndex)} t=${s.receivedAtMs}")
+            onOsaRealtimeData?.invoke(s)
         }
         sdk.onDevice = { id, name, rssi ->
             log("[设备] $name  $id  RSSI=$rssi")
@@ -273,6 +280,14 @@ class RingManager(context: Context) {
      */
     fun readSleepRawHistory(done: (packets: List<RingPacket>?, error: String?) -> Unit) {
         request("睡眠原始历史 getHistory(0x35)", sdk.commands.getHistory(0x35), done = done)
+    }
+
+    /**
+     * 心率原始数据（RRI）：AA 8A 00，14 字节头 + N×2 字节小端 RRI。
+     * 官方接口无独立心率上传，采样后按 baseDataRecord type=5 上报由服务端异步算心率。
+     */
+    fun readRriHistory(done: (packets: List<RingPacket>?, error: String?) -> Unit) {
+        request("心率原始历史 getRriHistory(0x8A)", sdk.commands.getRriHistory(), done = done)
     }
 
     /**

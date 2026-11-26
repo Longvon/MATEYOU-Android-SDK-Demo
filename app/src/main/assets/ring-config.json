@@ -7,10 +7,16 @@
   "timeoutMs": 10000,
   "connectTimeoutMs": 8000,
   "connectRetries": 1,
+  "autoReconnect": true,
+  "reconnectMaxAttempts": 3,
+  "reconnectBaseDelayMs": 1000,
+  "reconnectMaxDelayMs": 30000,
+  "scanRecoveryEnabled": true,
   "measurementTimeoutMs": 75000,
   "maxWriteBytes": 20,
   "historyLayout": "raw",
   "historyLengthMode": "payload",
   "allowFactoryCommands": false,
-  "scanServiceUuid": "8ec9000a-f315-4f60-9fb8-838830daea50"
+  "scanServiceUuid": "8ec9000a-f315-4f60-9fb8-838830daea50",
+  "protocolProfile": "longvon"
 }

@@ -160,6 +160,7 @@ class MainActivity : AppCompatActivity() {
         ModuleDef("睡眠监测", "Sleep Monitoring", "08", "睡眠历史 · 检测开关 · 云端报告说明", "Sleep history, detection switch, cloud report", listOf(R.id.sectionSleep), false),
         ModuleDef("设备动作", "Device Actions", "08", "飞行模式 · 解绑 · 恢复出厂", "Flight mode, unbind, factory reset", listOf(R.id.sectionDanger), false),
         ModuleDef("云端设备管理", "Cloud Device", "08", "绑定 · 云端解绑 · 系统配对 · OTA 地址查询", "Bind, cloud unbind, system pairing, OTA path", listOf(R.id.sectionCloud), false),
+        ModuleDef("渠道数据获取", "Channel Data", "08", "渠道 Token · 九类算法结果查询", "Channel token, 9 algorithm result queries", listOf(R.id.sectionChannel), false),
         ModuleDef("高级命令", "Advanced", "09", "删除历史 · 血糖 · PPG · 运动继承", "Delete history, glucose, PPG, activity inherit", listOf(R.id.sectionAdvanced), false),
         ModuleDef("诊断工具", "Diagnostics", "10", "无过滤 BLE 扫描与日志", "Unfiltered BLE scan and logs", listOf(R.id.sectionDiag), false),
         ModuleDef("版本管理", "Version Management", "11", "版本详情 · 版本历史 · 递增规则", "Version details, history, bump rules", listOf(R.id.sectionVersion), false)
@@ -193,6 +194,26 @@ class MainActivity : AppCompatActivity() {
     private var sleepQueryBusy = false
     /** 历史数据同步（BLE 读取 + 云端上传）串行保护，避免与其他历史命令抢会话。 */
     private var historySyncBusy = false
+
+    // 渠道数据获取（服务端算法结果）：与单用户历史上传完全独立，凭证仅存 UI 输入框与内存 Token。
+    private lateinit var etChApiBase: EditText
+    private lateinit var etChAccessKey: EditText
+    private lateinit var etChAccessSecret: EditText
+    private lateinit var etChUser: EditText
+    private lateinit var etChPassword: EditText
+    private lateinit var etChPublicKey: EditText
+    private lateinit var etChPhone: EditText
+    private lateinit var etChTimeZone: EditText
+    private lateinit var etChLanguage: EditText
+    private lateinit var spChKind: Spinner
+    private lateinit var etChStart: EditText
+    private lateinit var etChEnd: EditText
+    private lateinit var etChDay: EditText
+    private lateinit var etChCursor: EditText
+    private var channelClient: ChannelDataClient? = null
+    private var channelDate: LocalDate = LocalDate.now()
+    private lateinit var btnChLogin: Button
+    private lateinit var btnChQuery: Button
 
     // 命令按钮登记，便于统一按连接状态/忙碌状态着色
     private val commandButtons = mutableListOf<CommandButton>()
@@ -675,6 +696,19 @@ class MainActivity : AppCompatActivity() {
         section(R.id.sectionActivity, "④ 活动与历史") {
             cmdButton("活动数据 getActivity") { sdk.getActivity() }
             cmdButton("心率历史 0x11") { sdk.getHistory(0x11) }
+            command("心率原始历史 0x8A (RRI)") { btn ->
+                runAsyncAction(btn, "心率原始历史 0x8A (RRI)") { finish ->
+                    manager.readRriHistory { packets, error ->
+                        commandResultDialog.show(
+                            "心率原始历史 0x8A (RRI)",
+                            listOf(0xAA, 0x8A, 0x00),
+                            packets,
+                            error
+                        )
+                        finish(error == null)
+                    }
+                }
+            }
             cmdButton("血氧历史 0x21") { sdk.getHistory(0x21) }
             cmdButton("温度历史 0x36") { sdk.getHistory(0x36) }
             cmdButton("模式/OSA历史 getModeHistory") { sdk.getModeHistory() }
@@ -853,6 +887,16 @@ class MainActivity : AppCompatActivity() {
             button("清除系统蓝牙配对") { removeSystemPairing() }
             button("OTA固件地址查询") { queryFirmwarePath() }
             button("云端设备管理说明") { showCloudDeviceGuide() }
+        }
+
+        // 渠道数据获取：服务端算法清洗后的健康数据，与上方单用户历史上传（原始数据）完全独立。
+        section(R.id.sectionChannel, "08 渠道数据获取（机构 App 算法结果）", { container ->
+            addChannelFields(container)
+        }) {
+            btnChLogin = button("① 获取渠道Token") { channelLogin(btnChLogin) }
+            btnChQuery = button("② 查询所选数据") { channelQuery(btnChQuery) }
+            button("清空渠道Token") { clearChannelToken() }
+            button("渠道数据获取说明") { showChannelDataGuide() }
         }
 
         // 高级命令：SDK 已实现但此前 Demo 未暴露的设备侧能力。
@@ -2413,6 +2457,223 @@ class MainActivity : AppCompatActivity() {
     private fun sleepCloudSettings(): SleepCloudSettings {
         saveSleepCloudConfigFromUi()
         return CloudSession.snapshot(appVersion = demoVersionText())
+    }
+
+    // ---------------------------------------------------------------------
+    // 渠道数据获取：渠道 Token + 九类服务端算法结果（与单用户历史上传独立）
+    // ---------------------------------------------------------------------
+
+    /** 在渠道分组标题与按钮之间插入完整参数输入区。凭证只留在输入框，不落盘。 */
+    private fun addChannelFields(container: LinearLayout) {
+        container.addView(TextView(this).apply {
+            text = L10n.t(
+                "机构 App 视角：填渠道凭证换取渠道 Token，再查询服务端算法清洗后的九类健康数据。仅用于联调，凭证不落盘、不写日志。",
+                "Institution App view: enter channel credentials to get a channel token, then query 9 server-computed health datasets. For integration testing only; credentials are never persisted or logged."
+            )
+            textSize = 12f
+            setTextColor(ContextCompat.getColor(context, R.color.ios_secondary_label))
+            setPadding(0, 4, 0, 8)
+        })
+
+        etChApiBase = makeSleepEdit(container,
+            L10n.t("渠道 API 地址", "Channel API base URL"),
+            L10n.t("https://api.longvon.com", "https://api.longvon.com"),
+            "https://api.longvon.com", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI)
+        etChAccessKey = makeSleepEdit(container,
+            L10n.t("accessKey", "accessKey"),
+            L10n.t("渠道访问标识", "Channel access key"), "", InputType.TYPE_CLASS_TEXT)
+        etChAccessSecret = makeSleepEdit(container,
+            L10n.t("accessSecret", "accessSecret"),
+            L10n.t("渠道访问密钥", "Channel access secret"),
+            "", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD)
+        etChUser = makeSleepEdit(container,
+            L10n.t("渠道后台账号", "Channel account"),
+            L10n.t("换取渠道 Token 的账号（将 RSA 加密）", "Account for channel token (RSA encrypted)"),
+            "", InputType.TYPE_CLASS_TEXT)
+        etChPassword = makeSleepEdit(container,
+            L10n.t("渠道后台密码", "Channel password"),
+            L10n.t("将 RSA 加密，不保存", "RSA encrypted, never stored"),
+            "", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD)
+        etChPublicKey = makeSleepEdit(container,
+            L10n.t("RSA 公钥(Base64)", "RSA public key (Base64)"),
+            L10n.t("渠道服务方公钥 SPKI；已预填内置渠道公钥", "SPKI from provider; built-in channel key pre-filled"),
+            CloudRsa.builtInPublicKey(), InputType.TYPE_CLASS_TEXT)
+        etChPhone = makeSleepEdit(container,
+            L10n.t("用户唯一标识", "User ID"),
+            L10n.t("与获取用户 Token 的 username 明文一致", "Same as the Token username"), "", InputType.TYPE_CLASS_TEXT)
+        etChTimeZone = makeSleepEdit(container,
+            L10n.t("TimeZone", "TimeZone"),
+            L10n.t("Asia/Shanghai", "Asia/Shanghai"), "Asia/Shanghai", InputType.TYPE_CLASS_TEXT)
+        etChLanguage = makeSleepEdit(container,
+            L10n.t("My-Language", "My-Language"),
+            L10n.t("zh 或 en", "zh or en"), "zh", InputType.TYPE_CLASS_TEXT)
+
+        // 数据类型下拉
+        container.addView(TextView(this).apply {
+            text = L10n.t("查询数据类型", "Dataset")
+            textSize = 12f
+            setTextColor(ContextCompat.getColor(context, R.color.ios_secondary_label))
+            setPadding(0, 4, 0, 2)
+        })
+        spChKind = Spinner(this).apply {
+            val kinds = ChannelDataClient.Kind.values().map { it.name }
+            adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_spinner_dropdown_item, kinds)
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { setMargins(0, 0, 0, 6) }
+        }
+        container.addView(spChKind)
+
+        // 区间（列表类）与单日（osa/sleep）
+        etChStart = makeSleepEdit(container,
+            L10n.t("起始时间(ms)", "Start (ms)"),
+            L10n.t("13 位毫秒，留空取 7 天前", "13-digit ms; blank = 7 days ago"), "", InputType.TYPE_CLASS_NUMBER)
+        etChEnd = makeSleepEdit(container,
+            L10n.t("结束时间(ms)", "End (ms)"),
+            L10n.t("13 位毫秒，留空取现在", "13-digit ms; blank = now"), "", InputType.TYPE_CLASS_NUMBER)
+        etChDay = makeSleepEdit(container,
+            L10n.t("查询日期(osa/sleep)", "Date (osa/sleep)"),
+            L10n.t("yyyy-MM-dd，留空取今天", "yyyy-MM-dd; blank = today"), "", InputType.TYPE_CLASS_TEXT)
+        etChCursor = makeSleepEdit(container,
+            L10n.t("增量游标 lastVersion", "lastVersion cursor"),
+            L10n.t("留空从头查；满批后用返回的游标续查", "Blank = from start; use returned cursor to continue"),
+            "", InputType.TYPE_CLASS_NUMBER)
+    }
+
+    /** 从输入框装配渠道参数。RSA 公钥留空时用内置公钥（兼容现有渠道）。 */
+    private fun channelConfig(): ChannelConfigLike {
+        val pub = etChPublicKey.text.toString().trim()
+        return ChannelConfigLike(
+            apiBaseUrl = etChApiBase.text.toString(),
+            accessKey = etChAccessKey.text.toString(),
+            accessSecret = etChAccessSecret.text.toString(),
+            channelUsername = etChUser.text.toString(),
+            channelPassword = etChPassword.text.toString(),
+            rsaPublicKey = pub,
+            phoneNumber = etChPhone.text.toString(),
+            timeZone = etChTimeZone.text.toString().ifBlank { "Asia/Shanghai" },
+            language = etChLanguage.text.toString().ifBlank { "zh" }
+        )
+    }
+
+    /** 把 UI 参数转成客户端配置；公钥留空时回退内置渠道公钥。 */
+    private data class ChannelConfigLike(
+        val apiBaseUrl: String, val accessKey: String, val accessSecret: String,
+        val channelUsername: String, val channelPassword: String, val rsaPublicKey: String,
+        val phoneNumber: String, val timeZone: String, val language: String
+    ) {
+        fun toClientConfig(): ChannelDataClient.ChannelConfig = ChannelDataClient.ChannelConfig(
+            apiBaseUrl, accessKey, accessSecret, channelUsername, channelPassword,
+            // 非空时去掉空白字符（Base64 可能分行）；留空回退内置渠道公钥。
+            rsaPublicKey.replace(Regex("\\s"), "").ifBlank { CloudRsa.builtInPublicKey() },
+            phoneNumber, timeZone, language
+        )
+    }
+
+    private fun channelLogin(button: Button) {
+        val cfg = channelConfig()
+        if (cfg.apiBaseUrl.isBlank() || cfg.accessKey.isBlank() || cfg.accessSecret.isBlank() ||
+            cfg.channelUsername.isBlank() || cfg.channelPassword.isBlank()) {
+            toast(L10n.t("请填写 API 地址、accessKey/accessSecret、渠道账号与密码", "Fill in API base, accessKey/secret, channel account and password"))
+            return
+        }
+        channelClient = ChannelDataClient(cfg.toClientConfig())
+        runAsyncAction(button, "渠道Token") { finish ->
+            channelClient!!.login { ok, message ->
+                appendLog("[渠道] $message")
+                if (ok) toast(L10n.t("渠道 Token 已获取", "Channel token acquired"))
+                else toast(L10n.t("获取失败：$message", "Failed: $message"))
+                finish(ok)
+            }
+        }
+    }
+
+    private fun channelQuery(button: Button) {
+        val cfg = channelConfig()
+        if (cfg.phoneNumber.isBlank()) {
+            toast(L10n.t("请输入用户唯一标识", "Enter the user ID"))
+            return
+        }
+        val client = channelClient ?: run {
+            toast(L10n.t("请先获取渠道 Token", "Get a channel token first"))
+            return
+        }
+        val kind = ChannelDataClient.Kind.values()[spChKind.selectedItemPosition]
+        val now = System.currentTimeMillis()
+        val weekMs = 7L * 24 * 60 * 60 * 1000
+        val start = etChStart.text.toString().trim().toLongOrNull() ?: (now - weekMs)
+        val end = etChEnd.text.toString().trim().toLongOrNull() ?: now
+        val dayText = etChDay.text.toString().trim()
+        val day = if (dayText.isEmpty()) channelDate
+                  else runCatching { LocalDate.parse(dayText) }.getOrElse {
+                      toast(L10n.t("日期格式应为 yyyy-MM-dd", "Date must be yyyy-MM-dd"))
+                      return
+                  }
+        val dayMillis = day.atStartOfDay(ZoneId.of(cfg.timeZone)).toInstant().toEpochMilli()
+        val cursor = etChCursor.text.toString().trim().ifBlank { null }
+
+        runAsyncAction(button, "渠道查询") { finish ->
+            client.query(kind, start, end, dayMillis, cursor) { ok, text ->
+                appendLog("[渠道查询] $text")
+                if (ok) {
+                    showChannelResult(kind.name, text)
+                    // 满批时把新游标回填，便于一键续查
+                    val next = Regex("游标=(\\d+)").find(text)?.groupValues?.get(1)
+                    if (next != null) etChCursor.setText(next)
+                } else {
+                    toast(L10n.t("查询失败：$text", "Query failed: $text"))
+                }
+                finish(ok)
+            }
+        }
+    }
+
+    /** 用结果弹窗展示渠道查询的 JSON。 */
+    private fun showChannelResult(label: String, text: String) {
+        commandResultDialog.showText(
+            L10n.t("渠道查询结果", "Channel query result"),
+            label,
+            text
+        )
+    }
+
+    private fun clearChannelToken() {
+        channelClient?.clearToken()
+        etChCursor.setText("")
+        appendLog("[渠道] 已清空内存中的渠道 Token 与游标")
+        toast(L10n.t("渠道 Token 已清空", "Channel token cleared"))
+    }
+
+    private fun showChannelDataGuide() {
+        val body = L10n.t(
+            "【与单用户上传的区别】\n" +
+                "· 单用户历史上传（云端设备管理节）读戒指原始历史并调用 RingCloud 上报；本模块不改戒指、不上传，只查询服务端算法清洗后的结果，即机构 App 通过 SDK 获取的数据。\n\n" +
+                "【调用顺序】\n" +
+                "· ① 填渠道 API 地址、accessKey、accessSecret、渠道后台账号/密码、RSA 公钥，点「获取渠道Token」：POST /api/auth/get-channel-token，账号密码按第 25 节用公钥 RSA 加密，Token 仅存内存。\n" +
+                "· ② 选数据类型、填用户唯一标识（与获取用户 Token 的 username 明文一致）与时间，点「查询所选数据」。列表类用起始/结束时间（13 位毫秒，留空=近 7 天）；osa/sleep 用查询日期（留空=今天）。rri 查询区间上限 24 小时。\n\n" +
+                "【九类接口】\n" +
+                "心率 hr-data、体温 temp-data、血氧 spo2-data、步数 step-data、睡眠 sleep-data、压力 stress-data、OSA osa-data、体动量 momentum-one-minute-data、RRI rri-ten-minute-data。\n\n" +
+                "【游标】\n" +
+                "返回满批（列表 1000 条 / 睡眠 10 条）时把结果里的游标回填到 lastVersion，可继续增量；osa 无游标。游标是服务端入库时间 stamp，按字符串比较避免精度丢失。\n\n" +
+                "【安全】\n" +
+                "渠道凭证只留在输入框与本次会话内存，不写入 SharedPreferences、不打印到日志。生产环境必须把渠道凭证放在可信后台，由后台换取数据后再下发给 App。",
+            "【Difference from single-user upload】\n" +
+                "· The single-user history upload (Cloud Device section) reads raw ring history and uploads via RingCloud. This module does not touch the ring or upload; it only queries server-computed results—the data an institution App obtains through the SDK.\n\n" +
+                "【Flow】\n" +
+                "· ① Fill channel API base, accessKey/secret, channel account/password and RSA public key, then tap Get Channel Token: POST /api/auth/get-channel-token; account/password are RSA-encrypted per section 25; token stays in memory only.\n" +
+                "· ② Pick a dataset, enter the user ID (same plaintext as the Token username) and time, then tap Query. List datasets use start/end (13-digit ms, blank = last 7 days); osa/sleep use a date (blank = today). rri is capped at 24 hours.\n\n" +
+                "【Nine datasets】\n" +
+                "hr, temp, spo2, step, sleep, stress, osa, momentum-one-minute, rri-ten-minute.\n\n" +
+                "【Cursor】\n" +
+                "On a full page (1000 rows / sleep 10), copy the returned cursor into lastVersion to continue; osa has no cursor. The cursor is the server stamp, compared as a string to avoid precision loss.\n\n" +
+                "【Security】\n" +
+                "Channel credentials stay only in the input fields and this session's memory—never in SharedPreferences or logs. In production, keep channel credentials on a trusted backend."
+        )
+        androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle(L10n.t("渠道数据获取说明", "Channel data access"))
+            .setMessage(body)
+            .setPositiveButton(L10n.t("知道了", "OK"), null)
+            .show()
     }
 
     // ---------------------------------------------------------------------

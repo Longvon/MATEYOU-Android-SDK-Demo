@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sdkVersion": "0.3.9",
+  "sdkVersion": "0.3.12",
   "generatedBy": "scripts/sync-help-docs.cjs",
   "sources": [
     "v19sdk/native/android/src/main/kotlin/com/v19/ring/RingProtocol.kt",
@@ -8,7 +8,9 @@
     "app/src/main/java/com/longvon/android_sdk_demo/RingManager.kt",
     "docs/help_entries.json"
   ],
-  "undocumentedSdkCommands": [],
+  "undocumentedSdkCommands": [
+    "deleteRriHistory"
+  ],
   "entries": {
     "申请权限": {
       "section": "01 会话控制",
@@ -483,6 +485,26 @@
       "sdkMethod": "RingSdk.commands.getHistory",
       "sdkSignature": "RingCommands.getHistory()",
       "command": "AA 61 <type>",
+      "composedCommands": [],
+      "resolved": true
+    },
+    "心率原始历史 0x8A (RRI)": {
+      "section": "附A 活动与历史（首页隐藏）",
+      "title": "读取心率原始历史（RRI）",
+      "intro": "SDK 0.3.10 新增：发送 AA 8A 00 读取戒指内 RRI 原始历史。14 字节业务头后每 2 字节小端表示一个 RRI 样本，SDK 按 packetCount 自动收齐并分页续取。官方接口没有独立心率上传，RRI 按 baseDataRecord type=5 上报，由服务端异步计算心率/压力。",
+      "params": "无",
+      "response": "history 包列表：packetCount / packetIndex / packetLength / timestampSeconds 与 payload；结果以弹窗和日志展示。",
+      "notes": [
+        "官方文档 §5.1 示例写逗号分隔多值，但真实服务端对 type=5 只接受单值；SDK 按渠道 App 口径每个 RRI 样本单独一条上传。",
+        "RRI 有效范围按渠道 App 为 300～2000 毫秒，范围外样本过滤。",
+        "本按钮只探测/查看原始历史；要写入云端请在「历史数据同步上传」中勾选「心率历史(RRI)」。"
+      ],
+      "tips": [
+        "真机 01.08.05 读到 23 包 RRI：首轮上传 1479 条，1.10.12 正式包复验 1543 条，服务端均 code=200。"
+      ],
+      "sdkMethod": "RingSdk.commands.getRriHistory",
+      "sdkSignature": "RingCommands.getRriHistory()",
+      "command": "AA 8A 00",
       "composedCommands": [],
       "resolved": true
     },
@@ -1246,14 +1268,15 @@
     },
     "历史数据同步上传": {
       "section": "08 云端设备管理（复用睡眠云端配置）",
-      "title": "历史数据同步上传（SDK 0.3.9）",
-      "intro": "SDK 层串行读取戒指历史并按《SDK_API对外接口文档》上传到服务器；复用登录 Token 与 devMac，不内置任何凭证。",
-      "params": "在弹窗中勾选：睡眠基础数据 0x35、血氧 0x02、体温 0x21、步数/距离/卡路里 0x11+0x25+0x28、OSA 0xEB",
+      "title": "历史数据同步上传（SDK 0.3.11）",
+      "intro": "SDK 层串行读取戒指历史并按《SDK_API对外接口文档》上传到服务器；复用登录 Token 与 devMac，不内置任何凭证。SDK 0.3.10 起新增第六类「心率历史(RRI)」。",
+      "params": "在弹窗中勾选：睡眠基础数据 0x35、血氧 0x02、体温 0x21、步数/距离/卡路里 0x11+0x25+0x28、心率历史(RRI) 0x8A、OSA 0xEB",
       "response": "日志逐项显示读取/上传结果，完成后汇总成功项、失败项与记录条数。",
       "notes": [
-        "读取继续使用 SDK 的多包重组与分页续取；上传使用 RingCloud 五类接口，工作线程执行。",
+        "读取继续使用 SDK 的多包重组与分页续取；上传使用 RingCloud 六类接口，工作线程执行。",
         "睡眠基础数据转 type=4；血氧每样本 1 字节；体温每样本 1 字节，255 为无效占位值过滤且不做客户端换算（遵循官方接口文档）。",
         "运动历史按参考 App 的 2 字节小端布局解析，距离/卡路里除以 100；三类长度不一致时拒绝上传，避免错配。",
+        "心率历史(RRI) 读 0x8A：14 字节头 + N×2 字节小端 RRI，按 baseDataRecord type=5 每样本单值上报；官方文档示例的逗号分隔多值在真机服务端返回 code=500，故以真实服务端口径为准，心率由服务端异步计算。",
         "OSA 按参考 App 的 4 字节样本投影：hr/mySpO2/sport/reserve，全 255 分段且仅保留长度大于 4 的有效段；0xEB 布局仍需厂商最终确认。",
         "上传成功后不会自动删除戒指历史；超过 500 条时 SDK 0.3.9 起自动顺序分批，任一批失败即停止后续批次。",
         "SDK 0.3.7 起云端 msg 会显示在失败原因中；若绑定提示“账号已绑定一个同样类型的设备”，会继续按 devMac 上传，最终归属以数据接口返回为准。"
