@@ -2,7 +2,16 @@
 
 > 由 `scripts/bump-version.cjs` 从 `version.json` 生成，请勿手工编辑。版本号唯一真相源：`version.json`。
 
-当前版本：**1.13.44 (104)** · 发布日期：2026-11-30 · 对应 SDK：**0.4.4**
+当前版本：**1.13.45 (105)** · 发布日期：2026-12-01 · 对应 SDK：**0.4.4**
+
+## 1.13.45 (105) — 2026-12-01
+
+- 数据流页面删除两个非设备数据入口
+- EN: Remove two non-device entries from data stream page
+
+- 数据流页面删除「读取实时快照(同步)」与「演示实时波形」按钮，图表只显示设备真实回包
+  - EN: Remove realtime snapshot and local demo waveform buttons
+  - EN: chart now shows only real device packets
 
 ## 1.13.44 (104) — 2026-11-30
 

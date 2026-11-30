@@ -133,7 +133,6 @@ class MainActivity : AppCompatActivity() {
     private var savedDetailWeight = 0f
     private var savedScrollVisibility = android.view.View.VISIBLE
     private var savedHeaderVisibility = android.view.View.VISIBLE
-    private var demoWaveRunning = false
     private var lastStatusLabel = "未初始化"
     private var lastDockSdk = ""
     private var lastDockDetail = "等待命令数据…"
@@ -954,7 +953,6 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
             }
-            button("读取实时快照(同步)") { manager.readRealtimeSnapshot() }
             command("停止实时流 stopRealtime", streamKey = STREAM_REALTIME) { btn ->
                 runAsyncAction(btn, "停止实时流 stopRealtime") { finish ->
                     // 固件停止实时流后常不回 ACK，复用 OSA 关闭的无 ACK 写入 AA 85 02 → AA ED 00。
@@ -990,8 +988,6 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
             }
-            // 本地演示波形：戒指不回 ACK 时也能验证动态图表渲染，不调用 SDK
-            button("演示实时波形") { demoLiveWave() }
         }
 
         // OSA 独立监测模块：全部按钮直接调用现有 SDK 已实现的 OSA 能力。
@@ -1820,13 +1816,8 @@ class MainActivity : AppCompatActivity() {
      * 开始新测量前清掉上一次的展示残留：
      * - 图表缓冲区清空，回到实时/OSA 模块时不再看到上次测量的旧曲线；
      * - 数据面板详情改为“等待结果”，避免上次测量数值一直挂着；
-     * - 本地演示波形会持续写图表与详情，启动真实测量时一并停止。
      */
     private fun clearPreviousMeasurementDisplay() {
-        if (demoWaveRunning) {
-            demoWaveRunning = false
-            appendLog("[演示波形] 已停止（开始新测量）")
-        }
         chartView.clear()
         setDockDetail(L10n.t("新测量已开始，等待结果…", "New measurement started, waiting for result..."))
         appendLog("[数据面板] 已清除上次测量数据与旧图表")
@@ -5197,37 +5188,6 @@ class MainActivity : AppCompatActivity() {
             append(header).append('\n')
             diagDockLines.takeLast(3).forEach { append(it).append('\n') }
         }.trimEnd())
-    }
-
-    /** 本地模拟实时流数据，仅用于验证图表渲染；不经过 SDK、不影响设备会话。 */
-    private fun demoLiveWave() {
-        if (demoWaveRunning) {
-            demoWaveRunning = false
-            appendLog("[演示波形] 已停止")
-            toast(L10n.t("演示波形已停止", "Demo waveform stopped"))
-            return
-        }
-        demoWaveRunning = true
-        var index = 0
-        val tick = object : Runnable {
-            override fun run() {
-                if (!demoWaveRunning) return
-                val t = index++ * 0.16
-                val bpm = (72 + 11 * kotlin.math.sin(t) + 3 * kotlin.math.sin(t * 3.3)).toFloat()
-                val spo2 = (96 + 2 * kotlin.math.sin(t * 0.6)).toFloat()
-                val motion = (20 + 15 * kotlin.math.abs(kotlin.math.sin(t * 0.5))).toFloat()
-                val pi = (1.8f + 0.6f * kotlin.math.sin(t * 0.3).toFloat())
-                chartView.addSample(bpm, spo2, motion, pi)
-                lastDockDetail = L10n.t(
-                    "演示波形：HR ${bpm.toInt()} bpm · SpO₂ ${spo2.toInt()}% · 运动量 ${motion.toInt()} · PI ${"%.2f".format(pi)}（本地模拟，非 SDK 数据）",
-                    "Demo: HR ${bpm.toInt()} bpm · SpO2 ${spo2.toInt()}% · Motion ${motion.toInt()} · PI ${"%.2f".format(pi)} (simulated, not SDK)"
-                )
-                tvDockDetail.text = lastDockDetail
-                mainHandler.postDelayed(this, 120L)
-            }
-        }
-        mainHandler.post(tick)
-        appendLog("[演示波形] 已启动（本地模拟，不调用 SDK）")
     }
 
     companion object {

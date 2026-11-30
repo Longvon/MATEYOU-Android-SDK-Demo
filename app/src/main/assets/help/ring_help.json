@@ -694,22 +694,6 @@
       "composedCommands": [],
       "resolved": true
     },
-    "读取实时快照(同步)": {
-      "section": "06 数据流（持续回包）",
-      "title": "读取实时快照",
-      "intro": "同步读取 SDK 缓存的最新一帧 realtime 数据，无需在 onPacket 中自行缓存。",
-      "params": "无",
-      "response": "bpm、spo2、motion、perfusionIndex、status、receivedAtMs、raw；未开启过实时流时返回 null。",
-      "notes": [
-        "断连后快照清空。"
-      ],
-      "tips": [],
-      "sdkMethod": "RingSdk.getRealtimeSnapshot",
-      "sdkSignature": "RingSdk.getRealtimeSnapshot(): RingRealtimeSnapshot?",
-      "command": "",
-      "composedCommands": [],
-      "resolved": true
-    },
     "停止实时流 stopRealtime": {
       "section": "06 数据流（持续回包）",
       "title": "停止实时流",
@@ -874,23 +858,6 @@
         "AA EE 00",
         "AA 85 01"
       ],
-      "resolved": true
-    },
-    "演示实时波形": {
-      "section": "06 数据流（持续回包）",
-      "title": "本地演示动态波形",
-      "intro": "本地生成模拟心率/血氧序列并驱动底部动态图表，不调用 SDK、不向戒指写命令。真实实时流需使用「开启实时流 startRealtime」或「开启OSA持续监测」。",
-      "params": "无",
-      "response": "底部图表持续滚动，展示 HR（绿）/ SpO₂（橙）/ 运动量（紫）/ PI（青）四条彩色曲线，图例显示当前值；数据面板可切换全屏；再次点击停止。",
-      "notes": [
-        "演示数据不是 SDK 读数，不可用于功能验收。",
-        "真实实时流命令若超时断连，可先用此按钮验证图表渲染。"
-      ],
-      "tips": [],
-      "sdkMethod": "external:WaveformChartView",
-      "sdkSignature": "",
-      "command": "",
-      "composedCommands": [],
       "resolved": true
     },
     "飞行模式 flightMode": {
