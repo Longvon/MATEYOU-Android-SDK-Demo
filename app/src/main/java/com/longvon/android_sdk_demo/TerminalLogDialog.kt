@@ -48,6 +48,11 @@ class TerminalLogDialog(context: Context) : Dialog(context) {
     /** 日志语义类别：决定行首提示色（加粗）与正文色。 */
     private enum class LogKind { ERROR, SUCCESS, TX, RX, NOTICE, PACKET, DEVICE, STATE, DIAG, SDK, WARN, DIM }
 
+    /** SDK 结构化日志筛选：全部 / 仅问题（WARN+ERROR）/ 仅SDK。 */
+    private enum class FilterMode { ALL, PROBLEMS, SDK_ONLY }
+    private var filterMode: FilterMode = FilterMode.ALL
+    private val sdkLevelRegex = Regex("\\[(DEBUG|INFO|WARN|ERROR)\\]")
+
     private val promptColor = HashMap<LogKind, Int>()
     private val bodyColor = HashMap<LogKind, Int>()
     private var hexColor = 0
@@ -79,6 +84,19 @@ class TerminalLogDialog(context: Context) : Dialog(context) {
         findViewById<Button>(R.id.btnTerminalClose).setOnClickListener { dismiss() }
         findViewById<Button>(R.id.btnTerminalCopy).setOnClickListener { copyLog() }
         findViewById<Button>(R.id.btnTerminalClear).setOnClickListener { clear() }
+        findViewById<Button>(R.id.btnTerminalFilter).setOnClickListener {
+            filterMode = when (filterMode) {
+                FilterMode.ALL -> FilterMode.PROBLEMS
+                FilterMode.PROBLEMS -> FilterMode.SDK_ONLY
+                FilterMode.SDK_ONLY -> FilterMode.ALL
+            }
+            updateFilterButton()
+            rebuildAll = true
+            renderHandler.removeCallbacksAndMessages(null)
+            renderScheduled = false
+            renderAll()
+        }
+        updateFilterButton()
 
         val cError = ContextCompat.getColor(context, R.color.terminal_error)
         val cSuccess = ContextCompat.getColor(context, R.color.terminal_text)
@@ -132,8 +150,25 @@ class TerminalLogDialog(context: Context) : Dialog(context) {
             logLines.removeFirst()
             rebuildAll = true // 裁剪队首后需要整段重绘，否则旧行无法移除。
         }
-        pendingLines.addLast(message)
+        if (matchesFilter(message)) pendingLines.addLast(message)
         scheduleRender()
+    }
+
+    /** 筛选只影响显示与复制以外的视图；原始 logLines 始终保留，切换筛选可回看。 */
+    private fun matchesFilter(line: String): Boolean = when (filterMode) {
+        FilterMode.ALL -> true
+        FilterMode.PROBLEMS -> line.contains("[WARN]") || line.contains("[ERROR]") ||
+            line.startsWith("✗") || line.contains("FAILED") || line.contains("PROTOCOL_ERROR")
+        FilterMode.SDK_ONLY -> sdkLevelRegex.containsMatchIn(line) || line.contains("[SDK:")
+    }
+
+    private fun updateFilterButton() {
+        val button = findViewById<Button>(R.id.btnTerminalFilter) ?: return
+        button.text = when (filterMode) {
+            FilterMode.ALL -> L10n.t("全部", "all")
+            FilterMode.PROBLEMS -> L10n.t("问题", "warn+err")
+            FilterMode.SDK_ONLY -> L10n.t("仅SDK", "sdk")
+        }
     }
 
     fun clear() {
@@ -185,7 +220,7 @@ class TerminalLogDialog(context: Context) : Dialog(context) {
 
     private fun renderAll() {
         val builder = SpannableStringBuilder()
-        logLines.forEachIndexed { index, line ->
+        logLines.filter { matchesFilter(it) }.forEachIndexed { index, line ->
             if (index > 0) builder.append('\n')
             styleLine(builder, line)
         }
@@ -232,6 +267,10 @@ class TerminalLogDialog(context: Context) : Dialog(context) {
         '✗' -> LogKind.ERROR
         '✓' -> LogKind.SUCCESS
         else -> when {
+            // SDK 0.4.1 结构化日志：级别标记优先于正文关键词，避免普通正文里的 "errorCode" 误染红。
+            line.contains("[ERROR]") -> LogKind.ERROR
+            line.contains("[WARN]") -> LogKind.WARN
+            line.contains("[DEBUG]") -> LogKind.DIM
             line.contains("✗") || line.contains("失败") || line.contains("FAILED") ||
                 line.contains("[会话错误]") || line.contains("PROTOCOL_ERROR") ||
                 line.contains("COMMAND_TIMEOUT") || line.contains("error:") -> LogKind.ERROR
@@ -283,6 +322,9 @@ class TerminalLogDialog(context: Context) : Dialog(context) {
         chip("[包]", "[pkt]", promptColor[LogKind.PACKET] ?: 0)
         chip("[状态]", "[state]", promptColor[LogKind.STATE] ?: 0)
         chip("[诊断]", "[diag]", promptColor[LogKind.DIAG] ?: 0)
+        chip("[SDK]", "[sdk]", promptColor[LogKind.SDK] ?: 0)
+        chip("[ERR]", "[err]", promptColor[LogKind.ERROR] ?: 0)
+        chip("[WARN]", "[warn]", promptColor[LogKind.WARN] ?: 0)
         chip("HEX帧", "HEX", hexColor)
         tv.text = builder
     }

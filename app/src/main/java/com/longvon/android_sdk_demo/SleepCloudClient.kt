@@ -20,7 +20,7 @@ data class SleepCloudSettings(
     val userToken: String,
     val queryGateway: String,
     val apiBaseUrl: String,
-    val appName: String = "MATEYOU",
+    val appName: String = "",
     val timeZone: String = "Asia/Shanghai",
     /** 官方 get-token 响应 expires_in 单位为分钟（示例 10080 = 7 天），不能固定写 60。 */
     val tokenMinutes: Int = 10080,
@@ -55,7 +55,7 @@ class SleepCloudClient(private val settings: SleepCloudSettings) {
                 val rows = baseRowsFromPackets(packets)
                 val cloud = RingCloud(
                     settings.apiBaseUrl.trim(),
-                    settings.appName.trim().ifBlank { "MATEYOU" },
+                    settings.appName.trim(),
                     settings.timeZone.trim().ifBlank { "Asia/Shanghai" },
                     settings.appVersion,
                     settings.language.trim().ifBlank { "zh" },
@@ -190,7 +190,7 @@ class SleepCloudClient(private val settings: SleepCloudSettings) {
             try {
                 val cloud = RingCloud(
                     settings.apiBaseUrl.trim(),
-                    settings.appName.trim().ifBlank { "MATEYOU" },
+                    settings.appName.trim(),
                     settings.timeZone.trim().ifBlank { "Asia/Shanghai" },
                     settings.appVersion,
                     settings.language.trim().ifBlank { "zh" },

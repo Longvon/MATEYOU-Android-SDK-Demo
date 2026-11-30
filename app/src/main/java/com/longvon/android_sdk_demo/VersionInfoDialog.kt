@@ -25,7 +25,7 @@ class VersionInfoDialog(context: Context) : Dialog(context, R.style.Theme_V19_Io
     data class Info(
         var firmware: String = "未读取",
         var firmwareRaw: String = "",
-        var software: String = "未检测（0x73 可能超时断连）",
+        var software: String = "未检测（0x73 可能返回 254 拒绝）",
         /** SDK 0.2.7：GATT DIS(0x180A) 直读的版本字符串（0x2A26/0x2A27/0x2A28）。 */
         var disFirmware: String = "未读取",
         var disHardware: String = "未读取",
@@ -99,7 +99,8 @@ class VersionInfoDialog(context: Context) : Dialog(context, R.style.Theme_V19_Io
 
             append("\n【戒指 · 厂商软件版本】\n")
             append("软件版本(AA 73 00)：${info.software}\n")
-            append("说明：该命令真机已知不回包，检测可能导致 COMMAND_TIMEOUT 并断连；结果不等同云端固件版本。\n")
+            append("说明：当前真机固件返回 AA73FE（errorCode=254），表示设备拒绝/未开启该命令，属于设备侧限制，非 SDK 解析错误，也不会超时断连。\n")
+            append("此命令不等同云端固件版本 fwRevStr；被拒绝时请以 GATT DIS 0x2A28 或 AA 64 00 的版本为准。\n")
 
             append("\n【戒指 · GATT DIS 版本字符串（SDK 0.2.7）】\n")
             append("固件修订(0x2A26)：${info.disFirmware}\n")

@@ -1,4 +1,4 @@
-# V19 智能戒指 · SDK 与 Demo 对接总览
+# MATEYOU · SDK 与 Demo 对接总览
 
 > ⚠️ **历史归档文档（SDK 0.2.9 / Demo 1.4.1）**。正式生产版请查阅 [SDK-Demo对接总览-v1.10.14.md](SDK-Demo对接总览-v1.10.14.md)（SDK 0.3.12 / Demo 1.10.14）。本文仅作版本追溯保留。
 

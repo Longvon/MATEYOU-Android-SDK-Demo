@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sdkVersion": "0.3.12",
+  "sdkVersion": "0.4.4",
   "generatedBy": "scripts/sync-help-docs.cjs",
   "sources": [
     "v19sdk/native/android/src/main/kotlin/com/v19/ring/RingProtocol.kt",
@@ -8,9 +8,7 @@
     "app/src/main/java/com/longvon/android_sdk_demo/RingManager.kt",
     "docs/help_entries.json"
   ],
-  "undocumentedSdkCommands": [
-    "deleteRriHistory"
-  ],
+  "undocumentedSdkCommands": [],
   "entries": {
     "申请权限": {
       "section": "01 会话控制",
@@ -34,14 +32,14 @@
     "Open 蓝牙": {
       "section": "01 会话控制",
       "title": "打开本机蓝牙",
-      "intro": "通过系统 API 打开手机蓝牙；已打开时直接回调成功。SDK 不代管蓝牙开关状态，仅负责 BLE 链路。",
+      "intro": "先查询系统蓝牙开关（SDK 0.4.3 的 getBluetoothState），关闭时通过 requestEnableBluetooth 请求系统开启；蓝牙已开时直接执行 open 检查。按钮颜色实时反映系统蓝牙开关：开=绿、关=橙。",
       "params": "无",
-      "response": "回调 error 文本，空串表示打开成功。",
+      "response": "回调 error 文本，空串表示适配器就绪；开启结果由 onBluetoothStateChange 状态回调上报。",
       "notes": [
-        "部分机型会弹出系统确认框，需用户手动允许。"
+        "Android 13+ 禁止静默开启，会弹出系统确认框，需用户手动允许；iOS 无公开开启 API，仅跳系统设置页。"
       ],
       "tips": [
-        "如果扫描不到戒指，先确认本机蓝牙确实处于开启状态。"
+        "如果扫描不到戒指，先确认本机蓝牙确实处于开启状态；也可打开 App 日志窗口查看 [蓝牙状态] 记录。"
       ],
       "sdkMethod": "RingSdk.open",
       "sdkSignature": "RingSdk.open(done: (String) -> Unit)",
@@ -52,20 +50,20 @@
     "扫描/连接戒指": {
       "section": "01 会话控制",
       "title": "扫描附近戒指",
-      "intro": "扫描/连接统一入口。有历史 MAC 且未连接时优先直连（戒指固件常不广播，直连秒通，避免扫描空等）；直连失败或无历史 MAC 才启动 BLE 扫描（12 秒窗口，发现首台设备后再给 2 秒收集即提前收尾）。按配置的 scanServiceUuid 做软件过滤，设备通过 onDevice 回传并生成连接按钮。",
-      "params": "scan durationMs = 12000（脚本可覆盖；SDK 允许 1000～60000ms）；直连走 RingSdk.connect(mac)",
-      "response": "直连成功即进入 ready；扫描期间日志窗口持续输出设备，首台发现后约 2 秒提前结束窗口，再按结果自动决策连接。",
+      "intro": "华为/小米穿戴风格的设备选择入口：先列出当前已连接戒指，再列出周围【所有】BLE 蓝牙设备（已放开过滤），疑似戒指优先并标注「戒指」，点选任一台即切换连接；不再提供手动输入 MAC。",
+      "params": "picker scan durationMs = 15000（对齐老 Android SDK 15s，iOS 为 10s）；直连走 RingSdk.connect(mac)",
+      "response": "弹出设备选择列表，已连接戒指排最前并标注「已连接（无需广播）」，疑似戒指次之，其余按信号强度排序；点选任一台即断开当前并连接目标。扫不到时提示让戒指进入广播态后重新扫描。",
       "notes": [
-        "优先直连：有历史 MAC 且未连接时，点本按钮立即直连，不再空等扫描窗口；这解决了「扫描很慢」与「戒指不广播扫不到」两个问题。",
-        "直连失败才回退扫描窗口（12 秒）；若本次会话已直连失败过，扫描 0 结果不再重复直连，直接弹排查指引。",
-        "扫描结束的智能连接：只发现 1 台自动连接；发现多台时优先自动连接「最近连接过」的那台；若多台都不是历史设备则列表等待手动点击。",
-        "手动点击设备会先断开当前已连接设备，再连接所点设备（设备切换）；历史连接 MAC 持久化保存。",
-        "SDK 0.3.0 将扫描兜底回写 UTS 真相源（修复 0.2.9 仅在 AAR 副本的漂移）：目标 ServiceUUID 未广播时，用设备名前缀（V19/Ring）与 ServiceData UUID 命中，缓解「戒指在旁边却扫不到」。",
-        "仍扫不到时可点「诊断:无过滤扫描12s」确认手机 BLE 是否正常。"
+        "扫描前先加入当前已连接戒指（对齐老 Android getConnectedRing 与新 iOS retrieveConnectedPeripherals）；戒指被系统连上时停止广播，但仍可在列表里点选。",
+        "1.13.31 起【放开过滤】：真机戒指广播特征与三端 SDK 规则不一致，严格过滤会漏掉真机戒指；现列出全部 BLE 广播设备，手环/耳机/手机等同列，由渠道开发自行辨认点选。",
+        "疑似戒指标注依据（仅用于排序与标签，不再拦截）：广播态 DEV_UUID（8ec9000a…）/ serviceData UUID / 广播名前缀 V19、Ring、V19_HRV、MATEYOU。",
+        "每条广播写入 V19DIAG 日志（PICKER_ADV：名称/MAC/RSSI/uuids/serviceData/是否命中），可用 logcat -d | grep PICKER_ADV 查看真机戒指真实广播特征。",
+        "戒指固件常态不广播，列表可能为空，属正常现象；此时请让戒指进入广播态后重新扫描。"
       ],
       "tips": [
-        "真机验证：戒指广播不稳定时直连仍可 500ms 内就绪，故优先直连；扫描仅作无历史 MAC 时的发现手段。",
-        "首次使用可用 adb 启动参数 --es connect_mac <MAC> 直连。"
+        "真机验证：戒指广播不稳定时直连仍可 500ms 内就绪；App 内不再提供手动输入 MAC，仅保留 zero-result 时的「直连上次设备」兜底。",
+        "首次使用可用 adb 启动参数 --es connect_mac <MAC> 直连（仅限真机调试触发，不是 App 内手动输入入口）。",
+        "扫描列表每 1.2 秒刷新一次、按首次发现顺序稳定排序（信号只显示不跳动）；点选任一台时先停扫描定格列表再连接，避免闪烁点不中。"
       ],
       "sdkMethod": "RingSdk.scan",
       "sdkSignature": "RingSdk.scan(durationMs: Long = 10000, done: (String) -> Unit)",
@@ -145,7 +143,7 @@
       "resolved": true
     },
     "电量 getBattery": {
-      "section": "02 设备信息与时间",
+      "section": "04 设备信息与版本",
       "title": "读取电池电量",
       "intro": "读取戒指当前电量、电压与充电状态。点击后弹窗显示数值；连接期间每 15 秒自动重读一次，顶部状态条会随电量/充电状态变化刷新。",
       "params": "无",
@@ -164,15 +162,16 @@
       "resolved": true
     },
     "版本信息": {
-      "section": "02 设备信息与时间",
+      "section": "04 设备信息与版本",
       "title": "查看戒指 / SDK / Demo 版本信息",
       "intro": "连接戒指后自动调用 SDK 的 getFirmwareVersion()（私有命令 AA 64 00），按 V08 协议解析应答 #19~#22 的 4 段固件版本号（取前 3 段各补零两位，如 01 08 05 → 01.08.05），顶部显示「戒指固件 / SDK / Demo」摘要；本按钮与顶部摘要都可打开详情弹窗，集中查看三类版本。",
       "params": "无",
-      "response": "弹窗显示戒指固件版本(0x64)、番号字段(15字节 HEX，非串码)、厂商软件版本(0x73，需手动检测)、云端 fwRevStr 来源说明、SDK 版本与 Demo 版本；首页设备行下方同步显示 MAC 与串码。",
+      "response": "弹窗显示戒指固件版本(0x64)、番号字段(15字节 HEX，非串码)、厂商软件版本(0x73，需手动检测)、云端 fwRevStr 来源说明、SDK 版本与 Demo 版本；首页设备行下方同步显示 MAC 与串码。点击后数据面板立即显示已执行状态，详情中手动刷新固件时同步回显读取结果。",
       "notes": [
+        "数据面板与日志/弹窗同源：命令成功后不再停留「新测量已开始，等待结果…」。",
         "串码取自 BLE 广播名后缀，如 MATEYOU_3B410007 的串码为 3B410007；扫描阶段写入设备列表，连接后与 MAC 同页显示。",
         "AA 64 00 应答的 15 字节字段是协议中的「番号字段」，字符集未定义，只在弹窗按原始 HEX 记录，不是设备串码；两者来源不同，不可互相冒充。",
-        "0x73 真机已知不回包，详情弹窗内手动检测前会二次确认，可能导致 COMMAND_TIMEOUT 并断连。",
+        "0x73 真机返回拒绝帧 AA73FE（errorCode=254）：设备未开启/不支持该命令，属设备侧限制，非 SDK 解析错误且不超时断连；弹窗与数据面板会同时回显已取得的 AA 64 00 固件与 GATT DIS 版本。",
         "fwRevStr 属于云端设备列表字段，本 Demo 不含云端登录能力，不能从 BLE 读取。",
         "SDK 版本来自 SDK package.json，经同步脚本写入运行时元数据；Demo 版本来自 AndroidManifest。"
       ],
@@ -180,20 +179,22 @@
         "断连后戒指版本会清空，重新连接会自动读取；SDK 与 Demo 版本始终显示。"
       ],
       "sdkMethod": "RingSdk.getFirmwareVersion()",
-      "sdkSignature": "",
+      "sdkSignature": "RingSdk.getFirmwareVersion(done: (RingFirmwareInfo?, String?) -> Unit)",
       "command": "",
-      "composedCommands": [],
-      "resolved": false
+      "composedCommands": [
+        "AA 64 00"
+      ],
+      "resolved": true
     },
     "版本 getVersion": {
-      "section": "02 设备信息与时间",
+      "section": "04 设备信息与版本",
       "title": "读取厂商软件版本（0x73，不等同 fwRevStr）",
       "intro": "读取厂商命令 AA 73 00 的软件版本原始帧。根据 v19app《安卓源码功能对照与SDK缺口》：ringSoftWareVersion()（GATT DIS 0x2A28）对应的是本命令，但 SDK 无通用 GATT 特征读取，0x73 返回值不等于 DIS 软件版本字符串，也不等于云端固件版本 fwRevStr。",
       "params": "无",
-      "response": "raw 包，弹窗与日志同时显示原始帧；SDK 未解析该命令字段。",
+      "response": "raw 包；拒绝帧 AA73FE（errorCode=254）显示中文原因与已取得的固件/DIS/SDK/Demo 版本，弹窗、数据面板与日志同源；SDK 未解析该命令字段。",
       "notes": [
         "fwRevStr 出自云端已绑定设备列表接口 POST /api/system/sdk/devInfo/myDevList 的 data[].fwRevStr，作为数据上传请求 Header（服务端转换为 firmwareVersion），不是 BLE 命令返回值。",
-        "当前真机固件对 AA 73 00 不回包，会 COMMAND_TIMEOUT 并断连；这是文档已标注的「设备 DIS 直读缺失」现状，不是 App 取值错误。",
+        "当前真机固件对 AA 73 00 返回 AA73FE（errorCode=254，设备拒绝/功能未开启），不是超时、断连或 App 取值错误；SDK 已正确识别为 kind=rejected。",
         "固件查询请走云端 queryFirmware()，必须携带真实 fwRevStr，空版本号会触发服务端 TooManyResults(500)。"
       ],
       "tips": [
@@ -207,12 +208,13 @@
       "resolved": true
     },
     "设备信息 getDeviceInfo": {
-      "section": "02 设备信息与时间",
+      "section": "04 设备信息与版本",
       "title": "读取设备信息",
       "intro": "读取设备型号、序列号等基本信息。",
       "params": "无",
-      "response": "deviceInfo 包；结果弹窗的固件版本与首页同口径（getFirmwareVersion 解析，无效时取 GATT DIS），并保留设备信息原始载荷。",
+      "response": "deviceInfo 包；结果弹窗的固件版本与首页同口径（getFirmwareVersion 解析，无效时取 GATT DIS），并保留设备信息原始载荷；同一回包字段同步写入数据面板。",
       "notes": [
+        "数据面板显示 cmd/seq/kind/status、解析字段与原始帧，不再只写日志。",
         "原始 firmware0..3 段 SDK 未定义编码，真机可能全 0；弹窗不显示该原始段，仅展示已确认的固件版本。"
       ],
       "tips": [],
@@ -223,12 +225,13 @@
       "resolved": true
     },
     "DIS版本直读 getDeviceInfoStrings": {
-      "section": "02 设备信息与时间",
+      "section": "04 设备信息与版本",
       "title": "GATT DIS 版本字符串直读",
       "intro": "SDK 0.2.7 新增：直读 GATT 标准 DIS 服务（0x180A）的三个版本字符串特征——0x2A26 固件修订 / 0x2A27 硬件修订 / 0x2A28 软件修订，不走私有命令协议。结果同步写入「版本信息」弹窗的 DIS 段落。",
       "params": "无",
-      "response": "RingDeviceInfoStrings(firmwareRevision, hardwareRevision, softwareRevision)；需已连接，三特征全失败时返回错误文本。",
+      "response": "RingDeviceInfoStrings(firmwareRevision, hardwareRevision, softwareRevision)；需已连接，三特征全失败时返回错误文本；三段结果同时写入数据面板。",
       "notes": [
+        "数据面板显示固件/硬件/软件三段，结果弹窗与首页摘要口径不变。",
         "与 getFirmwareVersion()（私有命令 0x64 的 4 段整数）来源不同，二者不可互相冒充。",
         "标准 GATT 读取不占用命令队列，但 Demo 仍统一走串行占用以防并发。"
       ],
@@ -242,13 +245,14 @@
       "resolved": true
     },
     "设备时间 getDeviceTime": {
-      "section": "02 设备信息与时间",
+      "section": "04 设备信息与版本",
       "title": "读取设备时间（原样）",
-      "intro": "以 sequence=0 读取戒指内部时间，返回设备原始时间字段。",
+      "intro": "以 sequence=0 读取戒指内部时间（AA 52 00）。真机固件不响应该 sequence，Demo 超时后自动回退到 AA 52 01，无需用户再点「读取时间 getTime」。",
       "params": "无",
-      "response": "time 包；结果弹窗显示 Unix 秒级时间戳、本机时区、转换后的本地时间与 UTC 时间。",
+      "response": "优先 AA 52 00；COMMAND_TIMEOUT 后自动回退 AA 52 01 并解析 time 包。结果弹窗与数据面板显示 Unix 秒级时间戳、本机时区、转换后的本地/UTC 时间，并注明原命令超时与回退来源。",
       "notes": [
-        "与「读取时间 getTime」使用同一命令码、不同 sequence。",
+        "与「读取时间 getTime」使用同一命令码、不同 sequence；真机实测仅 seq=1 回包，seq=0 必然超时。",
+        "超时由 SDK 软复位处理，GATT 连接保持，回退命令可直接继续下发。",
         "AA 52 回包不含时区字段，转换时间按 App 所在设备的本机时区计算。"
       ],
       "tips": [],
@@ -259,14 +263,15 @@
       "resolved": true
     },
     "读取时间 getTime": {
-      "section": "02 设备信息与时间",
+      "section": "04 设备信息与版本",
       "title": "读取时间（标准）",
       "intro": "以 sequence=1 读取戒指内部时间，供 App 校时前对比。",
       "params": "无",
       "response": "time 包；结果弹窗显示 Unix 秒级时间戳、本机时区（含 UTC 偏移）、转换后的本地时间与 UTC 时间。",
       "notes": [
         "0x52 01 回包仅含 u32 Unix 秒级时间戳，不含时区；Demo 校时固定写入 UTC+08:00。",
-        "转换时间按 App 所在设备的本机时区计算，UTC 时间一并列供核对。"
+        "转换时间按 App 所在设备的本机时区计算，UTC 时间一并列供核对。",
+        "「设备时间 getDeviceTime」在 AA 52 00 超时后会自动回退到本命令，弹窗注明回退来源。"
       ],
       "tips": [
         "历史数据时间戳校准前建议先读取一次。"
@@ -278,7 +283,7 @@
       "resolved": true
     },
     "设置时间 setTime": {
-      "section": "02 设备信息与时间",
+      "section": "04 设备信息与版本",
       "title": "设置戒指时间",
       "intro": "把一个 Unix 秒级时间戳和时区写入戒指，用于历史数据打点。Demo 固定写入当前系统时间和东八区。",
       "params": "seconds = System.currentTimeMillis()/1000，timezoneHours = 8（SDK 允许 -11～12）",
@@ -294,7 +299,7 @@
       "resolved": true
     },
     "历史条数 getHistoryCounts": {
-      "section": "02 设备信息与时间",
+      "section": "04 设备信息与版本",
       "title": "读取各类历史条数",
       "intro": "查询戒指内部心率、血氧、体温等历史记录数量，决定后续是否分页拉取。",
       "params": "无",
@@ -310,7 +315,7 @@
       "resolved": true
     },
     "心率 getHeartRate": {
-      "section": "03 实时测量（单次·弹窗显示进度与数值）",
+      "section": "05 实时测量（单次·弹窗显示数值）",
       "title": "单次心率测量",
       "intro": "发起一次心率测量。日志按原路径输出；界面弹窗显示进度条，读到结果后显示数值。",
       "params": "无",
@@ -330,7 +335,7 @@
       "resolved": true
     },
     "血氧 getSpO2": {
-      "section": "03 实时测量（单次·弹窗显示进度与数值）",
+      "section": "05 实时测量（单次·弹窗显示数值）",
       "title": "单次血氧测量",
       "intro": "发起一次血氧饱和度测量，进度与数值同样通过弹窗展示。",
       "params": "无",
@@ -345,40 +350,41 @@
       "composedCommands": [],
       "resolved": true
     },
-    "呼吸率 getRespiration": {
-      "section": "03 实时测量（单次·弹窗显示进度与数值）",
-      "title": "单次呼吸率测量",
-      "intro": "发起一次呼吸率测量，弹窗显示进度和结果。",
-      "params": "无",
-      "response": "呼吸率数值与测量状态。",
+    "设置睡眠时段 setSleepWindow": {
+      "section": "05 实时测量（单次·弹窗显示数值）",
+      "title": "设置睡眠测量时段",
+      "intro": "设置戒指的睡眠测量起止时段（24 小时制小时数）。",
+      "params": "startHour（0~23）、endHour（0~23）",
+      "response": "应答为 ack；bytes[3]==1 表示设置成功。",
       "notes": [
-        "SDK 0.2.9 修复：呼吸率 0x5C 已纳入长测量超时（默认 75 秒），此前误用 10 秒超时导致测完必断连。"
+        "SDK 0.3.12 新增（对齐老 Longvon SDK 0x5D）：固件按该时段自动安排睡眠监测。",
+        "0x99 通讯检测（commTest）回包格式固件侧未提供文档，SDK 按未定义命令保留原始字节与警告透出。"
       ],
-      "tips": [
-        "测量过程中可点「停止当前测量」中止；测量完成自动保持连接。"
-      ],
-      "sdkMethod": "RingSdk.commands.getRespiration",
-      "sdkSignature": "RingCommands.getRespiration()",
-      "command": "AA 5C 00",
+      "tips": [],
+      "sdkMethod": "RingSdk.commands.setSleepWindow",
+      "sdkSignature": "RingCommands.setSleepWindow()",
+      "command": "AA 5D 00",
       "composedCommands": [],
       "resolved": true
     },
-    "HRV getHrv": {
-      "section": "03 实时测量（单次·弹窗显示进度与数值）",
-      "title": "单次 HRV 测量",
-      "intro": "发起一次心率变异性（HRV）测量，弹窗显示进度和结果。",
+    "读取睡眠时段 getSleepWindow": {
+      "section": "05 实时测量（单次·弹窗显示数值）",
+      "title": "读取睡眠测量时段",
+      "intro": "读取戒指当前的睡眠测量起止时段（24 小时制）。",
       "params": "无",
-      "response": "HRV 数值与测量状态。",
-      "notes": [],
+      "response": "kind='sleepWindow'，values 含 startHour/endHour。",
+      "notes": [
+        "SDK 0.3.12 新增（对齐老 Longvon SDK 0x5F）；另 deleteHistory 已支持 0x36 电量记录删除。"
+      ],
       "tips": [],
-      "sdkMethod": "RingSdk.commands.getHrv",
-      "sdkSignature": "RingCommands.getHrv()",
-      "command": "AA 53 00",
+      "sdkMethod": "RingSdk.commands.getSleepWindow",
+      "sdkSignature": "RingCommands.getSleepWindow()",
+      "command": "AA 5F 00",
       "composedCommands": [],
       "resolved": true
     },
     "加速度 getAcceleration": {
-      "section": "03 实时测量（单次·弹窗显示进度与数值）",
+      "section": "05 实时测量（单次·弹窗显示数值）",
       "title": "单次加速度测量",
       "intro": "读取三轴加速度数据，用于运动状态判断。",
       "params": "无",
@@ -391,22 +397,8 @@
       "composedCommands": [],
       "resolved": true
     },
-    "触摸 getTouch": {
-      "section": "03 实时测量（单次·弹窗显示进度与数值）",
-      "title": "单次触摸检测",
-      "intro": "读取戒指触摸传感器状态，用于交互事件检测。",
-      "params": "无",
-      "response": "触摸状态值与测量状态。",
-      "notes": [],
-      "tips": [],
-      "sdkMethod": "RingSdk.commands.getTouch",
-      "sdkSignature": "RingCommands.getTouch()",
-      "command": "AA 57 00",
-      "composedCommands": [],
-      "resolved": true
-    },
     "体温 getTemperature": {
-      "section": "03 实时测量（单次·弹窗显示进度与数值）",
+      "section": "05 实时测量（单次·弹窗显示数值）",
       "title": "单次体温测量",
       "intro": "发起一次体温测量。该命令码可从配置 temperatureCommand 覆盖（默认 0x51，可选 0x0F），SDK 使用长测量超时。",
       "params": "无",
@@ -422,13 +414,18 @@
       "resolved": true
     },
     "快检 quickCheck": {
-      "section": "03 实时测量（单次·弹窗显示进度与数值）",
+      "section": "05 实时测量（单次·弹窗显示数值）",
       "title": "快速检测",
-      "intro": "执行固件内置快检流程，一次性返回多项健康指标。",
+      "intro": "发起 60 秒连续快检：每收到一组 AA D6 00 回包追加一行，弹窗显示倒计时与已收条数。",
       "params": "无",
-      "response": "快检结果包；停止 ACK 可能是 3 字节或 4 字节，SDK 0.2.5 起均按成功处理。",
-      "notes": [],
+      "response": "每行显示时间、心率 bpm、血氧 %、运动值；60 秒结束或用户关闭时给出汇总。",
+      "notes": [
+        "固件内置 60 秒快检流程；真机每次请求约 7~20 秒返回一组有效 bpm/spo2/motion，Demo 短间隔连续请求凑满 60 秒。",
+        "AA D6 00 的 F9（249）为测量中进度，SDK 已过滤读数；只有 measurement 状态的结果进入列表。",
+        "设备返回 AA D6 FE（254）时立即停止连续测量并给出拒绝提示。"
+      ],
       "tips": [
+        "弹窗「关闭并停止快检」会断开重连中止在途请求；60 秒完成后按钮变为「关闭」。",
         "旧版 3 字节 ACK 会超时断连，请确保使用 0.2.5 及以上 AAR。"
       ],
       "sdkMethod": "RingSdk.commands.quickCheck",
@@ -438,7 +435,7 @@
       "resolved": true
     },
     "停止当前测量": {
-      "section": "03 实时测量（单次·弹窗显示进度与数值）",
+      "section": "05 实时测量（单次·弹窗显示数值）",
       "title": "中止测量 / 关闭结果页",
       "intro": "测量进行中发送对应 stopMeasurement 指令并中止弹窗；结果页打开时直接关闭并释放会话占用。",
       "params": "stopType 由当前测量标签推导（心率 1、血氧 2、呼吸 3、HRV 4、加速度 5、触摸 6、体温 7）",
@@ -457,7 +454,7 @@
       "resolved": true
     },
     "活动数据 getActivity": {
-      "section": "附A 活动与历史（首页隐藏）",
+      "section": "08 活动与历史",
       "title": "读取活动数据",
       "intro": "读取戒指当前活动数据（步数、距离、卡路里等）。",
       "params": "无",
@@ -471,7 +468,7 @@
       "resolved": true
     },
     "心率历史 0x11": {
-      "section": "附A 活动与历史（首页隐藏）",
+      "section": "08 活动与历史",
       "title": "读取心率历史",
       "intro": "分页读取戒指内保存的心率历史记录。",
       "params": "type = 0x11",
@@ -489,7 +486,7 @@
       "resolved": true
     },
     "心率原始历史 0x8A (RRI)": {
-      "section": "附A 活动与历史（首页隐藏）",
+      "section": "08 活动与历史",
       "title": "读取心率原始历史（RRI）",
       "intro": "SDK 0.3.10 新增：发送 AA 8A 00 读取戒指内 RRI 原始历史。14 字节业务头后每 2 字节小端表示一个 RRI 样本，SDK 按 packetCount 自动收齐并分页续取。官方接口没有独立心率上传，RRI 按 baseDataRecord type=5 上报，由服务端异步计算心率/压力。",
       "params": "无",
@@ -509,7 +506,7 @@
       "resolved": true
     },
     "血氧历史 0x21": {
-      "section": "附A 活动与历史（首页隐藏）",
+      "section": "08 活动与历史",
       "title": "读取血氧历史",
       "intro": "分页读取血氧历史记录。",
       "params": "type = 0x21",
@@ -523,7 +520,7 @@
       "resolved": true
     },
     "温度历史 0x36": {
-      "section": "附A 活动与历史（首页隐藏）",
+      "section": "08 活动与历史",
       "title": "读取体温历史",
       "intro": "分页读取体温历史记录。",
       "params": "type = 0x36",
@@ -537,7 +534,7 @@
       "resolved": true
     },
     "模式/OSA历史 getModeHistory": {
-      "section": "05 OSA持续监测（SDK独立能力）",
+      "section": "07 OSA持续监测（SDK独立能力）",
       "title": "读取模式与 OSA 历史",
       "intro": "读取戒指记录的测量模式/OSA 开关历史，供云端上传 OSA 数据使用。",
       "params": "无",
@@ -553,7 +550,7 @@
       "resolved": true
     },
     "清空模式历史": {
-      "section": "附A 活动与历史（首页隐藏）",
+      "section": "08 活动与历史",
       "title": "清空模式/OSA 历史",
       "intro": "删除戒指内保存的模式/OSA 历史记录。",
       "params": "无",
@@ -569,7 +566,7 @@
       "resolved": true
     },
     "读取测量模式": {
-      "section": "附B 测量模式与场景（首页隐藏）",
+      "section": "10 测量模式与场景",
       "title": "读取测量模式开关",
       "intro": "读取戒指当前 7 个测量模式开关状态。",
       "params": "无",
@@ -583,7 +580,7 @@
       "resolved": true
     },
     "设置模式(全开)": {
-      "section": "附B 测量模式与场景（首页隐藏）",
+      "section": "10 测量模式与场景",
       "title": "设置测量模式全开",
       "intro": "一次性打开全部 7 个测量模式。",
       "params": "flags = [1,1,1,1,1,1,1]（SDK 要求长度 7 且每位是 0/1）",
@@ -599,7 +596,7 @@
       "resolved": true
     },
     "进入运动 enterSport": {
-      "section": "附B 测量模式与场景（首页隐藏）",
+      "section": "10 测量模式与场景",
       "title": "进入运动场景",
       "intro": "以 sequence=9 下发进入运动模式，区别于 OSA 的 sequence=0。",
       "params": "无",
@@ -613,7 +610,7 @@
       "resolved": true
     },
     "退出运动 exitSport": {
-      "section": "附B 测量模式与场景（首页隐藏）",
+      "section": "10 测量模式与场景",
       "title": "退出运动场景",
       "intro": "以 sequence=9 下发退出运动模式。",
       "params": "无",
@@ -627,7 +624,7 @@
       "resolved": true
     },
     "进入OSA enterOsahs": {
-      "section": "05 OSA持续监测（SDK独立能力）",
+      "section": "07 OSA持续监测（SDK独立能力）",
       "title": "进入 OSA 模式（底层）",
       "intro": "仅下发 AA EE 00 让戒指进入 OSA 模式，不自动开启实时流、不带自动关闭定时器。",
       "params": "无",
@@ -643,7 +640,7 @@
       "resolved": true
     },
     "退出OSA exitOsahs": {
-      "section": "05 OSA持续监测（SDK独立能力）",
+      "section": "07 OSA持续监测（SDK独立能力）",
       "title": "退出 OSA 模式（底层）",
       "intro": "仅下发 AA ED 00 退出 OSA 模式，不处理实时流关闭。",
       "params": "无",
@@ -659,7 +656,7 @@
       "resolved": true
     },
     "当前模式 getCurrentMode": {
-      "section": "05 OSA持续监测（SDK独立能力）",
+      "section": "07 OSA持续监测（SDK独立能力）",
       "title": "查询当前模式",
       "intro": "读取戒指当前所处模式（普通/运动/OSA 等）。",
       "params": "无",
@@ -677,27 +674,28 @@
       "resolved": true
     },
     "开启实时流 startRealtime": {
-      "section": "04 数据流（持续回包）",
+      "section": "06 数据流（持续回包）",
       "title": "开启实时流",
-      "intro": "开启 0x85 实时上报，戒指持续推送心率、血氧、运动量等数据帧。",
-      "params": "无（AA 85 01）",
+      "intro": "开启 0x85 实时上报，戒指持续推送心率、血氧、运动量等数据帧。Demo 按当前固件要求自动先发 AA EE 00 进入 OSA 模式，再发 AA 85 01（SDK 的 OSA 兼容会话）。",
+      "params": "无（AA EE 00 → AA 85 01）",
       "response": "onPacket 收到 kind='realtime' 的包；SDK 内部同步更新实时快照。",
       "notes": [
         "实时流与普通单次测量共用会话，不能同时跑。",
         "设备发全 255 停止帧时快照状态变为 stopped 并保留最后数值。",
-        "已知固件行为：单独发送 AA 85 01 不回 ACK；SDK 0.2.9 起命令超时改为会话软复位、不再物理断连（连接保持），Demo 提示改用 OSA 路径获取实时数据。"
+        "真机固件 01.08.05：单独发送 AA 85 01 不回 ACK，会等满命令超时（COMMAND_TIMEOUT，SDK 软复位保持连接）；在 OSA 模式下才确认 0x85。Demo 该按钮已改走固件兼容路径，不再出现该报错。",
+        "兼容路径由 SDK startOsaRealtime 编排，默认 10 小时自动关闭；关闭请点「停止实时流」。"
       ],
       "tips": [
-        "固件仅在 OSA 模式（AA EE 00 之后）才确认 0x85 命令；要稳定获取实时数据请用「开启OSA持续监测(10h)」。"
+        "若需从原始单条命令验证固件边界，可在 SDK 层单独调用 commands.startRealtime()，但真机会超时，属已知设备侧行为。"
       ],
-      "sdkMethod": "RingSdk.commands.startRealtime",
-      "sdkSignature": "RingCommands.startRealtime()",
-      "command": "AA 85 01",
+      "sdkMethod": "RingManager.startOsaRealtime",
+      "sdkSignature": "RingManager.startOsaRealtime(durationMs: Long = 36_000_000L, done: (String) -> Unit)",
+      "command": "",
       "composedCommands": [],
       "resolved": true
     },
     "读取实时快照(同步)": {
-      "section": "04 数据流（持续回包）",
+      "section": "06 数据流（持续回包）",
       "title": "读取实时快照",
       "intro": "同步读取 SDK 缓存的最新一帧 realtime 数据，无需在 onPacket 中自行缓存。",
       "params": "无",
@@ -713,23 +711,27 @@
       "resolved": true
     },
     "停止实时流 stopRealtime": {
-      "section": "04 数据流（持续回包）",
+      "section": "06 数据流（持续回包）",
       "title": "停止实时流",
-      "intro": "下发 AA 85 02 停止 0x85 实时上报。",
+      "intro": "停止 0x85 实时上报并退出 OSA 模式：AA 85 02 → AA ED 00，无 ACK 写入。",
       "params": "无",
-      "response": "停止响应/停止帧；SDK 保留最后一帧数值。",
+      "response": "无 ACK 写入成功即视为停止；SDK 保留最后一帧数值并关闭 OSA 会话。",
       "notes": [
-        "部分固件停止后不再回 ACK，OSA 持续监测的关闭流程使用无 ACK 写入规避该问题。"
+        "部分固件停止后不再回 ACK，若用 request 等待响应会 COMMAND_TIMEOUT；Demo 复用 OSA 关闭路径规避该问题。",
+        "停止后「开启实时流」按钮恢复可点击；OSA 持续监测状态同步置为未开启。"
       ],
       "tips": [],
-      "sdkMethod": "RingSdk.commands.stopRealtime",
-      "sdkSignature": "RingCommands.stopRealtime()",
-      "command": "AA 85 02",
-      "composedCommands": [],
+      "sdkMethod": "RingManager.stopOsaRealtime",
+      "sdkSignature": "RingManager.stopOsaRealtime(done: (String) -> Unit)",
+      "command": "",
+      "composedCommands": [
+        "AA 85 02",
+        "AA ED 00"
+      ],
       "resolved": true
     },
     "开启绿光流 50Hz": {
-      "section": "04 数据流（持续回包）",
+      "section": "06 数据流（持续回包）",
       "title": "开启绿光流",
       "intro": "开启 0xDD 绿光原始数据上报，频率 50Hz。该接口使用独立传输通道，不走 request 会话。",
       "params": "hz = 50（SDK 允许 25/50/100）",
@@ -747,7 +749,7 @@
       "resolved": true
     },
     "停止绿光流": {
-      "section": "04 数据流（持续回包）",
+      "section": "06 数据流（持续回包）",
       "title": "停止绿光流",
       "intro": "停止 0xDD 绿光原始数据上报，释放会话互斥位。",
       "params": "无",
@@ -763,7 +765,7 @@
       "resolved": true
     },
     "开启OSA持续监测(10h)": {
-      "section": "05 OSA持续监测（SDK独立能力）",
+      "section": "07 OSA持续监测（SDK独立能力）",
       "title": "开启 OSA 持续监测",
       "intro": "SDK 0.2.6 独立方法：一次调用完成「进入 OSA 模式 + 开启实时流」，并启动 10 小时自动关闭定时器。",
       "params": "durationMs = 36000000（可覆盖，范围 1000～43200000ms）",
@@ -788,7 +790,7 @@
       "resolved": true
     },
     "停止OSA持续监测": {
-      "section": "05 OSA持续监测（SDK独立能力）",
+      "section": "07 OSA持续监测（SDK独立能力）",
       "title": "手动关闭 OSA 持续监测",
       "intro": "SDK 0.2.6 独立方法：关闭实时流并退出 OSA 模式，取消自动关闭定时器。",
       "params": "无",
@@ -810,7 +812,7 @@
       "resolved": true
     },
     "读取OSA监测状态(同步)": {
-      "section": "05 OSA持续监测（SDK独立能力）",
+      "section": "07 OSA持续监测（SDK独立能力）",
       "title": "读取 OSA 监测状态",
       "intro": "同步读取当前 OSA 持续监测会话是否激活以及距离自动关闭的剩余时间。",
       "params": "无",
@@ -826,7 +828,7 @@
       "resolved": true
     },
     "OSA功能与SDK说明": {
-      "section": "05 OSA持续监测（SDK独立能力）",
+      "section": "07 OSA持续监测（SDK独立能力）",
       "title": "OSA 功能与 SDK 说明",
       "intro": "本模块每个按钮均直接调用现有 SDK 已实现的 OSA 方法，SDK 负责会话编排（epoch 防串扰、10h 自动关、断连清理），Demo 仅触发与展示。",
       "params": "无",
@@ -847,7 +849,7 @@
       "resolved": true
     },
     "OSA持续监测模块": {
-      "section": "05 OSA持续监测（SDK独立能力）",
+      "section": "07 OSA持续监测（SDK独立能力）",
       "title": "OSA 监测模块使用说明",
       "intro": "模块入口位于首页「OSA监测」，所有按钮均调用 SDK 现有 OSA 能力（startOsaRealtime/stopOsaRealtime/enterOsahs/exitOsahs/getCurrentMode/getModeHistory），不新增协议命令。适合验证进入/退出 OSA、模式历史、10 小时持续监测与实时数据展示。",
       "params": "无",
@@ -875,7 +877,7 @@
       "resolved": true
     },
     "演示实时波形": {
-      "section": "04 数据流（持续回包）",
+      "section": "06 数据流（持续回包）",
       "title": "本地演示动态波形",
       "intro": "本地生成模拟心率/血氧序列并驱动底部动态图表，不调用 SDK、不向戒指写命令。真实实时流需使用「开启实时流 startRealtime」或「开启OSA持续监测」。",
       "params": "无",
@@ -892,7 +894,7 @@
       "resolved": true
     },
     "飞行模式 flightMode": {
-      "section": "07 设备动作（谨慎）",
+      "section": "12 设备动作（谨慎）",
       "title": "进入飞行模式（危险）",
       "intro": "让戒指进入低功耗飞行模式，期间无法通信。",
       "params": "无",
@@ -910,7 +912,7 @@
       "resolved": true
     },
     "解除绑定 unbind": {
-      "section": "07 设备动作（谨慎）",
+      "section": "12 设备动作（谨慎）",
       "title": "解除绑定（危险）",
       "intro": "解除手机与戒指的绑定关系。",
       "params": "无",
@@ -926,7 +928,7 @@
       "resolved": true
     },
     "恢复出厂 factoryReset": {
-      "section": "07 设备动作（谨慎）",
+      "section": "12 设备动作（谨慎）",
       "title": "恢复出厂（危险）",
       "intro": "清除戒指所有配置与历史数据并恢复出厂设置。",
       "params": "无",
@@ -942,12 +944,13 @@
       "resolved": true
     },
     "诊断:无过滤扫描12s": {
-      "section": "08 诊断工具（无过滤扫描）",
+      "section": "02 诊断工具（无过滤扫描）",
       "title": "无过滤 BLE 扫描诊断",
       "intro": "绕过 SDK 的 serviceUuid 过滤，扫描 12 秒内所有 BLE 广播设备，用于区分「手机 BLE 异常」与「戒指未广播」。",
       "params": "durationMs = 12000",
-      "response": "诊断日志输出全部发现设备（V19DIAG 标签），可搜索已知设备 MAC 前缀（如 DF:1D）或设备名。",
+      "response": "诊断日志输出全部发现设备（V19DIAG 标签）；同时把发现的设备回显到下方数据面板（名称/MAC/RSSI/广播 UUID，最近 3 台 + 累计台数），不再停留在「等待命令数据…」。可搜索已知设备 MAC 前缀（如 DF:1D）或设备名。",
       "notes": [
+        "面板与日志同源但高度有限：面板显示最近 3 台与累计台数，完整列表仍在日志窗口。",
         "扫描到大量设备但没有戒指，说明戒指侧未广播而非 SDK 过滤问题。"
       ],
       "tips": [
@@ -960,26 +963,28 @@
       "resolved": true
     },
     "版本详情": {
-      "section": "09 版本管理",
+      "section": "03 版本管理",
       "title": "查看戒指 / SDK / Demo 版本详情",
       "intro": "集中查看三类版本：戒指固件由 SDK 的 getFirmwareVersion()（AA 64 00）按 V08 协议 #19~#22 四段解析；SDK 版本来自 package.json 同步元数据；Demo 版本来自 version.json（构建时写入 versionName/versionCode）。",
       "params": "无",
       "response": "弹窗显示固件字段、原始载荷、0x73 软件版本手动检测入口、fwRevStr 来源说明、SDK 版本与 Demo 版本。",
       "notes": [
-        "0x73 真机已知不回包，手动检测可能导致 COMMAND_TIMEOUT 并断连。",
+        "0x73 真机返回 AA73FE（errorCode=254 设备拒绝），界面给出中文原因并回显其他来源版本，不会只停在裸错误码。",
         "fwRevStr 属于云端设备列表字段，BLE 侧无对应命令。"
       ],
       "tips": [
         "未连接戒指时仍可查看 SDK / Demo 版本与历史记录。"
       ],
       "sdkMethod": "RingSdk.getFirmwareVersion()",
-      "sdkSignature": "",
+      "sdkSignature": "RingSdk.getFirmwareVersion(done: (RingFirmwareInfo?, String?) -> Unit)",
       "command": "",
-      "composedCommands": [],
-      "resolved": false
+      "composedCommands": [
+        "AA 64 00"
+      ],
+      "resolved": true
     },
     "版本历史": {
-      "section": "09 版本管理",
+      "section": "03 版本管理",
       "title": "查看 Demo 版本历史与递增规则",
       "intro": "读取构建时生成的 assets/version/version-history.json，展示每次版本递增的版本号、日期、摘要与变更明细。数据由 scripts/bump-version.cjs 从根目录 version.json 生成，不经过 SDK。",
       "params": "无",
@@ -998,12 +1003,13 @@
       "resolved": true
     },
     "刷新戒指固件": {
-      "section": "09 版本管理",
+      "section": "03 版本管理",
       "title": "重新读取戒指固件版本",
       "intro": "重置一次性读取标志后重新调用 SDK 的 getFirmwareVersion()（AA 64 00），按 V08 协议解析 #19~#22 四段固件版本号，刷新顶部与详情弹窗中的戒指固件字段。",
       "params": "无",
-      "response": "命令回包写入版本信息快照；日志输出固件字段与原始载荷。",
+      "response": "命令回包写入版本信息快照；日志输出固件字段与原始载荷；数据面板同步回显固件版本与番号字段。",
       "notes": [
+        "点击后面板显示「读取中…」，结果回包后再覆盖为最终值，不再残留上一次测量提示。",
         "需要先连接戒指。",
         "与其他命令共用 SDK 串行会话，已有命令执行中时需稍后重试。"
       ],
@@ -1011,13 +1017,15 @@
         "戒指翻页/重启后可用本按钮确认固件字段是否变化。"
       ],
       "sdkMethod": "RingSdk.getFirmwareVersion()",
-      "sdkSignature": "",
+      "sdkSignature": "RingSdk.getFirmwareVersion(done: (RingFirmwareInfo?, String?) -> Unit)",
       "command": "",
-      "composedCommands": [],
-      "resolved": false
+      "composedCommands": [
+        "AA 64 00"
+      ],
+      "resolved": true
     },
     "睡眠历史条数": {
-      "section": "06 睡眠监测（原始历史 · 检测开关）",
+      "section": "09 睡眠监测（历史 · 时段 · 检测开关）",
       "title": "读取睡眠历史条数",
       "intro": "依据 V08 协议 AA 62 00（getHistoryCounts）读取历史计数包，取其 sleep 字段。该字段仅表示戒指内原始睡眠记录条数，不等于已分期的睡眠天数或报告。",
       "params": "无",
@@ -1038,7 +1046,7 @@
       "resolved": true
     },
     "睡眠原始历史 0x35": {
-      "section": "06 睡眠监测（原始历史 · 检测开关）",
+      "section": "09 睡眠监测（历史 · 时段 · 检测开关）",
       "title": "读取睡眠原始体动＋心率历史",
       "intro": "依据 V08 协议 AA 61 35（getHistory(0x35)）读取 type=0x35 睡眠原始体动＋心率历史。SDK 的 RingHistoryFramer 按 packetCount 自动收齐全部分包，按 packetIndex 排序后一次性返回，缺包/序号冲突会报 PROTOCOL_ERROR。",
       "params": "type = 0x35",
@@ -1060,7 +1068,7 @@
       "resolved": true
     },
     "读取睡眠检测开关": {
-      "section": "06 睡眠监测（原始历史 · 检测开关）",
+      "section": "09 睡眠监测（历史 · 时段 · 检测开关）",
       "title": "读取睡眠检测模式开关",
       "intro": "依据 V08 协议 AA 66 00（getMeasurementModes）读取 7 位测量模式，第 5 位 sleep 表示睡眠检测是否开启。",
       "params": "无",
@@ -1081,7 +1089,7 @@
       "resolved": true
     },
     "开启睡眠检测": {
-      "section": "06 睡眠监测（原始历史 · 检测开关）",
+      "section": "09 睡眠监测（历史 · 时段 · 检测开关）",
       "title": "开启睡眠检测（保留其他模式）",
       "intro": "先读回 AA 66 00 的 7 位模式，只把第 5 位 sleep 置 1、其余 6 位原样保留，再用 AA 67 00 写回；由于 V08 对 0x67 应答语义标注有歧义，写回后会再读一次复核。",
       "params": "enabled = true",
@@ -1103,7 +1111,7 @@
       "resolved": true
     },
     "关闭睡眠检测": {
-      "section": "06 睡眠监测（原始历史 · 检测开关）",
+      "section": "09 睡眠监测（历史 · 时段 · 检测开关）",
       "title": "关闭睡眠检测（保留其他模式）",
       "intro": "与开启流程相同，只把第 5 位 sleep 置 0、其余 6 位原样保留后写回并复核。",
       "params": "enabled = false",
@@ -1125,7 +1133,7 @@
       "resolved": true
     },
     "睡眠数据与报告说明": {
-      "section": "06 睡眠监测（原始历史 · 检测开关）",
+      "section": "09 睡眠监测（历史 · 时段 · 检测开关）",
       "title": "睡眠数据与报告的能力边界",
       "intro": "说明设备端与云端的职责边界：设备端只有原始体动+心率历史（0x35）、历史条数与检测开关；睡眠分期/评分/AI 报告由云端对 type=4 基础数据做异步计算。",
       "params": "无",
@@ -1144,13 +1152,13 @@
       "resolved": true
     },
     "上传睡眠基础数据": {
-      "section": "06 睡眠监测（原始历史 · 检测开关）",
+      "section": "09 睡眠监测（历史 · 时段 · 检测开关）",
       "title": "上传睡眠基础数据",
       "intro": "读取 0x35 原始历史，按 14 字节业务头 + N×4 字节小端样本转换为 type=4 基础数据，再上传到 baseDataRecord/batchInsert。Token 决定用户，devMac 决定设备，不传手机号。",
       "params": "先读取 AA 61 35；dataValue 高 8 位静息心率、低 24 位体动量；isActive=1。",
       "response": "上传成功仅表示服务端受理，睡眠算法异步执行。",
       "notes": [
-        "需在上方输入有效用户 Token 与上传 API 地址。",
+        "需先登录获取用户 Token；上传 API 地址由 Demo 内部固定，无需用户配置。",
         "上传前会调用 bindDevice(mac) 确认设备归属。"
       ],
       "tips": [
@@ -1163,7 +1171,7 @@
       "resolved": false
     },
     "查询睡眠报告": {
-      "section": "06 睡眠监测（原始历史 · 检测开关）",
+      "section": "09 睡眠监测（历史 · 时段 · 检测开关）",
       "title": "查询某天睡眠报告",
       "intro": "手机号手工输入，日期控件选择某天；App 调合作方业务后台代理，后台用渠道密钥调用 sleep-data，返回深睡/浅睡/REM、评分与分期明细。",
       "params": "phonenumber + devTime（所选日期 00:00:00.000 的 13 位毫秒串）；后台代理合并 lastVersion 分页。",
@@ -1182,9 +1190,9 @@
       "resolved": true
     },
     "保存云端配置": {
-      "section": "06 睡眠监测（原始历史 · 检测开关）",
+      "section": "09 睡眠监测（历史 · 时段 · 检测开关）",
       "title": "保存睡眠云端配置",
-      "intro": "把手机号、用户 Token、查询网关与上传 API 地址保存在本机 Demo 配置中，上传/查询按钮也会自动保存。",
+      "intro": "把手机号、个人用户 Token 与查询网关保存在本机 Demo 配置中，上传/查询按钮也会自动保存；渠道商标识 appName 与渠道 Token 分组在右上角齿轮「常用配置」中统一维护。上传 API 地址与 Token 有效期由 Demo 内部固定，不在界面展示。",
       "params": "无",
       "response": "Toast 提示已保存。",
       "notes": [
@@ -1199,17 +1207,67 @@
       "composedCommands": [],
       "resolved": true
     },
+    "常用配置（齿轮）": {
+      "section": "13 云端设备管理",
+      "title": "常用配置（右上角齿轮）",
+      "intro": "首页和二级页右上角的齿轮打开全局配置，按两套认证体系分组：① 个人用户认证用于 SDK 用户认证、设备绑定与健康数据上传；② 渠道用户认证用于渠道 App 通过 SDK 查询平台健康数据结果。两组 Token 分开保存、互不覆盖，渠道页字段默认读取这里的渠道分组。Token 有效期与上传 API 地址内部固定、不可见。",
+      "params": "① 个人组：账号密码登录按钮（获取个人 Token）、appName（必配，龙汾分配；调试默认 MATEYOU）、手机号/用户唯一标识（调试默认 13994265662，对应 §3 username 明文）、个人用户 Token（§3 get-token 返回）、TimeZone、My-Language 下拉（zh/en）、查询网关（可选）。② 渠道组：渠道 API 地址、accessKey、accessSecret、渠道后台账号（username）、渠道后台密码（password）、验证码 code（可选）、验证码标识 uuid（code 非空时必填）、RSA 公钥(Base64)、渠道 Token（§14 get-channel-token 返回或渠道 App 传入）、获取渠道 Token 按钮。Token 有效期与上传 API 地址由 Demo 内部固定，界面不可见且不可修改。",
+      "response": "Toast 提示已保存；日志仅写入 appName / TimeZone 与分组信息，不输出任何 Token、密钥或密码。",
+      "notes": [
+        "个人 Token 只用于云端绑定、解绑、上传、OTA 查询；渠道 Token 只用于服务端健康数据结果查询，二者不可互换。",
+        "个人账户登录入口已统一放在本弹窗的「① 个人用户认证」分组，云端设备管理不再重复提供登录按钮；点登录会先保存当前两组配置，再打开同一个登录弹窗。",
+        "appName 是云端绑定与健康数据上传的多租户归属键，留空会被 SDK 以 INVALID_CLOUD_CONFIG: appName 拒绝，Demo 不再静默回退 MATEYOU。",
+        "渠道组提供「获取渠道 Token」按钮，用填写的 username/password（RSA 加密）与可选 code/uuid 直接调用 §14 get-channel-token；成功回写到渠道 Token 输入框，只更新渠道 Token，不影响个人 Token。",
+        "渠道组字段默认回显到「渠道数据获取」页；渠道 App 也可把已获取的渠道 Token 直接传给 SDK，无需在 Demo 内重新换取。",
+        "渠道组首次打开会预填龙汾联调密钥（accessKey/accessSecret/渠道账号密码/RSA 公钥，来自 v19sdk/config/ring-channel.local.json，API 地址 https://api.longvon.com），便于测试服务器对接；一旦点保存或获取 Token，此后完全以你填写的值为准，预填值不再回退。生产环境严禁内置渠道密钥。",
+        "Demo 为联调把设置保存在本机 SharedPreferences；生产环境渠道密钥应放可信服务端，且任何凭证都不写日志。"
+      ],
+      "tips": [
+        "更换渠道或租户时先改这里，再重新登录获取新 Token，避免数据落到旧租户。",
+        "用户唯一标识需与个人用户 Token 的 username 明文一致；渠道查询的 phonenumber 也使用该值。",
+        "个人功能报 401/403 时检查个人 Token；渠道查询报 401/403 时检查渠道 Token 与 accessKey/accessSecret。"
+      ],
+      "sdkMethod": "external:CloudSession.saveConfig() | external:CloudSession.saveChannelConfig()",
+      "sdkSignature": "",
+      "command": "",
+      "composedCommands": [],
+      "resolved": true
+    },
+    "九类单项查询": {
+      "section": "14 渠道数据获取",
+      "title": "九类健康数据单项查询（各自独立结果区）",
+      "intro": "按文档 §15～§23 为九类服务端算法结果各提供一个「单项查询」按钮与一个独立结果框：心率 hr、体温 temp、血氧 spo2、步数 step、睡眠 sleep、压力 stress、OSA、体动量 momentum、RRI。点哪类只查哪类，结果只写入该类自己的结果框，互不覆盖；结果按文档主字段逐条「字段: 值」列出，并保留未列出的其他字段。",
+      "params": "共用上方参数：渠道 Token（设置页换取或渠道 App 传入）、用户唯一标识 phonenumber、列表类的起始/结束时间（13 位毫秒，留空=近 7 天）、睡眠/OSA 的查询日期（yyyy-MM-dd，留空=今天）、增量游标 lastVersion。",
+      "response": "对应结果框显示「N 条 + 每条按文档字段逐项列出」；满批给出可续查游标并回填 lastVersion。",
+      "notes": [
+        "九类接口路径：hr-data / temp-data / spo2-data / step-data / sleep-data / stress-data / osa-data / momentum-one-minute-data / rri-ten-minute-data。",
+        "睡眠与 OSA 用 devTime（当日 00:00 的 13 位毫秒），列表类用 devTimeStart/devTimeEnd；OSA 无 lastVersion 游标。",
+        "体温 255 为异常占位值、血氧仅返回 80~99，均由服务端按文档规则过滤。",
+        "保留原「② 查询所选数据（下拉类型）」按钮，用于按类型单选并以混合 JSON 弹窗查看原始响应。"
+      ],
+      "tips": [
+        "首次使用先在右上角齿轮确认渠道分组已带测试密钥并获取渠道 Token；本页字段自动回显，可临时覆盖。",
+        "单项查询适合逐类对照文档核查字段；要看某类完整原始 JSON 可用下拉查询按钮。"
+      ],
+      "sdkMethod": "external:ChannelDataClient.queryRaw(§15~§23)",
+      "sdkSignature": "",
+      "command": "",
+      "composedCommands": [],
+      "resolved": true
+    },
     "账号密码登录": {
-      "section": "08 云端设备管理（复用睡眠云端配置）",
-      "title": "账号密码登录（手动字段）",
-      "intro": "按参考 App 文档用账号+密码登录：App 推荐 mLogin（appName=MATEYOU、tenantCode=LF），SDK 兼容 get-token（appName=JM）；账号和密码由使用方自行输入，App 不内置演示凭据。",
-      "params": "登录方式、登录地址、账号、密码、accessKey、accessSecret、appName、tenantCode、TimeZone、My-Language（账号密码均需手动填写）",
+      "section": "常用配置（齿轮）",
+      "title": "账号密码登录（个人用户 Token）",
+      "intro": "入口在右上角齿轮「常用配置」→「① 个人用户认证」分组；云端设备管理不再提供此按钮。按参考 App 文档用账号+密码登录：App 推荐 mLogin（appName=MATEYOU、tenantCode=LF），SDK 兼容 get-token（appName=JM）；账号和密码由使用方自行输入，App 不内置演示凭据。",
+      "params": "登录方式、登录地址、账号、密码、accessKey、accessSecret、appName、tenantCode、TimeZone、My-Language 下拉（zh/en）。账号密码均需手动填写。",
       "response": "成功后把 access_token 与换算后的有效期（分钟）通过 CloudSession 持久化到本地，云端绑定/解绑/上传/OTA 查询等模块可直接调用；密码与渠道密钥不落盘。",
       "notes": [
+        "登录入口位于设置弹窗的个人用户认证分组；点击时先保存当前 appName 等配置，确保登录使用最新租户标识。",
+        "登录成功只写个人 Token，不会覆盖渠道 Token；退出登录也只清个人 Token。",
         "正式版不预置任何账号或密码；密码只保存在当前输入框，不写入日志或 SharedPreferences，关闭弹窗即丢弃。",
         "账号/密码在本机用内置公钥做 RSA/ECB/PKCS1Padding + Base64(NO_WRAP)，私钥只在服务端；密码不写日志。",
         "参考文档 APP_API_DOC.md：App 登录 POST /dev-api/auth/mLogin，请求体 username/password 均为 RSA 密文。",
-        "SDK 兼容模式 POST /api/auth/get-token 的 appName 为 JM；官方 SDK 文档未读取 password，网关可能忽略该字段。",
+        "SDK 兼容模式 POST /api/auth/get-token 的官方示例 appName 为 JM；Demo 默认使用右上角齿轮中的渠道商标识，切换模式只改登录地址。官方 SDK 文档未读取 password，网关可能忽略该字段。",
         "expires_in 两份文档分别为秒（604800）和分钟（10080）：大于等于 100000 按秒换算，否则按分钟。",
         "登录接口须由服务端加入网关认证白名单；登录地址与绑定/上传 API 地址分别配置。"
       ],
@@ -1224,14 +1282,14 @@
       "resolved": true
     },
     "退出登录": {
-      "section": "08 云端设备管理（复用睡眠云端配置）",
+      "section": "13 云端设备管理",
       "title": "退出登录（清除本机 Token）",
-      "intro": "清除本机持久化的用户 Token 与有效期；不解除云端设备绑定、不操作戒指、不清除系统蓝牙配对。",
+      "intro": "清除本机持久化的用户 Token；不解除云端设备绑定、不操作戒指、不清除系统蓝牙配对。",
       "params": "无需输入；点击后弹窗确认，显示当前 Token 掩码。",
-      "response": "本机 Token 与有效期被清空，睡眠页 Token 输入框同步清空；后续需要 Token 的云端操作需重新登录。",
+      "response": "本机 Token 被清空，睡眠页 Token 输入框同步清空；后续需要 Token 的云端操作需重新登录。",
       "notes": [
         "所有云端能力统一从 CloudSession.snapshot() 读取 Token，退出后 snapshot().userToken 为空。",
-        "保留 API 地址、查询网关、手机号等非身份配置，方便下次登录复用。",
+        "保留 appName、查询网关、手机号、My-Language 等非身份配置，方便下次登录复用。",
         "云端解绑需单独执行「云端解绑戒指」，退出登录不会改变设备归属。"
       ],
       "tips": [
@@ -1244,15 +1302,15 @@
       "resolved": false
     },
     "云端绑定戒指": {
-      "section": "08 云端设备管理（复用睡眠云端配置）",
+      "section": "13 云端设备管理",
       "title": "云端绑定戒指（手动核对字段）",
       "intro": "按官方文档 POST /api/system/sdk/devInfo/bindDevByMac 绑定设备；弹窗内所有请求相关字段均可手动修改并预览。",
-      "params": "devMac、用户 Token、Token 有效期（分钟）、API 地址、appName、TimeZone、My-Language",
+      "params": "devMac、用户 Token、appName、TimeZone、My-Language 下拉（zh/en）。Token 有效期与上传 API 地址不可见、不可修改。",
       "response": "Toast/日志显示服务端返回结果；成功响应含 code 与 msg。",
       "notes": [
         "官方文档 §4：Body 仅 devMac，Token 决定用户，不传用户 ID。",
-        "Token 有效期只用于本地判断是否过期，不发送到服务端；文档 expires_in 单位为分钟。",
-        "appName 需与获取 Token 时一致；TimeZone 使用 Java 时区 ID（如 Asia/Shanghai）。",
+        "Token 有效期由 Demo 内部固定，仅用于本地判断是否过期，不发送到服务端。",
+        "appName 来自右上角齿轮的常用配置，需与获取 Token 时一致；留空由 SDK 拒绝。TimeZone 使用 Java 时区 ID（如 Asia/Shanghai）。My-Language 仅能在 zh / en 下拉中选择。Token 有效期与上传 API 地址界面不可见、不可修改，由 Demo 内部固定。",
         "设备已录入系统；重复绑定不保证成功（设备不存在/被他人绑定/已有同产品设备）。",
         "SDK 要求 https:// 地址；文档示例域名 http://api.longvon.com 需与服务端确认实际可用地址。"
       ],
@@ -1267,7 +1325,7 @@
       "resolved": false
     },
     "历史数据同步上传": {
-      "section": "08 云端设备管理（复用睡眠云端配置）",
+      "section": "13 云端设备管理",
       "title": "历史数据同步上传（SDK 0.3.11）",
       "intro": "SDK 层串行读取戒指历史并按《SDK_API对外接口文档》上传到服务器；复用登录 Token 与 devMac，不内置任何凭证。SDK 0.3.10 起新增第六类「心率历史(RRI)」。",
       "params": "在弹窗中勾选：睡眠基础数据 0x35、血氧 0x02、体温 0x21、步数/距离/卡路里 0x11+0x25+0x28、心率历史(RRI) 0x8A、OSA 0xEB",
@@ -1292,7 +1350,7 @@
       "resolved": false
     },
     "云端解绑戒指": {
-      "section": "08 云端设备管理（复用睡眠云端配置）",
+      "section": "13 云端设备管理",
       "title": "云端解绑戒指",
       "intro": "渠道私有接口 POST /api/system/sdk/devInfo/removeDev，仅清云端归属；官方文档未列，需向服务方确认。",
       "params": "当前连接戒指 MAC",
@@ -1311,7 +1369,7 @@
       "resolved": false
     },
     "清除系统蓝牙配对": {
-      "section": "08 云端设备管理（复用睡眠云端配置）",
+      "section": "13 云端设备管理",
       "title": "清除系统蓝牙配对",
       "intro": "调用系统隐藏 API removeBond() 清除系统配对表；执行前二次确认。",
       "params": "当前连接戒指 MAC",
@@ -1324,13 +1382,13 @@
         "真机不支持时如实报失败，不伪造成功。"
       ],
       "sdkMethod": "RingSdk.removePairing()",
-      "sdkSignature": "",
+      "sdkSignature": "RingSdk.removePairing(mac: String, done: (String) -> Unit)",
       "command": "",
       "composedCommands": [],
-      "resolved": false
+      "resolved": true
     },
     "OTA固件地址查询": {
-      "section": "08 云端设备管理（复用睡眠云端配置）",
+      "section": "13 云端设备管理",
       "title": "OTA 固件升级包地址查询",
       "intro": "渠道私有接口 POST /api/system/sdk/devInfo/firmware-update，查升级包 URL；官方文档未列，需向服务方确认。",
       "params": "固件版本取首页已读取值，硬件版本传空串",
@@ -1349,7 +1407,7 @@
       "resolved": false
     },
     "云端设备管理说明": {
-      "section": "08 云端设备管理（复用睡眠云端配置）",
+      "section": "13 云端设备管理",
       "title": "云端设备管理说明",
       "intro": "按《SDK_API对外接口文档》(2026-11-15) 与参考 App 接口文档（APP_API_DOC.md）区分官方接口、登录方式与渠道私有接口。",
       "params": "无",
@@ -1358,7 +1416,7 @@
         "官方：get-token、bindDevByMac、5 类数据上传；渠道私有：removeDev、firmware-update。",
         "登录参考 APP_API_DOC.md：App 用 mLogin 账号密码，SDK 兼容 get-token；Demo 提供手动输入弹窗，RSA 本地加密、密码不落盘。",
         "Token 由 CloudSession 统一持久化，绑定/解绑/上传/OTA 查询从 CloudSession.snapshot() 读取；退出登录只清本机 Token。",
-        "云端绑定弹窗可核对 devMac / Token / 有效期 / appName / TimeZone / My-Language 并预览请求。",
+        "云端绑定弹窗可核对 devMac / Token / appName / TimeZone / My-Language 并预览请求；有效期与上传 API 地址已隐藏。",
         "历史同步上传由 SDK RingHistoryUploader 编排：读取戒指历史 → 转换为官方字段 → 调 RingCloud 上传，不自动删除设备历史。",
         "完整三段解绑：云端解绑（私有） → 设备解绑 AA DE → 清除系统配对。"
       ],
@@ -1372,7 +1430,7 @@
       "resolved": true
     },
     "删除心率历史": {
-      "section": "09 高级命令（SDK 已实现）",
+      "section": "11 高级命令",
       "title": "删除心率历史",
       "intro": "发送 AA 62 01 删除设备侧心率历史。",
       "params": "type=0x01",
@@ -1391,7 +1449,7 @@
       "resolved": true
     },
     "删除血氧历史": {
-      "section": "09 高级命令（SDK 已实现）",
+      "section": "11 高级命令",
       "title": "删除血氧历史",
       "intro": "发送 AA 62 02 删除设备侧血氧历史。",
       "params": "type=0x02",
@@ -1408,63 +1466,8 @@
       "composedCommands": [],
       "resolved": true
     },
-    "血糖:启动采集命令": {
-      "section": "09 高级命令（SDK 已实现）",
-      "title": "血糖采集启动命令",
-      "intro": "发送 AA 54 00 启动设备侧血糖原始特征采集。",
-      "params": "无",
-      "response": "命令结果写入日志。",
-      "notes": [
-        "只发启动命令，不编排轮询；连续采集请用 SDK collectBloodGlucose()（UTS 层）。",
-        "仅返回原始特征，不输出血糖浓度。"
-      ],
-      "tips": [
-        "采集期需自行管理停止与缓冲。"
-      ],
-      "sdkMethod": "RingSdk.commands.startBloodGlucose",
-      "sdkSignature": "RingCommands.startBloodGlucose()",
-      "command": "AA 54 00",
-      "composedCommands": [],
-      "resolved": true
-    },
-    "血糖:查询条数": {
-      "section": "09 高级命令（SDK 已实现）",
-      "title": "血糖样本条数查询",
-      "intro": "发送 AA AA 00 查询当前血糖样本条数。",
-      "params": "无",
-      "response": "命令结果写入日志。",
-      "notes": [
-        "需先启动采集。"
-      ],
-      "tips": [
-        "真机未开启血糖功能可能返回 FE 拒绝帧。"
-      ],
-      "sdkMethod": "RingSdk.commands.getBloodGlucoseCount",
-      "sdkSignature": "RingCommands.getBloodGlucoseCount()",
-      "command": "AA AA 00",
-      "composedCommands": [],
-      "resolved": true
-    },
-    "血糖:取样本": {
-      "section": "09 高级命令（SDK 已实现）",
-      "title": "血糖样本读取",
-      "intro": "发送 AA AA 01 拉取一条血糖原始样本。",
-      "params": "无",
-      "response": "命令结果写入日志。",
-      "notes": [
-        "通常配合条数查询循环调用；本 Demo 只演示单条。"
-      ],
-      "tips": [
-        "样本为原始特征，非浓度值。"
-      ],
-      "sdkMethod": "RingSdk.commands.getBloodGlucoseSample",
-      "sdkSignature": "RingCommands.getBloodGlucoseSample()",
-      "command": "AA AA 01",
-      "composedCommands": [],
-      "resolved": true
-    },
     "停止PPG stopPpg": {
-      "section": "09 高级命令（SDK 已实现）",
+      "section": "11 高级命令",
       "title": "停止 PPG 采集",
       "intro": "发送 AA DC 00 关闭设备侧 PPG 采集。",
       "params": "无",
@@ -1482,7 +1485,7 @@
       "resolved": true
     },
     "PPG文件列表 getPpgFiles": {
-      "section": "09 高级命令（SDK 已实现）",
+      "section": "11 高级命令",
       "title": "PPG 文件列表",
       "intro": "发送 AA DB 01 列举设备上的 PPG 文件。",
       "params": "无",
@@ -1501,7 +1504,7 @@
       "resolved": true
     },
     "OTA后运动数据继承": {
-      "section": "09 高级命令（SDK 已实现）",
+      "section": "11 高级命令",
       "title": "OTA 后运动数据继承",
       "intro": "发送 AA 87 写入 OTA 后的步数/公里/卡路里基线数据（Demo 示例值 100 步 / 0.5 km / 20 kcal）。",
       "params": "steps=100.0, km=0.5, kcal=20.0",
@@ -1520,7 +1523,7 @@
       "resolved": true
     },
     "高级命令与OTA说明": {
-      "section": "09 高级命令（SDK 已实现）",
+      "section": "11 高级命令",
       "title": "高级命令与 OTA 说明",
       "intro": "说明本区各命令的协议来源、边界与真机可能拒绝的情况。",
       "params": "无",
@@ -1531,9 +1534,80 @@
       "tips": [
         "SDK 已实现但此前 Demo 未暴露，本区用于开发者验证。"
       ],
-      "sdkMethod": "RingSdk.commands.deleteHistory / startBloodGlucose / getBloodGlucoseCount / getBloodGlucoseSample / stopPpg / getPpgFiles / inheritActivity",
+      "sdkMethod": "RingSdk.commands.deleteHistory / stopPpg / getPpgFiles / inheritActivity",
       "sdkSignature": "RingCommands.inheritActivity()",
       "command": "AA 87 00",
+      "composedCommands": [],
+      "resolved": true
+    },
+    "删除睡眠基础历史 0x35": {
+      "section": "11 高级命令",
+      "title": "删除睡眠基础历史 0x35",
+      "intro": "发送 AA 62 35 删除设备侧睡眠基础/连续体动量历史。",
+      "params": "type=0x35",
+      "response": "命令结果写入日志。",
+      "notes": [
+        "SDK 0.4.0 删除白名单补齐 0x35，形成历史同步读→传→删闭环。",
+        "设备侧物理删除，不可恢复；仅在确认数据已上传成功后执行。"
+      ],
+      "tips": [
+        "历史同步编排会自动删除，本按钮用于手动验证。"
+      ],
+      "sdkMethod": "RingSdk.commands.deleteHistory",
+      "sdkSignature": "RingCommands.deleteHistory()",
+      "command": "AA 62 <type>",
+      "composedCommands": [],
+      "resolved": true
+    },
+    "删除电量历史 0x36": {
+      "section": "11 高级命令",
+      "title": "删除电量历史 0x36",
+      "intro": "发送 AA 62 36 删除设备侧电量记录历史。",
+      "params": "type=0x36",
+      "response": "命令结果写入日志。",
+      "notes": [
+        "SDK 0.4.0 删除白名单补齐 0x36，对齐老 iOS 删除链。",
+        "设备侧物理删除，不可恢复。"
+      ],
+      "tips": [],
+      "sdkMethod": "RingSdk.commands.deleteHistory",
+      "sdkSignature": "RingCommands.deleteHistory()",
+      "command": "AA 62 <type>",
+      "composedCommands": [],
+      "resolved": true
+    },
+    "删除RRI历史 deleteRriHistory": {
+      "section": "11 高级命令",
+      "title": "删除 RRI 历史",
+      "intro": "发送 AA 8C 00 删除设备侧 RRI（心率原始）历史。",
+      "params": "无",
+      "response": "命令结果写入日志。",
+      "notes": [
+        "SDK 0.4.0 命令工厂已实现；删除后心率原始历史不可恢复。"
+      ],
+      "tips": [],
+      "sdkMethod": "RingSdk.commands.deleteRriHistory",
+      "sdkSignature": "RingCommands.deleteRriHistory()",
+      "command": "AA 8C 00",
+      "composedCommands": [],
+      "resolved": true
+    },
+    "通讯检测 commTest": {
+      "section": "11 高级命令",
+      "title": "通讯检测 commTest",
+      "intro": "发送 AA 99 00 做设备通讯连通性检测。",
+      "params": "无",
+      "response": "结果弹窗展示回包原始字节。",
+      "notes": [
+        "SDK 0.4.0 原生 AAR 已同步该命令（对齐老 Longvon SDK 0x99）。",
+        "固件侧未提供回包格式文档，SDK 按未定义命令保留原始字节与警告透出。"
+      ],
+      "tips": [
+        "用于排查戒指是否响应自定义命令。"
+      ],
+      "sdkMethod": "RingSdk.commands.commTest",
+      "sdkSignature": "RingCommands.commTest()",
+      "command": "AA 99 00",
       "composedCommands": [],
       "resolved": true
     }

@@ -2,7 +2,506 @@
 
 > 由 `scripts/bump-version.cjs` 从 `version.json` 生成，请勿手工编辑。版本号唯一真相源：`version.json`。
 
-当前版本：**1.11.0 (57)** · 发布日期：2026-11-26 · 对应 SDK：**0.3.12**
+当前版本：**1.13.44 (104)** · 发布日期：2026-11-30 · 对应 SDK：**0.4.4**
+
+## 1.13.44 (104) — 2026-11-30
+
+- 修复开启实时流按钮的固件超时
+- EN: Fix realtime stream timeout with firmware-compatible path
+
+- 数据流开启实时流改走 AA EE 00 → AA 85 01 固件兼容路径，避免 COMMAND_TIMEOUT
+- 停止实时流改走 AA 85 02 → AA ED 00 无 ACK 写入，并同步 OSA 状态
+- 更新帮助词条与 README，说明单条 AA 85 01 的设备侧限制
+  - EN: Route realtime start through AA EE 00 -> AA 85 01 to avoid COMMAND_TIMEOUT
+  - EN: Stop realtime via no-ACK AA 85 02 -> AA ED 00 and sync OSA state
+  - EN: Update help and README for the standalone AA 85 01 firmware limitation
+
+## 1.13.43 (103) — 2026-11-30
+
+- 快检改为60秒连续列表弹窗
+- EN: Quick check shows 60-second continuous list
+
+- 新增快检专用弹窗：60 秒内连续请求 AA D6 00，每收到一组结果追加一行，显示倒计时与已收条数
+- 弹窗按钮在测量中为「关闭并停止快检」，关闭即断开重连中止在途请求；60 秒结束后变为「关闭」
+- 帮助词条与 README 同步 60 秒连续快检语义，设备拒绝 AA D6 FE(254) 时立即停止
+  - EN: Added a dedicated quick check dialog that issues AA D6 00 continuously for 60 seconds and appends each result as a row with countdown and sample count
+  - EN: Dialog button shows Close and Stop during measurement and stops in-flight work via reconnect; after 60 seconds it becomes Close
+  - EN: Help entries and README updated for 60-second continuous quick check; AA D6 FE (254) stops the session immediately
+
+## 1.13.42 (102) — 2026-11-30
+
+- 移除实时测量触摸按钮
+- EN: Remove touch button from realtime measurement
+
+- 实时测量区移除「触摸 getTouch」按钮，与呼吸率、HRV 一并不再暴露当前固件受限的测量入口
+- 帮助词条由 86 项调整为 85 项，运行时帮助资源与 SDK 开发帮助文档同步
+- SDK 仍保留 getTouch 命令能力，仅 Demo 界面不再暴露该入口
+  - EN: Removed the Touch getTouch button from realtime measurement alongside respiration and HRV because current firmware limits these entries
+  - EN: Help entries reduced from 86 to 85; runtime help resources and SDK guide regenerated
+  - EN: SDK keeps getTouch capability; only the Demo UI no longer exposes it
+
+## 1.13.41 (101) — 2026-11-30
+
+- 移除实时测量HRV按钮
+- EN: Remove HRV button from realtime measurement
+
+- 实时测量区移除「HRV getHrv」按钮，与呼吸率按钮一并不再暴露当前固件受限的测量入口
+- 帮助词条由 87 项调整为 86 项，运行时帮助资源与 SDK 开发帮助文档同步
+- SDK 仍保留 getHrv 命令能力，仅 Demo 界面不再暴露该入口
+  - EN: Removed the HRV getHrv button from realtime measurement alongside the respiration button because both are limited by current firmware
+  - EN: Help entries reduced from 87 to 86; runtime help resources and SDK guide regenerated
+  - EN: SDK keeps getHrv capability; only the Demo UI no longer exposes it
+
+## 1.13.40 (100) — 2026-11-30
+
+- 移除实时测量呼吸率按钮
+- EN: Remove respiration button from realtime measurement
+
+- 实时测量区移除「呼吸率 getRespiration」按钮，避免在当前固件上重复触发 AA5CFE(254) 拒绝
+- 帮助词条由 88 项调整为 87 项，运行时帮助资源与 SDK 开发帮助文档同步
+- SDK 仍保留 getRespiration 命令能力，仅 Demo 界面不再暴露该入口
+  - EN: Removed the Respiration getRespiration button from realtime measurement to avoid repeated AA5CFE (254) rejections on current firmware
+  - EN: Help entries reduced from 88 to 87; runtime help resources and SDK guide regenerated
+  - EN: SDK keeps getRespiration capability; only the Demo UI no longer exposes it
+
+## 1.13.39 (99) — 2026-11-30
+
+- 呼吸率254拒绝文案与实测说明
+- EN: Clarify respiration 254 rejection with wait test
+
+- 呼吸率收到 AA5CFE(254) 拒绝帧时弹窗不再显示「测量完成」，改为「设备拒绝（未开始测量）」
+- 拒绝结果增加固件排查提示：设备已明确拒绝，继续等待不会产生测量数据
+- 真机实测拒绝后持续监听 75 秒仅有电量包、无呼吸率数据，结论写入帮助词条
+- SDK 开发帮助文档与运行时帮助资源同步
+  - EN: Respiration AA5CFE (254) no longer shows Measurement Complete; it now states Device Rejected (measurement not started)
+  - EN: Rejection result adds firmware guidance: the device refused explicitly, so waiting produces no data
+  - EN: Real-device test monitored 75 seconds after rejection and saw only battery packets; conclusion recorded in help entries
+  - EN: SDK development guide and runtime help resources regenerated
+
+## 1.13.38 (98) — 2026-11-30
+
+- 设备时间自动回退getTime
+- EN: Device time falls back to getTime
+
+- 「设备时间 getDeviceTime」在 AA 52 00 超时后自动回退 AA 52 01，直接展示 Unix 时间戳与本地/UTC 转换时间
+- 回退场景在结果弹窗与数据面板注明原命令超时、实际命令与回退来源，不再停在裸「命令失败」
+- 利用 SDK 超时软复位保持 GATT 连接，回退命令无需重新连接
+- 帮助词条与 SDK 开发帮助文档同步 seq=0/seq=1 真机行为
+  - EN: Device Time getDeviceTime now falls back to AA 52 01 when AA 52 00 times out, showing the Unix timestamp and local/UTC conversion
+  - EN: Result dialog and data panel state the original timeout, actual command and fallback source instead of a bare command failure
+  - EN: SDK soft-reset keeps the GATT connection, so the fallback command needs no reconnect
+  - EN: Help entries and SDK development guide synced with the seq=0/seq=1 real-device behavior
+
+## 1.13.37 (97) — 2026-11-30
+
+- 版本254拒绝帧显示中文原因与可用版本
+- EN: Show readable 254 rejection with fallback versions
+
+- AA 73 00 返回 AA73FE(errorCode=254) 时，结果弹窗与数据面板显示设备拒绝的中文语义，不再只有裸错误码
+- 拒绝帧场景下同步回显 AA 64 00 固件、GATT DIS 固件/硬件/软件修订、SDK 与 Demo 版本
+- 版本详情弹窗与手动检测路径更新 254 说明与确认提示，明确不是超时断连或 SDK 解析错误
+- README 与帮助词条同步 254 语义，运行时帮助资源重新生成
+  - EN: AA73FE (errorCode=254) now shows a readable device-rejection reason in the result dialog and data panel instead of a bare code
+  - EN: Rejected version commands now mirror firmware from AA 64 00, GATT DIS firmware/hardware/software revisions, SDK and Demo versions
+  - EN: Version dialog and manual 0x73 check explain 254 as a device-side rejection, not a timeout or SDK parsing error
+  - EN: README and help entries synchronized; runtime help resources regenerated
+
+## 1.13.36 (96) — 2026-11-30
+
+- 补全数据面板业务闭环;同类按钮结果统一回显
+- EN: Complete data panel loop; mirror results for all similar buttons
+
+- 按钮点击后数据面板先显示已触发/已执行状态，不再残留上一次测量提示
+- 命令回包、DIS直读、固件刷新、渠道/云端/睡眠异步结果统一回写数据面板
+- finishBusy 仅对未回写的异步动作兜底收口，避免重复覆盖详细结果
+- 测量中止与设备信息与版本模块帮助词条同步更新
+  - EN: Buttons now put the data panel into an explicit triggered/executed state instead of keeping the previous measurement prompt
+  - EN: Command packets, DIS reads, firmware refresh and channel/cloud/sleep async results are mirrored to the data panel
+  - EN: finishBusy only closes actions that have not written a detailed result, preventing stale text from being overwritten
+  - EN: Aborted measurements and Device & Versions help entries are synchronized
+
+## 1.13.35 (95) — 2026-11-30
+
+- 诊断结果回显数据面板
+- EN: Show diagnostic BLE data in panel
+
+- 诊断工具点击后数据面板不再停留等待命令数据
+- onDevice 与日志同源回显设备名称/MAC/RSSI/广播UUID最近3台及累计台数
+- onDone 显示汇总
+- 帮助词条与 README 同步
+  - EN: Diagnostic results now mirror BLE device name/MAC/RSSI/UUID from logs into the data panel (latest 3 plus total)
+  - EN: onDone shows summary
+  - EN: help entry and README updated
+
+## 1.13.34 (94) — 2026-11-30
+
+- 会话控制区精简两个按钮
+- EN: Remove two session-control buttons
+
+- 首页 01 会话控制移除「仅扫描列全部戒指」「多戒指工程调试说明」按钮及相关专用逻辑
+- 保留扫描/连接戒指点选切换流程
+- 帮助词条与 README 同步为 88 项
+  - EN: Removed 'Scan all rings only' and 'Multi-ring guide' buttons from session controls and their dedicated logic
+  - EN: kept picker-based selection and switching
+  - EN: help catalog and README updated to 88 entries
+
+## 1.13.33 (93) — 2026-11-30
+
+- 状态栏显示已连接戒指蓝牙名与MAC
+- EN: Show connected ring name and MAC in status bar
+
+- 首页状态卡片 tvDashStatus 下新增一行 tvDashDevice,显示已连接戒指的蓝牙名称与 MAC
+- 名称优先扫描记录再回退系统名,连接/断开/重连/切语言时随 renderStatusText 统一刷新
+  - EN: Added tvDashDevice line under status card showing connected ring Bluetooth name and MAC
+  - EN: name falls back from scan record to system name, refreshed on connect/disconnect/reconnect/locale change via renderStatusText
+
+## 1.13.32 (92) — 2026-11-30
+
+- 扫描列表刷新节流
+- EN: Throttle picker list refresh
+
+- 设备选择弹窗改为每 1.2 秒刷新一次,按首次发现顺序稳定排序避免信号跳动
+- 点选时先停扫描定格列表
+- 新设备首次出现仍立即插入
+- 帮助文档同步
+  - EN: Picker list refreshes every 1.2s with stable first-seen ordering
+  - EN: taps stop scan first to freeze list
+  - EN: new devices still insert immediately
+  - EN: docs updated
+
+## 1.13.31 (91) — 2026-11-30
+
+- 放开蓝牙扫描过滤限制
+- EN: Remove BLE scan filter
+
+- 设备选择弹窗不再按 UUID/名称过滤,列出全部 BLE 设备
+- 疑似戒指标注并优先排序,任何设备均可点选连接
+- 保留 PICKER_ADV 广播日志
+- 帮助文档与 README 同步
+  - EN: Device picker no longer filters by UUID/name
+  - EN: lists all BLE devices with likely-ring tagged and sorted first
+  - EN: any device selectable
+  - EN: PICKER_ADV logs kept
+  - EN: docs updated
+
+## 1.13.30 (90) — 2026-11-30
+
+- 设备选择逻辑对齐三端 SDK
+- EN: Align device picker with legacy SDKs
+
+- 设备选择弹窗扫描前加入当前已连接戒指
+- 采用无硬件过滤扫描加软件过滤并取三端名称规则并集
+- 每条广播写入 V19DIAG PICKER_ADV 日志
+- 帮助文档与 README 同步
+  - EN: Picker now seeds currently connected rings, uses unfiltered scan plus software filter with unified name rules, logs every advertisement as V19DIAG PICKER_ADV, and updates docs
+
+## 1.13.29 (89) — 2026-11-30
+
+- 移除手动 MAC 入口
+- EN: Remove manual MAC entry
+
+- 设备选择弹窗与会话控制区移除手动输入/添加 MAC 入口
+- 扫描零结果仅提示进入广播态重扫或直连上次设备
+- 帮助文档与 README 同步为按扫描列表选择同类型戒指
+  - EN: Removed manual MAC input/add entry from picker and session controls
+  - EN: zero-result now only suggests advertising-mode rescan or last-device reconnect
+  - EN: docs and README updated
+
+## 1.13.28 (88) — 2026-11-30
+
+- 版本更新（patch）
+
+- 设备选择弹窗改用正确的广播扫描UUID 8ec9000a，与老安卓iOS SDK一致
+
+## 1.13.27 (87) — 2026-11-30
+
+- 版本更新（patch）
+
+- 设备选择弹窗按戒指特性过滤同类型设备，修复手动输入MAC弹窗时序
+
+## 1.13.26 (86) — 2026-11-30
+
+- 版本更新（patch）
+
+- 新增华为小米式设备选择弹窗，扫描列表点选连接
+
+## 1.13.25 (85) — 2026-11-30
+
+- 版本更新（patch）
+
+- 兜底直连成功后补登记设备到列表，确保多戒指切换始终可用
+
+## 1.13.24 (84) — 2026-11-30
+
+- 版本更新（patch）
+
+- 戒指改为扫描发现选择+手动兜底，设备列表不再永久固定
+
+## 1.13.23 (83) — 2026-11-30
+
+- 版本更新（patch）
+
+- 新增手动添加戒指入口+修复扫描状态文字残留，完善多戒指工程调试
+
+## 1.13.22 (82) — 2026-11-30
+
+- 版本更新（patch）
+
+- 新增多戒指工程调试：仅扫描列全部戒指 + 切换策略 + 每台戒指档案
+
+## 1.13.21 (81) — 2026-11-29
+
+- SDK 0.4.4 连接稳定性优化
+- EN: SDK 0.4.4 connectivity stability
+
+- 升级: SDK 0.4.4 稳定性优化（拒绝帧/软复位/白名单/HAR门禁）
+  - EN: Upgrade: SDK 0.4.4 stability fixes
+
+## 1.13.20 (80) — 2026-11-29
+
+- 品牌名称统一为MATEYOU
+- EN: Unify branding to MATEYOU
+
+- 修改: App名称改为MATEYOU开发者平台，项目标题统一为MATEYOU
+  - EN: Change: rename app to MATEYOU Developer Platform and unify project titles
+
+## 1.13.19 (79) — 2026-11-29
+
+- 限制结果框高度并预览前20条
+- EN: Limit result box height and preview first 20 rows
+
+- 修复:14渠道九类单项结果框大结果撑满屏幕导致后续类别按钮无法访问
+  - EN: Fix: channel query result box could overflow screen and hide later dataset buttons
+
+## 1.13.18 (78) — 2026-11-29
+
+- 版本更新（patch）
+
+- 渠道联调:预填ring-channel.local.json渠道密钥到齿轮设置②渠道分组
+- 九类健康数据改为各自独立查询按钮+独立结果区按文档字段单项展示
+  - EN: Channel debug: prefill channel secrets from ring-channel.local.json into settings group 2
+  - EN: nine health datasets now have independent query buttons and result panes with doc field formatting
+
+## 1.13.17 (77) — 2026-11-29
+
+- 版本更新（patch）
+
+- 升级SDK至0.4.3:四端蓝牙开关能力对齐
+- Demo改用SDK统一API查询/请求开启/监听蓝牙状态
+  - EN: Upgrade to SDK 0.4.3 with four-platform Bluetooth switch API
+  - EN: Demo now uses SDK for Bluetooth state/enable/listen
+
+## 1.13.16 (76) — 2026-11-29
+
+- 版本更新（patch）
+
+- 优化:01会话控制Open蓝牙按钮按系统蓝牙实际开关着色区分(开启绿/关闭橙)
+- 新增系统蓝牙状态广播实时刷新
+  - EN: UI: Open Bluetooth button now reflects real system Bluetooth state (on=green/off=orange) with live state broadcast
+
+## 1.13.15 (75) — 2026-11-29
+
+- 版本更新（patch）
+
+- 修复:01会话控制Open蓝牙在手机蓝牙关闭时无法开启系统蓝牙
+- 改为通过ACTION_REQUEST_ENABLE弹系统对话框请求开启,用户同意后再走SDK open
+- 扫描/连接路径同步前置检查蓝牙开关
+  - EN: Fix: Open Bluetooth button could not turn on system Bluetooth when it was off
+  - EN: now requests enable via ACTION_REQUEST_ENABLE then calls SDK open
+  - EN: scan path also checks Bluetooth state first
+
+## 1.13.14 (74) — 2026-11-29
+
+- SDK 0.4.2 修复写失败后重连退避链断裂
+- EN: SDK 0.4.2 fixes reconnect backoff after write failure
+
+- 升级AAR到0.4.2
+- reconnectEpoch与connectEpoch分离,写失败断连不再误伤重连回调
+- 契约守卫防回归
+- 同步版本文案
+  - EN: Upgrade AAR to 0.4.2
+  - EN: separate reconnectEpoch from connectEpoch
+  - EN: keep backoff alive after write failure
+  - EN: add contract guard
+
+## 1.13.13 (73) — 2026-11-29
+
+- SDK 0.4.1 结构化日志接口对接 Demo 日志窗口
+- EN: Wire SDK 0.4.1 structured logs into Demo log window
+
+- 升级 AAR 到 0.4.1
+- Demo 订阅 setLogSink 并按级别着色
+- 日志窗口新增全部/仅问题/仅SDK筛选
+- 同步 README SDK 版本
+  - EN: Upgrade AAR to 0.4.1
+  - EN: subscribe setLogSink with level colors
+  - EN: add log filter
+  - EN: sync docs
+
+## 1.13.12 (72) — 2026-11-29
+
+- 设置渠道分组补齐获取渠道Token按钮
+- EN: Add get-channel-token button in settings channel group
+
+- 渠道分组补充验证码code与uuid字段
+- 新增获取渠道Token按钮用username/password/code换取并回写
+- 帮助与README同步
+  - EN: Add code/uuid fields and get-channel-token button in channel settings
+  - EN: sync docs
+
+## 1.13.11 (71) — 2026-11-29
+
+- 云端模块卡片文案同步
+- EN: Align cloud module card caption
+
+- 首页云端设备管理卡片副标题移除登录字样,与个人登录入口移入设置保持一致
+  - EN: Remove login from cloud module card caption to match moved entry
+
+## 1.13.10 (70) — 2026-11-29
+
+- 个人账号登录入口移入设置
+- EN: Move personal login into settings
+
+- 云端设备管理移除账号密码登录按钮
+- 常用配置的个人用户认证分组新增登录入口
+- 登录前保存当前配置并复用同一登录弹窗
+- 帮助与说明同步
+  - EN: Remove login from cloud device management
+  - EN: add login in personal auth group
+  - EN: save settings before login and reuse same dialog
+  - EN: sync docs
+
+## 1.13.9 (69) — 2026-11-29
+
+- 修复帮助调用解析告警
+- EN: Fix help method resolution warnings
+
+- 帮助同步脚本解析 sdkMethod 时去除末尾括号，消除版本管理与云端设备管理等9条文档同步提示
+  - EN: Strip trailing parentheses when resolving help sdkMethod
+  - EN: remove 9 unresolved warnings
+
+## 1.13.8 (68) — 2026-11-29
+
+- 设置页拆分个人与渠道认证
+- EN: Split personal and channel auth in settings
+
+- 设置页按个人用户/渠道用户分组；个人Token用于绑定上传，渠道Token用于平台数据查询；渠道页默认读取设置中的渠道配置
+  - EN: Settings grouped by personal and channel auth
+  - EN: separate tokens
+  - EN: channel page defaults from settings
+
+## 1.13.7 (67) — 2026-11-29
+
+- 配置界面文案校正：隐藏项说明同步
+- EN: Align help text for hidden settings
+
+- 帮助文档校正：Token有效期与上传API地址不可见不可改
+- 常用配置调试默认值说明同步
+  - EN: Help text aligns hidden TTL/API base and debug defaults
+
+## 1.13.6 (66) — 2026-11-29
+
+- 常用配置收敛：隐藏有效期/API地址，语言改下拉
+- EN: Common settings simplified: hidden TTL/API base, language dropdown
+
+- Token有效期与上传API地址从所有用户可见界面隐藏，改用Demo内部固定值
+- My-Language改为zh/en下拉，对应中文/英文
+- 调试预填appName=MATEYOU、用户唯一标识=13994265662
+  - EN: Hide token validity and upload API base from all user-facing UIs
+  - EN: My-Language dropdown supports zh/en
+  - EN: Debug defaults appName=MATEYOU and user ID=13994265662
+
+## 1.13.5 (65) — 2026-11-29
+
+- 新增右上角齿轮常用配置与 appName 租户归属
+- EN: Add gear icon common settings with tenant appName
+
+- 首页/二级页右上角齿轮进入常用配置，录入 appName/用户标识/Token/API/时区并本地保存与回显
+- appName 改为必配，去掉 MATEYOU 静默兜底；SDK 空 appName 在绑定/上传前拒绝
+- 云端绑定/登录弹窗默认读取统一配置，切换登录模式不再改写租户归属
+  - EN: Gear icon opens common settings with persisted appName and cloud parameters
+  - EN: appName is required
+  - EN: no MATEYOU fallback
+  - EN: SDK rejects blank appName
+  - EN: Cloud dialogs reuse the tenant config
+
+## 1.13.4 (64) — 2026-11-29
+
+- UI 按工程调试流程重构：六阶段分类与编号统一
+- EN: UI restructured into six-stage engineering debug flow
+
+- 首页模块导航从三大业务类改为六阶段调试流程(连接/识别/采集/历史/控制/平台)
+- 模块编号与二级页section标题/帮助目录三处统一为01-14,消除08四重复与④⑤混用
+- 恢复活动与历史、测量模式两个模块入口
+- OSA操作收敛到07模块消除重复
+- section标题编号色标与首页流程指引文案
+- 首页卡片直接用模块no编号
+  - EN: Six-stage debug flow navigation
+  - EN: unified 01-14 numbering across cards/sections/help
+  - EN: restored hidden modules
+  - EN: deduplicated OSA entries
+
+## 1.13.3 (63) — 2026-11-29
+
+- 连接稳定性下沉 SDK：App 端零重连代码
+- EN: Move connection stability into SDK: zero reconnect code in App
+
+- SDK AAR 内建自动重连控制器与 MTU 迟到回调守卫，修复重连假ready死循环
+- Demo 移除 App 侧自动重连编排，仅展示 SDK 重连状态
+- RingConfig 新增 autoReconnect/reconnectMaxAttempts/reconnectBaseDelayMs/reconnectMaxDelayMs
+  - EN: SDK built-in reconnect controller and MTU guard
+  - EN: App reconnect logic removed
+
+## 1.13.2 (62) — 2026-11-29
+
+- 按产品范围收敛：本版本隐藏血糖功能
+- EN: Hide glucose feature per product scope
+
+- 移除高级命令页血糖三按钮与对应帮助词条
+- 帮助生成脚本加入隐藏命令清单
+- 相关中英文说明同步移除
+  - EN: Remove glucose buttons and help entries
+  - EN: add hidden-command list to help generator
+
+## 1.13.1 (61) — 2026-11-29
+
+- 原生 Demo 适配 SDK 0.4.0 AAR：依赖升级与构建归档
+- EN: Native Demo adapted to SDK 0.4.0 AAR
+
+- app/libs 与 build.gradle.kts 升级到 v19-ring-sdk-0.4.0.aar（已构建归档 + SHA256）
+- RingManager.release 补清 onOsaRealtimeData 逐秒回调避免 Activity 泄漏
+- MainActivity 新增 OSA 逐秒样本数据面板呈现（800ms 节流）
+  - EN: Upgrade to v19-ring-sdk-0.4.0.aar
+  - EN: clear onOsaRealtimeData on release
+  - EN: show OSA per-second samples in data panel
+
+## 1.13.0 (60) — 2026-11-29
+
+- SDK 0.4.0 全面对齐升级：OSA 逐秒回调四端 + 800ms 节流修复 + 历史同步编排器 + 模块开关 + 血糖进度看门狗 + 上传重试 + DFU 前段
+
+- OSA 逐秒回调 onOsaRealtimeData 上提 UTS 四端；节流 1000→800ms 修复
+  - EN: OSA per-second callback on UTS four platforms
+  - EN: throttle 1000->800ms fix
+
+## 1.12.1 (59) — 2026-11-27
+
+- 修复渠道模块 section 未参与二级页显隐切换导致常驻显示的问题
+- EN: Fix channel section staying visible on all module pages
+
+- 修复 sectionChannel 未加入 allSectionIds 导致渠道页面在所有二级模块常驻显示的 bug
+
+## 1.12.0 (58) — 2026-11-27
+
+- 首页模块导航按三大类分组重排：基础测量/渠道获取/用户上传
+- EN: Regroup dashboard navigation into three categories: measurement, channel, upload
+
+- 首页模块导航按三大类分组：① 基础测量功能 ② 渠道 SDK 获取数据 ③ 用户上传数据，每组标题+组内卡片
+- 导航卡片全局连续编号（02 起），消除原「08」重复 4 次的问题
+- 为模块定义新增 group 归属与 navGroups 分组标题；按钮与二级页面逻辑零改动
+- 新增 docs/App功能清单-三大类规划.md 详细功能清单
+  - EN: Dashboard navigation regrouped into three categories with headers and module cards
+  - EN: Continuous card numbering from 02, removing duplicated '08' labels
+  - EN: Added ModuleDef.group and navGroups; buttons and detail pages untouched
 
 ## 1.11.0 (57) — 2026-11-26
 

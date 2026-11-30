@@ -30,6 +30,9 @@ class CommandResultDialog(context: Context) : Dialog(context, R.style.Theme_V19_
     /** 首页已确认的戒指固件版本（getFirmwareVersion + DIS 兜底），由调用方传入。 */
     private var deviceFirmware: String? = null
 
+    /** 被拒绝/失败命令的替代版本来源说明，由调用方传入，避免界面只显示裸 errorCode。 */
+    private var versionHint: String? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         requestWindowFeature(Window.FEATURE_NO_TITLE)
@@ -60,10 +63,12 @@ class CommandResultDialog(context: Context) : Dialog(context, R.style.Theme_V19_
         bytes: List<Int>,
         packets: List<RingPacket>?,
         failure: String?,
-        firmware: String? = null
+        firmware: String? = null,
+        hint: String? = null
     ) {
         if (isShowing) dismiss()
         deviceFirmware = firmware
+        versionHint = hint
         show()
         tvTitle.text = label
         tvMeta.text = buildString {
@@ -90,18 +95,24 @@ class CommandResultDialog(context: Context) : Dialog(context, R.style.Theme_V19_
                 // SDK_API对外接口文档.md：fwRevStr 是云端设备列表字段/上传 Header，不是 BLE 0x73 命令值。
                 if (label.contains("版本")) {
                     append("说明：AA 73 00 是厂商软件版本命令，不等于云端固件版本 fwRevStr。\n")
-                    append("fwRevStr 来自云端已绑定设备列表 data[].fwRevStr，用于上传 Header 与固件查询；\n")
-                    append("当前真机固件不响应该命令，超时后连接会断开（文档已标注 DIS 直读缺失）。\n\n")
+                    append("fwRevStr 来自云端已绑定设备列表 data[].fwRevStr，用于上传 Header 与固件查询。\n")
+                    append("当前真机固件对该命令返回拒绝帧 AA73FE（errorCode=254），属于设备侧限制，不是 SDK 解析错误；\n")
+                    append("可用版本请以 GATT DIS 0x2A26/0x2A28 或 AA 64 00 为准。\n\n")
                 }
                 append("若是超时或 NOT_READY，请确认戒指已连接且当前没有其他命令/测量在执行，然后重试。")
+                if (!versionHint.isNullOrBlank()) append("\n\n可用版本：\n$versionHint")
             }
         }
         if (packets.isNullOrEmpty()) return "设备未返回数据包，请重试。"
 
+        val rejected = packets.firstOrNull { it.kind == "rejected" || it.values["errorCode"]?.toLong() == 254L }
         return buildString {
             packets.forEachIndexed { index, p ->
                 if (packets.size > 1) append("第 ${index + 1} 包（cmd=${"%02X".format(p.command)} / seq=${"%02X".format(p.sequence)}）\n")
-                append(format(p))
+                append(format(label, p))
+                if (p === rejected && !versionHint.isNullOrBlank()) {
+                    append("\n\n可用版本（其他来源）：\n").append(versionHint)
+                }
                 append("\n\n原始帧：${RingProtocolHex.hex(p.raw)}")
                 if (p.warning.isNotBlank()) append("\n注意：${p.warning}")
                 if (index < packets.size - 1) append("\n\n────────────────\n\n")
@@ -110,7 +121,7 @@ class CommandResultDialog(context: Context) : Dialog(context, R.style.Theme_V19_
     }
 
     /** 按包类型输出可读字段；未解析的类型展示 values + 原始载荷。 */
-    private fun format(p: RingPacket): String = when (p.kind) {
+    private fun format(label: String, p: RingPacket): String = when (p.kind) {
         "battery" -> {
             val percent = p.values["percent"]?.toLong() ?: -1
             val voltage = p.values["voltageMv"]?.toLong() ?: 0
@@ -148,6 +159,23 @@ class CommandResultDialog(context: Context) : Dialog(context, R.style.Theme_V19_
 
         "ack" -> "状态：${p.status}${if (p.status == "success") "（命令已执行）" else ""}"
 
+        "rejected" -> buildString {
+            val code = p.values["errorCode"]?.toLong()
+            val reason = p.errorName.ifBlank { "设备拒绝或功能未开启（当前固件未支持该命令）" }
+            append("结果：设备拒绝（未执行）\n")
+            if (code != null) {
+                append("errorCode：$code（0x${"%02X".format(code)}）· $reason\n")
+            } else {
+                append("原因：$reason\n")
+            }
+            append("说明：AA ${"%02X".format(p.command)} FE 是设备返回的拒绝帧，SDK 已识别为 rejected/failure；")
+            append("这是设备侧行为，不是解析错误、超时或连接断开。\n")
+            if (label.contains("版本")) {
+                append("版本命令 AA 73 00 被拒绝时，请以 GATT DIS 0x2A26/0x2A28 或 AA 64 00 的版本为准；")
+                append("云端 fwRevStr 仍需联网查询，不等同于 BLE 命令返回值。")
+            }
+        }
+
         "raw" -> buildString {
             append("命令字：${"%02X".format(p.command)}  序列：${"%02X".format(p.sequence)}")
             append("\n未解析到专用字段，按原始帧查看。")
@@ -156,8 +184,10 @@ class CommandResultDialog(context: Context) : Dialog(context, R.style.Theme_V19_
             append("\n可打印载荷：$ascii")
         }
 
-        else -> p.values.entries.joinToString("\n") { (k, v) -> "$k  ${fmt(v)}" }
-            .ifBlank { "收到数据帧，但无可展示字段（kind=${p.kind}）" }
+        else -> buildString {
+            append(p.values.entries.joinToString("\n") { (k, v) -> "$k  ${fmt(v)}" })
+            if (p.errorName.isNotBlank()) append("\n原因：${p.errorName}")
+        }.ifBlank { "收到数据帧，但无可展示字段（kind=${p.kind}）" }
     }
 
     /** 与首页摘要同源：优先用 Activity 已确认的固件版本，缺省时按原始段解析。 */

@@ -6,6 +6,8 @@ import com.v19.ring.HistoryUploadKind
 import com.v19.ring.RingCloud
 import com.v19.ring.RingConfig
 import com.v19.ring.RingDeviceInfoStrings
+import com.v19.ring.RingLogEntry
+import com.v19.ring.RingLogLevel
 import com.v19.ring.RingHistoryUploader
 import com.v19.ring.RingFirmwareInfo
 import com.v19.ring.RingOsaRealtimeSample
@@ -29,12 +31,17 @@ class RingManager(context: Context) {
     var onState: ((String) -> Unit)? = null        // 连接状态：scanning/ready/disconnected
     var onPacket: ((RingPacket) -> Unit)? = null   // 每一包设备数据
     var onProgress: ((RingPacket) -> Unit)? = null // 测量进度包（不改日志，仅供 UI 进度条）
-    /** SDK 内部结构化日志：(scope, message)，由 Demo 终端窗口展示。 */
+    /** SDK 内部结构化日志（兼容通道）：(scope, message)。 */
     var onSdkLog: ((String, String) -> Unit)? = null
+    /** SDK 结构化日志出口（SDK-API-2026-015）：带级别、时间戳，由 Demo 终端窗口展示。 */
+    var onSdkLogEntry: ((RingLogEntry) -> Unit)? = null
     /** OSA 持续监测结束原因：auto / manual / disconnected。 */
     var onOsaRealtimeEnd: ((String) -> Unit)? = null
-    /** OSA 实时数据逐秒样本（SDK 0.3.12 新回调）：开启实时流后约每秒一条。 */
+    /** OSA 实时数据逐秒样本：开启实时流后约每秒一条。 */
     var onOsaRealtimeData: ((RingOsaRealtimeSample) -> Unit)? = null
+    /** SDK 内建自动重连状态：RECONNECTING / RECONNECTED / RECONNECT_EXHAUSTED（仅用于 UI 展示）。
+     * 重连编排完全在 SDK 内，App 无需也不应自行实现断连重连。 */
+    var onReconnectState: ((String) -> Unit)? = null
 
     // 当前正在等待进度的命令字（由 request 设置/清除）
     private var progressCommand: Int? = null
@@ -54,6 +61,12 @@ class RingManager(context: Context) {
     /** 把 SDK 的四个回调桥接到 UI 监听。重新创建实例后要重新绑定。 */
     private fun bindCallbacks() {
         sdk.onLog = { scope, message -> onSdkLog?.invoke(scope, message) }
+        // Demo 订阅全部级别，由日志窗口自己过滤；SDK 不缓存历史，窗口打开前的日志不补发。
+        sdk.setLogSink({ entry -> onSdkLogEntry?.invoke(entry) }, RingLogLevel.DEBUG)
+        sdk.onReconnectState = { state ->
+            log("[SDK内建重连] $state")
+            onReconnectState?.invoke(state)
+        }
         sdk.onOsaRealtimeEnd = { reason ->
             log("[OSA持续监测] 结束：$reason")
             onOsaRealtimeEnd?.invoke(reason)
@@ -97,6 +110,29 @@ class RingManager(context: Context) {
             log(if (err.isEmpty()) "✓ open 成功" else "✗ open 失败: $err")
             done(err)
         }
+    }
+
+    /** SDK-API-2026-016：查询系统蓝牙开关（on/off/unsupported/unknown）。 */
+    fun bluetoothState(done: (String) -> Unit) {
+        sdk.bluetoothState { state ->
+            log("系统蓝牙状态: $state")
+            done(state)
+        }
+    }
+
+    /** SDK-API-2026-016：请求开启系统蓝牙；需前台 Activity，SDK 弹系统授权框。
+     * 回调空值只表示请求已发出，最终结果由 bluetoothStateListener 广播上报。 */
+    fun requestEnableBluetooth(activity: android.app.Activity, done: (String) -> Unit) {
+        log("→ requestEnableBluetooth()")
+        sdk.requestEnableBluetooth(activity) { err ->
+            log(if (err.isEmpty()) "✓ 已发出开启蓝牙请求" else "✗ 请求开启蓝牙失败: $err")
+            done(err)
+        }
+    }
+
+    /** SDK-API-2026-016：订阅/取消系统蓝牙开关变化；返回四端统一词表。 */
+    fun bluetoothStateListener(listen: Boolean, listener: (String) -> Unit) {
+        sdk.onBluetoothStateChange(listen, listener)
     }
 
     /** 启动扫描；durationMs 需在 1000..60000，到时自动停止 */
@@ -154,10 +190,10 @@ class RingManager(context: Context) {
     /** 真正的最终释放：Activity onDestroy 必须调用，避免GATT与回调持有旧Activity。 */
     fun release() {
         progressCommand = null
-        sdk.onDevice = null; sdk.onState = null; sdk.onError = null; sdk.onPacket = null; sdk.onLog = null; sdk.onOsaRealtimeEnd = null
+        sdk.onDevice = null; sdk.onState = null; sdk.onError = null; sdk.onPacket = null; sdk.onLog = null; sdk.onOsaRealtimeEnd = null; sdk.onOsaRealtimeData = null; sdk.onReconnectState = null
         sdk.dispose()
         log("→ release()：SDK已最终释放")
-        onLog = null; onDevice = null; onState = null; onPacket = null; onSdkLog = null; onOsaRealtimeEnd = null
+        onLog = null; onDevice = null; onState = null; onPacket = null; onSdkLog = null; onSdkLogEntry = null; onOsaRealtimeEnd = null; onOsaRealtimeData = null; onReconnectState = null
     }
 
     // ---------------------------------------------------------------------

@@ -67,6 +67,18 @@
                 android:padding="8dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_terminal" />
+
+            <ImageButton
+                android:id="@+id/btnHeaderConfig"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_header_icon_button"
+                android:contentDescription="常用配置"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:padding="8dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_settings" />
         </com.longvon.android_sdk_demo.GlassHeaderLayout>
 
         <ScrollView
@@ -285,7 +297,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="V19 智能戒指 · 开发者工作台"
+                android:text="MATEYOU · 开发者工作台"
                 android:textColor="@color/ios_label"
                 android:textSize="17sp"
                 android:textStyle="bold" />
@@ -312,6 +324,18 @@
                 android:padding="8dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_terminal" />
+
+            <ImageButton
+                android:id="@+id/btnDashConfigIcon"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_header_icon_button"
+                android:contentDescription="常用配置"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:padding="8dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_settings" />
         </com.longvon.android_sdk_demo.GlassHeaderLayout>
 
         <ScrollView
@@ -331,7 +355,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:paddingBottom="12dp"
-                android:text="BLE SDK 验证 · 实时数据可视化 · SDK 调用追踪"
+                android:text="SDK 0.4.0 · 六阶段调试流程 · 实时数据可视化 · 调用追踪"
                 android:textColor="@color/ios_secondary_label"
                 android:textSize="12sp" />
 
@@ -349,6 +373,15 @@
                     android:textColor="@color/ios_label"
                     android:textSize="15sp"
                     android:textStyle="bold" />
+
+                <!-- 已连接戒指的蓝牙名称 + MAC，连接/断开/重连/切语言时随 renderStatusText 刷新 -->
+                <TextView
+                    android:id="@+id/tvDashDevice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="设备：未连接"
+                    android:textColor="@color/ios_secondary_label"
+                    android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/tvDashBattery"
@@ -387,7 +420,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="6dp"
-                android:text="@string/label_module_nav"
+                android:text="@string/label_module_nav_flow"
                 android:textColor="@color/ios_secondary_label"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -403,7 +436,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                android:text="提示：先连接戒指，再进入对应模块操作；底部数据面板展示单次数据详情与连续数据图表。"
+                android:text="建议顺序：01 连接戒指 → 02 识别设备 → 03 采集数据 → 04 查历史 → 05 设备控制 → 06 平台对接。每个按钮右侧「?」可查 SDK 调用与命令字。"
                 android:textColor="@color/ios_tertiary_label"
                 android:textSize="11sp" />
         </LinearLayout>

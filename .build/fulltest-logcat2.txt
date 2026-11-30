@@ -1,0 +1,602 @@
+--------- beginning of main
+11-25 22:33:44.545  1083  1083 I SurfaceFlinger: vsync-sf changed apply
+11-25 22:33:44.556  1083  1478 I VSyncPredictor: setPeriod: 16666666
+11-25 22:33:44.556  1083  1478 I SurfaceFlinger: vsync-sf changed apply
+11-25 22:33:44.560  1083  1083 D DisplayDevice: setActiveMode: new mode 2, old mode 0, on display 0
+11-25 22:33:44.560  1083  1083 D SurfaceFlinger: getRefreshRateFromFps: get target refresh rate fps 60
+11-25 22:33:44.560  1083  1083 D SurfaceFlinger: performSetActiveMode: already at the requested mode 2 on display 0
+--------- beginning of system
+11-25 22:33:44.563  1917  1940 V LocalDisplayAdapter: getDisplayDeviceInfoLocked called,1260x2720, 1260x2720displayCutout DisplayCutout{insets=Rect(0, 130 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(494, 0 - 766, 130), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1260 displayHeight=2720 density={3.25} cutoutSpec={M-136,130l272,0l0,-130l-272,0z} rotation={0} scale={1.0}}}}
+11-25 22:33:44.565  1917  1940 I DisplayDeviceRepository: changed: ddi{内置屏幕,1260x2720,3,1,0,[0, 7, 9],HC{[2, 3],500.0,102.0,1.0},false,false,2000000,15666666,{(0,130-0,0){0,0,0,0}{[(0,0-0,0),(494,0-766,130),(0,0-0,0),(0,0-0,0)]}{{1260,2720,{3.25},{M-136,130l272,0l0,-130l-272,0z},{0},{1.0}}}},1,0,1,2,0.0,1.0,0.4,1,2,4,8}
+11-25 22:33:44.568  1917  1940 I DisplayInfo: diff:131072
+11-25 22:33:44.568  1917  1940 I DisplayManagerService: add only fps displayId:0
+11-25 22:33:44.569  1917  1964 I HwMediaSessionServiceEx: MediaDisplayEventReceiver onDisplayChanged: 0
+11-25 22:33:44.571  1917  1917 I HwMultiDisplayManager: onDisplayChanged: 0
+11-25 22:33:44.575  1917  1938 I HwActivityTaskSupervisorEx: handleVrDisplayChanged displayId = 0
+11-25 22:33:44.577  2504  2504 I HwDisplayInfo: get display Info: display Id: 0, RealSize: Point(1260, 2720), mRotation: 0, mFoldMode: 0, WidthPixels: 1260, HeightPixels: 2720
+11-25 22:33:44.578  2504  2504 I WallpaperService: onDisplayChanged(0), state = 2
+11-25 22:33:44.583  1917  1938 W HwActivityTaskSupervisorEx: handleVrDisplayChanged other vr mode displayId: 0
+11-25 22:33:44.584  1917  2684 I NetworkTimeUpdateService: Display displayState:2
+11-25 22:33:44.585  1917  1964 W Looper  : Slow dispatch took 15ms TaskFwk:TaskSchedulerWORKER h=android.hardware.display.DisplayManagerGlobal$DisplayListenerDelegate c=null m=2
+11-25 22:33:44.587  1917  1941 D HwActivityTaskManagerServiceEx: isActivityVisiableInFingerBoost:ActivityRecord{1403b77 u0 com.huawei.android.launcher/.unihome.UniHomeLauncher t7}
+11-25 22:33:44.587  1917  1941 D HwActivityTaskManagerServiceEx: isActivityVisiableInFingerBoost:ActivityRecord{1403b77 u0 com.huawei.android.launcher/.unihome.UniHomeLauncher t7}
+11-25 22:33:44.588  1917  1941 D LogicalDisplay: configureDisplayLocked mTempLayerStackRect=Rect(0, 0 - 1260, 2720) mTempDisplayRect=Rect(0, 0 - 1260, 2720) orientation = 0
+11-25 22:33:44.588  1917  1941 I DisplayDevice: setProjectionLocked displayId 0 isDefaultDisplay true orientation(0->0) LayerStackRect(Rect(0, 0 - 1260, 2720)->Rect(0, 0 - 1260, 2720)) DisplayRect(Rect(0, 0 - 1260, 2720)->Rect(0, 0 - 1260, 2720))
+11-25 22:33:44.589  1917  1941 I DisplayDevice: isNeedRefreshOrientaion orientation 0
+11-25 22:33:44.605  2862  3684 I ash_dd  : com.huawei.appmarket not ctrl in charging, delay to D!
+11-25 22:33:44.605  2430  2470 I NcDft_NcDftChip: NcChipDftEvent receive:NcChipDftEvent{Id=909009127, Length=16, Flag=0}
+11-25 22:33:44.606  2430  2470 I NcDft_NcDftChip: Special event skipped begin, eventId: 909009127, toSkiped: true
+11-25 22:33:44.606  2430  2470 I NcDft_NcDftChip: NcChipDftEvent receive:NcChipDftEvent{Id=909009126, Length=180, Flag=0}
+11-25 22:33:44.606  2430  2470 I NcDft_NcDftChip: Special event skipped begin, eventId: 909009126, toSkiped: true
+11-25 22:33:44.606  2430  2470 I NcDft_NcDftChip: NcChipDftEvent receive:NcChipDftEvent{Id=909009521, Length=472, Flag=0}
+11-25 22:33:44.606  2430  2470 I NcDft_NcDftChip: Special event skipped begin, eventId: 909009521, toSkiped: true
+11-25 22:33:44.608  2817  3295 I SpeedTestNotifier: is low speed scene
+11-25 22:33:44.608  2817  3295 I OllieMsgCenter: publishEvt=2135097353
+11-25 22:33:44.744  1465  2205 W dubaid  : [SocTempRainflow.cpp] FormatTempData# Matrix index: 0, Point 1: 34.000000, Point 2: 37.000000, Value: 1.000000, range:3.000000, means:35.500000
+11-25 22:33:44.929  6428  6440 D hmi_service: [RecvFromKernel:160] no data, m_netlinkFd: 4
+11-25 22:33:45.066  1917  2223 W SensorService: Dropping 1 cached events (300/300) to save 1/1 new events. 5 events previously dropped
+11-25 22:33:45.276  2862 30319 I DownloadState: 10230 dl not start, speed: 23724bytes/s
+11-25 22:33:45.310  2942  3477 I CommonThreadPool: checkTaskOverRun begin: futureMap size = 0
+11-25 22:33:45.311  2942  3477 I CommonThreadPool: checkTaskOverRun end: futureMap size = 0
+11-25 22:33:45.443  2862  3684 I PG_ash  : com.tencent.mm timeout trigger time sources: BinderCall, triggerTime: 520158069
+11-25 22:33:45.444  2862  3684 I PG_ash  : com.tencent.mm update time, cur: 520161076, trigger: 520158069
+11-25 22:33:45.445  2862  3684 I APwPowerPolicy: ignore sensor about not never opt app: com.tencent.mm
+11-25 22:33:45.447  2862  3684 I PG_ash  : com.tencent.mm not using media background mode for audio out
+11-25 22:33:45.449  2862  3684 I PG_ash  : com.tencent.mm not using media background mode
+11-25 22:33:45.450  2862  3684 I ash_dh  : com.tencent.mm has data rev, delay to H, count: 2059
+11-25 22:33:45.498  1917  2285 I TrafficMonitor: update:rxPkts:2,txPkts:18,rxBytes:120,txBytes:934
+11-25 22:33:45.499  1917  2285 I TrafficMonitor: gettimer:interval=2000
+11-25 22:33:45.547  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-25 22:33:45.548  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-25 22:33:45.548  1917  4207 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795617225548-1795617225548
+11-25 22:33:45.562  1917  2394 I WifiNl80211Manager: Noise: -71, Snr: 40, Chload: 104, rssi: -27, txBitrate: 258, rxBitrate: 206, frequency: 2437, UlDelay: 1, currentTxBytes: 8217144, currentTxPackets: 40979, currentTxFailed: 0, currentRxBytes: 15659636, currentRxPackets: 41941
+11-25 22:33:45.563  1917  2393 I WiFi_PRO: MSG_RETURN_AP_CURRY_RSSI rssi = -27
+11-25 22:33:45.564  1917  2393 I QosMonitor: queryRtt: rttType = 3
+11-25 22:33:45.564  1917  2389 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 9
+11-25 22:33:45.565  1917  2393 I QosMonitor: call ctrlHwWifiNetwork
+11-25 22:33:45.565  1917  2394 I HuaweiWifiWatchdogStateMachine: POta txb txg rxg:0, 159, 0. Lr =0% Totpkt=159
+11-25 22:33:45.567  1917  2393 I QosMonitor: postEventFromNative: msg=100,arg1=4,arg2=10
+11-25 22:33:45.568  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-25 22:33:45.568  1917  2393 I QosMonitor: call ctrlHwWifiNetwork
+11-25 22:33:45.569  1917  2389 I HwDualBandManager: MonitorState m24GRssi = -27 , sceneLimited = false
+11-25 22:33:45.570  1917  2393 I QosMonitor: postEventFromNative: msg=100,arg1=0,arg2=10
+11-25 22:33:45.571  1917  2393 I MQoS    : rtt=252,tcpTxPkts=6377276,tcpRxPkts=8732448
+11-25 22:33:45.571  1917 16505 I HwConnectivityServiceEx: set 1000, metered: false, value: false
+11-25 22:33:45.574  1917  2394 I HuaweiWifiWatchdogStateMachine: PTcp RTT:252, rtt pkt=58, tcp_rx=125, tcp_tx=144, tcp_reTran=2, rtRate=0.01
+11-25 22:33:45.574  1917  2394 I HuaweiWifiWatchdogStateMachine: rssi bad, mrssi=-27 < TargetRssi=-26
+11-25 22:33:45.575  1917 16505 E MQoS    : unkown RAT!
+11-25 22:33:45.575  1917 16505 I MQoS    : QOS_level:5(5),wifi-link;use signalLvl:5;RAT:unknownRAT
+11-25 22:33:45.576  1917  2394 I HuaweiWifiWatchdogStateMachine: start computeQosLevel tcpRtt = 252 ,rssi = -27 ,mBestSpeedInPeriod = 40360
+11-25 22:33:45.576  1917  2394 I HuaweiWifiWatchdogStateMachine: smoothConsecutiveQosResults, currentQosLevel = 3
+11-25 22:33:45.577  1917  2393 I QosMonitor: resetRtt: rttType = 3
+11-25 22:33:45.577  1917  2393 I QosMonitor: call ctrlHwWifiNetwork
+11-25 22:33:45.578  1917  2285 I WifiNl80211Manager: Noise: -71, Snr: 40, Chload: 104, rssi: -27, txBitrate: 258, rxBitrate: 206, frequency: 2437, UlDelay: 1, currentTxBytes: 8217144, currentTxPackets: 40979, currentTxFailed: 0, currentRxBytes: 15659636, currentRxPackets: 41941
+11-25 22:33:45.590  1917  2285 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-25 22:33:45.692  2862  4183 I PGServer: getThermalInfo. calling pkg: com.huawei.iaware
+11-25 22:33:45.748  2817  3295 I TrafficStatisticsBoosterPlugin: handleMessage, msg = 2
+11-25 22:33:46.016  1917  8600 I PowerManagerService:  schedul eye detect nextTimeout: 520752547 now: 520161648 mRemainTime: 10000
+11-25 22:33:46.026  2817  2817 I OllieModemStatusUnsolInfo: NR RSRP changed :-99  slotId:0
+11-25 22:33:46.027  2817  3295 I OllieMsgCenter: publishEvt=2131231328
+11-25 22:33:46.028  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-25 22:33:46.028  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-25 22:33:46.028  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-25 22:33:46.029  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-25 22:33:46.037  2817  3295 I OllieMsgCenter: publishEvt=2131099741
+11-25 22:33:46.041  1917  1917 I MQoS    : onSignal: mSubId=0,currDataSubID=0
+11-25 22:33:46.043  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-25 22:33:46.043  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-25 22:33:46.043  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-25 22:33:46.043  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-25 22:33:46.047  1917  1917 I MQoS    : received cell-signal:5
+11-25 22:33:46.051  2817  2817 D Hicom_TelephonyUtil: onSignalStrengthsChanged
+11-25 22:33:46.051  2817  2817 D Hicom_TelephonyUtil: handleSignalStrengthsChanged slotId:0
+11-25 22:33:46.223  1917  3086 I PowerManagerService:  schedul eye detect nextTimeout: 520752547 now: 520161855 mRemainTime: 10000
+11-25 22:33:46.658  2817  3295 I OllieMsgCenter: publishEvt=2135097353
+11-25 22:33:46.911  3655  3655 D V19DIAG : SDK → 电量 getBattery(轮询)  AA0D00
+11-25 22:33:46.937  3655  3655 D V19DIAG : SDK [cmd] -> AA0D00
+11-25 22:33:46.951  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-25 22:33:46.951  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-25 22:33:46.951  1917  4207 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795617226951-1795617226951
+11-25 22:33:46.953  3655  3655 D BluetoothGatt: writeCharacteristic() - uuid: 8653000c-43e6-47b7-9cb0-5fc21d4ae340
+11-25 22:33:46.961 11193 11299 I bt_btif : bta_sys_event: Event 0x1f05
+11-25 22:33:46.961 11193 11299 I bt_stack: [INFO:bta_gattc_main.cc(370)] bta_gattc_hdl_event: Event:BTA_GATTC_API_WRITE_EVT
+11-25 22:33:46.961 11193 11299 I bt_stack: [INFO:bta_gattc_main.cc(307)] bta_gattc_sm_execute: [df:1d:**:**:**:0b:274] State 0x02 [GATTC_CONN_ST], Event 0x1f05[BTA_GATTC_API_WRITE_EVT]
+11-25 22:33:46.962 11193 11299 E bt_stack: [ERROR:gatt_auth.cc(440)] gatt_security_check_start: unknown gatt_sec_act = 1
+11-25 22:33:46.962 11193 11299 D bt_btm  : Sending ATT command to l2cap cid:0x0004 eatt_channels:0 transport:le
+11-25 22:33:46.962 11193 11299 D bt_btm  : Sending ATT message on att fixed channel
+11-25 22:33:46.962 11193 11299 D bt_btm  : Starting ATT response timer
+11-25 22:33:46.962  2862  3684 I PG_ash  : handleBtNotify pkg: com.longvon.android_sdk_demo uid: 10451
+11-25 22:33:47.026  2817  2817 D Hicom_TelephonyUtil: onSignalStrengthsChanged
+11-25 22:33:47.026  2817  2817 D Hicom_TelephonyUtil: handleSignalStrengthsChanged slotId:1
+11-25 22:33:47.026  2817  3295 I OllieMsgCenter: publishEvt=2131099741
+11-25 22:33:47.027  1917  1917 I MQoS    : onSignal: mSubId=1,currDataSubID=0
+11-25 22:33:47.031  1917  1917 I MQoS    : received cell-signal:5
+11-25 22:33:47.166  1917  2223 W SensorService: Dropping 1 cached events (300/300) to save 1/1 new events. 5 events previously dropped
+11-25 22:33:47.444 11193 11299 I bt_stack: [INFO:gatt_main.cc(996)] gatt_get_ch_state: ch_state=4
+11-25 22:33:47.444 11193 11299 I bt_stack: [INFO:gatt_utils.cc(1545)] gatt_end_operation status=0 op=3 subtype=2
+11-25 22:33:47.444 11193 11299 I bt_stack: [INFO:gatt_main.cc(996)] gatt_get_ch_state: ch_state=4
+11-25 22:33:47.445 11193 11299 I bt_stack: [INFO:gatt_cl.cc(641)] gatt_process_notification event=6
+11-25 22:33:47.445 11193 11299 I bt_stack: [INFO:gatt_auth.cc(362)] gatt_get_link_encrypt_status status=0x8d
+11-25 22:33:47.445 11193 11299 I bt_stack: [INFO:bta_gattc_utils.cc(364)] Notification registered! gatt_if=18
+11-25 22:33:47.445 11193 11299 D bt_btif_gattc: bta_gattc_cback:  gatt client callback event:BTA_GATTC_NOTIF_EVT [10]
+11-25 22:33:47.445 11193 11299 I bt_btif : bta_sys_event: Event 0x1f0f
+11-25 22:33:47.445 11193 11299 I bt_stack: [INFO:bta_gattc_main.cc(370)] bta_gattc_hdl_event: Event:BTA_GATTC_OP_CMPL_EVT
+11-25 22:33:47.445 11193 11254 D bt_btif_gattc: btif_gattc_upstreams_evt: Event GATT attribute notification [10]
+11-25 22:33:47.446 11193 11254 I bt_btif : btif_gattc_upstreams_evt: HAL bt_gatt_callbacks->client->notify_cb
+11-25 22:33:47.446 11193 11299 I bt_stack: [INFO:bta_gattc_main.cc(307)] bta_gattc_sm_execute: [df:1d:**:**:**:0b:274] State 0x02 [GATTC_CONN_ST], Event 0x1f0f[BTA_GATTC_OP_CMPL_EVT]
+11-25 22:33:47.446 11193 11299 I bt_btif : HAL bt_gatt_callbacks->client->write_characteristic_cb
+11-25 22:33:47.451  3655 18335 D BluetoothGatt: onNotify() - Device=DF:1D:**:**:**:0B handle=59
+11-25 22:33:47.453  3655 18335 D BluetoothGatt: onCharacteristicWrite() - Device=DF:1D:**:**:**:0B handle=57 Status=0
+11-25 22:33:47.474  3655  3655 D V19DIAG : SDK [包] percent=100  voltageMv=4200  chargeState=1
+11-25 22:33:47.484  3655  3655 D V19DIAG : SDK [transport] [gatt] characteristicWrite status=0
+11-25 22:33:47.487  3655  3655 D V19DIAG : SDK ← 电量 getBattery(轮询) [OK] percent=100  voltageMv=4200  chargeState=1
+11-25 22:33:47.506  1917  2285 I TrafficMonitor: update:rxPkts:2,txPkts:5,rxBytes:120,txBytes:300
+11-25 22:33:47.506  1917  2285 I TrafficMonitor: gettimer:interval=2000
+11-25 22:33:47.932  1483  1483 I Thermal-daemon:hw_thermal: [shell_front] tempNew :31  tempOld :30
+11-25 22:33:47.934  1483  1483 I Thermal-daemon:hw_thermal: Report temperature: [shell_front] temp :31  reportThreshold:1
+11-25 22:33:47.942  2862  3853 W AwareLog: UniScheduleDMEPlugin: add load record in temp
+11-25 22:33:47.942  2862  3853 W AwareLog: UniScheduleDMEPlugin: downgradeSwitch is not open.
+11-25 22:33:48.452  2862  3684 I PG_ash  : com.tencent.mm timeout trigger time sources: BinderCall, triggerTime: 520161077
+11-25 22:33:48.452  2862  3684 I PG_ash  : com.tencent.mm update time, cur: 520164084, trigger: 520161077
+11-25 22:33:48.453  2862  3684 I APwPowerPolicy: ignore sensor about not never opt app: com.tencent.mm
+11-25 22:33:48.456  2862  3684 I PG_ash  : com.tencent.mm not using media background mode for audio out
+11-25 22:33:48.457  2862  3684 I PG_ash  : com.tencent.mm not using media background mode
+11-25 22:33:48.458  2862  3684 I ash_dh  : com.tencent.mm has data rev, delay to H, count: 2060
+11-25 22:33:48.488  1917  2285 I TrafficMonitor: expired arrive. level:-1
+11-25 22:33:48.488  1917  2285 I TrafficMonitor: during_ms:2007,period_ms:2000
+11-25 22:33:48.488  1917  2285 I TrafficMonitor: count:683,rx_sum:2,tx_sum:5,rxBytes:120,during_ms:2007,rx_speed:59.79073243647235,tx_speed:149.47683109118086,rto:0.4
+11-25 22:33:48.489  1917  2285 I HuaweiWifiWatchdogStateMachine: Get speed information rx_speed = 59 ,tx_speed = 149 ,isSpeedOk = false ,mBestSpeedInPeriod = 59
+11-25 22:33:48.580  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-25 22:33:48.580  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-25 22:33:48.580  1917  4207 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795617228580-1795617228580
+11-25 22:33:48.610  1917  2285 I WifiNl80211Manager: Noise: -71, Snr: 38, Chload: 104, rssi: -28, txBitrate: 258, rxBitrate: 229, frequency: 2437, UlDelay: 1, currentTxBytes: 8217514, currentTxPackets: 40984, currentTxFailed: 0, currentRxBytes: 15659922, currentRxPackets: 41946
+11-25 22:33:48.626  1917  2285 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-25 22:33:48.659  2817  3295 I OllieMsgCenter: publishEvt=2135097353
+11-25 22:33:48.749  2817  3295 I TrafficStatisticsBoosterPlugin: handleMessage, msg = 2
+11-25 22:33:49.266  1917  2223 W SensorService: Dropping 1 cached events (300/300) to save 1/1 new events. 5 events previously dropped
+11-25 22:33:49.514  1917  2285 I TrafficMonitor: update:rxPkts:2,txPkts:4,rxBytes:100,txBytes:240
+11-25 22:33:49.515  1917  2285 I TrafficMonitor: gettimer:interval=2000
+11-25 22:33:49.612  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-25 22:33:49.612  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-25 22:33:49.612  1917  4207 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795617229612-1795617229612
+11-25 22:33:49.626  1917  2394 I WifiNl80211Manager: Noise: -71, Snr: 38, Chload: 104, rssi: -29, txBitrate: 258, rxBitrate: 229, frequency: 2437, UlDelay: 1, currentTxBytes: 8217662, currentTxPackets: 40986, currentTxFailed: 0, currentRxBytes: 15659974, currentRxPackets: 41947
+11-25 22:33:49.626  1917  2393 I WiFi_PRO: MSG_RETURN_AP_CURRY_RSSI rssi = -29
+11-25 22:33:49.628  1917  2393 I QosMonitor: queryRtt: rttType = 3
+11-25 22:33:49.628  1917  2389 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 9
+11-25 22:33:49.628  1917  2393 I QosMonitor: call ctrlHwWifiNetwork
+11-25 22:33:49.629  1917  2394 I HuaweiWifiWatchdogStateMachine: high data flow: protection_counter = 0,  not_detect_counter = 793
+11-25 22:33:49.629  1917  2394 I HuaweiWifiWatchdogStateMachine: high data flow scenario: 0 --> 0 rx rate =9KB/s
+11-25 22:33:49.630  1917  2394 I HuaweiWifiWatchdogStateMachine: POta txb txg rxg:0, 7, 0. Lr =0% Totpkt=7
+11-25 22:33:49.630  1917  2393 I QosMonitor: postEventFromNative: msg=100,arg1=4,arg2=10
+11-25 22:33:49.630  1917  2393 I QosMonitor: call ctrlHwWifiNetwork
+11-25 22:33:49.632  1917  2393 I QosMonitor: postEventFromNative: msg=100,arg1=0,arg2=10
+11-25 22:33:49.632  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-25 22:33:49.632  1917  2389 I HwDualBandManager: MonitorState m24GRssi = -29 , sceneLimited = false
+11-25 22:33:49.632  1917  2393 I MQoS    : rtt=252,tcpTxPkts=6377279,tcpRxPkts=8732448
+11-25 22:33:49.633  1917 16505 I HwConnectivityServiceEx: set 1000, metered: false, value: false
+11-25 22:33:49.634  1917  2394 I HuaweiWifiWatchdogStateMachine: PTcp RTT:252, rtt pkt=58, tcp_rx=0, tcp_tx=3, tcp_reTran=3, rtRate=1
+11-25 22:33:49.634  1917  2394 I HuaweiWifiWatchdogStateMachine: rssi bad, mrssi=-29 < TargetRssi=-26
+11-25 22:33:49.635  1917  2394 I HuaweiWifiWatchdogStateMachine: judge good link######, goodLinkLevel=3
+11-25 22:33:49.635  1917  2394 D HuaweiWifiWatchdogStateMachine: nothing to do.
+11-25 22:33:49.635  1917 16505 E MQoS    : unkown RAT!
+11-25 22:33:49.636  1917  2394 I HuaweiWifiWatchdogStateMachine: sendResultMsgToQM bssid:44:df:**:**:d1:ae, qoslevel=3
+11-25 22:33:49.636  1917 16505 I MQoS    : QOS_level:5(5),wifi-link;use signalLvl:5;RAT:unknownRAT
+11-25 22:33:49.636  1917  2394 I HuaweiWifiWatchdogStateMachine: link good reported, good base rssi:-25
+11-25 22:33:49.636  1917  2393 I WiFi_PRO_WifiProStateMachine: onNetworkQosChange, currentWifiLevel == 3, wifiNoInternet = false, updateUiOnly = true
+11-25 22:33:49.637  1917  2394 I HuaweiWifiWatchdogStateMachine: start computeQosLevel tcpRtt = 252 ,rssi = -29 ,mBestSpeedInPeriod = 59
+11-25 22:33:49.637  1917  2389 I WiFi_PRO_WifiProStateMachine: isSwitching = false, isDialogDisplayed = false, isAllowWiFiHandoverMobile = true, level = 3
+11-25 22:33:49.637  1917  2394 I HuaweiWifiWatchdogStateMachine: smoothConsecutiveQosResults, currentQosLevel = 3
+11-25 22:33:49.638  1917  2393 I QosMonitor: resetRtt: rttType = 3
+11-25 22:33:49.638  1917  2393 I QosMonitor: call ctrlHwWifiNetwork
+11-25 22:33:49.745  1465  2205 W dubaid  : [SocTempRainflow.cpp] FormatTempData# Matrix index: 1, Point 1: 42.000000, Point 2: 40.000000, Value: 1.000000, range:2.000000, means:41.000000
+11-25 22:33:49.931  6428  6440 D hmi_service: [RecvFromKernel:160] no data, m_netlinkFd: 4
+11-25 22:33:50.560  2817  3295 I OllieMsgCenter: publishEvt=2131099741
+11-25 22:33:50.565  1917  1917 I MQoS    : onSignal: mSubId=0,currDataSubID=0
+11-25 22:33:50.568  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-25 22:33:50.568  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-25 22:33:50.569  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-25 22:33:50.569  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-25 22:33:50.571  1917  1917 I MQoS    : received cell-signal:5
+11-25 22:33:50.572  2817  2817 D Hicom_TelephonyUtil: onSignalStrengthsChanged
+11-25 22:33:50.572  2817  2817 D Hicom_TelephonyUtil: handleSignalStrengthsChanged slotId:0
+11-25 22:33:50.661  2817  3295 I OllieMsgCenter: publishEvt=2135097353
+11-25 22:33:50.672  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-25 22:33:50.674  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-25 22:33:50.675  1917  4207 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795617230673-1795617230675
+11-25 22:33:50.695  2862  4183 I PGServer: getThermalInfo. calling pkg: com.huawei.iaware
+11-25 22:33:51.366  1917  2223 W SensorService: Dropping 1 cached events (300/300) to save 1/1 new events. 5 events previously dropped
+11-25 22:33:51.481  2862  3684 I PG_ash  : com.tencent.mm timeout trigger time sources: BinderCall, triggerTime: 520164085
+11-25 22:33:51.481  2862  3684 I PG_ash  : com.tencent.mm update time, cur: 520167113, trigger: 520164085
+11-25 22:33:51.482  2862  3684 I APwPowerPolicy: ignore sensor about not never opt app: com.tencent.mm
+11-25 22:33:51.484  2862  3684 I PG_ash  : com.tencent.mm not using media background mode for audio out
+11-25 22:33:51.486  2862  3684 I PG_ash  : com.tencent.mm not using media background mode
+11-25 22:33:51.487  2862  3684 I ash_dh  : com.tencent.mm has data rev, delay to H, count: 2061
+11-25 22:33:51.561  1917  2285 I TrafficMonitor: update:rxPkts:3,txPkts:5,rxBytes:679,txBytes:300
+11-25 22:33:51.561  1917  2285 I TrafficMonitor: gettimer:interval=2000
+11-25 22:33:51.644  1917  2247 I ActivityManager: sendIntentSender target:PendingIntentRecord{475d020 com.alibaba.android.rimet broadcastIntent}, intent:flg=0x4 hwFlg=0x810
+11-25 22:33:51.647  1917  2247 I HwPowerManagerService: acquire pxy wl : lock=52228058, pid: 1917 , uid: 1000, ws: WorkSource{10238}, packageName: android, tag: *alarm*
+11-25 22:33:51.647  1917  1967 V BroadcastQueue: Finished with ordered broadcast BroadcastRecord{afb9a5 u0 ALARM_ACTION(5069)}
+11-25 22:33:51.648  1917  2285 I WifiNl80211Manager: Noise: -71, Snr: 42, Chload: 104, rssi: -30, txBitrate: 243, rxBitrate: 229, frequency: 2437, UlDelay: 1, currentTxBytes: 8217810, currentTxPackets: 40988, currentTxFailed: 0, currentRxBytes: 15660659, currentRxPackets: 41950
+11-25 22:33:51.649  2862  3684 I PG_ash  : com.alibaba.android.rimet send B_C:ALARM_ACTION(5069) notify package: com.alibaba.android.rimet, pid: 5069
+11-25 22:33:51.650  2862  3684 I AshManager: update Detail, nowTime : 603120151, StartTime : 518421066
+11-25 22:33:51.650  2862  3684 I ash_trans: com.alibaba.android.rimet { hibernation duration=313903 Uptime=313903 } transition to: doze reason:bc_notify_ALARM_ACTION(5069)
+11-25 22:33:51.650  2862  3684 I PG_ash  : clear H actions!
+11-25 22:33:51.652  1917  3086 I PGManagerService: pid:5069 uid:10238 proxy:false
+11-25 22:33:51.653  2862  3684 I PG_ash  : unP_wl uids = [10238] pids = [5069]
+11-25 22:33:51.653  1917  3086 I HwNetworkPolicy: onTransact, code = 1002
+11-25 22:33:51.655  2862  3684 I ActNet  : allow network for uid : 10238 succ:true flag:ASH_DENY_FLAG
+11-25 22:33:51.655  2862  3684 I PG_ash  : CancelNetworkRestrict >> com.alibaba.android.rimet, uids : [10238]
+11-25 22:33:51.656  1917  8600 I PowerManagerService:  schedul eye detect nextTimeout: 520752547 now: 520167288 mRemainTime: 10000
+11-25 22:33:51.658  1504  1520 I Pged-IPgedBinderService: ****action is 2, pid num is 2***
+11-25 22:33:51.658  1504  1520 I Pged-Freezer: thawPids
+11-25 22:33:51.668  5069  5655 E u4native: [InfoLevelMessage] [INFO:not_a_file.cc(0)] NetworkServiceThread heartbeat, pid/tid: 5069/5655, interval/index: 30s/32
+11-25 22:33:51.669  5069  5709 E u4native: [InfoLevelMessage] [INFO:not_a_file.cc(0)] RenderMainThread heartbeat, pid/tid: 5069/5709, interval/index: 30s/32, ucCoreSoImplVersion: 5.12.14.0_260805183910
+11-25 22:33:51.669  2862  3684 D PgedBinderAdapter: unF_Z ok, pid: [5069]
+11-25 22:33:51.669  2862  3684 I PGServer: report state:6 event type:2 pid:0 uid:10238 pkg:com.alibaba.android.rimet to pid: 1917
+11-25 22:33:51.669  2862  3684 I PGServer: report state:100 event type:2 pid:0 uid:10238 pkg:5069 to pid: 1917
+11-25 22:33:51.669  2862  3684 I PG_ash  : unF_Z com.alibaba.android.rimet OK !
+11-25 22:33:51.670  1917  8600 I SWAP_Scene: Entering notifySceneData notifySceneData. EventType:UNFREEZE pkg:com.alibaba.android.rimet uid:10238 pid:0 proc: activity:null
+11-25 22:33:51.670  1917  3086 I PowerManagerService:  schedul eye detect nextTimeout: 520752547 now: 520167303 mRemainTime: 10000
+11-25 22:33:51.656  5069  5069 W CrashSDKBkgdHan: type=1400 audit(0.0:577063): avc: denied { read } for name="loadavg" dev="proc" ino=4026532330 scontext=u:r:untrusted_app:s0:c238,c256,c512,c768 tcontext=u:object_r:proc_loadavg:s0 tclass=file permissive=0 app=com.alibaba.android.rimet
+11-25 22:33:51.672  1917  3086 I PGManagerService: proxyBroadcast:[com.alibaba.android.rimet] proxy:false
+11-25 22:33:51.672  1917  2285 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-25 22:33:51.673  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-25 22:33:51.673  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-25 22:33:51.674  1917  4207 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795617231673-1795617231674
+11-25 22:33:51.674  2862  3684 I PG_ash  : unP_BC com.alibaba.android.rimet OK !
+11-25 22:33:51.674  2862  3684 I PG_ash  : unP_bt scan:com.alibaba.android.rimet
+11-25 22:33:51.674  2862  3684 I APwPowerPolicy:  ignore gps not front im app: com.alibaba.android.rimet
+11-25 22:33:51.674  2862  3684 I PG_ash  : nap takeover action: 2
+11-25 22:33:51.675  2862  3684 I PG_ash  : perform_nap set bgcheck : com.alibaba.android.rimet
+11-25 22:33:51.672  2862  2862 W com.huawei.iaware: type=1400 audit(0.0:577064): avc: granted { getattr } for comm=616374696F6E732068616E646C6572 path="/data/system/users/0/appwidgets.xml" dev="sdd87" ino=1409886 scontext=u:r:system_app:s0 tcontext=u:object_r:system_data_file:s0 tclass=file
+11-25 22:33:51.672  2862  2862 W com.huawei.iaware: type=1400 audit(0.0:577065): avc: granted { getattr } for comm=616374696F6E732068616E646C6572 path="/data/system/users/0/appwidgets.xml" dev="sdd87" ino=1409886 scontext=u:r:system_app:s0 tcontext=u:object_r:system_data_file:s0 tclass=file
+11-25 22:33:51.679  1917  3086 D PGManagerService:  uid:10238 is to d, begin bg check!
+11-25 22:33:51.679  2862  3684 I PG_ash  : set bgcheck com.alibaba.android.rimet OK !
+11-25 22:33:51.679  2862  3684 I PG_ash  : nap package: com.alibaba.android.rimet, visible: false, bgTime: 10365640, scrOff: false
+11-25 22:33:51.684  1080 30726 D AudioPolicyService: getUidState(10238) !cacheIter->second.first, return PROCESS_STATE_UNKNOWN
+11-25 22:33:51.689  1080 30726 D AudioPolicyService: getUidState(10238) !cacheIter->second.first, return PROCESS_STATE_UNKNOWN
+11-25 22:33:51.690  1080 30726 D AudioPolicyService: getUidState(10238) cacheIter->second.first, return cacheIter->second.second(-1)
+11-25 22:33:51.690  5069  5083 W a.android.rime: Suspending all threads took: 28.955ms
+11-25 22:33:51.692  1917  1917 I JobScheduler: queuing all ready jobs for execution size:0,time:1795617231689
+11-25 22:33:51.693  1917  1930 I HwConnectivityServiceEx: set 10238, metered: false, value: false
+11-25 22:33:51.694  5069  5639 E u4native: [InfoLevelMessage] [INFO:not_a_file.cc(0)] BrowserIOThread heartbeat, pid/tid: 5069/5639, interval/index: 30s/32, ucCoreSoImplVersion: 5.12.14.0_260805183910
+11-25 22:33:51.694  5069  5639 E u4native: [InfoLevelMessage] [INFO:not_a_file.cc(0)] RenderIOThread heartbeat, pid/tid: 5069/5639, interval/index: 30s/32
+11-25 22:33:51.695  1917  1930 I PowerManagerService:  schedul eye detect nextTimeout: 520752547 now: 520167328 mRemainTime: 10000
+11-25 22:33:51.696  1917  3086 V BroadcastQueue: Finished with ordered broadcast BroadcastRecord{a49c5d2 u0 ALARM_ACTION(5069)}
+11-25 22:33:51.699  1080 30726 D AudioPolicyService: getUidState(10238) cacheIter->second.first, return cacheIter->second.second(11)
+11-25 22:33:51.750  2817  3295 I TrafficStatisticsBoosterPlugin: handleMessage, msg = 2
+11-25 22:33:51.849   869   913 I libnetd_resolv: ApiCount[0, 6, 14, 4309, 0, 0, 0, 53, 47, 109, 18752, 8432, 3581, 4091, 3017, 54, 3248, 0, 17079, 364511, 23]
+11-25 22:33:51.858  5069  5489 W Settings: Setting adb_enabled has moved from android.provider.Settings.Secure to android.provider.Settings.Global.
+11-25 22:33:51.905  1917  3086 I PowerManagerService:  schedul eye detect nextTimeout: 520752547 now: 520167537 mRemainTime: 10000
+11-25 22:33:51.928  6428  6441 I hmi_service: [ProcReqMsg:99] clientId: 1, msgLen: 40, msgId: 0x1003
+11-25 22:33:51.928  6428  6441 D hmi_service: [ProcReqMsg:101] REQ[40] 9f 9f 9f 9f 03 10 00 00 1c 00 00 00 f1 77 95 02 00 00 00 00 00 00 00 00 00 00 00 00 08 00 00 00 91 00 02 00 01 00 a5 00 
+11-25 22:33:51.928  6428  6441 D hmi_service: [CacheReqInfo:262] req cached, msgSn: 129044, clientId: 1, cnt: 1
+11-25 22:33:51.928  6428  6441 D hmi_service: [SendToKernel:131] sendto[52] 34 00 00 00 1d 00 01 00 00 00 00 00 1c 19 00 00 01 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 14 f8 01 00 08 00 00 00 91 00 02 00 01 00 a5 00 
+11-25 22:33:51.929  6428  6441 I hmi_service: [ProcQueryReq:162] SendMsgToKernel, msgType: 1, msgSn: 129044, msgLen: 8, ret: 1
+11-25 22:33:51.930  6428  6441 I hmi_service: [ProcReqMsg:99] clientId: 1, msgLen: 40, msgId: 0x1003
+11-25 22:33:51.930  6428  6441 D hmi_service: [ProcReqMsg:101] REQ[40] 9f 9f 9f 9f 03 10 00 00 1c 00 00 00 d9 7b 95 02 00 00 00 00 00 00 00 00 00 00 00 00 08 00 00 00 91 00 02 00 00 00 a5 00 
+11-25 22:33:51.930  6428  6441 D hmi_service: [CacheReqInfo:262] req cached, msgSn: 129045, clientId: 1, cnt: 2
+11-25 22:33:51.930  6428  6441 D hmi_service: [SendToKernel:131] sendto[52] 34 00 00 00 1d 00 01 00 00 00 00 00 1c 19 00 00 01 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 15 f8 01 00 08 00 00 00 91 00 02 00 00 00 a5 00 
+11-25 22:33:51.931  6428  6440 D hmi_service: [RecvFromKernel:181] recvfrom[88] 58 00 00 00 1d 00 00 00 00 00 00 00 1c 19 00 00 01 01 00 00 00 00 00 00 3c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 28 00 00 00 03 00 00 02 00 00 00 00 df 1d e1 99 ...
+11-25 22:33:51.931  6428  6437 D hmi_service: [ProcMsgFromKernel:328] RES[0:28] 17 00 00 00 14 f8 01 00 10 00 00 00 91 00 02 00 01 00 a5 00 13 10 00 00 00 00 00 00 
+11-25 22:33:51.931  6428  6440 D hmi_service: [RecvFromKernel:181] recvfrom[88] 58 00 00 00 1d 00 00 00 00 00 00 00 1c 19 00 00 01 01 00 00 00 00 00 00 3c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 28 00 00 00 03 00 00 02 00 00 00 00 df 1d e1 99 ...
+11-25 22:33:51.931  6428  6441 I hmi_service: [ProcQueryReq:162] SendMsgToKernel, msgType: 1, msgSn: 129045, msgLen: 8, ret: 1
+11-25 22:33:51.931  6428  6437 D hmi_service: [SendCnfMsg:169] onDataMsgRecv succeed, clientId: 1, msgId: 0x1004
+11-25 22:33:51.931  6428  6437 D hmi_service: [ProcMsgFromKernel:328] RES[0:28] 17 00 00 00 15 f8 01 00 10 00 00 00 91 00 02 00 00 00 a5 00 13 10 00 00 00 00 00 00 
+11-25 22:33:51.931  6428  6437 D hmi_service: [SendCnfMsg:169] onDataMsgRecv succeed, clientId: 1, msgId: 0x1004
+11-25 22:33:51.931  6428  6437 I hmi_service: [ReadDataPacket:245] [hmiService RingBuffer] ring buffer is empty, packetCnt: 0
+11-25 22:33:51.932  6428  6440 D hmi_service: [RecvFromKernel:181] recvfrom[432] b0 01 00 00 1d 00 00 00 00 00 00 00 1c 19 00 00 01 01 00 00 00 00 00 00 94 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 01 00 00 03 00 00 03 00 00 00 00 03 1e e1 99 ...
+11-25 22:33:51.932  6428  6440 D hmi_service: [RecvFromKernel:181] recvfrom[432] b0 01 00 00 1d 00 00 00 00 00 00 00 1c 19 00 00 01 01 00 00 00 00 00 00 94 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 01 00 00 03 00 00 03 00 00 00 00 07 1e e1 99 ...
+11-25 22:33:51.932  6428  6437 D hmi_service: [ProcMsgFromKernel:328] RES[0:372] 04 00 00 00 14 f8 01 00 68 01 00 00 91 00 02 00 01 00 a5 00 01 00 00 00 03 1e e1 99 00 00 00 00 50 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 4e 51 10 00 00 00 00 00 00 00 00 00 37 40 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 3d 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 3c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 07 00 00 00 01 00 00 00 
+11-25 22:33:51.932  6428  6437 D hmi_service: [ProcChrCnf:385] msgType: 4, msgSn: 129044, msgLen: 360
+11-25 22:33:51.932  6428  6437 I hmi_service_HiJsonMsg: HiJsonMsg::Open Start, dbPath: /vendor/modem/modem_fw/tool_chrcfg/chr_msg.db
+11-25 22:33:51.933  6428  6437 I hmi_service_HiJsonMsg: HiJsonMsg::GetFilter Start, msgKey: 0x20091000000a5
+11-25 22:33:51.939  6428  6437 I hmi_service: [CheckDataFilter:55] CheckDataFilter, dataFilter: 1, funcFilter: 1
+11-25 22:33:51.939  6428  6437 D hmi_service: [SendCnfMsg:169] onDataMsgRecv succeed, clientId: 1, msgId: 0x1005
+11-25 22:33:51.939  6428  6437 D hmi_service: [ProcMsgFromKernel:328] RES[0:372] 04 00 00 00 15 f8 01 00 68 01 00 00 91 00 02 00 00 00 a5 00 01 00 00 00 07 1e e1 99 00 00 00 00 50 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 0d 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 f1 78 10 00 00 00 00 00 00 00 00 00 6b 66 00 00 d6 0f 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 09 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 15 00 00 00 07 00 00 00 
+11-25 22:33:51.939  6428  6437 D hmi_service: [ProcChrCnf:385] msgType: 4, msgSn: 129045, msgLen: 360
+11-25 22:33:51.939  6428  6437 I hmi_service_HiJsonMsg: HiJsonMsg::Open Start, dbPath: /vendor/modem/modem_fw/tool_chrcfg/chr_msg.db
+11-25 22:33:51.939  6428  6437 I hmi_service_HiJsonMsg: HiJsonMsg::GetFilter Start, msgKey: 0x20091000000a5
+11-25 22:33:51.943  6428  6437 I hmi_service: [CheckDataFilter:55] CheckDataFilter, dataFilter: 1, funcFilter: 1
+11-25 22:33:51.943  6428  6437 D hmi_service: [SendCnfMsg:169] onDataMsgRecv succeed, clientId: 1, msgId: 0x1005
+11-25 22:33:51.943  6428  6437 I hmi_service: [ReadDataPacket:245] [hmiService RingBuffer] ring buffer is empty, packetCnt: 0
+11-25 22:33:51.951  2430  6060 E CHR_ChrDataService: reportStatisticInfo: unknow type
+11-25 22:33:51.951  2430  6060 W CHR_ChrRfAbnormalDetector: Wrong FaultId 9004
+11-25 22:33:51.951  2430  6060 W CHR_ChrRfAbnormalDetector: handlePdAndRssi: unexpected message code: 10000
+11-25 22:33:51.952  2430  6060 I CHR_ChrXmlLoader: CreateEventByName: name=HISI_STATS_INFO
+11-25 22:33:52.019  2430  6060 I CHR_ChrXmlLoader: AddParams: index=-2057087296
+11-25 22:33:52.091  1917  3086 I PowerManagerService:  schedul eye detect nextTimeout: 520752547 now: 520167723 mRemainTime: 10000
+11-25 22:33:52.095  2817  2817 I OllieModemStatusUnsolInfo: NR RSRP changed :-97  slotId:0
+11-25 22:33:52.096  2817  3295 I OllieMsgCenter: publishEvt=2131231328
+11-25 22:33:52.096  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-25 22:33:52.096  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-25 22:33:52.096  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-25 22:33:52.096  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-25 22:33:52.097  2430  6060 I CHR_ChrXmlLoader: AddParams: index=-2057067296
+11-25 22:33:52.131  2430  6060 I CHR_ChrXmlLoader: CreateEventByName: create event success! name=HISI_STATS_INFO
+11-25 22:33:52.132  2430  6060 E CHR_ChrHisiModemLogErrorHandler: invalid errCause = -1
+11-25 22:33:52.132  2430  6060 E CHR_ChrDataService: reportStatisticInfo: unknow type
+11-25 22:33:52.133  2430  6060 W CHR_ChrRfAbnormalDetector: Wrong FaultId 9004
+11-25 22:33:52.133  2430  6060 W CHR_ChrRfAbnormalDetector: handlePdAndRssi: unexpected message code: 10000
+11-25 22:33:52.133  2430  6060 I CHR_ChrXmlLoader: CreateEventByName: name=HISI_STATS_INFO
+11-25 22:33:52.141  2817  2817 D Hicom_TelephonyUtil: onSignalStrengthsChanged
+11-25 22:33:52.141  2817  2817 D Hicom_TelephonyUtil: handleSignalStrengthsChanged slotId:1
+11-25 22:33:52.144  2817  3295 I OllieMsgCenter: publishEvt=2131099741
+11-25 22:33:52.145  1917  1917 I MQoS    : onSignal: mSubId=1,currDataSubID=0
+11-25 22:33:52.147  1917  1917 I MQoS    : received cell-signal:5
+11-25 22:33:52.184  2430  6060 I CHR_ChrXmlLoader: AddParams: index=-2057047296
+11-25 22:33:52.260  2430  6060 I CHR_ChrXmlLoader: AddParams: index=-2057027296
+11-25 22:33:52.287  2430  6060 I CHR_ChrXmlLoader: CreateEventByName: create event success! name=HISI_STATS_INFO
+11-25 22:33:52.288  2430  6060 E CHR_ChrHisiModemLogErrorHandler: invalid errCause = -1
+11-25 22:33:52.301  1917  1930 I PowerManagerService:  schedul eye detect nextTimeout: 520752547 now: 520167933 mRemainTime: 10000
+11-25 22:33:52.359 11193 11299 D bt_btm  : btm_find_or_alloc_dev
+11-25 22:33:52.362 11193 11299 D bt_btm  : btm_find_or_alloc_dev
+11-25 22:33:52.362 11193 11299 D bt_btif_gattc: bta_gattc_cback:  gatt client callback event:BTA_GATTC_CONN_UPDATE_EVT [26]
+11-25 22:33:52.362 11193 11299 D bt_btif_gattc: bta_gattc_cback:  gatt client callback event:BTA_GATTC_CONN_UPDATE_EVT [26]
+11-25 22:33:52.362 11193 11254 I bt_btif : btapp_gatts_handle_cback: HAL bt_gatt_callbacks->server->conn_updated_cb
+11-25 22:33:52.363 11193 11254 I bt_btif : btapp_gatts_handle_cback: HAL bt_gatt_callbacks->server->conn_updated_cb
+11-25 22:33:52.363 11193 11254 D bt_btif_gattc: btif_gattc_upstreams_evt: Event connection parameters update [26]
+11-25 22:33:52.364 11193 11254 I bt_btif : btif_gattc_upstreams_evt: HAL bt_gatt_callbacks->client->conn_updated_cb
+11-25 22:33:52.364 11193 11254 D bt_btif_gattc: btif_gattc_upstreams_evt: Event connection parameters update [26]
+11-25 22:33:52.364 11193 11254 I bt_btif : btif_gattc_upstreams_evt: HAL bt_gatt_callbacks->client->conn_updated_cb
+11-25 22:33:52.367  3655 18335 D BluetoothGatt: onConnectionUpdated() - Device=DF:1D:**:**:**:0B interval=80 latency=2 timeout=2000 status=0
+11-25 22:33:52.685  2862  3684 I PG_ash  : com.alibaba.android.rimet timeout trigger time sources: BinderCall, triggerTime: 519853373
+11-25 22:33:52.684  2862  2862 W com.huawei.iaware: type=1400 audit(0.0:577066): avc: granted { getattr } for comm=616374696F6E732068616E646C6572 path="/data/system/users/0/appwidgets.xml" dev="sdd87" ino=1409886 scontext=u:r:system_app:s0 tcontext=u:object_r:system_data_file:s0 tclass=file
+11-25 22:33:52.686  2862  3684 I PG_ash  : com.alibaba.android.rimet update time, cur: 520168317, trigger: 519853373
+11-25 22:33:52.686  2817  3295 I OllieMsgCenter: publishEvt=2135097353
+11-25 22:33:52.686  2862  3684 I PG_ash  : has widget app: com.alibaba.android.rimet
+11-25 22:33:52.687  2862  3684 I PG_ash  : long time no update, active widget app com.alibaba.android.rimet can enter Hibernation state!
+11-25 22:33:52.689  2862  3684 I PG_ash  : com.alibaba.android.rimet not using media background mode for audio out
+11-25 22:33:52.691  2862  3684 I PG_ash  : com.alibaba.android.rimet not check download condition with no dl requisites
+11-25 22:33:52.692  2862  3684 I PG_ash  : com.alibaba.android.rimet not using media background mode
+11-25 22:33:52.692  2862  3684 I ash_trans: com.alibaba.android.rimet { doze duration=1017 Uptime=1018 } transition to: hibernation reason:app_type_im screen_on unknown_state
+11-25 22:33:52.692  2862  3684 I PG_ash  : H takeover action: 2
+11-25 22:33:52.693  2862  3684 I PG_ash  : perform H actions: com.alibaba.android.rimet
+11-25 22:33:52.694  1917  1930 I PowerManagerService:  schedul eye detect nextTimeout: 520752547 now: 520168326 mRemainTime: 10000
+11-25 22:33:52.699  2862  3684 I PG_ash  : com.alibaba.android.rimet not care packet for is access push app
+11-25 22:33:52.699  2862  3684 I PG_ash  : not perform H_B action:com.alibaba.android.rimet
+11-25 22:33:52.700  2862  3684 I PG_ash  : h takeover P_GPS pkg:com.alibaba.android.rimet
+11-25 22:33:52.701  1917  1930 I PGManagerService: proxyBroadcast:[com.alibaba.android.rimet] proxy:true
+11-25 22:33:52.702  2862  3684 I PG_ash  : P_BC com.alibaba.android.rimet OK ! delayMs:0
+11-25 22:33:52.702  2862  3684 I PG_ash  : perform delay action: com.alibaba.android.rimet
+11-25 22:33:52.702  2862  3684 I PG_ash  : P_bt com.alibaba.android.rimet
+11-25 22:33:52.704  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-25 22:33:52.705  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-25 22:33:52.705  1917  4207 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795617232705-1795617232705
+11-25 22:33:52.709  2430  2467 D BtDft_NcBtDftManager: handleBtParam id = EVENT_BT_BEHAVIOR
+11-25 22:33:52.710  2430  2467 E BtDft_NcBtDftManager: unhandled id
+11-25 22:33:52.710  2862  3684 I BluetoothState: stop app ble scan: com.alibaba.android.rimet OK.
+11-25 22:33:52.711  1504  1520 I Pged-IPgedBinderService: ****action is 1, pid num is 2***
+11-25 22:33:52.711  1504  1520 I Pged-Freezer: freezePids
+11-25 22:33:52.711  1504  1520 I Pged-Freezer: Freeze process: 5069
+11-25 22:33:52.713  1504  1520 I Pged-Freezer: get tgid:5069
+11-25 22:33:52.713  2862  3684 D PgedBinderAdapter: F_Z ok, pid: [5069]
+11-25 22:33:52.713  2862  3684 I PGServer: report state:6 event type:1 pid:0 uid:10238 pkg:com.alibaba.android.rimet to pid: 1917
+11-25 22:33:52.713  2862  3684 I PGServer: report state:100 event type:1 pid:0 uid:10238 pkg:5069 to pid: 1917
+11-25 22:33:52.714  2862  3684 I PG_ash  : F_Z com.alibaba.android.rimet OK ! Type: 11
+11-25 22:33:52.714  2862  3684 I PG_ash  : h takeover P_Sensor pkg:com.alibaba.android.rimet
+11-25 22:33:52.714  1917  1930 I SWAP_Scene: Entering notifySceneData notifySceneData. EventType:FREEZE pkg:com.alibaba.android.rimet uid:10238 pid:0 proc: activity:null
+11-25 22:33:52.714  1917  1930 I PGManagerService: pid:5069 uid:10238 proxy:true
+11-25 22:33:52.714  2862  3684 I PG_ash  : P_wl uids = [10238] pids = [5069]
+11-25 22:33:52.725  2862  3684 I ActNet  : cSockets for uid : 10238, succ: true spend(ms):10
+11-25 22:33:52.725  2862  3684 I PG_ash  : cSockets >> com.alibaba.android.rimet, uids : [10238]
+11-25 22:33:52.725  1917  1930 I HwNetworkPolicy: onTransact, code = 1002
+11-25 22:33:52.726  2862  3684 I ActNet  : deny network for uid : 10238 succ:true flag:ASH_DENY_FLAG
+11-25 22:33:52.726  2862  3684 I PG_ash  : NetworkRestrict >> com.alibaba.android.rimet, uids : [10238]
+11-25 22:33:52.726  1917  1930 I PowerManagerService:  schedul eye detect nextTimeout: 520752547 now: 520168359 mRemainTime: 10000
+11-25 22:33:52.736 15840 15840 I adbd    : UsbFfs: offline
+11-25 22:33:52.737 15840 15840 I adbd    : authPass 0
+11-25 22:33:52.737 15840 15840 I adbd    : Calling send_auth_request...
+11-25 22:33:52.748 15840 15840 I adbd    : adbd_auth: loading keys from /data/misc/adb/adb_keys
+11-25 22:33:52.749 15840 15840 I adbd    : adb client authorized
+11-25 22:33:52.843   673 19301 I keystore2: keystore2::watchdog: Watchdog thread idle -> terminating. Have a great day.
+11-25 22:33:52.867  2862  3684 I PG_ash  : com.huawei.photos timeout trigger time sources: BinderCall, triggerTime: 520138496
+11-25 22:33:52.868  2862  3684 I PG_ash  : com.huawei.photos update time, cur: 520168500, trigger: 520138496
+11-25 22:33:52.868  2862  3684 I AppManager: check dependency pid: 12523 is depended by pid: 1917
+11-25 22:33:52.898  1917  3086 I NetworkStats: openSessionForUsageStats, pid = 20339, pkg = com.tencent.mm
+11-25 22:33:52.899  1917  3086 I NetworkStats: openSessionInternal, pid = 20339 pkg = com.tencent.mm
+11-25 22:33:52.899  1917  3086 I PowerManagerService:  schedul eye detect nextTimeout: 520752547 now: 520168532 mRemainTime: 10000
+11-25 22:33:52.901  1917  3086 I NetworkStats: performPollLocked, pid = 20339
+11-25 22:33:52.940  1483  1483 I Thermal-daemon:hw_thermal: [shell_front] tempNew :30  tempOld :31
+11-25 22:33:52.941  1483  1483 I Thermal-daemon:hw_thermal: Report temperature: [shell_front] temp :30  reportThreshold:1
+11-25 22:33:52.944  2862  3853 W AwareLog: UniScheduleDMEPlugin: add load record in temp
+11-25 22:33:52.944  2862  3853 W AwareLog: UniScheduleDMEPlugin: downgradeSwitch is not open.
+11-25 22:33:52.979  1917  3086 I NetworkStatsCollection: getSummary, uid = 1000stats size = 80
+11-25 22:33:52.979  1917  3086 I NetworkStatsCollection: getSummary, uid = 1000stats size = 80
+11-25 22:33:52.979  1917  3086 I NetworkStatsCollection: getSummary, uid = 1000stats size = 1723
+11-25 22:33:52.981  1917  3086 I NetworkStatsCollection: getSummary, uid = 1000stats size = 80
+11-25 22:33:52.981  1917  3086 I NetworkStatsCollection: getSummary, uid = 1000stats size = 80
+11-25 22:33:52.981  1917  3086 I NetworkStatsCollection: getSummary, uid = 1000stats size = 1723
+11-25 22:33:52.983  1917  3086 I PowerManagerService:  schedul eye detect nextTimeout: 520752547 now: 520168616 mRemainTime: 10000
+11-25 22:33:52.984  1917  3126 I NetworkStats: getSummaryForAllUid, uid = 12810234
+11-25 22:33:52.984  1917  3126 I NetworkStatsCollection: getSummary, uid = 12810234stats size = 6794
+11-25 22:33:52.986  1917  3126 I NetworkStats: openSessionForUsageStats, pid = 20339, pkg = com.tencent.mm
+11-25 22:33:52.987  1917  8600 I NetworkStats: getSummaryForAllUid, uid = 12810234
+11-25 22:33:52.987  1917  8600 I NetworkStatsCollection: getSummary, uid = 12810234stats size = 6794
+11-25 22:33:53.468  1917  2223 W SensorService: Dropping 1 cached events (300/300) to save 1/1 new events. 5 events previously dropped
+11-25 22:33:53.565  1481  2101 I storaged: storaged_t::event: storage_info refreshed.
+11-25 22:33:53.570  1917  2285 I TrafficMonitor: update:rxPkts:6,txPkts:8,rxBytes:402,txBytes:634
+11-25 22:33:53.570  1917  2285 I TrafficMonitor: gettimer:interval=2000
+11-25 22:33:53.676  1917  2394 I WifiNl80211Manager: Noise: -71, Snr: 42, Chload: 104, rssi: -31, txBitrate: 219, rxBitrate: 206, frequency: 2437, UlDelay: 1, currentTxBytes: 8218408, currentTxPackets: 40994, currentTxFailed: 0, currentRxBytes: 15661049, currentRxPackets: 41955
+11-25 22:33:53.677  1917  2393 I WiFi_PRO: MSG_RETURN_AP_CURRY_RSSI rssi = -31
+11-25 22:33:53.677  1917  2393 I QosMonitor: queryRtt: rttType = 3
+11-25 22:33:53.677  1917  2393 I QosMonitor: call ctrlHwWifiNetwork
+11-25 22:33:53.677  1917  2389 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 9
+11-25 22:33:53.678  1917  2394 I HuaweiWifiWatchdogStateMachine: POta txb txg rxg:0, 8, 0. Lr =0% Totpkt=8
+11-25 22:33:53.679  1917  2393 I QosMonitor: postEventFromNative: msg=100,arg1=4,arg2=10
+11-25 22:33:53.680  1917  2393 I QosMonitor: call ctrlHwWifiNetwork
+11-25 22:33:53.680  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-25 22:33:53.681  1917  2389 I HwDualBandManager: MonitorState m24GRssi = -31 , sceneLimited = false
+11-25 22:33:53.681  1917  2393 I QosMonitor: postEventFromNative: msg=100,arg1=0,arg2=10
+11-25 22:33:53.682  1917  2393 I MQoS    : rtt=252,tcpTxPkts=6377280,tcpRxPkts=8732448
+11-25 22:33:53.683  1917 16505 I HwConnectivityServiceEx: set 1000, metered: false, value: false
+11-25 22:33:53.684  1917  2394 I HuaweiWifiWatchdogStateMachine: PTcp RTT:0, rtt pkt=0, tcp_rx=0, tcp_tx=1, tcp_reTran=1, rtRate=1
+11-25 22:33:53.685  1917  2394 I HuaweiWifiWatchdogStateMachine: rssi bad, mrssi=-31 < TargetRssi=-26
+11-25 22:33:53.685  1917 16505 E MQoS    : unkown RAT!
+11-25 22:33:53.685  1917  2394 I HuaweiWifiWatchdogStateMachine: start computeQosLevel tcpRtt = 0 ,rssi = -31 ,mBestSpeedInPeriod = 0
+11-25 22:33:53.685  1917 16505 I MQoS    : QOS_level:5(5),wifi-link;use signalLvl:5;RAT:unknownRAT
+11-25 22:33:53.686  1917  2394 I HuaweiWifiWatchdogStateMachine: smoothConsecutiveQosResults, currentQosLevel = 3
+11-25 22:33:53.686  1917  2393 I QosMonitor: resetRtt: rttType = 3
+11-25 22:33:53.686  1917  2393 I QosMonitor: call ctrlHwWifiNetwork
+11-25 22:33:54.068  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-25 22:33:54.068  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-25 22:33:54.069  1917  4207 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795617234068-1795617234069
+11-25 22:33:54.069  1917  2453 D HwActivityTaskManagerServiceEx: getVisibleTasks() beginning running, callingPid = 1917 , callingUid = 1000
+11-25 22:33:54.070  1917  2453 D HwActivityTaskManagerServiceEx: getVisibleTasks add visible task to list, topActivity : ActivityRecord{1403b77 u0 com.huawei.android.launcher/.unihome.UniHomeLauncher t7}
+11-25 22:33:54.070  1917  2453 D SWAP_CommIntf: isAppInForeground: false not in foreground
+11-25 22:33:54.070  1917  2453 I SWAP_Buffer: shrink system anon done
+11-25 22:33:54.071  1917 21749 I system_server: SWAP_CPU: get cpu number = 12
+11-25 22:33:54.071  1917 21749 I system_server: SWAP_CPU: set affinity to 0-9 success
+11-25 22:33:54.072  1917 21749 I SWAP_KernIntf: forceShrinkSysAnon success
+11-25 22:33:54.124 17988 18003 W hwid.container: Reducing the number of considered missed Gc histogram windows from 139 to 100
+11-25 22:33:54.345  2793 18394 I HwSearchService: [IndexServiceGuarderHandler]: IndexRAMMonitor: 50MB ram is used, in which summary.code=13MB, summary.stack=0MB, summary.graphics=0MB, summary.java-heap=7MB, summary.native-heap=9MB, summary.system=12MB, summary.total-pss=50MB, summary.private-other=6MB, summary.total-swap=39MB, 
+11-25 22:33:54.448 14008 14071 D com.huawei.agc.apms: Collector: sending [0] AppStart events.
+11-25 22:33:54.448 14008 14071 D com.huawei.agc.apms: Collector: sending [0] ActivityLoad events.
+11-25 22:33:54.448 14008 14071 D com.huawei.agc.apms: Collector: sending [0] ActivityRender events.
+11-25 22:33:54.448 14008 14071 D com.huawei.agc.apms: Collector: sending [0] Http events.
+11-25 22:33:54.448 14008 14071 D com.huawei.agc.apms: Collector: sending [0] WebViewLoad events.
+11-25 22:33:54.448 14008 14071 D com.huawei.agc.apms: Collector: sending [0] WebViewError events.
+11-25 22:33:54.448 14008 14071 D com.huawei.agc.apms: Collector: sending [0] FpsDrop events.
+11-25 22:33:54.450 14008 14071 D com.huawei.agc.apms: Creating a new Non sampled Session: 55c9bd5c315e4ed2ac2c4744ddf66f95
+11-25 22:33:54.451 14008 14071 D com.huawei.agc.apms: tick took 4ms.
+11-25 22:33:54.497  2862  3684 I PG_ash  : com.tencent.mm timeout trigger time sources: BinderCall, triggerTime: 520167113
+11-25 22:33:54.498  2862  3684 I PG_ash  : com.tencent.mm update time, cur: 520170130, trigger: 520167113
+11-25 22:33:54.499  2862  3684 I APwPowerPolicy: ignore sensor about not never opt app: com.tencent.mm
+11-25 22:33:54.502  2862  3684 I PG_ash  : com.tencent.mm not using media background mode for audio out
+11-25 22:33:54.503  2862  3684 I PG_ash  : com.tencent.mm not using media background mode
+11-25 22:33:54.504  2862  3684 I ash_dh  : com.tencent.mm has data rev, delay to H, count: 2062
+11-25 22:33:54.523  1917  2285 I TrafficMonitor: expired arrive. level:-1
+11-25 22:33:54.524  1917  2285 I TrafficMonitor: during_ms:2009,period_ms:2000
+11-25 22:33:54.524  1917  2285 I TrafficMonitor: count:686,rx_sum:6,tx_sum:8,rxBytes:402,during_ms:2009,rx_speed:200.09955201592834,tx_speed:315.5798904927825,rto:0.75
+11-25 22:33:54.524  1917  2285 I HuaweiWifiWatchdogStateMachine: Get speed information rx_speed = 200 ,tx_speed = 315 ,isSpeedOk = false ,mBestSpeedInPeriod = 200
+11-25 22:33:54.700  2817  3295 I OllieMsgCenter: publishEvt=2135097353
+11-25 22:33:54.718  1917  2285 I WifiNl80211Manager: Noise: -71, Snr: 39, Chload: 104, rssi: -32, txBitrate: 219, rxBitrate: 206, frequency: 2437, UlDelay: 1, currentTxBytes: 8218598, currentTxPackets: 40997, currentTxFailed: 0, currentRxBytes: 15661109, currentRxPackets: 41956
+11-25 22:33:54.734  1917  2285 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-25 22:33:54.749  2817  3295 I TrafficStatisticsBoosterPlugin: handleMessage, msg = 2
+11-25 22:33:55.396  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-25 22:33:55.396  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-25 22:33:55.396  1917  4207 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795617235396-1795617235396
+11-25 22:33:55.571  1917  2223 W SensorService: Dropping 1 cached events (300/300) to save 1/1 new events. 5 events previously dropped
+11-25 22:33:55.579  1917  2285 I TrafficMonitor: update:rxPkts:1,txPkts:3,rxBytes:60,txBytes:180
+11-25 22:33:55.579  1917  2285 I TrafficMonitor: gettimer:interval=2000
+11-25 22:33:55.697  2862  4183 I PGServer: getThermalInfo. calling pkg: com.huawei.iaware
+11-25 22:33:55.877 19343 19343 D HiTraceC: entered HiTraceInit, Log Registered: 1
+11-25 22:33:55.884  1083  4660 I SurfaceFlinger: hasCaptureBlackoutContentPermission: pid 19343, uid 2000, checkPermissionResult is false
+11-25 22:33:55.884  1083  4660 I SurfaceFlinger: captureDisplay: end, status 0
+11-25 22:33:55.893   565   565 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+11-25 22:33:55.893 19343 19344 I Gralloc4: mapper 4.x is not supported
+11-25 22:33:55.893   565   565 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+11-25 22:33:55.894 19343 19344 W Gralloc3: mapper 3.x is not supported
+11-25 22:33:56.183  2862  3684 I ash_dd  : com.huawei.securitymgr not ctrl when screen on, delay to D!
+11-25 22:33:56.397  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-25 22:33:56.397  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-25 22:33:56.397  1917  4207 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795617236397-1795617236397
+11-25 22:33:56.557  2817  3295 I OllieMsgCenter: publishEvt=2131099741
+11-25 22:33:56.559  1917  1917 I MQoS    : onSignal: mSubId=1,currDataSubID=0
+11-25 22:33:56.561  1917  1917 I MQoS    : received cell-signal:5
+11-25 22:33:56.567  2817  2817 D Hicom_TelephonyUtil: onSignalStrengthsChanged
+11-25 22:33:56.567  2817  2817 D Hicom_TelephonyUtil: handleSignalStrengthsChanged slotId:1
+11-25 22:33:56.570  2817  3295 I OllieMsgCenter: publishEvt=2131099741
+11-25 22:33:56.572  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-25 22:33:56.572  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-25 22:33:56.572  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-25 22:33:56.572  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-25 22:33:56.572  1917  1917 I MQoS    : onSignal: mSubId=0,currDataSubID=0
+11-25 22:33:56.577  1917  1917 I MQoS    : received cell-signal:5
+11-25 22:33:56.579  2817  2817 D Hicom_TelephonyUtil: onSignalStrengthsChanged
+11-25 22:33:56.579  2817  2817 D Hicom_TelephonyUtil: handleSignalStrengthsChanged slotId:0
+11-25 22:33:56.703  2817  3295 I OllieMsgCenter: publishEvt=2135097353
+11-25 22:33:56.935  6428  6440 D hmi_service: [RecvFromKernel:160] no data, m_netlinkFd: 4
+11-25 22:33:57.212  1917  3126 I PowerManagerService:  schedul eye detect nextTimeout: 520752547 now: 520172844 mRemainTime: 10000
+11-25 22:33:57.218  2817  2817 I OllieModemStatusUnsolInfo: NR RSRP changed :-99  slotId:0
+11-25 22:33:57.218  2817  3295 I OllieMsgCenter: publishEvt=2131231328
+11-25 22:33:57.219  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-25 22:33:57.219  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-25 22:33:57.219  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-25 22:33:57.219  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-25 22:33:57.224  2817  3295 I OllieMsgCenter: publishEvt=2131099741
+11-25 22:33:57.227  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-25 22:33:57.227  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-25 22:33:57.227  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-25 22:33:57.227  2817  3295 I NetworkPredictMatcher: checkIsNr netType: 6masterSlotId: 0
+11-25 22:33:57.226  1917  1917 I MQoS    : onSignal: mSubId=0,currDataSubID=0
+11-25 22:33:57.230  1917  1917 I MQoS    : received cell-signal:5
+11-25 22:33:57.234  2817  2817 D Hicom_TelephonyUtil: onSignalStrengthsChanged
+11-25 22:33:57.234  2817  2817 D Hicom_TelephonyUtil: handleSignalStrengthsChanged slotId:0
+11-25 22:33:57.398  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-25 22:33:57.398  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-25 22:33:57.398  1917  4207 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795617237398-1795617237398
+11-25 22:33:57.417  1917  3126 I PowerManagerService:  schedul eye detect nextTimeout: 520752547 now: 520173049 mRemainTime: 10000
+11-25 22:33:57.507  2862  3684 I PG_ash  : com.tencent.mm timeout trigger time sources: BinderCall, triggerTime: 520170131
+11-25 22:33:57.507  2862  3684 I PG_ash  : com.tencent.mm update time, cur: 520173140, trigger: 520170131
+11-25 22:33:57.508  2862  3684 I APwPowerPolicy: ignore sensor about not never opt app: com.tencent.mm
+11-25 22:33:57.510  2862  3684 I PG_ash  : com.tencent.mm not using media background mode for audio out
+11-25 22:33:57.510  2862  3684 I PG_ash  : com.tencent.mm not using media background mode
+11-25 22:33:57.511  2862  3684 I ash_dh  : com.tencent.mm has data rev, delay to H, count: 2063
+11-25 22:33:57.638  1917  9148 I ConnectivityService: Data stall detected with methods: 2
+11-25 22:33:57.638  1917  9148 I NetworkMonitor/1001: isDataStall: result=2, tcp packets received=0, latest tcp fail rate=100, consecutive dns timeout count=0
+11-25 22:33:57.638  1917  9148 I NetworkMonitor/1001: Suspecting data stall, reevaluate
+11-25 22:33:57.639  1917  9148 I NetworkMonitor/1001: EvaluatingState enter
+11-25 22:33:57.639  1917  9148 I NetworkMonitor/1001: EvaluatingState handle CMD_REEVALUATE
+11-25 22:33:57.643  1917 19346 I NetworkMonitor/1001: PROBE_DNS start
+11-25 22:33:57.644  1917  2285 I TrafficMonitor: update:rxPkts:4,txPkts:8,rxBytes:890,txBytes:480
+11-25 22:33:57.644  1917 19348 I NetworkMonitor/1001: PROBE_DNS start
+11-25 22:33:57.644  1917  2285 I TrafficMonitor: gettimer:interval=2000
+11-25 22:33:57.669  1917  2223 W SensorService: Dropping 1 cached events (300/300) to save 1/1 new events. 5 events previously dropped
+11-25 22:33:57.688   869 19350 I resolv  : resolv_cache_add: ALREADY IN CACHE (0x6ff7883200) ? IGNORING ADD
+11-25 22:33:57.690  1917  9148 I NetworkMonitor/1001: EvaluatingState not handle 17
+11-25 22:33:57.690  1917  2297 D HwConnectivityManagerImpl: getNetworkPolicyFlag flagStr null
+11-25 22:33:57.690  1917  9148 I NetworkMonitor/1001: EvaluatingState not handle 17
+11-25 22:33:57.692  1917  2297 D HwConnectivityManagerImpl: getNetworkPolicyFlag flagStr null
+11-25 22:33:57.699  1917  2394 I WifiNl80211Manager: Noise: -71, Snr: 41, Chload: 104, rssi: -29, txBitrate: 243, rxBitrate: 206, frequency: 2437, UlDelay: 1, currentTxBytes: 8219238, currentTxPackets: 41005, currentTxFailed: 0, currentRxBytes: 15663601, currentRxPackets: 41966
+11-25 22:33:57.699  1917  2393 I WiFi_PRO: MSG_RETURN_AP_CURRY_RSSI rssi = -29
+11-25 22:33:57.699  1917  2393 I QosMonitor: queryRtt: rttType = 3
+11-25 22:33:57.700  1917  2393 I QosMonitor: call ctrlHwWifiNetwork
+11-25 22:33:57.700  1917  2389 I HwWifiProServiceProxy: ctrlHwWifiNetwork pkgName: WIFIPRO_SERVICE interfaceId: 9
+11-25 22:33:57.701  1917  2393 I QosMonitor: postEventFromNative: msg=100,arg1=4,arg2=10
+11-25 22:33:57.701  1917  2394 I HuaweiWifiWatchdogStateMachine: high data flow: protection_counter = 0,  not_detect_counter = 794
+11-25 22:33:57.701  1917  2394 I HuaweiWifiWatchdogStateMachine: high data flow scenario: 0 --> 0 rx rate =0KB/s
+11-25 22:33:57.701  1917  2394 I HuaweiWifiWatchdogStateMachine: POta txb txg rxg:0, 19, 0. Lr =0% Totpkt=19
+11-25 22:33:57.702  1917  2389 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-25 22:33:57.702  1917  2393 I QosMonitor: call ctrlHwWifiNetwork
+11-25 22:33:57.702  1917  2389 I HwDualBandManager: MonitorState m24GRssi = -29 , sceneLimited = false
+11-25 22:33:57.703  1917  2393 I QosMonitor: postEventFromNative: msg=100,arg1=0,arg2=10
+11-25 22:33:57.703  1917  2393 I MQoS    : rtt=252,tcpTxPkts=6377285,tcpRxPkts=8732448
+11-25 22:33:57.704  1917 16505 I HwConnectivityServiceEx: set 1000, metered: false, value: false
+11-25 22:33:57.705  1917  2394 I HuaweiWifiWatchdogStateMachine: PTcp RTT:0, rtt pkt=0, tcp_rx=0, tcp_tx=5, tcp_reTran=5, rtRate=1
+11-25 22:33:57.705  1917 16505 E MQoS    : unkown RAT!
+11-25 22:33:57.705  1917  2394 I HuaweiWifiWatchdogStateMachine: rssi bad, mrssi=-29 < TargetRssi=-26
+11-25 22:33:57.705  1917 16505 I MQoS    : QOS_level:5(5),wifi-link;use signalLvl:5;RAT:unknownRAT
+11-25 22:33:57.708  1917  2394 I HuaweiWifiWatchdogStateMachine: after backoff rssi th: -75, next TH:-75
+11-25 22:33:57.708  1917  2394 I HuaweiWifiWatchdogStateMachine: start computeQosLevel tcpRtt = 0 ,rssi = -29 ,mBestSpeedInPeriod = 200
+11-25 22:33:57.708  1917  2394 I HuaweiWifiWatchdogStateMachine: smoothConsecutiveQosResults, currentQosLevel = 3
+11-25 22:33:57.709  1917 19348 I NetworkMonitor/1001: PROBE_DNS connectivitycheck.platform.hicloud.com 64ms OK 39.135.190.33,39.135.190.32,39.136.177.162,39.136.177.157,39.135.190.36,39.135.190.34,39.136.177.159,39.136.177.163
+11-25 22:33:57.709  1917  2393 I QosMonitor: resetRtt: rttType = 3
+11-25 22:33:57.709  1917  2393 I QosMonitor: call ctrlHwWifiNetwork
+11-25 22:33:57.709  1917 19348 I NetworkMonitor/1001: PROBE_HTTPS start
+11-25 22:33:57.712   869 19351 I resolv  : resolv_getaddrinfo: explore_fqdn(): ai_family=0 ai_socktype=1 ai_protocol=6
+11-25 22:33:57.714   869 19352 I resolv  : doQuery: netid: 1001 pid: 1917 uid: 1000 type: A
+11-25 22:33:57.714   869 19352 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x6ff7883200
+11-25 22:33:57.721  1917  2297 D HwConnectivityManagerImpl: getNetworkPolicyFlag flagStr null
+11-25 22:33:57.727  1917 19346 I NetworkMonitor/1001: PROBE_DNS connectivitycheck.platform.hicloud.com 82ms OK 39.135.190.33,39.135.190.32,39.136.177.162,39.136.177.157,39.135.190.36,39.135.190.34,39.136.177.159,39.136.177.163
+11-25 22:33:57.728  1917 19346 I NetworkMonitor/1001: PROBE_HTTP start
+11-25 22:33:57.745  1917  2285 I WifiNl80211Manager: Noise: -71, Snr: 41, Chload: 104, rssi: -29, txBitrate: 243, rxBitrate: 206, frequency: 2437, UlDelay: 1, currentTxBytes: 8219238, currentTxPackets: 41005, currentTxFailed: 0, currentRxBytes: 15663601, currentRxPackets: 41966
+11-25 22:33:57.751  2817  3295 I TrafficStatisticsBoosterPlugin: handleMessage, msg = 2
+11-25 22:33:57.756  1917  2285 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-25 22:33:57.765  1917 19348 I SecurityComp10200303: SecureSSLSocketFactory: createSocket s host port autoClose
+11-25 22:33:57.766  1917 19348 I SecurityComp10200303: SecureSSLSocketFactory: set default protocols
+11-25 22:33:57.766  1917 19348 I SecurityComp10200303: SecureSSLSocketFactory: set default cipher suites
+11-25 22:33:57.795  1917 19346 I NetworkMonitor/1001: PROBE_HTTP connectivitycheck.platform.hicloud.com time=66ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Date=[Wed, 25 Nov 2026 14:33:57 GMT], Server=[openresty], via=[CHN-SXlvliang-CMCCZJ1-CACHE11[0]], X-Android-Received-Millis=[1795617237793], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1795617237765], X-Hwcloud-ReqId=[7f8da78e30a8b30a4321a7392a5dadde]}
+11-25 22:33:57.878  1917 19348 I NetworkMonitor/1001: PROBE_HTTPS connectivitycheck.platform.hicloud.com time=168ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Date=[Wed, 25 Nov 2026 14:33:57 GMT], Server=[openresty], via=[CHN-SXlinfen-CMCCZJ1-CACHE9[0]], X-Android-Received-Millis=[1795617237876], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1795617237801], X-Hwcloud-ReqId=[0df723df1c6013af52e09f16221c9f0b]}
+11-25 22:33:57.880  1917 19345 I NetworkMonitor/1001: isCaptivePortal: isSuccessful()=true isPortal()=false RedirectUrl=null isPartialConnectivity()=false Time=238ms
+11-25 22:33:57.882  1917  9148 V HwWifiServiceFactory: get AllImpl object = com.android.server.wifi.HwWifiServiceFactoryImpl@121085e
+11-25 22:33:57.883  1917  9148 I NetworkMonitor/1001: EvaluatingPrivateDnsState enter
+11-25 22:33:57.883  1917  9148 I NetworkMonitor/1001: EvaluatingPrivateDnsState handle CMD_EVALUATE_PRIVATE_DNS
+11-25 22:33:57.883  1917  9148 I NetworkMonitor/1001: ValidatedState enter
+11-25 22:33:57.884  1917  2296 I ConnectivityService: [1001 WIFI] validation passed
+11-25 22:33:57.964  2862  3853 W AwareLog: UniScheduleDMEPlugin: add load record in temp
+11-25 22:33:57.964  2862  3853 W AwareLog: UniScheduleDMEPlugin: downgradeSwitch is not open.
+11-25 22:33:58.721  2817  3295 I OllieMsgCenter: publishEvt=2135097353
+11-25 22:33:58.788  1917  4208 I SWAP_JniComm: Begin call handleZswapdUnmet.
+11-25 22:33:58.788  1917  4207 I SWAP_JniComm: Begin call handleZswapdUnrecycle.
+11-25 22:33:58.788  1917  4207 D SWAP_KernEvtRcv: handleZswapdUnmet:try to kill too frequently1795617238788-1795617238788

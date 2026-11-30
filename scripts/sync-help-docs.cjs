@@ -134,12 +134,23 @@ const facadesByClass = {
 const facades = Object.assign({}, facadesByClass.BleDiagnostic, facadesByClass.RingManager, facadesByClass.RingSdk)
 const version = parseVersion()
 
+// 本版本不暴露的 SDK 命令：既不生成帮助词条，也不出现在“未纳入帮助目录”清单。
+// 血糖采集在本版本不考虑，SDK 命令能力保留但 Demo UI/文档全部隐藏。
+const HIDDEN_COMMANDS = new Set([
+  'startBloodGlucose', 'getBloodGlucoseCount', 'getBloodGlucoseSample',
+  'getRespiration', 'getHrv', 'getTouch',
+  // startRealtime/stopRealtime 单条命令在当前固件不可用，Demo 通过 startOsaRealtime/stopOsaRealtime
+  // 的组合命令暴露（见「开启实时流」「停止实时流」帮助词条），不再单列原始命令。
+  'startRealtime', 'stopRealtime'
+])
+
 const entries = {}
 const referencedCommands = new Set()
 for (const item of catalog.entries) {
   const method = item.sdkMethod || ''
   const parts = method.split(/[ .+]+/).filter(Boolean)
-  const tail = parts[parts.length - 1]
+  // 词条里常写成 `RingSdk.foo()`；解析门面方法名时去掉末尾括号，否则会误判为未解析。
+  const tail = (parts[parts.length - 1] || '').replace(/\(\)$/, '')
   const preferred = facadesByClass[parts[0]] && facadesByClass[parts[0]][tail]
   const facade = preferred || facades[tail]
   const command = commands[tail]
@@ -175,7 +186,7 @@ for (const item of catalog.entries) {
   }
 }
 
-const undocumented = Object.keys(commands).filter(name => !referencedCommands.has(name)).sort()
+const undocumented = Object.keys(commands).filter(name => !referencedCommands.has(name) && !HIDDEN_COMMANDS.has(name)).sort()
 const runtime = {
   schemaVersion: 1,
   sdkVersion: version,
@@ -192,7 +203,7 @@ const runtime = {
 
 function markdown() {
   const lines = [
-    '# V19 戒指 SDK 开发帮助文档',
+    '# MATEYOU SDK 开发帮助文档',
     '',
     `> 由 \`scripts/sync-help-docs.cjs\` 自动生成，SDK 版本 **${version}**。请勿手工编辑本文件；修改 \`docs/help_entries.json\` 后重新运行同步脚本。`,
     '',

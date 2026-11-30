@@ -99,6 +99,8 @@ class MeasureDialog(private val context: Context) {
         tvHint.text = when {
             failure != null -> "测量失败"
             packets.isNullOrEmpty() -> "无返回数据"
+            packets.any { it.kind == "rejected" } -> "设备拒绝（未开始测量）"
+            packets.any { it.status == "failure" || it.status == "notWorn" || it.status == "noData" } -> "未取得读数"
             else -> "测量完成"
         }
         pbMeasure.visibility = View.VISIBLE
@@ -156,7 +158,13 @@ class MeasureDialog(private val context: Context) {
         if (code != null) append("错误码 $code")
         if (p.errorName.isNotBlank()) append(if (code != null) "：${p.errorName}" else p.errorName)
         if (code != null || p.errorName.isNotBlank()) append("\n")
-        append(p.warning.ifBlank { "请确认佩戴状态后重试" })
+        if (code == 254) {
+            // 真机实测：拒绝帧后持续监听 75 秒只有电量包，无任何测量数据到达。
+            append("设备已明确拒绝该命令，继续等待不会产生测量数据。\n")
+            append("请确认固件是否已开启对应测量功能（如呼吸率），或升级固件后重试。")
+        } else {
+            append(p.warning.ifBlank { "请确认佩戴状态后重试" })
+        }
     }
 
     /** 按 kind 转成带单位的读数；未知类型则退化成 values 列表 */

@@ -122,6 +122,19 @@
             android:textSize="12sp"
             android:typeface="monospace" />
 
+        <!-- SDK 日志筛选：全部 / 仅WARN+ERROR / 仅SDK，按日志方括号标记过滤 -->
+        <Button
+            android:id="@+id/btnTerminalFilter"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:background="@android:color/transparent"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:text="all"
+            android:textAllCaps="false"
+            android:textColor="@color/terminal_state"
+            android:textSize="12sp" />
+
         <Button
             android:id="@+id/btnTerminalCopy"
             android:layout_width="wrap_content"
