@@ -30,12 +30,19 @@ class WaveformChartView @JvmOverloads constructor(
     private val spo2 = FloatArray(capacity) { Float.NaN }
     private val motionData = FloatArray(capacity) { Float.NaN }
     private val piData = FloatArray(capacity) { Float.NaN }
+    /** 绿光原始 ADC 样本（协议 §2.42，u32 小端），量纲与 HR/血氧不同，单独一条曲线。 */
+    private val greenData = FloatArray(capacity) { Float.NaN }
     private var cursor = -1
     private var running = false
+    /** 当前图表模式：false=实时四项四色曲线；true=绿光原始样本单曲线。写入数据时自动切换。 */
+    var greenMode: Boolean = false
+        private set
 
     var emptyText: String = "Waiting for stream data..."
     /** 运动量标签，由 Activity 按当前语言设置。 */
     var motionLabel: String = "运动量"
+    /** 绿光样本图例标签，由 Activity 按当前语言设置。 */
+    var greenLabel: String = "绿光 ADC"
     /** ECG 风格脉冲模式：保留接口兼容，四色曲线本身已足以区分各字段。 */
     var pulseMode: Boolean = false
 
@@ -89,11 +96,24 @@ class WaveformChartView @JvmOverloads constructor(
     /** 协议 §2.32 实时帧的四个字段，全部进入折线缓冲；无值的字段写 NaN 断线。 */
     fun addSample(hrValue: Float?, spo2Value: Float?, motionValue: Float?, piValue: Float?) {
         if (hrValue == null && spo2Value == null && motionValue == null && piValue == null) return
+        greenMode = false
         cursor = (cursor + 1) % capacity
         hr[cursor] = hrValue ?: Float.NaN
         spo2[cursor] = spo2Value ?: Float.NaN
         motionData[cursor] = motionValue ?: Float.NaN
         piData[cursor] = piValue ?: Float.NaN
+        greenData[cursor] = Float.NaN
+    }
+
+    /** 绿光原始样本（0xDD）：一条曲线自适应量纲，不与 HR/血氧共用纵轴。 */
+    fun addGreenSample(value: Float) {
+        greenMode = true
+        cursor = (cursor + 1) % capacity
+        hr[cursor] = Float.NaN
+        spo2[cursor] = Float.NaN
+        motionData[cursor] = Float.NaN
+        piData[cursor] = Float.NaN
+        greenData[cursor] = value
     }
 
     fun hasData(): Boolean = cursor >= 0
@@ -103,6 +123,8 @@ class WaveformChartView @JvmOverloads constructor(
         spo2.fill(Float.NaN)
         motionData.fill(Float.NaN)
         piData.fill(Float.NaN)
+        greenData.fill(Float.NaN)
+        greenMode = false
         cursor = -1
         invalidate()
     }
@@ -144,6 +166,13 @@ class WaveformChartView @JvmOverloads constructor(
 
         // 图例占据顶部，曲线从图例下方开始，避免文字与折线互相遮挡。
         val plotTop = if (h < 400f) 70f else 62f
+        if (greenMode) {
+            // 绿光原始样本量纲未知（协议仅说明 u32 小端），按当前窗口最大值自适应，单曲线 + 填充。
+            val greenMax = maxOf(1f, maxValue(greenData) * 1.15f)
+            drawSeries(canvas, greenData, 0f, greenMax, hrPaint, w, h, plotTop, fillIt = true)
+            drawGreenLegend(canvas)
+            return
+        }
         val motionMax = maxOf(255f, maxValue(motionData) * 1.15f)
         val piMax = maxOf(10f, maxValue(piData) * 1.2f)
         drawSeries(canvas, hr, 40f, 180f, hrPaint, w, h, plotTop, fillIt = true)
@@ -151,6 +180,16 @@ class WaveformChartView @JvmOverloads constructor(
         drawSeries(canvas, motionData, 0f, motionMax, motionPaint, w, h, plotTop, fillIt = false)
         drawSeries(canvas, piData, 0f, piMax, piPaint, w, h, plotTop, fillIt = false)
         drawLegend(canvas, w)
+    }
+
+    private fun drawGreenLegend(canvas: Canvas) {
+        legendDotPaint.color = hrPaint.color
+        canvas.drawCircle(18f, 20f, 5f, legendDotPaint)
+        legendTextPaint.color = hrPaint.color
+        legendTextPaint.textSize = 26f
+        val last = lastValue(greenData)?.toLong()?.toString() ?: "--"
+        canvas.drawText("$greenLabel $last", 30f, 28f, legendTextPaint)
+        legendTextPaint.textSize = 23f
     }
 
     private fun drawLegend(canvas: Canvas, w: Float) {

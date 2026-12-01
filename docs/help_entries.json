@@ -438,7 +438,7 @@
     },
     {
       "id": "模式/OSA历史 getModeHistory",
-      "section": "07 OSA持续监测（SDK独立能力）",
+      "section": "08 活动与历史",
       "title": "读取模式与 OSA 历史",
       "sdkMethod": "RingSdk.commands.getModeHistory",
       "intro": "读取戒指记录的测量模式/OSA 开关历史，供云端上传 OSA 数据使用。",
@@ -509,34 +509,8 @@
       "tips": []
     },
     {
-      "id": "进入OSA enterOsahs",
-      "section": "07 OSA持续监测（SDK独立能力）",
-      "title": "进入 OSA 模式（底层）",
-      "sdkMethod": "RingSdk.commands.enterOsahs",
-      "intro": "仅下发 AA EE 00 让戒指进入 OSA 模式，不自动开启实时流、不带自动关闭定时器。",
-      "params": "无",
-      "response": "命令响应包。",
-      "notes": [
-        "需要持续获取心率/血氧时，推荐使用「开启OSA持续监测(10h)」而不是本按钮。"
-      ],
-      "tips": []
-    },
-    {
-      "id": "退出OSA exitOsahs",
-      "section": "07 OSA持续监测（SDK独立能力）",
-      "title": "退出 OSA 模式（底层）",
-      "sdkMethod": "RingSdk.commands.exitOsahs",
-      "intro": "仅下发 AA ED 00 退出 OSA 模式，不处理实时流关闭。",
-      "params": "无",
-      "response": "命令响应包。",
-      "notes": [
-        "若实时流仍开启，请先点「停止实时流」或「停止OSA持续监测」。"
-      ],
-      "tips": []
-    },
-    {
       "id": "当前模式 getCurrentMode",
-      "section": "07 OSA持续监测（SDK独立能力）",
+      "section": "10 测量模式与场景",
       "title": "查询当前模式",
       "sdkMethod": "RingSdk.commands.getCurrentMode",
       "intro": "读取戒指当前所处模式（普通/运动/OSA 等）。",
@@ -546,7 +520,7 @@
         "真机固件 01.08.05 实测：AA EC 00 返回 4 字节 AA EC 01 00，SDK 协议层按 3 字节当前模式帧解析，报 INVALID_PACKET_LENGTH；该命令在本固件上暂不可用，等待固件/SDK 对齐帧格式。"
       ],
       "tips": [
-        "验证 OSA 是否生效请以「进入/退出OSA」的 ACK 与「读取OSA监测状态」为准；本按钮在当前固件不可作为判据。"
+        "当前固件下该命令不可作为模式判据；OSA 持续监测是否生效请以会话按钮与结束回调为准。"
       ]
     },
     {
@@ -587,16 +561,35 @@
     {
       "id": "开启绿光流 50Hz",
       "section": "06 数据流（持续回包）",
-      "title": "开启绿光流",
+      "title": "开启绿光流 50Hz",
       "sdkMethod": "RingManager.startGreenLight",
-      "intro": "开启 0xDD 绿光原始数据上报，频率 50Hz。该接口使用独立传输通道，不走 request 会话。",
-      "params": "hz = 50（SDK 允许 25/50/100）",
-      "response": "onPacket 收到 kind='green' 的原始数据包。",
+      "intro": "开启 0xDD 绿光原始数据上报，频率 50Hz（命令 AA DD 32）。该接口使用独立传输通道，不走 request 会话。",
+      "params": "hz = 50（SDK 允许 25/50/100，对应 AA DD 19/32/64）",
+      "response": "onPacket 收到 kind='greenLight' 的原始数据包，每包含多个 4 字节小端 u32 ADC 样本；数据面板显示前几个样本值，图表以绿光单曲线自适应绘制。",
       "notes": [
-        "绿光流占用会话互斥位，开启期间其他命令会返回 NOT_READY_OR_GREEN_STREAM_ACTIVE。"
+        "绿光流占用会话互斥位，开启期间其他命令会返回 NOT_READY_OR_GREEN_STREAM_ACTIVE。",
+        "绿光是原始 ADC 计数，量纲与心率/血氧不同，图表单独用一条曲线显示，不写入 HR/SpO₂ 四色曲线。"
       ],
       "tips": [
-        "数据量大，测试完请及时停止。"
+        "数据量大，测试完请及时停止。",
+        "SDK 协议仅有绿光采集（0xDD），无红光流命令；0xDE 是解绑指令，不要当作红光测试。"
+      ]
+    },
+    {
+      "id": "开启绿光流 100Hz",
+      "section": "06 数据流（持续回包）",
+      "title": "开启绿光流 100Hz",
+      "sdkMethod": "RingManager.startGreenLight",
+      "intro": "开启 0xDD 绿光原始数据上报，频率 100Hz（命令 AA DD 64）。该接口使用独立传输通道，不走 request 会话。",
+      "params": "hz = 100（SDK 允许 25/50/100，对应 AA DD 19/32/64）",
+      "response": "onPacket 收到 kind='greenLight' 的原始数据包，每包含多个 4 字节小端 u32 ADC 样本；数据面板显示前几个样本值，图表以绿光单曲线自适应绘制。",
+      "notes": [
+        "绿光流占用会话互斥位，开启期间其他命令会返回 NOT_READY_OR_GREEN_STREAM_ACTIVE。",
+        "100Hz 数据量比 50Hz 更大，图表按当前窗口最大值自适应纵轴。"
+      ],
+      "tips": [
+        "数据量大，测试完请及时停止。",
+        "SDK 协议仅有绿光采集（0xDD），无红光流命令；0xDE 是解绑指令，不要当作红光测试。"
       ]
     },
     {
@@ -604,13 +597,16 @@
       "section": "06 数据流（持续回包）",
       "title": "停止绿光流",
       "sdkMethod": "RingManager.stopGreenLight",
-      "intro": "停止 0xDD 绿光原始数据上报，释放会话互斥位。",
+      "intro": "停止 0xDD 绿光原始数据上报。SDK 写完停止命令后会主动断开 GATT（三端一致的设计约束），不等同于命令失败。",
       "params": "无",
-      "response": "关闭后部分固件会主动断连，SDK 会自动自愈重连。",
+      "response": "Demo 在停止成功后会自动重连最近设备并恢复会话（状态栏回到「已连接」），随后可继续其他测量；无需手动重连。",
       "notes": [
-        "断连自愈属于已知行为，不等同于命令失败。"
+        "主动断连是 SDK 设计（停止后需重新 connect），不会触发 SDK 内建自愈；Demo 层的自动重连只针对本 Demo 流程。",
+        "渠道 App 集成时，需在自己的 stopGreenLight 回调里主动 connect，否则后续测量会 NOT_READY。"
       ],
-      "tips": []
+      "tips": [
+        "若自动重连失败（如戒指暂时断电），可手动点击已连接设备重连。"
+      ]
     },
     {
       "id": "开启OSA持续监测(10h)",
@@ -651,27 +647,15 @@
       ]
     },
     {
-      "id": "读取OSA监测状态(同步)",
-      "section": "07 OSA持续监测（SDK独立能力）",
-      "title": "读取 OSA 监测状态",
-      "sdkMethod": "RingSdk.isOsaRealtimeActive + RingSdk.osaRealtimeRemainingMs",
-      "intro": "同步读取当前 OSA 持续监测会话是否激活以及距离自动关闭的剩余时间。",
-      "params": "无",
-      "response": "激活状态、剩余毫秒数及约多少小时多少分钟。",
-      "notes": [
-        "该状态是 SDK 门面编排的会话状态，与戒指底层模式位解耦。"
-      ],
-      "tips": []
-    },
-    {
       "id": "OSA功能与SDK说明",
       "section": "07 OSA持续监测（SDK独立能力）",
       "title": "OSA 功能与 SDK 说明",
-      "sdkMethod": "RingSdk.startOsaRealtime / stopOsaRealtime / enterOsahs / exitOsahs / getCurrentMode / getModeHistory",
-      "intro": "本模块每个按钮均直接调用现有 SDK 已实现的 OSA 方法，SDK 负责会话编排（epoch 防串扰、10h 自动关、断连清理），Demo 仅触发与展示。",
+      "sdkMethod": "RingSdk.startOsaRealtime / stopOsaRealtime",
+      "intro": "本页只保留 OSA 持续监测会话入口，SDK 负责会话编排（epoch 防串扰、10h 自动关、断连清理），Demo 仅触发与展示。",
       "params": "无",
-      "response": "弹窗列出本模块可调用的全部 SDK OSA 方法及职责边界。",
+      "response": "弹窗列出本页可调用的 SDK OSA 方法及职责边界。",
       "notes": [
+        "进入/退出 OSA、当前模式、模式历史与状态读取按钮已从本页移除；底层 SDK 能力仍保留。",
         "SDK 不内置 OSA 医学算法与报告；历史字段投影在 App 侧，报告由云端计算。",
         "结束原因 onOsaRealtimeEnd：auto（到点）/ manual（手动）/ disconnected（断连）。",
         "OSA 持续监测期间实时包持续回传，本模块使用动态图表展示。",
@@ -686,16 +670,15 @@
       "section": "07 OSA持续监测（SDK独立能力）",
       "title": "OSA 监测模块使用说明",
       "sdkMethod": "RingSdk.startOsaRealtime",
-      "intro": "模块入口位于首页「OSA监测」，所有按钮均调用 SDK 现有 OSA 能力（startOsaRealtime/stopOsaRealtime/enterOsahs/exitOsahs/getCurrentMode/getModeHistory），不新增协议命令。适合验证进入/退出 OSA、模式历史、10 小时持续监测与实时数据展示。",
+      "intro": "模块入口位于首页「OSA监测」，只保留 startOsaRealtime/stopOsaRealtime 两个会话操作入口，不新增协议命令。适合验证 10 小时持续监测、实时数据展示与结束回调。",
       "params": "无",
       "response": "数据面板展示 SDK 调用路径与四项实时数据；动态图表以绿/橙/紫/青四色绘制 HR、SpO₂、运动量、PI。",
       "notes": [
         "操作步骤：先连接戒指 → 进入 OSA 模块 → 点「开启OSA持续监测(10h)」；结束后点「停止OSA持续监测」。",
-        "底层按钮 enterOsahs/exitOsahs 只切模式，不自动开流、不带定时器；持续监测请用 startOsaRealtime。",
+        "进入/退出 OSA、当前模式、模式/OSA 历史与状态读取按钮已从本页移除；SDK 能力保留，渠道 App 可按需自行调用。",
         "实时帧 AA 85 00 四项字段按各自量纲归一化绘制，避免运动量/PI 被 HR/SpO₂ 量纲压制。",
         "面板标题栏「全屏/窗口」可切换图表尺寸，返回键优先退出全屏。",
         "结束原因 onOsaRealtimeEnd：auto（10h 到点）/ manual（手动停止）/ disconnected（断连）。",
-        "当前固件 01.08.05 上 getCurrentMode 返回 4 字节，SDK 按 3 字节解析会报 INVALID_PACKET_LENGTH；验证 OSA 生效请以进入/退出 ACK 与会话状态为准。",
         "SDK 不内置 OSA 医学算法与报告；历史字段投影在 App 侧，报告由云端计算。"
       ],
       "tips": [

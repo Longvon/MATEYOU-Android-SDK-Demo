@@ -1,11 +1,97 @@
 {
   "schemaVersion": 1,
   "generatedBy": "scripts/bump-version.cjs",
-  "currentVersion": "1.13.45",
-  "currentCode": 105,
+  "currentVersion": "1.13.51",
+  "currentCode": 111,
   "releasedAt": "2026-12-01",
   "sdkVersion": "0.4.4",
   "history": [
+    {
+      "versionName": "1.13.51",
+      "versionCode": 111,
+      "date": "2026-12-01",
+      "summary": "移除首页设备控制下的测量模式入口",
+      "summaryEn": "Remove measurement mode card from device control group",
+      "changes": [
+        "首页05设备控制分组删除10测量模式导航卡片，分组描述同步为高级命令与设备动作；SDK能力与帮助词条保留"
+      ],
+      "changesEn": [
+        "Remove the 10 measurement mode card from home device-control group",
+        "update group subtitle",
+        "SDK capability and help entries remain"
+      ]
+    },
+    {
+      "versionName": "1.13.50",
+      "versionCode": 110,
+      "date": "2026-12-01",
+      "summary": "同步OSA模块首页副标题",
+      "summaryEn": "Sync OSA module home subtitle",
+      "changes": [
+        "首页OSA监测卡片副标题改为持续监测与实时数据，移除已删除按钮的旧描述"
+      ],
+      "changesEn": [
+        "Update home OSA card subtitle to continuous monitoring and live data, removing descriptions of deleted buttons"
+      ]
+    },
+    {
+      "versionName": "1.13.49",
+      "versionCode": 109,
+      "date": "2026-12-01",
+      "summary": "OSA监测页移除底层命令与状态按钮",
+      "summaryEn": "Remove low-level command and status buttons from OSA monitor page",
+      "changes": [
+        "删除进入OSA、退出OSA、当前模式、模式/OSA历史、读取OSA监测状态五个按钮；OSA页仅保留开启/停止持续监测与说明入口，SDK能力保留"
+      ],
+      "changesEn": [
+        "Remove enter/exit OSA, current mode, mode/OSA history and OSA status buttons from the OSA monitor page",
+        "keep only start/stop monitoring and guide entries, SDK capabilities remain"
+      ]
+    },
+    {
+      "versionName": "1.13.48",
+      "versionCode": 108,
+      "date": "2026-12-01",
+      "summary": "绿光停流重连结果文案改为回调驱动",
+      "summaryEn": "Drive green-stop reconnect message from connect callback",
+      "changes": [
+        "修复停止绿光流自动重连提示被固定延时吞掉的问题，改为在连接结果回调里回写数据面板"
+      ],
+      "changesEn": [
+        "Fix auto-reconnect message being skipped by fixed delay",
+        "write data panel from actual connect callback"
+      ]
+    },
+    {
+      "versionName": "1.13.47",
+      "versionCode": 107,
+      "date": "2026-12-01",
+      "summary": "修复停止绿光流后无法继续测量",
+      "summaryEn": "Fix inability to measure after stopping green light stream",
+      "changes": [
+        "停止绿光流 SDK 会主动断连且不触发内建重连；Demo 在停止成功后主动重连最近设备并恢复会话，避免后续测量 NOT_READY；同步帮助/README 说明渠道集成需自行 connect"
+      ],
+      "changesEn": [
+        "SDK disconnects GATT on green-light stop without built-in reconnect",
+        "Demo now proactively reconnects the last device to resume measurements",
+        "sync help/README for channel integrators"
+      ]
+    },
+    {
+      "versionName": "1.13.46",
+      "versionCode": 106,
+      "date": "2026-12-01",
+      "summary": "数据流新增绿光100Hz测试并修复绿光数据可见",
+      "summaryEn": "Add green-light 100Hz test and fix green data visibility",
+      "changes": [
+        "数据流页面补充开启绿光流100Hz按钮；绿光原始样本(kind=greenLight)接入数据面板与绿光单曲线图表，解决点击绿光流图表无显示；帮助词条同步，说明SDK仅有绿光0xDD无红光流"
+      ],
+      "changesEn": [
+        "Add green-light 100Hz button",
+        "wire greenLight raw samples into data panel and a dedicated single-curve chart",
+        "sync help, note SDK has only green 0xDD and no red-light stream"
+      ]
+    },
     {
       "versionName": "1.13.45",
       "versionCode": 105,

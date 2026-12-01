@@ -173,7 +173,7 @@ class MainActivity : AppCompatActivity() {
         NavGroup(ModuleGroup.HISTORY, "04 历史数据", "04 History",
             "活动 · 生理历史 · 睡眠历史与报告", "Activity, physiological history, sleep"),
         NavGroup(ModuleGroup.CONTROL, "05 设备控制", "05 Control",
-            "测量模式 · 高级命令 · 设备动作", "Measurement modes, advanced commands, device actions"),
+            "高级命令 · 设备动作", "Advanced commands, device actions"),
         NavGroup(ModuleGroup.PLATFORM, "06 平台对接", "06 Platform",
             "云端设备管理 · 渠道算法结果", "Cloud device management, channel algorithm results")
     )
@@ -211,12 +211,11 @@ class MainActivity : AppCompatActivity() {
         // 03 实时采集
         ModuleDef("实时测量", "Spot Measurement", "05", "心率 · 血氧 · 体温 · 单次数据详情", "HR, SpO2, temperature, spot details", listOf(R.id.sectionRealtime), false, group = ModuleGroup.ACQUIRE),
         ModuleDef("数据流", "Data Streams", "06", "实时流 · 绿光流 · 动态图表", "Realtime, green-light stream, live chart", listOf(R.id.sectionStream), true, group = ModuleGroup.ACQUIRE),
-        ModuleDef("OSA监测", "OSA Monitoring", "07", "进入/退出 · 持续监测 · 状态 · 历史", "Enter/exit, continuous monitor, status, history", listOf(R.id.sectionOsa), true, group = ModuleGroup.ACQUIRE),
+        ModuleDef("OSA监测", "OSA Monitoring", "07", "持续监测 · 实时数据", "Continuous monitor, live data", listOf(R.id.sectionOsa), true, group = ModuleGroup.ACQUIRE),
         // 04 历史数据
         ModuleDef("活动与历史", "Activity & History", "08", "活动 · 心率/血氧/温度历史 · OSA", "Activity, history, OSA", listOf(R.id.sectionActivity), false, group = ModuleGroup.HISTORY),
         ModuleDef("睡眠监测", "Sleep Monitoring", "09", "睡眠历史 · 时段 · 检测开关 · 云端报告", "Sleep history, window, switch, cloud report", listOf(R.id.sectionSleep), false, group = ModuleGroup.HISTORY),
-        // 05 设备控制
-        ModuleDef("测量模式", "Modes & Scenarios", "10", "运动 · OSA · 模式配置", "Sport, OSA, mode config", listOf(R.id.sectionMode), false, group = ModuleGroup.CONTROL),
+        // 05 设备控制：测量模式首页入口已移除，SDK 能力保留。
         ModuleDef("高级命令", "Advanced", "11", "删除历史 · 通讯检测 · PPG · 运动继承", "Delete history, comm test, PPG, activity inherit", listOf(R.id.sectionAdvanced), false, group = ModuleGroup.CONTROL),
         ModuleDef("设备动作", "Device Actions", "12", "飞行模式 · 解绑 · 恢复出厂（谨慎）", "Flight mode, unbind, factory reset (caution)", listOf(R.id.sectionDanger), false, group = ModuleGroup.CONTROL),
         // 06 平台对接
@@ -310,6 +309,8 @@ class MainActivity : AppCompatActivity() {
     private var bluetoothOpen = false
     private var realtimeStreamOn = false
     private var greenStreamOn = false
+    /** 当前绿光流频率（25/50/100），仅用于数据面板标注。 */
+    private var greenStreamHz = 50
     /** OSA持续监测会话：由SDK的startOsaRealtime开启，10小时到点自动关闭。 */
     private var osaRealtimeOn = false
     private var activeCommand: String? = null
@@ -614,6 +615,18 @@ class MainActivity : AppCompatActivity() {
         manager.onPacket = { packet ->
             if (connectedId != null && packet.kind == "battery" && packet.status == "data") {
                 updateBatteryDisplay(packet)
+            }
+            // 绿光流（协议 §2.42）：原始 u32 ADC 样本，量纲与实时四项不同，单独驱动绿光波形与数据面板。
+            if (packet.kind == "greenLight" && packet.samples.isNotEmpty()) {
+                packet.samples.forEach { chartView.addGreenSample(it.toFloat()) }
+                if (currentModule >= 0 && modules[currentModule].stream) {
+                    val preview = packet.samples.take(6).joinToString(",")
+                    lastDockDetail = L10n.t(
+                        "绿光 ${greenStreamHz}Hz：本包 ${packet.samples.size} 样本 · 前值 [$preview,…]（原始ADC，非心率/血氧）",
+                        "Green ${greenStreamHz}Hz: ${packet.samples.size} samples · first [$preview,...] (raw ADC, not HR/SpO2)"
+                    )
+                    tvDockDetail.text = lastDockDetail
+                }
             }
             // 实时流 / OSA 持续监测：协议 §2.32 的 4 项数据全部展示，不打断日志输出
             if (packet.kind == "realtime" && packet.status != "stopped") {
@@ -922,7 +935,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         // 测量模式 / 开关
-        // 测量模式节只保留模式配置与运动场景；OSA 进入/退出/状态统一收敛到 07 OSA监测模块，避免两处重复入口。
+        // 测量模式节保留模式配置、运动场景与当前模式查询；OSA 进入/退出/状态按钮已从 Demo 移除。
         section(R.id.sectionMode, "10 测量模式与场景") {
             cmdButton("读取测量模式") { sdk.getMeasurementModes() }
             cmdButton("设置模式(全开)") { sdk.setMeasurementModes(listOf(1, 1, 1, 1, 1, 1, 1)) }
@@ -976,6 +989,16 @@ class MainActivity : AppCompatActivity() {
                 runAsyncAction(btn, "开启绿光流 50Hz") { finish ->
                     manager.startGreenLight(50) { err ->
                         greenStreamOn = err.isEmpty()
+                        if (err.isEmpty()) { greenStreamHz = 50; chartView.clear() }
+                        finish(err.isEmpty())
+                    }
+                }
+            }
+            command("开启绿光流 100Hz", streamKey = STREAM_GREEN) { btn ->
+                runAsyncAction(btn, "开启绿光流 100Hz") { finish ->
+                    manager.startGreenLight(100) { err ->
+                        greenStreamOn = err.isEmpty()
+                        if (err.isEmpty()) { greenStreamHz = 100; chartView.clear() }
                         finish(err.isEmpty())
                     }
                 }
@@ -983,22 +1006,22 @@ class MainActivity : AppCompatActivity() {
             command("停止绿光流", streamKey = STREAM_GREEN) { btn ->
                 runAsyncAction(btn, "停止绿光流") { finish ->
                     manager.stopGreenLight { err ->
-                        if (err.isEmpty()) greenStreamOn = false
+                        if (err.isEmpty()) {
+                            greenStreamOn = false
+                            // SDK 停止绿光流会主动断开 GATT（三端一致的设计约束），且主动断连
+                            // 不触发 SDK 内建重连 → Demo 必须主动重连，否则后续测量全部 NOT_READY。
+                            reconnectAfterGreenStop()
+                        }
                         finish(err.isEmpty())
                     }
                 }
             }
         }
 
-        // OSA 独立监测模块：全部按钮直接调用现有 SDK 已实现的 OSA 能力。
-        // - 底层命令：enterOsahs / exitOsahs / getCurrentMode / getModeHistory
-        // - 独立会话：startOsaRealtime（10h 自动关）/ stopOsaRealtime / 状态读取
+        // OSA 独立监测模块：仅保留持续监测会话入口。
+        // - 独立会话：startOsaRealtime（10h 自动关）/ stopOsaRealtime
+        // - enterOsahs / exitOsahs / getCurrentMode / getModeHistory / 状态读取已从本页移除
         section(R.id.sectionOsa, "07 OSA持续监测（SDK独立能力）") {
-            // —— SDK 底层 OSA 模式命令 ——
-            cmdButton("进入OSA enterOsahs") { sdk.enterOsahs() }
-            cmdButton("退出OSA exitOsahs") { sdk.exitOsahs() }
-            cmdButton("当前模式 getCurrentMode") { sdk.getCurrentMode() }
-            cmdButton("模式/OSA历史 getModeHistory") { sdk.getModeHistory() }
             // —— SDK 独立 OSA 持续监测会话（进入 OSA + 开 0x85 实时流，10h 自动关）——
             command("开启OSA持续监测(10h)", streamKey = STREAM_OSA) { btn ->
                 runAsyncAction(btn, "开启OSA持续监测(10h)") { finish ->
@@ -1016,7 +1039,6 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
             }
-            button("读取OSA监测状态(同步)") { manager.readOsaRealtimeStatus() }
             button("OSA功能与SDK说明") { showOsaSdkGuide() }
         }
 
@@ -1194,7 +1216,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     /** adb直连验证入口；权限就绪后由 onCreate 或 onRequestPermissionsResult 调用。 */
-    private fun doConnectMac(mac: String, isAutoRetry: Boolean = false) {
+    private fun doConnectMac(
+        mac: String,
+        isAutoRetry: Boolean = false,
+        onResult: ((Boolean) -> Unit)? = null
+    ) {
         if (!isAutoRetry) suppressAutoReconnectForScanSession = false
         manager.open { err ->
             if (err.isEmpty()) manager.connect(mac) { connErr ->
@@ -1208,16 +1234,67 @@ class MainActivity : AppCompatActivity() {
                     readBatteryAfterConnect()
                     readVersionInfoAfterConnect()
                     refreshUi()
+                    onResult?.invoke(true)
                 } else if (isAutoRetry) {
                     // 自动重连失败（如蓝牙暂时关闭/戒指未就绪）：继续退避重试。
                     scheduleAutoReconnect()
+                    onResult?.invoke(false)
+                } else {
+                    onResult?.invoke(false)
                 }
             } else {
                 appendLog("[连接验证] open 失败：$err")
                 // 蓝牙尚未恢复等场景：自动重连上下文下继续退避，而不是只试一次就放弃。
                 if (isAutoRetry) scheduleAutoReconnect()
+                onResult?.invoke(false)
             }
         }
+    }
+
+    /**
+     * 停止绿光流后恢复会话。
+     *
+     * SDK 的 stopGreenLight 写完 AA 70 07 后会主动断开 GATT（Android/iOS/UTS 三端一致的设计约束，
+     * SDK 文档明确写「停止绿光流并断开 GATT，之后需重新 connect」）。主动断连会被 SDK 标记为
+     * manualDisconnect，因此不会触发内建自动重连；本 Demo 的 scheduleAutoReconnect() 又是空实现，
+     * 若此处不主动重连，戒指断开后不会回来，后续任何测量都会 NOT_READY，表现为「无法再次测量」。
+     *
+     * 这里用最近连接目标重连并复用标准状态恢复（connectedId / 电量 / 版本 / UI），
+     * 让用户停止绿光后可以直接继续其他测量，无需手动重连。不改动 SDK 行为。
+     */
+    private fun reconnectAfterGreenStop() {
+        val target = lastConnectTarget
+        if (target.isNullOrEmpty()) {
+            appendLog("[绿光停流] 无最近连接目标，跳过自动重连（可手动点设备重连）")
+            return
+        }
+        appendLog("[绿光停流] SDK 按设计断开 GATT，Demo 主动重连 $target 以恢复后续测量")
+        setDockDetail(L10n.t(
+            "绿光流已停止（SDK 按设计断开 GATT），正在自动重连以恢复后续测量…",
+            "Green stream stopped (SDK disconnects by design); auto-reconnecting to resume measurements..."
+        ))
+        // done 回调先于 disconnected 状态回调触发；延迟到状态落定后的下一帧再 connect，
+        // 避免 connect 与状态回调里的 connectedId=false 竞争。
+        mainHandler.postDelayed({
+            if (isFinishing || target.isEmpty()) return@postDelayed
+            // connect 完成后统一走标准恢复流程，避免与 doConnectMac 逻辑分叉；
+            // 面板文案在实际连接结果回调里回写，不用固定延时猜测重连耗时（真机约 1.1 秒）。
+            doConnectMac(target, isAutoRetry = true) { ok ->
+                if (ok) {
+                    appendLog("[绿光停流] 已恢复连接，可继续其他测量")
+                    setDockDetail(L10n.t(
+                        "绿光流已停止并已自动重连，可以继续其他测量。",
+                        "Green stream stopped and auto-reconnected; ready for further measurements."
+                    ))
+                } else {
+                    appendLog("[绿光停流] 自动重连失败，需手动重连")
+                    setDockDetail(L10n.t(
+                        "绿光流已停止，自动重连失败；请点击已连接设备手动重连后再测量。",
+                        "Green stream stopped; auto-reconnect failed. Tap the device to reconnect manually before measuring."
+                    ))
+                }
+            }
+        }, 250L)
     }
 
     /**
@@ -4546,15 +4623,9 @@ class MainActivity : AppCompatActivity() {
     private fun showOsaSdkGuide() {
         val body = L10n.t(
             "【本模块可调的 SDK 方法（均为现有能力）】\n" +
-                "· 进入OSA enterOsahs：AA EE 00，进入 OSA 监测模式。\n" +
-                "· 退出OSA exitOsahs：AA ED 00，退出 OSA 监测模式。\n" +
-                "· 当前模式 getCurrentMode：读取设备当前 7 位测量模式。\n" +
-                "· 模式/OSA历史 getModeHistory：AA EB 00，SDK 一次请求自动收齐多包。\n" +
                 "· 开启OSA持续监测(10h)：SDK startOsaRealtime，内部组合 AA EE 00 + AA 85 01，" +
                 "数据经实时包持续输出，默认 10 小时到点由 SDK 自动下发关闭。\n" +
-                "· 停止OSA持续监测：SDK stopOsaRealtime，AA 85 02 + AA ED 00。\n" +
-                "· 读取OSA监测状态(同步)：SDK isOsaRealtimeActive / osaRealtimeRemainingMs，" +
-                "只反映本 SDK 会话，不代表设备模式位。\n\n" +
+                "· 停止OSA持续监测：SDK stopOsaRealtime，AA 85 02 + AA ED 00。\n\n" +
                 "【结束原因回调】\n" +
                 "· onOsaRealtimeEnd 回传 auto（到点自动关）/ manual（主动关）/ disconnected（断连）。\n\n" +
                 "【实时输出字段（固件协议 §2.32，AA 85 00）】\n" +
@@ -4565,15 +4636,9 @@ class MainActivity : AppCompatActivity() {
                 "· SDK 不内置 OSA 医学算法与报告；历史字段投影在 App 侧，报告由云端计算。" +
                 "OSA 持续监测期间实时包会持续回传，故本模块使用动态图表展示。",
             "【SDK methods callable here (all existing capabilities)】\n" +
-                "· Enter OSA enterOsahs: AA EE 00, enter OSA monitoring mode.\n" +
-                "· Exit OSA exitOsahs: AA ED 00, exit OSA monitoring mode.\n" +
-                "· Current mode getCurrentMode: read the device 7-bit measurement mode.\n" +
-                "· Mode/OSA history getModeHistory: AA EB 00; SDK auto-reassembles all packets in one request.\n" +
                 "· Start OSA monitor (10h): SDK startOsaRealtime, internally AA EE 00 + AA 85 01," +
                 " data streams continuously via realtime packets, auto-stopped by SDK after 10 hours.\n" +
-                "· Stop OSA monitor: SDK stopOsaRealtime, AA 85 02 + AA ED 00.\n" +
-                "· Read OSA monitor status: SDK isOsaRealtimeActive / osaRealtimeRemainingMs," +
-                " reflects this SDK session only, not the device mode bit.\n\n" +
+                "· Stop OSA monitor: SDK stopOsaRealtime, AA 85 02 + AA ED 00.\n\n" +
                 "【End-reason callback】\n" +
                 "· onOsaRealtimeEnd returns auto (timeout) / manual (stopped) / disconnected.\n\n" +
                 "【Realtime fields (firmware protocol §2.32, AA 85 00)】\n" +
@@ -4970,7 +5035,7 @@ class MainActivity : AppCompatActivity() {
         if (m.stream) tvDockDetail.text = lastDockDetail else chartView.clear()
         findViewById<android.widget.ScrollView>(R.id.pageScroll).scrollTo(0, 0)
         val sdkLabel = when {
-            R.id.sectionOsa in m.sections -> "startOsaRealtime / enterOsahs"
+            R.id.sectionOsa in m.sections -> "startOsaRealtime"
             m.stream -> "开启实时流 startRealtime"
             R.id.sectionVersion in m.sections -> "版本详情"
             else -> "设备信息 getDeviceInfo"
@@ -5047,6 +5112,7 @@ class MainActivity : AppCompatActivity() {
         tvDockDetail.text = lastDockDetail
         chartView.emptyText = L10n.t("等待实时数据…", "Waiting for stream data...")
         chartView.motionLabel = L10n.t("运动量", "Motion")
+        chartView.greenLabel = L10n.t("绿光 ADC", "Green ADC")
         updateFullscreenButtonText()
         chartView.invalidate()
         buildLegend()

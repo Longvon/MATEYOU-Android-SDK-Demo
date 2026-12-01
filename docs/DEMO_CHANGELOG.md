@@ -2,7 +2,63 @@
 
 > 由 `scripts/bump-version.cjs` 从 `version.json` 生成，请勿手工编辑。版本号唯一真相源：`version.json`。
 
-当前版本：**1.13.45 (105)** · 发布日期：2026-12-01 · 对应 SDK：**0.4.4**
+当前版本：**1.13.51 (111)** · 发布日期：2026-12-01 · 对应 SDK：**0.4.4**
+
+## 1.13.51 (111) — 2026-12-01
+
+- 移除首页设备控制下的测量模式入口
+- EN: Remove measurement mode card from device control group
+
+- 首页05设备控制分组删除10测量模式导航卡片，分组描述同步为高级命令与设备动作；SDK能力与帮助词条保留
+  - EN: Remove the 10 measurement mode card from home device-control group
+  - EN: update group subtitle
+  - EN: SDK capability and help entries remain
+
+## 1.13.50 (110) — 2026-12-01
+
+- 同步OSA模块首页副标题
+- EN: Sync OSA module home subtitle
+
+- 首页OSA监测卡片副标题改为持续监测与实时数据，移除已删除按钮的旧描述
+  - EN: Update home OSA card subtitle to continuous monitoring and live data, removing descriptions of deleted buttons
+
+## 1.13.49 (109) — 2026-12-01
+
+- OSA监测页移除底层命令与状态按钮
+- EN: Remove low-level command and status buttons from OSA monitor page
+
+- 删除进入OSA、退出OSA、当前模式、模式/OSA历史、读取OSA监测状态五个按钮；OSA页仅保留开启/停止持续监测与说明入口，SDK能力保留
+  - EN: Remove enter/exit OSA, current mode, mode/OSA history and OSA status buttons from the OSA monitor page
+  - EN: keep only start/stop monitoring and guide entries, SDK capabilities remain
+
+## 1.13.48 (108) — 2026-12-01
+
+- 绿光停流重连结果文案改为回调驱动
+- EN: Drive green-stop reconnect message from connect callback
+
+- 修复停止绿光流自动重连提示被固定延时吞掉的问题，改为在连接结果回调里回写数据面板
+  - EN: Fix auto-reconnect message being skipped by fixed delay
+  - EN: write data panel from actual connect callback
+
+## 1.13.47 (107) — 2026-12-01
+
+- 修复停止绿光流后无法继续测量
+- EN: Fix inability to measure after stopping green light stream
+
+- 停止绿光流 SDK 会主动断连且不触发内建重连；Demo 在停止成功后主动重连最近设备并恢复会话，避免后续测量 NOT_READY；同步帮助/README 说明渠道集成需自行 connect
+  - EN: SDK disconnects GATT on green-light stop without built-in reconnect
+  - EN: Demo now proactively reconnects the last device to resume measurements
+  - EN: sync help/README for channel integrators
+
+## 1.13.46 (106) — 2026-12-01
+
+- 数据流新增绿光100Hz测试并修复绿光数据可见
+- EN: Add green-light 100Hz test and fix green data visibility
+
+- 数据流页面补充开启绿光流100Hz按钮；绿光原始样本(kind=greenLight)接入数据面板与绿光单曲线图表，解决点击绿光流图表无显示；帮助词条同步，说明SDK仅有绿光0xDD无红光流
+  - EN: Add green-light 100Hz button
+  - EN: wire greenLight raw samples into data panel and a dedicated single-curve chart
+  - EN: sync help, note SDK has only green 0xDD and no red-light stream
 
 ## 1.13.45 (105) — 2026-12-01
 

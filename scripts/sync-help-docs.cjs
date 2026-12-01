@@ -141,7 +141,9 @@ const HIDDEN_COMMANDS = new Set([
   'getRespiration', 'getHrv', 'getTouch',
   // startRealtime/stopRealtime 单条命令在当前固件不可用，Demo 通过 startOsaRealtime/stopOsaRealtime
   // 的组合命令暴露（见「开启实时流」「停止实时流」帮助词条），不再单列原始命令。
-  'startRealtime', 'stopRealtime'
+  'startRealtime', 'stopRealtime',
+  // OSA 监测页已移除底层模式按钮；SDK 能力保留，但不作为 Demo 帮助词条暴露。
+  'enterOsahs', 'exitOsahs'
 ])
 
 const entries = {}
