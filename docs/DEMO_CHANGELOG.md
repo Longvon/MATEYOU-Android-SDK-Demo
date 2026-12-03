@@ -2,7 +2,23 @@
 
 > 由 `scripts/bump-version.cjs` 从 `version.json` 生成，请勿手工编辑。版本号唯一真相源：`version.json`。
 
-当前版本：**1.13.51 (111)** · 发布日期：2026-12-01 · 对应 SDK：**0.4.4**
+当前版本：**1.13.53 (113)** · 发布日期：2026-12-02 · 对应 SDK：**0.4.7**
+
+## 1.13.53 (113) — 2026-12-02
+
+- 版本更新（patch）
+
+- 接入 SDK 0.4.7 AAR：RingCloud 渠道凭证构造必填
+  - EN: Integrate SDK 0.4.7 AAR: channel credentials required in RingCloud constructor
+
+## 1.13.52 (112) — 2026-12-01
+
+- 修正体温与体表温度显示顺序
+- EN: Fix body temperature and skin temperature display order
+
+- 体温弹窗按真机语义展示：celsius 为体表温度，skinCelsius 为体温；同步帮助词条与验证报告标注，SDK 解析与字段契约不变
+  - EN: Temperature dialog now follows real-device semantics: celsius is skin temperature and skinCelsius is body temperature
+  - EN: help and validation note updated, SDK parsing and field contract unchanged
 
 ## 1.13.51 (111) — 2026-12-01
 

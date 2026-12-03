@@ -185,6 +185,9 @@ object CloudSession {
         apiBaseUrl = apiBase(),
         appName = appName(),
         timeZone = timeZone(),
+        // SDK 0.4.7 业务接口强制渠道公共头；与渠道查询共用同一组已保存凭证。
+        accessKey = channelAccessKey(),
+        accessSecret = channelAccessSecret(),
         tokenMinutes = tokenMinutes(),
         language = language(),
         appVersion = appVersion

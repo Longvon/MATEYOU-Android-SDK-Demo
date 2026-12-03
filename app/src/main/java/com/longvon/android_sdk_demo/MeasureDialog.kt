@@ -203,13 +203,15 @@ class MeasureDialog(private val context: Context) {
             ).joinToString("\n")
 
             "temperature" -> {
+                // 真机 01.08.05 + Android AAR 0.4.4：celsius 实际为体表温度（皮温），
+                // skinCelsius 实际为体温。字段名沿用 SDK 契约，这里按真机语义展示，不按字段名直译。
                 val c = v["celsius"] ?: Double.NaN
                 if (c <= 0.0) {
                     "温度为进度值（0℃），未取得有效读数，请重新测量"
                 } else {
                     buildString {
-                        append("体温  ${fmt(c, 1)} ℃")
-                        v["skinCelsius"]?.let { append("\n皮肤温度  ${fmt(it, 1)} ℃") }
+                        append("体表温度  ${fmt(c, 1)} ℃")
+                        v["skinCelsius"]?.let { append("\n体温  ${fmt(it, 1)} ℃") }
                     }
                 }
             }

@@ -311,6 +311,13 @@ class MainActivity : AppCompatActivity() {
     private var greenStreamOn = false
     /** 当前绿光流频率（25/50/100），仅用于数据面板标注。 */
     private var greenStreamHz = 50
+    /**
+     * 绿光 ADC 拆分口径（仅 Demo 展示层，不改 SDK samples 的 u32 契约）：
+     * 0 = 原始 u32（协议 §2.42 口径）；1 = 小端高低16位（AC=低16有符号, DC=高16无符号）；
+     * 2 = 大端前后2字节（AC=前2字节有符号, DC=后2字节无符号）。
+     * 协议未定义 AC/DC，做成可切换由客户按固件实际口径自选。
+     */
+    private var greenSplitMode = 0
     /** OSA持续监测会话：由SDK的startOsaRealtime开启，10小时到点自动关闭。 */
     private var osaRealtimeOn = false
     private var activeCommand: String? = null
@@ -616,15 +623,31 @@ class MainActivity : AppCompatActivity() {
             if (connectedId != null && packet.kind == "battery" && packet.status == "data") {
                 updateBatteryDisplay(packet)
             }
-            // 绿光流（协议 §2.42）：原始 u32 ADC 样本，量纲与实时四项不同，单独驱动绿光波形与数据面板。
+            // 绿光流（协议 §2.42）：4 字节小端 u32；协议未定义 AC/DC，按用户所选口径展示。
+            // SDK samples 仍是原始 u32，拆分只在 Demo 展示层，不改变已交付契约。
             if (packet.kind == "greenLight" && packet.samples.isNotEmpty()) {
-                packet.samples.forEach { chartView.addGreenSample(it.toFloat()) }
+                val split = splitGreenAcDc(packet.raw, greenSplitMode)
+                // 图表按当前口径画：原始模式画 u32，拆分模式画 AC 分量。
+                val plot = if (greenSplitMode == 0) split.rawU32.map { it.toFloat() } else split.ac.map { it.toFloat() }
+                plot.forEach { chartView.addGreenSample(it) }
                 if (currentModule >= 0 && modules[currentModule].stream) {
-                    val preview = packet.samples.take(6).joinToString(",")
-                    lastDockDetail = L10n.t(
-                        "绿光 ${greenStreamHz}Hz：本包 ${packet.samples.size} 样本 · 前值 [$preview,…]（原始ADC，非心率/血氧）",
-                        "Green ${greenStreamHz}Hz: ${packet.samples.size} samples · first [$preview,...] (raw ADC, not HR/SpO2)"
-                    )
+                    lastDockDetail = when (greenSplitMode) {
+                        0 -> {
+                            val p = split.rawU32.take(4).joinToString(",")
+                            L10n.t(
+                                "绿光 ${greenStreamHz}Hz：本包 ${packet.samples.size} 样本 · 原始u32 [$p,…]（协议§2.42 小端口径，未拆AC/DC）",
+                                "Green ${greenStreamHz}Hz: ${packet.samples.size} samples · raw u32 [$p,...] (protocol §2.42 LE, no AC/DC split)"
+                            )
+                        }
+                        else -> {
+                            val a = split.ac.take(6).joinToString(",")
+                            val d = split.dc.take(6).joinToString(",")
+                            L10n.t(
+                                "绿光 ${greenStreamHz}Hz：本包 ${packet.samples.size} 样本 · 口径[${greenSplitName()}] · AC [$a,…] · DC [$d,…]",
+                                "Green ${greenStreamHz}Hz: ${packet.samples.size} samples · mode[${greenSplitName()}] · AC [$a,...] · DC [$d,...]"
+                            )
+                        }
+                    }
                     tvDockDetail.text = lastDockDetail
                 }
             }
@@ -1249,6 +1272,53 @@ class MainActivity : AppCompatActivity() {
                 onResult?.invoke(false)
             }
         }
+    }
+
+    /**
+     * 绿光 4 字节样本拆分（仅 Demo 展示层，SDK samples 仍是原始 u32）。
+     * 协议 §2.42 只定义「4 字节小端 u32」，未定义 AC/DC，故提供三种口径由客户自选：
+     * - mode 0 原始 u32：直接展示 4 字节小端组装值（协议原文口径）。
+     * - mode 1 小端高低16位：AC=低16位有符号int16（raw[0]|raw[1]<<8），DC=高16位无符号uint16（raw[2]|raw[3]<<8）。
+     * - mode 2 大端前后2字节：AC=前2字节有符号int16（raw[0]<<8|raw[1]），DC=后2字节无符号uint16（raw[2]<<8|raw[3]）。
+     * 返回 Triple(原始u32列表, AC列表, DC列表)；原始/AC/DC 均为每样本一项。
+     */
+    private data class GreenSplit(val rawU32: List<Long>, val ac: List<Int>, val dc: List<Int>)
+
+    private fun splitGreenAcDc(raw: List<Int>, mode: Int): GreenSplit {
+        val u32s = mutableListOf<Long>()
+        val acs = mutableListOf<Int>()
+        val dcs = mutableListOf<Int>()
+        var i = 0
+        while (i + 3 < raw.size) {
+            val b0 = raw[i]; val b1 = raw[i + 1]; val b2 = raw[i + 2]; val b3 = raw[i + 3]
+            // 协议口径：4 字节小端 u32
+            val u32 = (b0 + b1 * 256L + b2 * 65536L + b3 * 16777216L)
+            u32s += u32
+            val (ac, dc) = when (mode) {
+                1 -> { // 小端：低16位=AC，高16位=DC
+                    val lo = b0 + (b1 shl 8)
+                    val hi = b2 + (b3 shl 8)
+                    (if (lo and 0x8000 != 0) lo - 0x10000 else lo) to hi
+                }
+                2 -> { // 大端：前2字节=AC，后2字节=DC
+                    val front = (b0 shl 8) or b1
+                    val back = (b2 shl 8) or b3
+                    (if (front and 0x8000 != 0) front - 0x10000 else front) to back
+                }
+                else -> 0 to 0 // 原始模式不拆 AC/DC
+            }
+            acs += ac
+            dcs += dc
+            i += 4
+        }
+        return GreenSplit(u32s, acs, dcs)
+    }
+
+    /** 当前拆分口径的简短名称，用于图表图例与数据面板。 */
+    private fun greenSplitName(): String = when (greenSplitMode) {
+        1 -> L10n.t("小端16位(AC低/DC高)", "LE 16-bit (AC low/DC high)")
+        2 -> L10n.t("大端2字节(AC前/DC后)", "BE 2-byte (AC front/DC back)")
+        else -> L10n.t("原始u32", "Raw u32")
     }
 
     /**
@@ -4361,6 +4431,7 @@ class MainActivity : AppCompatActivity() {
                 settings.apiBaseUrl.trim(),
                 settings.appName.trim(),
                 settings.timeZone.trim().ifBlank { "Asia/Shanghai" },
+                settings.accessKey.trim(), settings.accessSecret.trim(),
                 settings.appVersion,
                 settings.language.trim().ifBlank { "zh" },
                 15000
@@ -5112,7 +5183,7 @@ class MainActivity : AppCompatActivity() {
         tvDockDetail.text = lastDockDetail
         chartView.emptyText = L10n.t("等待实时数据…", "Waiting for stream data...")
         chartView.motionLabel = L10n.t("运动量", "Motion")
-        chartView.greenLabel = L10n.t("绿光 ADC", "Green ADC")
+        chartView.greenLabel = L10n.t("绿光 AC", "Green AC")
         updateFullscreenButtonText()
         chartView.invalidate()
         buildLegend()

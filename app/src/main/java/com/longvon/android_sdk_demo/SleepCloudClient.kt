@@ -22,6 +22,9 @@ data class SleepCloudSettings(
     val apiBaseUrl: String,
     val appName: String = "",
     val timeZone: String = "Asia/Shanghai",
+    /** SDK 0.4.7 起业务接口强制渠道公共头；由 CloudSession 从渠道配置快照注入。 */
+    val accessKey: String = "",
+    val accessSecret: String = "",
     /** 官方 get-token 响应 expires_in 单位为分钟（示例 10080 = 7 天），不能固定写 60。 */
     val tokenMinutes: Int = 10080,
     val language: String = "zh",
@@ -57,6 +60,7 @@ class SleepCloudClient(private val settings: SleepCloudSettings) {
                     settings.apiBaseUrl.trim(),
                     settings.appName.trim(),
                     settings.timeZone.trim().ifBlank { "Asia/Shanghai" },
+                    settings.accessKey.trim(), settings.accessSecret.trim(),
                     settings.appVersion,
                     settings.language.trim().ifBlank { "zh" },
                     15000
@@ -192,6 +196,7 @@ class SleepCloudClient(private val settings: SleepCloudSettings) {
                     settings.apiBaseUrl.trim(),
                     settings.appName.trim(),
                     settings.timeZone.trim().ifBlank { "Asia/Shanghai" },
+                    settings.accessKey.trim(), settings.accessSecret.trim(),
                     settings.appVersion,
                     settings.language.trim().ifBlank { "zh" },
                     15000

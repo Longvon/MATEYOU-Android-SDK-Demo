@@ -1,11 +1,38 @@
 {
   "schemaVersion": 1,
   "generatedBy": "scripts/bump-version.cjs",
-  "currentVersion": "1.13.51",
-  "currentCode": 111,
-  "releasedAt": "2026-12-01",
-  "sdkVersion": "0.4.4",
+  "currentVersion": "1.13.53",
+  "currentCode": 113,
+  "releasedAt": "2026-12-02",
+  "sdkVersion": "0.4.7",
   "history": [
+    {
+      "versionName": "1.13.53",
+      "versionCode": 113,
+      "date": "2026-12-02",
+      "summary": "版本更新（patch）",
+      "summaryEn": "",
+      "changes": [
+        "接入 SDK 0.4.7 AAR：RingCloud 渠道凭证构造必填"
+      ],
+      "changesEn": [
+        "Integrate SDK 0.4.7 AAR: channel credentials required in RingCloud constructor"
+      ]
+    },
+    {
+      "versionName": "1.13.52",
+      "versionCode": 112,
+      "date": "2026-12-01",
+      "summary": "修正体温与体表温度显示顺序",
+      "summaryEn": "Fix body temperature and skin temperature display order",
+      "changes": [
+        "体温弹窗按真机语义展示：celsius 为体表温度，skinCelsius 为体温；同步帮助词条与验证报告标注，SDK 解析与字段契约不变"
+      ],
+      "changesEn": [
+        "Temperature dialog now follows real-device semantics: celsius is skin temperature and skinCelsius is body temperature",
+        "help and validation note updated, SDK parsing and field contract unchanged"
+      ]
+    },
     {
       "versionName": "1.13.51",
       "versionCode": 111,

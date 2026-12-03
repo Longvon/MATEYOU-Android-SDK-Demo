@@ -331,9 +331,10 @@
       "sdkMethod": "RingSdk.commands.getTemperature",
       "intro": "发起一次体温测量。该命令码可从配置 temperatureCommand 覆盖（默认 0x51，可选 0x0F），SDK 使用长测量超时。",
       "params": "无",
-      "response": "体温数值与测量状态。",
+      "response": "体表温度、体温数值与测量状态。",
       "notes": [
-        "体温测量耗时较长，使用 measurementTimeoutMs（默认 75 秒）而非普通命令超时。"
+        "体温测量耗时较长，使用 measurementTimeoutMs（默认 75 秒）而非普通命令超时。",
+        "真机 01.08.05 + Android AAR 0.4.4 实测：字段 celsius 为体表温度（皮温），skinCelsius 为体温；Demo 已按实际语义展示，未按字段名直译。"
       ],
       "tips": []
     },

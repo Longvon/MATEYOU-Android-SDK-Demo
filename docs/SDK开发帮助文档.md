@@ -1,6 +1,6 @@
 # MATEYOU SDK 开发帮助文档
 
-> 由 `scripts/sync-help-docs.cjs` 自动生成，SDK 版本 **0.4.4**。请勿手工编辑本文件；修改 `docs/help_entries.json` 后重新运行同步脚本。
+> 由 `scripts/sync-help-docs.cjs` 自动生成，SDK 版本 **0.4.7**。请勿手工编辑本文件；修改 `docs/help_entries.json` 后重新运行同步脚本。
 
 App 内每个操作按钮旁的「?」图标读取的是 `app/src/main/assets/help/ring_help.json`，内容由本脚本同步生成，与本文一致。
 
@@ -258,8 +258,9 @@ App 内每个操作按钮旁的「?」图标读取的是 `app/src/main/assets/he
 - **命令**：`AA 51 00`
 - **功能**：发起一次体温测量。该命令码可从配置 temperatureCommand 覆盖（默认 0x51，可选 0x0F），SDK 使用长测量超时。
 - **参数**：无
-- **返回/回包**：体温数值与测量状态。
+- **返回/回包**：体表温度、体温数值与测量状态。
 - **注意**：体温测量耗时较长，使用 measurementTimeoutMs（默认 75 秒）而非普通命令超时。
+- **注意**：真机 01.08.05 + Android AAR 0.4.4 实测：字段 celsius 为体表温度（皮温），skinCelsius 为体温；Demo 已按实际语义展示，未按字段名直译。
 
 ### 快速检测
 
