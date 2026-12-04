@@ -1,4 +1,6 @@
-# MATEYOU SDK 测试 Demo
+# MATEYOU-Android-SDK-Demo
+
+> **目录与命名**：本工程根目录为 `D:/works/v19/MATEYOU-Android-SDK-Demo`（旧名 `Android-SDK-Demo`），Gradle 项目名 `MATEYOU-Android-SDK-Demo`，打包后 App 显示名 `MATEYOU-T`（`applicationId` 仍为 `com.longvon.android_sdk_demo`，保证真机覆盖安装）。配套 SDK 工程为 `D:/works/v19/MATEYOU-SDK`（旧名 `v19sdk`）。下文及历史文档中的旧目录名均指同一工程；`v19-ring-sdk-*.aar` / `v19-ring-sdk-demo-*.apk` 为产物文件名，未随项目名改动。
 
 一个基于 `v19-ring-sdk-0.4.7.aar` 的原生 Android 测试 App（当前版本 **1.13.57**），用来在真机上验证戒指 SDK 的全部主要能力。采用科技 / 医疗 / 健康管理风格：**首页常驻「会话控制」（权限 / Open / 扫描 / 断开 / 重建 / 连接优先级）与设备列表**，其余 13 个模块按六阶段调试流程（连接与准备 / 设备识别 / 实时采集 / 历史数据 / 设备控制 / 平台对接）以导航卡片呈现，编号 02–14 连续，点击进入二级页面；二级页支持右→左滑动返回首页，首页禁用滑动防误退。单次命令在底部数据面板显示字段详情与原始帧，连续数据（实时流 / OSA）显示动态折线图表；页面同时展示 SDK 调用路径与介绍，并支持中英文一键切换。连接后顶部显示电量与「戒指固件 / SDK / Demo」版本摘要，按钮按状态着色，日志仍在独立终端窗口。扫描按设备数量智能连接（1 台自动连、多台优先连最近用过的），手动点击设备自动切换。新增「版本管理」模块集中查看版本详情与历史；根目录 `version.json` 是版本号唯一真相源，每次更新必须递增版本并记录变更。
 
@@ -9,7 +11,7 @@
   - 0.4.1 新增结构化日志 `setLogSink` / `logEvent`（敏感字段脱敏）；0.4.2 修复写失败后自动重连退避链断裂；0.4.3 四端对齐系统蓝牙开关 `getBluetoothState` / `requestEnableBluetooth` / `onBluetoothStateChange` / `offBluetoothStateChange`；0.4.4 修复拒绝帧 FE 误判、软复位联动底层写取消、Swift 删除白名单、鸿蒙 HAR 入口纳入门禁、退避硬上限与独立 reconnectEpoch；0.4.5/0.4.6 修复 iOS 被动断连与 `0x5C` 长测量超时；**0.4.7** 原生 `RingCloud` 渠道凭证必填、`0xEC` 兼容 3/4 字节帧并新增只读 `queryOsaMode()`、连接阶段 `CONNECTING` 上报去重。
   - Demo 1.13.56/57 配套：首次连接配对引导与系统已连接识别（见 `docs/首次连接友好化说明.md`）；OSA 页进入时按设备真实模式决定开启/停止按钮可用性（见 `docs/OSA按钮态改造说明.md`）。
   - 0.4.0 对齐 UTS 四端真相源：OSA 逐秒 800ms 节流、`requestMtu(251)`、睡眠时段读写（0x5D/0x5F）、通讯检测（0x99）、`deleteHistory` 补齐 0x35/0x36、RRI 历史（0x8A/0x8C）、云端 `appName` 多租户。原生 AAR 的绑定与带设备上传同样校验空 `appName`（`INVALID_CLOUD_CONFIG: appName`）。
-  - 首页与二级页右上角齿轮是「常用配置」，按两套认证体系分组（2026-12-03 按渠道方最新口径调整，详见 `v19sdk/docs/接口变更提单.md` SDK-API-2026-021）：① **个人用户认证**（SDK 用户认证 / 设备绑定 / 健康数据上传）：「账号密码登录」按钮（用「用户唯一标识 + 密码 + accessKey/accessSecret」调 `POST /api/auth/get-token-sdk` 获取个人 Token）、用户唯一标识（调试默认 13994265662，对应 §3 `username` 明文）、密码（用户唯一标识对应，RSA 加密）、个人用户 Token、TimeZone、My-Language 下拉（zh/en）、查询网关。**appName 已从 UI 移除**（get-token-sdk 不要求；绑定/上传所需租户归属标识由 Demo 内部固定 `MATEYOU`）。② **渠道用户认证**（渠道 App 获取平台健康数据结果）：渠道 API 地址、accessKey、accessSecret、**渠道账号**/**渠道密码**（原「渠道后台账号/密码」），以及「获取渠道 Token」按钮（用渠道账号/密码 + accessKey/accessSecret 调 `POST /api/auth/get-channel-token`，Token **仅内存持有、不落盘不显示**）。**验证码 code/uuid 与 RSA 公钥输入框已移除**（公钥按文档 §25 内置）。渠道分组首次打开仍**预填龙汾联调密钥**（accessKey/accessSecret/渠道账号 `LONVONG_API`/密码，来自 `v19sdk/config/ring-channel.local.json`），便于测试服务器对接；一旦保存，此后完全以填写值为准。生产 App 严禁内置渠道密钥。「渠道数据获取」页字段默认读取渠道分组，查询前需先点「获取渠道 Token」完成认证。Token 有效期与上传 API 地址由 Demo 内部固定，界面不可见且不可修改。
+  - 首页与二级页右上角齿轮是「常用配置」，按两套认证体系分组（2026-12-03 按渠道方最新口径调整，详见 `MATEYOU-SDK/docs/接口变更提单.md` SDK-API-2026-021）：① **个人用户认证**（SDK 用户认证 / 设备绑定 / 健康数据上传）：「账号密码登录」按钮（用「用户唯一标识 + 密码 + accessKey/accessSecret」调 `POST /api/auth/get-token-sdk` 获取个人 Token）、用户唯一标识（调试默认 13994265662，对应 §3 `username` 明文）、密码（用户唯一标识对应，RSA 加密）、个人用户 Token、TimeZone、My-Language 下拉（zh/en）、查询网关。**appName 已从 UI 移除**（get-token-sdk 不要求；绑定/上传所需租户归属标识由 Demo 内部固定 `MATEYOU`）。② **渠道用户认证**（渠道 App 获取平台健康数据结果）：渠道 API 地址、accessKey、accessSecret、**渠道账号**/**渠道密码**（原「渠道后台账号/密码」），以及「获取渠道 Token」按钮（用渠道账号/密码 + accessKey/accessSecret 调 `POST /api/auth/get-channel-token`，Token **仅内存持有、不落盘不显示**）。**验证码 code/uuid 与 RSA 公钥输入框已移除**（公钥按文档 §25 内置）。渠道分组首次打开仍**预填龙汾联调密钥**（accessKey/accessSecret/渠道账号 `LONVONG_API`/密码，来自 `MATEYOU-SDK/config/ring-channel.local.json`），便于测试服务器对接；一旦保存，此后完全以填写值为准。生产 App 严禁内置渠道密钥。「渠道数据获取」页字段默认读取渠道分组，查询前需先点「获取渠道 Token」完成认证。Token 有效期与上传 API 地址由 Demo 内部固定，界面不可见且不可修改。
   - ⚠️ 个人认证新增 `password` 字段与当前公开文档 §3（仅 `username`）不一致，属渠道方最新要求、待服务方确认；若服务端不接受，SDK 侧回退为仅 `username`。
   - **连接稳定性完全内建 SDK，渠道 App 零代码**：分阶段连接超时、连接重试、MTU 协商、被动断连自动重连（指数退避 + 抖动）、CCCD ready 边界、连接代数隔离、迟到 MTU 回调守卫，全部在 SDK 内完成。App 只需 `sdk.connect(id)` / `sdk.disconnect()`，无需监听断连或自行编排重连；可选订阅 `onReconnectState` 展示状态。
   - Demo 已暴露入口：睡眠页「设置/读取睡眠时段」、高级命令页「通讯检测 / 删除睡眠基础 0x35 / 删除电量 0x36 / 删除 RRI」，OSA 页逐秒样本在数据流面板呈现。
@@ -49,9 +51,9 @@ docs/
 ├── help_entries.json                       # 人工维护的功能说明目录（新增按钮时在此追加）
 ├── SDK开发帮助文档.md                       # 自动生成的完整开发帮助文档
 ├── DEMO_CHANGELOG.md                       # 自动生成的 Demo 更新日志
-├── V19-Ring-SDK-渠道技术团队接入说明.md     # 对外版：新版 SDK 差异、能力边界与接入步骤
-├── 真机调试报告-1.13.19.md                  # 本轮整机调试：蓝牙开关闭环、渠道九类、缺陷修复
-└── SDK-Demo对接总览-v1.10.14.md              # SDK 与 Demo 整体对接链路（历史基线）
+├── MATEYOU-SDK-渠道技术团队接入说明.md     # 对外版：新版 SDK 差异、能力边界与接入步骤
+├── 新版SDK差异与Demo文档导览.md            # 文档导航与版本差异索引
+└── archive/                                # 历史版本（对接总览 v1.x / 真机调试报告），仅供追溯
 scripts/
 ├── sync-help-docs.cjs                      # 从 SDK 源码同步命令字节/签名并生成文档
 └── bump-version.cjs                        # 版本号递增与版本产物同步
@@ -104,7 +106,7 @@ scripts/
 - **扫描零结果自动直连**：30 秒扫描未发现任何广播时，若有历史连接 MAC 且当前未连接，Demo 会自动直连上次设备（日志标记 `[自动直连]`），让用户无感恢复；只有没有历史 MAC、已连接其他设备，或自动直连也失败时才弹排查指引（充电盒内 / 平放未佩戴 / 广播弱），指引内仍可手动「直连上次设备」。真机验证过「戒指不广播但直连 500ms 就绪」的情况。SDK 0.2.9 扫描还增加设备名前缀（V19/Ring）与 ServiceData UUID 兜底命中，缓解固件广播内容变化导致的漏扫。
 - **测量结束清理**：测量 `request` 完成（拿到最终回包）即代表固件测量已自然结束，此时**不再自动补发 stopMeasurement，保持连接不断开**——真机固件对测量结束后的 `0x70` 停止命令常不回 ACK，自动补发会等满超时触发 `COMMAND_TIMEOUT` 并被 SDK 物理断开 GATT（即"每次测完就断连"的根因）。测量中需要中止时：点「停止当前测量」或「关闭并中止测量」会先断开连接立即取消在途测量，再自动重连并补发停止命令（此路径固件处于测量中，会正常回 ACK）；结果页打开时点「停止当前测量」或「知道了」则直接关闭并释放按钮。SDK 的停止类型覆盖心率(1)、血氧(2)、呼吸率(3)、RRI/HRV(4)、快检(6)；加速度、触摸、体温没有专用停止类型，中断时通过断开重连终止会话。
 - **OSA 持续监测（0.2.6）**：「开启OSA持续监测(10h)」调用 SDK 独立方法，内部按 `AA EE 00` → `AA 85 01` 开启，默认 10 小时到点自动关闭；「停止OSA持续监测」按 `AA 85 02` → `AA ED 00` 无 ACK 写入关闭，避免固件不回 ACK 导致超时断连。结束原因通过 `onOsaRealtimeEnd` 回调区分为 `auto/manual/disconnected`。OSA 页面仅保留这两个会话操作与说明入口，不再暴露进入/退出、当前模式、模式历史与状态读取按钮。
-- **固件版本 fwRevStr（重要）**：根据 `v19sdk/docs/SDK_API对外接口文档.md`，`fwRevStr` 是**数据上传接口的 HTTP Header**（服务端转换为 `firmwareVersion`），其值来自云端已绑定设备列表 `POST /api/system/sdk/devInfo/myDevList` 的 `data[].fwRevStr`；它不是 BLE 命令返回值。本机「版本 getVersion」下发 `AA 73 00`，按 v19app《安卓源码功能对照与SDK缺口》只对应 GATT DIS 软件版本 0x2A28 且明确标注「不等价」，当前真机固件返回拒绝帧 `AA73FE`（errorCode=254，设备拒绝/功能未开启），不是超时、断连或取值错误；Demo 会同时回显 AA 64 00 与 GATT DIS 已读版本。需要固件版本时，应先在 v19app 点「刷新」取得 `fwRevStr`，再用于 `queryFirmware()` 与上传 Header；空版本号会触发服务端 `TooManyResults(500)`。本 Demo 1.10.14 已提供账号密码登录（凭据由使用方自行填写、App 不内置演示账号/密码、本地 RSA 加密）、统一 Token 会话与退出登录，并通过 SDK 0.3.12 的 `RingHistoryUploader` 提供六类历史数据读取上传；但不含云端设备列表查询，因此仍不展示 `fwRevStr`；上传 Header 的固件值使用本 Demo 已读取的同源固件版本。
+- **固件版本 fwRevStr（重要）**：根据 `MATEYOU-SDK/docs/SDK_API对外接口文档.md`，`fwRevStr` 是**数据上传接口的 HTTP Header**（服务端转换为 `firmwareVersion`），其值来自云端已绑定设备列表 `POST /api/system/sdk/devInfo/myDevList` 的 `data[].fwRevStr`；它不是 BLE 命令返回值。本机「版本 getVersion」下发 `AA 73 00`，按 v19app《安卓源码功能对照与SDK缺口》只对应 GATT DIS 软件版本 0x2A28 且明确标注「不等价」，当前真机固件返回拒绝帧 `AA73FE`（errorCode=254，设备拒绝/功能未开启），不是超时、断连或取值错误；Demo 会同时回显 AA 64 00 与 GATT DIS 已读版本。需要固件版本时，应先在 v19app 点「刷新」取得 `fwRevStr`，再用于 `queryFirmware()` 与上传 Header；空版本号会触发服务端 `TooManyResults(500)`。本 Demo 1.10.14 已提供账号密码登录（凭据由使用方自行填写、App 不内置演示账号/密码、本地 RSA 加密）、统一 Token 会话与退出登录，并通过 SDK 0.3.12 的 `RingHistoryUploader` 提供六类历史数据读取上传；但不含云端设备列表查询，因此仍不展示 `fwRevStr`；上传 Header 的固件值使用本 Demo 已读取的同源固件版本。
 - **危险操作**：飞行模式、解绑、恢复出厂，测试时谨慎。
 
 ### 模块导航与数据面板
@@ -213,7 +215,7 @@ scripts/
    ```bash
    node scripts/sync-help-docs.cjs
    ```
-   脚本从 `../v19sdk` 的 `RingProtocol.kt`、`RingSdk.kt` 以及 Demo 的 `RingManager.kt` / `BleDiagnostic.kt` 解析命令字节和方法签名，自动生成 `assets/help/ring_help.json` 与 `docs/SDK开发帮助文档.md`；人工说明不会被覆盖。
+   脚本从 `../MATEYOU-SDK` 的 `RingProtocol.kt`、`RingSdk.kt` 以及 Demo 的 `RingManager.kt` / `BleDiagnostic.kt` 解析命令字节和方法签名，自动生成 `assets/help/ring_help.json` 与 `docs/SDK开发帮助文档.md`；人工说明不会被覆盖。
 3. SDK 调整命令或方法后，重新运行一次脚本即可同步全部按钮说明，无需改 App 代码。
 4. 校验文档是否过期：
    ```bash
@@ -242,5 +244,5 @@ scripts/
 ## 七、从 Demo 到正式 App
 
 - 保留 `RingManager` 的封装思路（单实例、回调主线程、逐包检查 status）。
-- 把按钮式测试替换为业务流程页面；当前「账号密码登录」的账号/密码由使用方自行填写，App 不内置演示凭据，提交后换取 Token（参考 `LongvonSDKAndroid/APP_API_DOC.md`，App mLogin 推荐、SDK get-token 兼容）。Token 通过 `CloudSession` 持久化，绑定/解绑/上传/OTA 查询统一从 `CloudSession.snapshot()` 读取；「退出登录」只清本机 Token 与有效期，云端设备绑定保持不变。睡眠/上传流程见 `docs/SDK-Demo对接总览-v1.10.14.md`；SDK 0.3.12 新增的历史数据同步在「08 云端设备管理 → 历史数据同步上传」中勾选类型后串行读取并上报（注意：云端方法都是阻塞式 HTTP，必须放工作线程）。
+- 把按钮式测试替换为业务流程页面；当前「账号密码登录」的账号/密码由使用方自行填写，App 不内置演示凭据，提交后换取 Token（参考 `LongvonSDKAndroid/APP_API_DOC.md`，App mLogin 推荐、SDK get-token 兼容）。Token 通过 `CloudSession` 持久化，绑定/解绑/上传/OTA 查询统一从 `CloudSession.snapshot()` 读取；「退出登录」只清本机 Token 与有效期，云端设备绑定保持不变。睡眠/上传流程见 `docs/archive/SDK-Demo对接总览-v1.10.14.md`；SDK 0.3.12 新增的历史数据同步在「08 云端设备管理 → 历史数据同步上传」中勾选类型后串行读取并上报（注意：云端方法都是阻塞式 HTTP，必须放工作线程）。
 - 超时/协议错误统一走 `断开 → 重连 → 重发`，命令队列不会自动续传。

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">MATEYOU开发者平台</string>
+    <string name="app_name">MATEYOU-T</string>
     <string name="label_module_nav">模块导航</string>
     <string name="label_module_nav_flow">调试流程 · 按阶段顺序操作</string>
     <string name="label_data_panel">数据面板</string>

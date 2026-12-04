@@ -5,14 +5,14 @@
 //   adb reverse tcp:8787 tcp:8787
 // and set the demo gateway field to http://127.0.0.1:8787
 //
-// Channel credentials are loaded by v19sdk/examples/server/channel.cjs from
+// Channel credentials are loaded by MATEYOU-SDK/examples/server/channel.cjs from
 // config/ring-channel.local.json or RING_CHANNEL_CONFIG. No credentials are stored here.
 
 const http = require('node:http')
 const path = require('node:path')
 
 const examplePath = process.env.V19_CHANNEL_EXAMPLE ||
-  path.join(__dirname, '../../v19sdk/examples/server/channel.cjs')
+  path.join(__dirname, '../../MATEYOU-SDK/examples/server/channel.cjs')
 const { loadLongfen } = require(examplePath)
 const backend = loadLongfen()
 

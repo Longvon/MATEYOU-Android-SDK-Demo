@@ -2,14 +2,14 @@
 
 | 项 | 值 |
 |---|---|
-| **文档版本** | v1.10.12（2026-11-26） |
-| **适用 SDK 版本** | v19-ring-sdk **0.3.10**（Android AAR + UTS 多端插件） |
-| **适用 Demo 版本** | v19-ring-demo **1.10.12**（versionCode 54） |
+| **文档版本** | v1.10.11（2026-11-25） |
+| **适用 SDK 版本** | v19-ring-sdk **0.3.9**（Android AAR + UTS 多端插件） |
+| **适用 Demo 版本** | v19-ring-demo **1.10.11**（versionCode 53） |
 | **适用固件** | 01.08.05（已验证） |
 | **适用平台** | 原生 Android（Kotlin），minSdk 29 / targetSdk 36 |
 | **文档性质** | 交付客户的一份文档看懂「SDK 交付了什么 → Demo 怎么接 → 怎么验证 → 已知边界」 |
 
-> 本文是**当前正式生产版入口总览**。历史版本文档（如 `SDK-Demo对接总览-v1.4.1.md`）按版本号归档，仅供追溯。所有版本号取自唯一真相源：SDK 取 `v19sdk/package.json`，Demo 取 `Android-SDK-Demo/version.json`。详细专项结论见 [正式版发布验证报告](正式版发布验证报告.md)。
+> 本文是**当前正式生产版入口总览**。历史版本文档（如 `SDK-Demo对接总览-v1.4.1.md`）按版本号归档，仅供追溯。所有版本号取自唯一真相源：SDK 取 `MATEYOU-SDK/package.json`，Demo 取 `MATEYOU-Android-SDK-Demo/version.json`。详细专项结论见 [正式版发布验证报告](../正式版发布验证报告.md)。
 
 ---
 
@@ -17,32 +17,32 @@
 
 | 组件 | 版本 | 交付物 / 真相源 |
 |---|---|---|
-| SDK（UTS 真相源 + 多端门面） | 0.3.10 | `v19sdk/package.json`、`v19sdk/CHANGELOG.md` |
-| Android AAR | 0.3.10 | `app/libs/v19-ring-sdk-0.3.10.aar`（Demo 内嵌）；SDK 侧 `.build/releases/` 同名产物 |
-| Demo App | 1.10.12 (54) | `Android-SDK-Demo/version.json`，APK `v19-ring-demo-1.10.12.apk` |
-| 帮助文档 | 随 SDK 0.3.10 同步 | `assets/help/ring_help.json`（83 条）、`docs/SDK开发帮助文档.md` |
+| SDK（UTS 真相源 + 多端门面） | 0.3.9 | `MATEYOU-SDK/package.json`、`MATEYOU-SDK/CHANGELOG.md` |
+| Android AAR | 0.3.9 | `app/libs/v19-ring-sdk-0.3.9.aar`（Demo 内嵌）；SDK 侧 `.build/releases/` 同名产物 |
+| Demo App | 1.10.11 (53) | `MATEYOU-Android-SDK-Demo/version.json`，APK `v19-ring-demo-1.10.11.apk` |
+| 帮助文档 | 随 SDK 0.3.9 同步 | `assets/help/ring_help.json`（82 条）、`docs/SDK开发帮助文档.md` |
 | 服务端睡眠查询代理 | 随包提供 | `server/sleep-query-server.cjs`（渠道密钥放业务后台，不下发 App） |
 
-**版本链**（完整记录见 `DEMO_CHANGELOG.md` 与 `v19sdk/CHANGELOG.md`）：
+**版本链**（完整记录见 `DEMO_CHANGELOG.md` 与 `MATEYOU-SDK/CHANGELOG.md`）：
 
 ```
 SDK  0.2.9(稳定性) ── 0.3.0(蓝牙四维优化) ── 0.3.1(拒绝帧/DIS) ── 0.3.2(14B历史头)
-     ── 0.3.3(历史分页) ── 0.3.4(完整帧头判断) ── 0.3.5(AAR补齐云端解绑/固件路径/系统配对) ── 0.3.6(历史数据读取上传) ── 0.3.7(云端错误提示) ── 0.3.8(历史帧长度字段) ── 0.3.9(自动分批与真机上传验证) ── 0.3.10(新增RRI历史上传)
+     ── 0.3.3(历史分页) ── 0.3.4(完整帧头判断) ── 0.3.5(AAR补齐云端解绑/固件路径/系统配对) ── 0.3.6(历史数据读取上传) ── 0.3.7(云端错误提示) ── 0.3.8(历史帧长度字段) ── 0.3.9(自动分批与真机上传验证)
 Demo 1.4.1 ── 1.5.x/1.6.x(连接/固件/帮助/UI) ── 1.7.0(睡眠云端)
      ── 1.8.0(OSA模块) ── 1.8.1(OSA四项) ── 1.9.0(四色图表/全屏)
-     ── 1.9.1(安全区修复) ── 1.9.2(新测量清旧数据) ── 1.9.3(OSA帮助补全) ── 1.9.4(全量测试UI一致性) ── 1.9.5(读取时间时区显示) ── 1.9.6(设备信息固件同源) ── 1.9.7(隐藏原始固件段) ── 1.9.8(首页串码与MAC同页) ── 1.9.9(串码来源纠正为广播名) ── 1.9.10(真机修复直连串码) ── 1.10.x(补齐SDK未暴露能力/云端设备管理) ── 1.10.3(云端绑定字段手填) ── 1.10.4(账号密码登录+本地RSA)      ── 1.10.5(演示账号密码预填直接提交) ── 1.10.6(统一Token会话+退出登录) ── 1.10.7(SDK历史数据读取上传) ── 1.10.8(云端错误提示) ── 1.10.9(历史帧长度字段) ── 1.10.10(自动分批与真机上传验证) ── 1.10.11(移除演示凭据并全面测试) ── 1.10.12(新增心率RRI上传)
+     ── 1.9.1(安全区修复) ── 1.9.2(新测量清旧数据) ── 1.9.3(OSA帮助补全) ── 1.9.4(全量测试UI一致性) ── 1.9.5(读取时间时区显示) ── 1.9.6(设备信息固件同源) ── 1.9.7(隐藏原始固件段) ── 1.9.8(首页串码与MAC同页) ── 1.9.9(串码来源纠正为广播名) ── 1.9.10(真机修复直连串码) ── 1.10.x(补齐SDK未暴露能力/云端设备管理) ── 1.10.3(云端绑定字段手填) ── 1.10.4(账号密码登录+本地RSA)      ── 1.10.5(演示账号密码预填直接提交) ── 1.10.6(统一Token会话+退出登录) ── 1.10.7(SDK历史数据读取上传) ── 1.10.8(云端错误提示) ── 1.10.9(历史帧长度字段) ── 1.10.10(自动分批与真机上传验证) ── 1.10.11(移除演示凭据并全面测试)
 ```
 
 ---
 
-## 2. SDK 交付了什么（0.3.10）
+## 2. SDK 交付了什么（0.3.9）
 
 ### 2.1 三层架构
 
 ```
 UTS 门面（真相源：utssdk/{interface,protocol,session,driver,cloud}）
    ├─ build:sources ──> 多端插件（Android / iOS / Harmony / JS）
-   └─ native/android ──> v19-ring-sdk-0.3.10.aar ──> 原生 App / 本 Demo
+   └─ native/android ──> v19-ring-sdk-0.3.9.aar ──> 原生 App / 本 Demo
 契约守护：npm run check:contract（四端导出/方法/命令一致 + v19app 插件一致）
 ```
 
@@ -58,11 +58,11 @@ UTS 门面（真相源：utssdk/{interface,protocol,session,driver,cloud}）
 | 稳定传输 | 分阶段超时、写看门狗、会话软复位保连接、分页续取 | `RingConfig`（8000ms / 1 次） |
 | 版本信息 | GATT DIS 标准版本直读 + 私有 `AA 64 00` 固件版本 | `getDeviceInfoStrings()`、`getFirmwareVersion()` |
 | 单次测量 | 心率、血氧、呼吸率、HRV、加速度、触摸、体温、快检 | `getHeartRate()` 等，进度包 + 最终结果 |
-| 历史数据 | 心率/血氧/温度/OSA/睡眠历史 + 0.3.10 RRI 原始历史，多包收齐、乱序去重 | `getHistoryCounts()`、`queryHistory()`、`getRriHistory()` |
+| 历史数据 | 心率/血氧/温度/OSA/睡眠历史，多包收齐、乱序去重 | `getHistoryCounts()`、`queryHistory()` |
 | 连续数据 | 实时流、绿光流、OSA 持续监测（10h 自动关） | `startRealtime()`、`startOsaRealtime()` / `stopOsaRealtime()` |
 | 睡眠 | 睡眠原始基础数据读取，供 App 上传云端 | `sleepBaseFromContinuousHistory()` |
 | OSA | 独立进入/退出、模式历史、实时四字段（HR/SpO₂/运动量/PI） | `enterOsahs()` / `exitOsahs()`、`getModeHistory()` |
-| 云端（UTS/JS + Android AAR） | 设备绑定、固件路径、六类健康数据上传（含 RRI `type=5`）、Android 历史读取→上传编排 | `RingCloud` / `RingHistoryUploader`（睡眠查询仍在业务后台） |
+| 云端（UTS/JS + Android AAR） | 设备绑定、固件路径、五类健康数据上传、Android 历史读取→上传编排 | `RingCloud` / `RingHistoryUploader`（睡眠查询仍在业务后台） |
 
 ### 2.3 0.3.x 关键稳定性修复
 
@@ -72,19 +72,19 @@ UTS 门面（真相源：utssdk/{interface,protocol,session,driver,cloud}）
 4. **历史分页续取（0.3.3）**：真机一次历史读取只回一包时 SDK 自动重发同一命令，每页重置超时，上限 `count+3` 防死循环。
 5. **完整帧头判断（0.3.4）**：历史布局自动判断改为校验完整 `AA 61 / AA EB` 帧头，修复数据段含 `AA` 导致的误切分与 `PROTOCOL_ERROR`。
 6. **AAR 能力补齐（0.3.5）**：Android AAR 补齐 `RingCloud.unbindDevice()` / `getFirmwareDownloadPath()` 与 `RingSdk.removePairing()`；OTA 仅查升级包地址，DFU 烧录不在 SDK 内。
-7. **历史读取上传（0.3.6 起，0.3.10 新增 RRI）**：Android AAR 提供 `RingHistoryUploader`，支持睡眠基础/血氧/体温/运动/OSA 五类历史按官方接口上传；0.3.8 修正长度字段为 `b[5]`，0.3.9 超过 500 条自动分批，五类真机共 1915 条 `code=200`；0.3.10 新增第六类心率 RRI（`0x8A → baseDataRecord type=5`，每样本单值），首轮 1479 条、1.10.12 正式包复验 1543 条均 `code=200`。UTS/iOS/Harmony 已同步 `0x8A` 命令与解析，编排类仍为 Android AAR 专有。
+7. **历史读取上传（0.3.6 起，0.3.9 真机验证）**：Android AAR 提供 `RingHistoryUploader`，支持睡眠基础/血氧/体温/运动/OSA 五类历史按官方接口上传；0.3.9 修正长度字段为 `b[5]`、超过 500 条自动分批，真机五类均返回 code=200；iOS/Harmony/UTS 本版仅版本同步。
 
 > 已知固件边界：`AA 73 00` 真机不回包；`AA 85 01` 单独发送不回 ACK（仅在 OSA 组合 `AA EE 00` 后确认）；`getCurrentMode`（`AA EC 00`）在固件 01.08.05 返回 4 字节 `AA EC 01 00`，SDK 按 3 字节解析会报 `INVALID_PACKET_LENGTH`——以上均由软复位/帮助说明兜底，不影响主流程。`fwRevStr` 来自云端设备列表，不是 BLE 命令返回值。
 
 ---
 
-## 3. Demo 怎么接（1.10.12）
+## 3. Demo 怎么接（1.10.10）
 
 ### 3.1 依赖与工程
 
 | 项 | 值 |
 |---|---|
-| 工程 | 原生 Android，`app/libs/v19-ring-sdk-0.3.10.aar` 直接引入 |
+| 工程 | 原生 Android，`app/libs/v19-ring-sdk-0.3.9.aar` 直接引入 |
 | 配置 | `app/src/main/assets/ring-config.json`（BLE UUID 与超时配置，须与真实戒指一致） |
 | 构建 | AGP 9.2.1 / Gradle 9.4.1 / JDK 21，minSdk 29 / targetSdk 36 |
 | 权限 | Android 12+ `BLUETOOTH_SCAN/CONNECT`；Android 11- 定位权限 + 定位开关 |
@@ -127,7 +127,7 @@ OSA  → startOsaRealtime()（AA EE 00 + AA 85 01）→ 四色实时曲线 → s
 
 ### 3.5 云端登录、绑定与 Token（1.10.6 统一会话）
 
-依据参考工程 `LongvonSDKAndroid/APP_API_DOC.md`、`LOGIN_API_DOC.md` 与 SDK 官方接口文档，云端顺序仍是「登录换 Token → 绑定设备 → 上传数据」。1.10.12 起账号与密码由使用方在弹窗中自行填写，App 不内置任何演示凭据；登录后 Token 通过 `CloudSession` 持久化：
+依据参考工程 `LongvonSDKAndroid/APP_API_DOC.md`、`LOGIN_API_DOC.md` 与 SDK 官方接口文档，云端顺序仍是「登录换 Token → 绑定设备 → 上传数据」。1.10.11 起账号与密码由使用方在弹窗中自行填写，App 不内置任何演示凭据；登录后 Token 通过 `CloudSession` 持久化：
 
 | 登录方式 | 默认地址 | appName | 说明 |
 |---|---|---|---|
@@ -164,9 +164,9 @@ OSA  → startOsaRealtime()（AA EE 00 + AA 85 01）→ 四色实时曲线 → s
 
 会话字段：`token`、`tokenMinutes`、`appName`、`timeZone`、`language`、`apiBase`；非身份配置 `phone`、`gateway` 仍保留，方便下次登录复用。退出登录只清 Token 与有效期，**不解绑云端设备、不操作戒指、不清除系统蓝牙配对**。重新登录后其他模块自动从会话取到新 Token。
 
-### 3.7 历史数据同步上传（1.10.12 / SDK 0.3.10）
+### 3.7 历史数据同步上传（1.10.10 / SDK 0.3.9）
 
-SDK 0.3.6 起 Android AAR 提供 `RingHistoryUploader`：调用 `sync(kinds, progress, done)` 后，SDK 用 `RingSdk.request()` 串行读取戒指历史，转换成官方 API 字段，再通过 `RingCloud` 上传。0.3.8 修正真机历史帧长度字段 `b[5]`，0.3.9 超过 500 条自动顺序分批并把 OSA 骨架校验错误改为明确编码；0.3.10 新增第六类「心率历史(RRI)」。Demo 08 云端设备管理「历史数据同步上传」弹窗由 `HistoryUploadKind.values()` 自动生成六个勾选项，结束时汇总成功/失败与记录数。
+SDK 0.3.6 起 Android AAR 提供 `RingHistoryUploader`：调用 `sync(kinds, progress, done)` 后，SDK 用 `RingSdk.request()` 串行读取戒指历史，转换成官方 API 字段，再通过 `RingCloud` 上传。0.3.9 修正真机历史帧长度字段 `b[5]`、超过 500 条自动顺序分批，并把 OSA 骨架校验错误改为明确编码。Demo 08 云端设备管理「历史数据同步上传」弹窗勾选类型后启动，结束时汇总成功/失败与记录数。
 
 | 勾选项 | 读取 | 上传 | 转换口径 |
 |---|---|---|---|
@@ -174,16 +174,15 @@ SDK 0.3.6 起 Android AAR 提供 `RingHistoryUploader`：调用 `sync(kinds, pro
 | 血氧历史 | `0x61 02` | `dataSpo2Record/batchInsertNew` | 每样本 1 字节 → `mySpO2` |
 | 体温历史 | `0x61 21` | `dataCtmpRecord/batchInsertNew` | 每样本 1 字节 → `ctmp`；过滤 255，不做客户端换算 |
 | 步数/距离/卡路里 | `0x61 11` + `0x61 25` + `0x61 28` | `dataStepsCalorieRecord/batchInsertNew` | 2 字节小端；距离/卡路里 ÷100，三类长度必须一致 |
-| 心率历史(RRI) | `0x8A 00` | `baseDataRecord/batchInsert` | 14 字节头 + N×2 字节小端 RRI → `type=5`，**每样本单值一条**，300～2000 ms |
 | OSA 历史 | `0xEB 00` | `lookeeRecord/osaDataInsert` | 4 字节样本 → 包/明细两层；全 255 分段，仅保留 >4 条有效段 |
 
-约束：同步前需登录并确认云端设备归属；戒指保持连接。历史帧必须是 14 字节业务头布局（长度字段 `b[5]`），单批超过 500 条自动顺序分批；**上传成功后不自动删除戒指历史**，失败不自动重试。绑定接口返回“账号已绑定一个同样类型的设备”时继续上传，由数据接口判定归属；其他绑定失败直接终止。官方 §5.1 的 RRI 逗号分隔示例在真机服务端返回 `code=500`，因此 `type=5` 按每样本单值上传，心率/压力由服务端异步计算。OSA 的 `0xEB` 字段投影来自参考 App，仍需厂商真机最终确认。UTS/iOS/Harmony 已同步 `getRriHistory()` / `deleteRriHistory()` 与 `0x8A` 解析，编排类仍为 Android AAR 专有。真机 01.08.05 上 RRI 读取 23 包，首轮上传 1479 条、1.10.12 正式包复验 1543 条，服务端均 `code=200`。
+约束：同步前需登录并确认云端设备归属；戒指保持连接。历史帧必须是 14 字节业务头布局（长度字段 `b[5]`），单批超过 500 条自动顺序分批；**上传成功后不自动删除戒指历史**，失败不自动重试。绑定接口返回“账号已绑定一个同样类型的设备”时继续上传，由数据接口判定归属；其他绑定失败直接终止。OSA 的 `0xEB` 字段投影来自参考 App，仍需厂商真机最终确认。iOS/Harmony/UTS 本版只同步版本号，不含该编排类。
 
 ---
 
 ## 4. 怎么验证（真机清单）
 
-环境：Android 10+ 真机 + 戒指（固件 01.08.05）；确认 `ring-config.json` 三个 UUID 与戒指一致。逐项结果见 [正式版发布验证报告](正式版发布验证报告.md)。
+环境：Android 10+ 真机 + 戒指（固件 01.08.05）；确认 `ring-config.json` 三个 UUID 与戒指一致。逐项结果见 [正式版发布验证报告](../正式版发布验证报告.md)。
 
 | # | 场景 | 预期 | 判据（日志/界面） |
 |---|---|---|---|
@@ -203,7 +202,7 @@ SDK 0.3.6 起 Android AAR 提供 `RingHistoryUploader`：调用 `sync(kinds, pro
 | 14 | OSA 全屏 / 窗口 | 切换往返正常、按钮可点 | 标题栏「窗口 / 全屏」 |
 | 15 | 睡眠上传 / 查询 | 上报成功、按日期返回报告 | 上传/查询弹窗 |
 | 16 | 中英文切换 | 全局文案同步，BLE 不断开 | 语言图标点击 |
-| 17 | 帮助「?」 | 83 条说明、SDK 签名 / 命令字节 | 帮助弹窗 |
+| 17 | 帮助「?」 | 82 条说明、SDK 签名 / 命令字节 | 帮助弹窗 |
 | 18 | 账号密码登录弹窗 | 账号/密码由用户手动填写，提交后 RSA 加密换取 Token；Token 持久化到 `CloudSession`；App 不内置演示凭据 | `[云端设备] 账号密码登录 …（密码不写日志）`；`登录成功：$masked`；日志提示 Token 已写回绑定/上传配置 |
 | 19 | 云端绑定弹窗 | 手改字段后按预览发起请求；Token 从 `CloudSession.snapshot()` 读取 | `[云端设备] 绑定 … appName… TimeZone… tokenTTL…` |
 | 20 | 退出登录 | 确认后清空本机 Token 与有效期，其他云端模块不再持有 Token | `[云端设备] 已退出登录，本机 Token 已清除…`；重新打开绑定弹窗 Token 为空 |
@@ -215,11 +214,11 @@ SDK 0.3.6 起 Android AAR 提供 `RingHistoryUploader`：调用 `sync(kinds, pro
 
 ## 5. 文档索引（按主题查找）
 
-| 想了解 | SDK 侧（`v19sdk/docs/`） | Demo 侧（`Android-SDK-Demo/docs/`） |
+| 想了解 | SDK 侧（`MATEYOU-SDK/docs/`） | Demo 侧（`MATEYOU-Android-SDK-Demo/docs/`） |
 |---|---|---|
-| 总览与版本 | `CHANGELOG.md` | **本文**、[正式版发布验证报告](正式版发布验证报告.md)、[DEMO_CHANGELOG.md](DEMO_CHANGELOG.md) |
+| 总览与版本 | `CHANGELOG.md` | **本文**、[正式版发布验证报告](../正式版发布验证报告.md)、[DEMO_CHANGELOG.md](../DEMO_CHANGELOG.md) |
 | AAR 接入细节 | `Android-AAR对接文档.md`、`Android-SDK打包与第三方集成指南.md` | README.md 第一节 |
-| 全量 API | `SDK_API对外接口文档.md`、`SDK功能清单.md` | `SDK开发帮助文档.md`（83 条按钮） |
+| 全量 API | `SDK_API对外接口文档.md`、`SDK功能清单.md` | `SDK开发帮助文档.md`（82 条按钮） |
 | 打包发布 | `多端SDK打包与发布.md`、`uni-app-x SDK开发与交付流程.md` | README.md 第三/七节 |
 | 协议细节 | `PROTOCOL-NOTES.md`、`V08-固件协议.xlsx` | 帮助文档命令字节 |
 | 异常码 | `异常码.docx`（243–255，249=测量中） | 帮助文档 + 测量失败弹窗 |
@@ -237,8 +236,8 @@ SDK 0.3.6 起 Android AAR 提供 `RingHistoryUploader`：调用 `sync(kinds, pro
 
 | 产物 | 路径 |
 |---|---|
-| Demo APK | `.build/v19-ring-demo-1.10.12.apk`（由 `app/build/outputs/apk/debug/app-debug.apk` 归档） |
-| SDK AAR | `v19sdk/.build/releases/v19-ring-sdk-0.3.10.aar`（Demo 内嵌同名） |
+| Demo APK | `.build/v19-ring-demo-1.10.11.apk`（由 `app/build/outputs/apk/debug/app-debug.apk` 归档） |
+| SDK AAR | `MATEYOU-SDK/.build/releases/v19-ring-sdk-0.3.9.aar`（Demo 内嵌同名） |
 | 服务端代理 | `server/sleep-query-server.cjs` |
 | 验证报告 | `docs/正式版发布验证报告.md` |
 
@@ -276,5 +275,4 @@ SDK 0.3.6 起 Android AAR 提供 `RingHistoryUploader`：调用 `sync(kinds, pro
 | v1.10.8 | 2026-11-25 | 0.3.7 / 1.10.8 | 云端错误透传 `msg`；“账号已绑定同类型设备”重复绑定提示不再阻断历史上传 |
 | v1.10.9 | 2026-11-25 | 0.3.8 / 1.10.9 | 历史帧长度字段修正为 `b[5]`；真机血氧/体温/运动上传成功，睡眠因 1440 条超过单批上限未上传 |
 | v1.10.10 | 2026-11-25 | 0.3.9 / 1.10.10 | 超过 500 条自动分批、OSA 校验错误明确化；真机五类历史同步完成，合计 1915 条，服务端均 code=200 |
-| v1.10.11 | 2026-11-25 | 0.3.9 / 1.10.11 | 移除预填演示账号/密码，登录凭据改为使用方自行填写；全面测试通过并重新打包正式 APK |
-| **v1.10.12** | 2026-11-26 | **0.3.10 / 1.10.12** | 历史同步新增心率 RRI：0x8A 读取 + `baseDataRecord type=5` 每样本单值上传；帮助 82→83 条；真机首轮 1479 条、正式包复验 1543 条均 code=200 |
+| **v1.10.11** | 2026-11-25 | **0.3.9 / 1.10.11** | 移除预填演示账号/密码，登录凭据改为使用方自行填写；全面测试通过并重新打包正式 APK |

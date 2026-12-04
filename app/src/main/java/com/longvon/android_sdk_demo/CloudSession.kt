@@ -42,7 +42,7 @@ object CloudSession {
     private const val DEFAULT_TOKEN_MINUTES = 10080
 
     /**
-     * 渠道联调默认值：来自 v19sdk/config/ring-channel.local.json（龙汾渠道）。
+     * 渠道联调默认值：来自 MATEYOU-SDK/config/ring-channel.local.json（龙汾渠道）。
      *
      * 目的：让右上角齿轮「② 渠道用户认证」首次打开即带测试密钥，便于测试服务器对接；
      * 用户可在设置里改成任意测试地址/密钥，保存后以下述 SharedPreferences 值为准。

@@ -9,7 +9,7 @@
 | **适用平台** | 原生 Android（Kotlin），minSdk 29 / targetSdk 36 |
 | **文档性质** | 交付客户的一份文档看懂「SDK 交付了什么 → Demo 怎么接 → 怎么验证 → 已知边界」 |
 
-> 本文是**当前正式生产版入口总览**。历史版本文档（如 `SDK-Demo对接总览-v1.4.1.md`）按版本号归档，仅供追溯。所有版本号取自唯一真相源：SDK 取 `v19sdk/package.json`，Demo 取 `Android-SDK-Demo/version.json`。详细专项结论见 [正式版发布验证报告](正式版发布验证报告.md)。
+> 本文是**当前正式生产版入口总览**。历史版本文档（如 `SDK-Demo对接总览-v1.4.1.md`）按版本号归档，仅供追溯。所有版本号取自唯一真相源：SDK 取 `MATEYOU-SDK/package.json`，Demo 取 `MATEYOU-Android-SDK-Demo/version.json`。详细专项结论见 [正式版发布验证报告](../正式版发布验证报告.md)。
 
 ---
 
@@ -17,13 +17,13 @@
 
 | 组件 | 版本 | 交付物 / 真相源 |
 |---|---|---|
-| SDK（UTS 真相源 + 多端门面） | 0.3.12 | `v19sdk/package.json`、`v19sdk/CHANGELOG.md` |
+| SDK（UTS 真相源 + 多端门面） | 0.3.12 | `MATEYOU-SDK/package.json`、`MATEYOU-SDK/CHANGELOG.md` |
 | Android AAR | 0.3.12 | `app/libs/v19-ring-sdk-0.3.12.aar`（Demo 内嵌）；SDK 侧 `.build/releases/` 同名产物 |
-| Demo App | 1.10.14 (56) | `Android-SDK-Demo/version.json`，APK `v19-ring-demo-1.10.14.apk` |
+| Demo App | 1.10.14 (56) | `MATEYOU-Android-SDK-Demo/version.json`，APK `v19-ring-demo-1.10.14.apk` |
 | 帮助文档 | 随 SDK 0.3.12 同步 | `assets/help/ring_help.json`（83 条）、`docs/SDK开发帮助文档.md` |
 | 服务端睡眠查询代理 | 随包提供 | `server/sleep-query-server.cjs`（渠道密钥放业务后台，不下发 App） |
 
-**版本链**（完整记录见 `DEMO_CHANGELOG.md` 与 `v19sdk/CHANGELOG.md`）：
+**版本链**（完整记录见 `DEMO_CHANGELOG.md` 与 `MATEYOU-SDK/CHANGELOG.md`）：
 
 ```
 SDK  0.2.9(稳定性) ── 0.3.0(蓝牙四维优化) ── 0.3.1(拒绝帧/DIS) ── 0.3.2(14B历史头)
@@ -185,7 +185,7 @@ SDK 0.3.6 起 Android AAR 提供 `RingHistoryUploader`：调用 `sync(kinds, pro
 
 ## 4. 怎么验证（真机清单）
 
-环境：Android 10+ 真机 + 戒指（固件 01.08.05）；确认 `ring-config.json` 三个 UUID 与戒指一致。逐项结果见 [正式版发布验证报告](正式版发布验证报告.md)。
+环境：Android 10+ 真机 + 戒指（固件 01.08.05）；确认 `ring-config.json` 三个 UUID 与戒指一致。逐项结果见 [正式版发布验证报告](../正式版发布验证报告.md)。
 
 | # | 场景 | 预期 | 判据（日志/界面） |
 |---|---|---|---|
@@ -217,9 +217,9 @@ SDK 0.3.6 起 Android AAR 提供 `RingHistoryUploader`：调用 `sync(kinds, pro
 
 ## 5. 文档索引（按主题查找）
 
-| 想了解 | SDK 侧（`v19sdk/docs/`） | Demo 侧（`Android-SDK-Demo/docs/`） |
+| 想了解 | SDK 侧（`MATEYOU-SDK/docs/`） | Demo 侧（`MATEYOU-Android-SDK-Demo/docs/`） |
 |---|---|---|
-| 总览与版本 | `CHANGELOG.md` | **本文**、[正式版发布验证报告](正式版发布验证报告.md)、[DEMO_CHANGELOG.md](DEMO_CHANGELOG.md) |
+| 总览与版本 | `CHANGELOG.md` | **本文**、[正式版发布验证报告](../正式版发布验证报告.md)、[DEMO_CHANGELOG.md](../DEMO_CHANGELOG.md) |
 | AAR 接入细节 | `Android-AAR对接文档.md`、`Android-SDK打包与第三方集成指南.md` | README.md 第一节 |
 | 全量 API | `SDK_API对外接口文档.md`、`SDK功能清单.md` | `SDK开发帮助文档.md`（83 条按钮） |
 | 打包发布 | `多端SDK打包与发布.md`、`uni-app-x SDK开发与交付流程.md` | README.md 第三/七节 |
@@ -240,7 +240,7 @@ SDK 0.3.6 起 Android AAR 提供 `RingHistoryUploader`：调用 `sync(kinds, pro
 | 产物 | 路径 |
 |---|---|
 | Demo APK | `.build/v19-ring-demo-1.10.14.apk`（由 `app/build/outputs/apk/debug/app-debug.apk` 归档） |
-| SDK AAR | `v19sdk/.build/releases/v19-ring-sdk-0.3.12.aar`（Demo 内嵌同名） |
+| SDK AAR | `MATEYOU-SDK/.build/releases/v19-ring-sdk-0.3.12.aar`（Demo 内嵌同名） |
 | 服务端代理 | `server/sleep-query-server.cjs` |
 | 验证报告 | `docs/正式版发布验证报告.md` |
 

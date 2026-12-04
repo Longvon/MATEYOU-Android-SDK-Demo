@@ -2,8 +2,8 @@
 // ---------------------------------------------------------------------------
 // 真相源：
 //   1) docs/help_entries.json              人工维护的功能说明（保留，不覆盖）
-//   2) ../v19sdk/.../RingProtocol.kt       SDK 命令字节（自动生成区块）
-//   3) ../v19sdk/.../RingSdk.kt            SDK 门面方法签名
+//   2) ../MATEYOU-SDK/.../RingProtocol.kt  SDK 命令字节（自动生成区块）
+//   3) ../MATEYOU-SDK/.../RingSdk.kt       SDK 门面方法签名
 //   4) app/src/main/java/.../RingManager.kt / BleDiagnostic.kt  Demo 封装方法
 // 产物：
 //   app/src/main/assets/help/ring_help.json  App 运行时读取
@@ -19,7 +19,7 @@ const fs = require('fs')
 const path = require('path')
 
 const demoRoot = path.resolve(__dirname, '..')
-const sdkRoot = path.resolve(demoRoot, '../v19sdk')
+const sdkRoot = path.resolve(demoRoot, '../MATEYOU-SDK')
 const catalogPath = path.join(demoRoot, 'docs/help_entries.json')
 const runtimePath = path.join(demoRoot, 'app/src/main/assets/help/ring_help.json')
 const markdownPath = path.join(demoRoot, 'docs/SDK开发帮助文档.md')
@@ -194,8 +194,8 @@ const runtime = {
   sdkVersion: version,
   generatedBy: 'scripts/sync-help-docs.cjs',
   sources: [
-    'v19sdk/native/android/src/main/kotlin/com/v19/ring/RingProtocol.kt',
-    'v19sdk/native/android/src/main/kotlin/com/v19/ring/RingSdk.kt',
+    'MATEYOU-SDK/native/android/src/main/kotlin/com/v19/ring/RingProtocol.kt',
+    'MATEYOU-SDK/native/android/src/main/kotlin/com/v19/ring/RingSdk.kt',
     'app/src/main/java/com/longvon/android_sdk_demo/RingManager.kt',
     'docs/help_entries.json'
   ],

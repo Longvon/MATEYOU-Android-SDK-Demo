@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Android-SDK-Demo"
+rootProject.name = "MATEYOU-Android-SDK-Demo"
 include(":app")

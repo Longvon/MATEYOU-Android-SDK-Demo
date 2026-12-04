@@ -14,7 +14,7 @@ import javax.net.ssl.HttpsURLConnection
 /**
  * 渠道服务端健康数据客户端（Demo 侧联调演示）。
  *
- * 职责边界（对齐 v19sdk/server-sdk/index.cjs 与《SDK_API对外接口文档》§12–14）：
+ * 职责边界（对齐 MATEYOU-SDK/server-sdk/index.cjs 与《SDK_API对外接口文档》§12–14）：
  * - 用渠道账号/密码（调用方给的 RSA 公钥加密）换取渠道 Token（内存持有，不落盘）；
  * - 携带渠道 Token + accessKey/accessSecret 查询九类算法清洗后的健康数据；
  * - 仅接受 HTTPS、禁止重定向（防止渠道凭证随重定向泄露到不可信域名）。

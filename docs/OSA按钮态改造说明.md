@@ -1,7 +1,7 @@
 # OSA 监测页按钮态改造说明
 
 日期：2026-12-04
-涉及：Android-SDK-Demo（Demo 1.13.55）· v19sdk（Unreleased，SDK-API-2026-024）
+涉及：MATEYOU-Android-SDK-Demo（Demo 1.13.55）· MATEYOU-SDK（Unreleased，SDK-API-2026-024）
 真机：华为 ALN-AL00（Android 12）· 戒指固件 01.08.05
 
 ## 一、需求
@@ -62,7 +62,7 @@ const on: boolean = await sdk.queryOsaMode()  // 拒绝/无字段时抛错
 
 ## 七、验证汇总
 
-- v19sdk：`tests/run.cjs` 95 项全过（新增 0xEC 3/4 字节 + mode 判据 + 拒绝帧抛错用例），`verify:gate` 16/16，契约门禁通过。
+- MATEYOU-SDK：`tests/run.cjs` 95 项全过（新增 0xEC 3/4 字节 + mode 判据 + 拒绝帧抛错用例），`verify:gate` 16/16，契约门禁通过。
 - AAR `assembleRelease`、Demo `compileDebugKotlin` / `assembleDebug` BUILD SUCCESSFUL。
 - 帮助文档 81 条同步校验通过。
 

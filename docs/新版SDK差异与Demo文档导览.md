@@ -2,7 +2,7 @@
 
 > 更新：2026-12-04 · 对应 SDK **0.4.7** / Demo **1.13.57 (117)**
 > 本文是「读哪份文档」的入口：先讲新 SDK 与老原生 SDK 的区别，再给出 Demo 文档体系与推荐阅读顺序。
-> 详细逐项矩阵见 SDK 仓库 `v19sdk/docs/新旧SDK功能对比-三套源码梳理.md`；**当前版本逐项能力以 `v19sdk/docs/SDK交付功能说明与调用清单.md`（0.4.7）为准**。
+> 详细逐项矩阵见 SDK 仓库 `MATEYOU-SDK/docs/新旧SDK功能对比-三套源码梳理.md`；**当前版本逐项能力以 `MATEYOU-SDK/docs/SDK交付功能说明与调用清单.md`（0.4.7）为准**。
 >
 > 0.4.4→0.4.7 增量：拒绝帧/软复位/退避加固（0.4.4）、iOS 被动断连软失败（0.4.5）与 `0x5C` 长超时（0.4.6）、原生 `RingCloud` 渠道凭证必填 + `0xEC` 4 字节兼容 + `queryOsaMode()` + `CONNECTING` 上报去重（0.4.7）。Demo 侧对应改造见 `docs/首次连接友好化说明.md` 与 `docs/OSA按钮态改造说明.md`。
 
@@ -10,9 +10,9 @@
 
 ## 一、三套 SDK 是什么关系
 
-| | 老 iOS 原生 | 老 Android 原生 | 新 v19 SDK |
+| | 老 iOS 原生 | 老 Android 原生 | 新 MATEYOU-SDK |
 | --- | --- | --- | --- |
-| 位置 | `D:\works\v19\LongvonSDK_iOS` | `D:\works\v19\LongvonSDKAndroid` | `D:\works\v19\v19sdk` |
+| 位置 | `D:\works\v19\LongvonSDK_iOS` | `D:\works\v19\LongvonSDKAndroid` | `D:\works\v19\MATEYOU-SDK` |
 | 语言 | Objective-C | Java（双 BLE 栈） | UTS 单一真相源 → Kotlin / Swift / ArkTS / JS |
 | 门面 | `LongvonSDKManager` | `LongvonSDK` 单例 | `RingSdk` / `createRingSdk()` |
 | 版本 | 文档 1.0.9 / 工程 1.0.0 | 1.1.1 (8) | 0.4.3 |
@@ -56,7 +56,7 @@
 - 连接后自动校时未编排：老 Android 连接后 1s 自动校时，新 SDK 需显式 `setTime()`。
 - 电量历史 `0x36` 只有通用路径，无老 iOS 式专用封装。
 - 原生 AAR 能力少于 UTS 插件：无 `collectBloodGlucose` 编排、PPG 聚合、`RingHistorySync`、`deviceNamePrefixes` 等，集成前先看能力边界。
-- 产物：Android AAR 已重编至 **0.4.7**（`v19sdk/.build/releases/v19-ring-sdk-0.4.7.aar`）并完成真机复验；iOS 0.4.6 XCFramework 已重编、0.4.7 源码包在 `v19sdk/dist/client-delivery-0.4.7/`；鸿蒙字节码 HAR 已产出。iOS/鸿蒙真机矩阵仍需相应工具链环境复验。
+- 产物：Android AAR 已重编至 **0.4.7**（`MATEYOU-SDK/.build/releases/v19-ring-sdk-0.4.7.aar`）并完成真机复验；iOS 0.4.6 XCFramework 已重编、0.4.7 源码包在 `MATEYOU-SDK/dist/client-delivery-0.4.7/`；鸿蒙字节码 HAR 已产出。iOS/鸿蒙真机矩阵仍需相应工具链环境复验。
 
 ---
 
@@ -79,13 +79,13 @@ Demo 是 Kotlin 原生 Android App（`app/libs/v19-ring-sdk-0.4.7.aar`），定�
 | --- | --- |
 | `docs/SDK开发帮助文档.md` | 想查某个按钮的功能、SDK 签名、命令字节、参数、回包与注意事项。由脚本从 SDK 源码生成，与 App 内「?」弹窗内容一致。 |
 | `docs/help_entries.json` | **人工维护源**。新增/修改按钮说明时改这里，然后运行 `node scripts/sync-help-docs.cjs` 同步生成帮助文档与 App 内资源。 |
-| `docs/SDK-Demo对接总览-v1.10.14.md` | 想看 SDK 与 Demo 的整体对接链路：三层架构、页面结构、扫描连接策略、Token 会话、六类历史上传、真机验证清单、文档索引。注意它基于 0.3.12，作为链路基线读，新能力看 README 与 CHANGELOG。 |
-| `docs/真机全量测试报告-1.13.14.md` | 真机验证记录与已知异常归类，含 1.13.11~1.13.14 四项专项复验（入口调整、渠道 Token 按钮、结构化日志、自动重连）。 |
+| `docs/archive/SDK-Demo对接总览-v1.10.14.md` | 想看 SDK 与 Demo 的整体对接链路：三层架构、页面结构、扫描连接策略、Token 会话、六类历史上传、真机验证清单、文档索引。注意它基于 0.3.12，作为链路基线读，新能力看 README 与 CHANGELOG。 |
+| `docs/archive/真机全量测试报告-1.13.14.md` | 真机验证记录与已知异常归类，含 1.13.11~1.13.14 四项专项复验（入口调整、渠道 Token 按钮、结构化日志、自动重连）。 |
 | `docs/正式版发布验证报告.md` | 发布口径的验证报告。 |
 | `docs/App功能清单-三大类规划.md` | 早期功能规划，了解模块划分由来。 |
 | 历史 `SDK-Demo对接总览-v1.10.x.md` 系列 | 版本演进快照，排查「某能力何时引入」时回看。 |
 
-### SDK 侧配套文档（`D:\works\v19\v19sdk\docs\`）
+### SDK 侧配套文档（`D:\works\v19\MATEYOU-SDK\docs\`）
 | 文档 | 用途 |
 | --- | --- |
 | `新旧SDK功能对比-三套源码梳理.md` | 本文第二部分的完整版：逐功能域、逐命令码、BLE 机制、回调语义、OSA 专项对比。 |
@@ -103,7 +103,7 @@ Demo 是 Kotlin 原生 Android App（`app/libs/v19-ring-sdk-0.4.7.aar`），定�
 1. **先看本文 §二** 了解差异全貌，需要逐项证据再跳 `新旧SDK功能对比-三套源码梳理.md`。
 2. **跑起来 Demo**：根目录 `README.md` §三「怎么跑」+ §四「操作顺序」（01 常驻会话控制 → 自动连接 → 02–14 模块卡片）。
 3. **查具体按钮**：App 内「?」或 `docs/SDK开发帮助文档.md`；要改说明则编辑 `help_entries.json` 后跑同步脚本。
-4. **理解链路**：`SDK-Demo对接总览-v1.10.14.md`（Token/绑定/上传）与 `docs/真机全量测试报告-1.13.14.md`（实测结论）。
+4. **理解链路**：`SDK-Demo对接总览-v1.10.14.md`（Token/绑定/上传）与 `docs/archive/真机全量测试报告-1.13.14.md`（实测结论）。
 5. **正式集成**：按平台选 `Android-AAR对接文档.md` 或 `iOS-SDK集成文档.md`，配合 `CLOUD-INTEGRATION.md` / `OEM渠道商接入指南.md`。
 
 ---

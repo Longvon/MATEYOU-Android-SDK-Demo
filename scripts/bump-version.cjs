@@ -20,7 +20,7 @@ const demoRoot = path.resolve(__dirname, '..')
 const versionPath = path.join(demoRoot, 'version.json')
 const runtimePath = path.join(demoRoot, 'app/src/main/assets/version/version-history.json')
 const changelogPath = path.join(demoRoot, 'docs/DEMO_CHANGELOG.md')
-const sdkPackagePath = path.resolve(demoRoot, '../v19sdk/package.json')
+const sdkPackagePath = path.resolve(demoRoot, '../MATEYOU-SDK/package.json')
 
 const args = process.argv.slice(2)
 const hasFlag = (name) => args.includes(`--${name}`)

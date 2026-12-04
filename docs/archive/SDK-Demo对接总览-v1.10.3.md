@@ -2,14 +2,14 @@
 
 | 项 | 值 |
 |---|---|
-| **文档版本** | v1.10.6（2026-11-25） |
+| **文档版本** | v1.10.3（2026-11-25） |
 | **适用 SDK 版本** | v19-ring-sdk **0.3.5**（Android AAR + UTS 多端插件） |
-| **适用 Demo 版本** | v19-ring-demo **1.10.6**（versionCode 48） |
+| **适用 Demo 版本** | v19-ring-demo **1.10.3**（versionCode 45） |
 | **适用固件** | 01.08.05（已验证） |
 | **适用平台** | 原生 Android（Kotlin），minSdk 29 / targetSdk 36 |
 | **文档性质** | 交付客户的一份文档看懂「SDK 交付了什么 → Demo 怎么接 → 怎么验证 → 已知边界」 |
 
-> 本文是**当前正式生产版入口总览**。历史版本文档（如 `SDK-Demo对接总览-v1.4.1.md`）按版本号归档，仅供追溯。所有版本号取自唯一真相源：SDK 取 `v19sdk/package.json`，Demo 取 `Android-SDK-Demo/version.json`。详细专项结论见 [正式版发布验证报告](正式版发布验证报告.md)。
+> 本文是**当前正式生产版入口总览**。历史版本文档（如 `SDK-Demo对接总览-v1.4.1.md`）按版本号归档，仅供追溯。所有版本号取自唯一真相源：SDK 取 `MATEYOU-SDK/package.json`，Demo 取 `MATEYOU-Android-SDK-Demo/version.json`。详细专项结论见 [正式版发布验证报告](../正式版发布验证报告.md)。
 
 ---
 
@@ -17,20 +17,20 @@
 
 | 组件 | 版本 | 交付物 / 真相源 |
 |---|---|---|
-| SDK（UTS 真相源 + 多端门面） | 0.3.5 | `v19sdk/package.json`、`v19sdk/CHANGELOG.md` |
+| SDK（UTS 真相源 + 多端门面） | 0.3.5 | `MATEYOU-SDK/package.json`、`MATEYOU-SDK/CHANGELOG.md` |
 | Android AAR | 0.3.5 | `app/libs/v19-ring-sdk-0.3.5.aar`（Demo 内嵌）；SDK 侧 `.build/releases/` 同名产物 |
-| Demo App | 1.10.6 (48) | `Android-SDK-Demo/version.json`，APK `v19-ring-demo-1.10.6.apk` |
-| 帮助文档 | 随 SDK 0.3.5 同步 | `assets/help/ring_help.json`（81 条）、`docs/SDK开发帮助文档.md` |
+| Demo App | 1.10.3 (45) | `MATEYOU-Android-SDK-Demo/version.json`，APK `v19-ring-demo-1.10.3.apk` |
+| 帮助文档 | 随 SDK 0.3.5 同步 | `assets/help/ring_help.json`（80 条）、`docs/SDK开发帮助文档.md` |
 | 服务端睡眠查询代理 | 随包提供 | `server/sleep-query-server.cjs`（渠道密钥放业务后台，不下发 App） |
 
-**版本链**（完整记录见 `DEMO_CHANGELOG.md` 与 `v19sdk/CHANGELOG.md`）：
+**版本链**（完整记录见 `DEMO_CHANGELOG.md` 与 `MATEYOU-SDK/CHANGELOG.md`）：
 
 ```
 SDK  0.2.9(稳定性) ── 0.3.0(蓝牙四维优化) ── 0.3.1(拒绝帧/DIS) ── 0.3.2(14B历史头)
      ── 0.3.3(历史分页) ── 0.3.4(完整帧头判断) ── 0.3.5(AAR补齐云端解绑/固件路径/系统配对)
 Demo 1.4.1 ── 1.5.x/1.6.x(连接/固件/帮助/UI) ── 1.7.0(睡眠云端)
      ── 1.8.0(OSA模块) ── 1.8.1(OSA四项) ── 1.9.0(四色图表/全屏)
-     ── 1.9.1(安全区修复) ── 1.9.2(新测量清旧数据) ── 1.9.3(OSA帮助补全) ── 1.9.4(全量测试UI一致性) ── 1.9.5(读取时间时区显示) ── 1.9.6(设备信息固件同源) ── 1.9.7(隐藏原始固件段) ── 1.9.8(首页串码与MAC同页) ── 1.9.9(串码来源纠正为广播名) ── 1.9.10(真机修复直连串码) ── 1.10.x(补齐SDK未暴露能力/云端设备管理) ── 1.10.3(云端绑定字段手填) ── 1.10.4(账号密码登录+本地RSA) ── 1.10.5(演示账号密码预填直接提交) ── 1.10.6(统一Token会话+退出登录)
+     ── 1.9.1(安全区修复) ── 1.9.2(新测量清旧数据) ── 1.9.3(OSA帮助补全) ── 1.9.4(全量测试UI一致性) ── 1.9.5(读取时间时区显示) ── 1.9.6(设备信息固件同源) ── 1.9.7(隐藏原始固件段) ── 1.9.8(首页串码与MAC同页) ── 1.9.9(串码来源纠正为广播名) ── 1.9.10(真机修复直连串码) ── 1.10.x(补齐SDK未暴露能力/云端设备管理) ── 1.10.3(云端绑定字段手填+官方Token流程)
 ```
 
 ---
@@ -77,7 +77,7 @@ UTS 门面（真相源：utssdk/{interface,protocol,session,driver,cloud}）
 
 ---
 
-## 3. Demo 怎么接（1.10.6）
+## 3. Demo 怎么接（1.10.3）
 
 ### 3.1 依赖与工程
 
@@ -124,49 +124,27 @@ OSA  → startOsaRealtime()（AA EE 00 + AA 85 01）→ 四色实时曲线 → s
 断连 → handleSdkState(disconnected) → scheduleAutoReconnect()（1s/2s/4s，最多3次）
 ```
 
-### 3.5 云端登录、绑定与 Token（1.10.6 统一会话）
+### 3.5 云端绑定与 Token（1.10.3 手动字段）
 
-依据参考工程 `LongvonSDKAndroid/APP_API_DOC.md`、`LOGIN_API_DOC.md` 与 SDK 官方接口文档，云端顺序仍是「登录换 Token → 绑定设备 → 上传数据」。演示账号（账号 `13994265662`，密码不在文档重复）仍预填在登录输入框，打开弹窗即可直接提交；登录后 Token 通过 `CloudSession` 持久化：
-
-| 登录方式 | 默认地址 | appName | 说明 |
-|---|---|---|---|
-| App mLogin（推荐） | `https://admin.longvon.com/dev-api/auth/mLogin` | `MATEYOU` | 参考文档明确为真实账号密码登录；Body 为 RSA 密文 `username` / `password` |
-| SDK get-token（兼容） | `https://api.longvon.com/api/auth/get-token` | `JM` | 官方 SDK 文档未读取 `password`，网关可能忽略；保留给既有渠道 |
+官方文档要求顺序是「获取 Token → 绑定设备 → 上传数据」。1.10.3 把这一步的全部外部依赖改成可手填：
 
 | 步骤 | UI 入口 | 手动输入 | 落盘策略 |
 |---|---|---|---|
-| 登录 | 08 云端设备管理 →「账号密码登录」 | 登录方式、登录地址、账号、密码、`accessKey`、`accessSecret`、`appName`、`tenantCode`、`TimeZone`、`My-Language`；账号/密码已预填且可见、可修改 | 只保存 `access_token`、换算后的有效期、`appName`、时区、语言；密码与渠道密钥不保存、不写日志 |
-| 绑定戒指 | 08 云端设备管理 →「云端绑定戒指」 | `devMac`、用户 Token、Token 有效期（分钟）、API 地址、`appName`、`TimeZone`、`My-Language`，弹窗内显示实际请求预览 | 保存到睡眠云端配置，便于上传/查询复用 |
+| 获取 Token | 08 云端设备管理 →「获取用户Token」 | `API 地址`、`accessKey`、`accessSecret`、`appName`、`username`（RSA 密文）、`tenantCode`（可选） | 仅保存返回的 `access_token`、`expires_in`、`appName`、`apiBase`；凭证不保存 |
+| 绑定戒指 | 08 云端设备管理 →「云端绑定戒指」 | `devMac`、`用户 Token`、`Token 有效期（分钟）`、`API 地址`、`appName`、`TimeZone`、`My-Language`，弹窗内显示实际请求预览 | 保存到睡眠云端配置，便于上传/查询复用 |
 
 要点：
 
-- 登录弹窗打开后直接点「登录并保存」即可用预填账号/密码换取 Token；也可清空后输入其他账号。Token 成功后自动写回睡眠配置与绑定/上传入口，可继续执行云端业务。
-- 账号/密码在 App 本机用内置**公钥**做 `RSA/ECB/PKCS1Padding` + `Base64(NO_WRAP)`，私钥只在服务端；参考实现中“客户端内嵌私钥”的风险已规避。
-- 演示密码仅预置于 Demo 源码与输入框，不写入日志或 `SharedPreferences`；正式交付前应移除预填值。账号按参考源码正则限制为 1–50 位字母或数字。
-- `expires_in` 在两份文档中分别为秒（`604800`）和分钟（`10080`）：Demo 按数值自动识别（≥100000 视为秒并除以 60），统一保存为分钟，仍可在睡眠页/绑定弹窗手改。
-- 登录接口须由服务端加入**网关认证白名单**；登录地址与绑定/上传 API 地址分开配置，二者均要求 HTTPS。
-- 官方 `bindDevByMac` 的 Body **只有 `devMac`**；Token 决定用户。`appName` 需与获取 Token 时一致；`TimeZone` 使用 Java 时区 ID；`devMac` 默认取已连接设备但仍可手改为云端已录入的 MAC。
-
-### 3.6 Token 持久化与统一调用（1.10.6）
-
-`app/src/main/java/com/longvon/android_sdk_demo/CloudSession.kt` 是 Demo 内 Token 与云端配置的**唯一持久化入口**。启动时调用 `CloudSession.init(context)`；登录后调用 `CloudSession.saveLogin(...)`；所有需要 Token 的模块不再各自读取 `SharedPreferences`，统一通过 `CloudSession.snapshot(appVersion)` 获取 `SleepCloudSettings`。
-
-| 需要 Token 的能力 | 入口 | 调用方式 |
-|---|---|---|
-| 账号密码登录 | 08 →「账号密码登录」 | 成功后 `CloudSession.saveLogin(token, minutes, appName, timeZone, language, apiBase)` |
-| 云端绑定戒指 | 08 →「云端绑定戒指」 | `CloudSession.snapshot()` → `SleepCloudClient.bindDevice(mac)` |
-| 云端解绑戒指 | 08 →「云端解绑戒指」 | `CloudSession.snapshot()` → `SleepCloudClient.unbindDevice(mac)` |
-| 睡眠基础数据上传 | 06 →「上传睡眠基础数据」 | `CloudSession.snapshot()` → `SleepCloudClient.uploadBase(...)`（内部 `setUserToken`） |
-| OTA 固件地址查询 | 08 →「OTA固件地址查询」 | `CloudSession.snapshot()` → `SleepCloudClient.queryFirmwarePath(...)` |
-| 退出登录 | 08 →「退出登录」 | `CloudSession.clearLogin()`；`token()` / `isLoggedIn()` 可判断会话状态 |
-
-会话字段：`token`、`tokenMinutes`、`appName`、`timeZone`、`language`、`apiBase`；非身份配置 `phone`、`gateway` 仍保留，方便下次登录复用。退出登录只清 Token 与有效期，**不解绑云端设备、不操作戒指、不清除系统蓝牙配对**。重新登录后其他模块自动从会话取到新 Token。
+- 官方 `bindDevByMac` 的 Body **只有 `devMac`**；Token 决定用户，不传用户 ID/手机号。`Token 有效期`只是本地过期判断，不发送到服务端。
+- `expires_in` 单位为**分钟**（官方示例 `10080` = 7 天）。旧版固定 60 分钟会误判已过期；本版从获取 Token 响应写回，也可在睡眠页或绑定弹窗手改。
+- `appName` 必须与获取 Token 时一致；`TimeZone` 使用 Java 时区 ID（如 `Asia/Shanghai`）；`devMac` 默认取已连接设备但仍可手改为云端已录入的 MAC。
+- SDK 侧要求 `https://` 地址；官方文档示例域名含 `http://api.longvon.com`，接入时需向服务方确认实际可用域名与重定向策略。绑定失败时按弹窗请求预览和服务端 `msg` 对照官方 §4 常见失败逐项排查。
 
 ---
 
 ## 4. 怎么验证（真机清单）
 
-环境：Android 10+ 真机 + 戒指（固件 01.08.05）；确认 `ring-config.json` 三个 UUID 与戒指一致。逐项结果见 [正式版发布验证报告](正式版发布验证报告.md)。
+环境：Android 10+ 真机 + 戒指（固件 01.08.05）；确认 `ring-config.json` 三个 UUID 与戒指一致。逐项结果见 [正式版发布验证报告](../正式版发布验证报告.md)。
 
 | # | 场景 | 预期 | 判据（日志/界面） |
 |---|---|---|---|
@@ -186,10 +164,9 @@ OSA  → startOsaRealtime()（AA EE 00 + AA 85 01）→ 四色实时曲线 → s
 | 14 | OSA 全屏 / 窗口 | 切换往返正常、按钮可点 | 标题栏「窗口 / 全屏」 |
 | 15 | 睡眠上传 / 查询 | 上报成功、按日期返回报告 | 上传/查询弹窗 |
 | 16 | 中英文切换 | 全局文案同步，BLE 不断开 | 语言图标点击 |
-| 17 | 帮助「?」 | 81 条说明、SDK 签名 / 命令字节 | 帮助弹窗 |
-| 18 | 账号密码登录弹窗 | 演示账号/密码已预填，直接提交即可 RSA 加密换取 Token；Token 持久化到 `CloudSession` | `[云端设备] 账号密码登录 …（密码不写日志）`；`登录成功：$masked`；日志提示 Token 已写回绑定/上传配置 |
-| 19 | 云端绑定弹窗 | 手改字段后按预览发起请求；Token 从 `CloudSession.snapshot()` 读取 | `[云端设备] 绑定 … appName… TimeZone… tokenTTL…` |
-| 20 | 退出登录 | 确认后清空本机 Token 与有效期，其他云端模块不再持有 Token | `[云端设备] 已退出登录，本机 Token 已清除…`；重新打开绑定弹窗 Token 为空 |
+| 17 | 帮助「?」 | 80 条说明、SDK 签名 / 命令字节 | 帮助弹窗 |
+| 18 | 获取用户Token弹窗 | 手动凭证换取 Token 并写回有效期 | `获取 Token 成功：$masked`；凭证不落盘 |
+| 19 | 云端绑定弹窗 | 手改字段后按预览发起请求 | `[云端设备] 绑定 … appName… TimeZone… tokenTTL…` |
 
 直连快捷键（戒指不广播时）：冷启动 `am start -n com.longvon.android_sdk_demo/.MainActivity --es connect_mac <MAC>`（须先 force-stop 才触发 onCreate）。
 
@@ -197,11 +174,11 @@ OSA  → startOsaRealtime()（AA EE 00 + AA 85 01）→ 四色实时曲线 → s
 
 ## 5. 文档索引（按主题查找）
 
-| 想了解 | SDK 侧（`v19sdk/docs/`） | Demo 侧（`Android-SDK-Demo/docs/`） |
+| 想了解 | SDK 侧（`MATEYOU-SDK/docs/`） | Demo 侧（`MATEYOU-Android-SDK-Demo/docs/`） |
 |---|---|---|
-| 总览与版本 | `CHANGELOG.md` | **本文**、[正式版发布验证报告](正式版发布验证报告.md)、[DEMO_CHANGELOG.md](DEMO_CHANGELOG.md) |
+| 总览与版本 | `CHANGELOG.md` | **本文**、[正式版发布验证报告](../正式版发布验证报告.md)、[DEMO_CHANGELOG.md](../DEMO_CHANGELOG.md) |
 | AAR 接入细节 | `Android-AAR对接文档.md`、`Android-SDK打包与第三方集成指南.md` | README.md 第一节 |
-| 全量 API | `SDK_API对外接口文档.md`、`SDK功能清单.md` | `SDK开发帮助文档.md`（81 条按钮） |
+| 全量 API | `SDK_API对外接口文档.md`、`SDK功能清单.md` | `SDK开发帮助文档.md`（65 条按钮） |
 | 打包发布 | `多端SDK打包与发布.md`、`uni-app-x SDK开发与交付流程.md` | README.md 第三/七节 |
 | 协议细节 | `PROTOCOL-NOTES.md`、`V08-固件协议.xlsx` | 帮助文档命令字节 |
 | 异常码 | `异常码.docx`（243–255，249=测量中） | 帮助文档 + 测量失败弹窗 |
@@ -219,15 +196,14 @@ OSA  → startOsaRealtime()（AA EE 00 + AA 85 01）→ 四色实时曲线 → s
 
 | 产物 | 路径 |
 |---|---|
-| Demo APK | `app/build/outputs/apk/debug/v19-ring-demo-1.10.6.apk` |
-| SDK AAR | `v19sdk/.build/releases/v19-ring-sdk-0.3.5.aar`（Demo 内嵌同名） |
+| Demo APK | `app/build/outputs/apk/debug/v19-ring-demo-1.10.3.apk` |
+| SDK AAR | `MATEYOU-SDK/.build/releases/v19-ring-sdk-0.3.5.aar`（Demo 内嵌同名） |
 | 服务端代理 | `server/sleep-query-server.cjs` |
 | 验证报告 | `docs/正式版发布验证报告.md` |
 
 **已知边界（发布时随包说明）**
 
-- 本版预填用户提供的演示账号/密码，仅供真机联调；正式交付前须移除。真实环境账号/密码、`accessKey`/`accessSecret`、设备 MAC 是否已在云端录入仍需客户提供，登录/绑定/上传端到端需在客户环境验证。
-- 登录接口需服务端加入网关认证白名单；`expires_in` 单位在两份文档中不一致，Demo 已自动换算，但仍建议服务端最终明确单位。
+- 真实云端 Token、`accessKey`/`accessSecret`、RSA 加密用户名、设备 MAC 是否已在云端录入需客户提供；Demo 仅提供手动输入入口，绑定/上传端到端需在客户环境验证。
 - 获取 Token 与云端绑定均要求 HTTPS 地址；官方文档示例中的 `http://api.longvon.com` 与 SDK 校验不一致，需由服务方确认实际域名/重定向后再联调。
 - `getCurrentMode`（`AA EC 00`）与当前固件 01.08.05 返回长度不符，帮助文档已标注暂不可用；不影响 OSA 持续监测主流程。
 - iOS / Harmony 真编译需 macOS + Xcode / DevEco Studio 环境；本版完成的是源码静态检查与类型检查。
@@ -250,7 +226,4 @@ OSA  → startOsaRealtime()（AA EE 00 + AA 85 01）→ 四色实时曲线 → s
 | v1.9.10 | 2026-11-25 | 0.3.4 / 1.9.10 | 真机调试修复直连/自动重连路径串码 `--`：补 BluetoothAdapter.getRemoteDevice(mac).name 兜底；扫描与直连两路径真机均显示 3B410007 |
 | v1.10.1 | 2026-11-25 | 0.3.5 / 1.10.1 | SDK AAR 补齐云端解绑/固件路径查询/系统配对清除；Demo 新增云端设备管理(08)与高级命令(09)模块，帮助 65→79 条；OTA 只查地址不烧录 |
 | v1.10.2 | 2026-11-25 | 0.3.5 / 1.10.2 | 按官方《SDK_API对外接口文档》(2026-11-15) 核对：官方接口标注一致；解绑/OTA 明确标为渠道私有；记录 Token 获取与 HTTP/HTTPS 域名差异 |
-| v1.10.3 | 2026-11-25 | 0.3.5 / 1.10.3 | 修复云端绑定异常的可配置性：新增官方 get-token 手动输入弹窗（凭证不落盘），绑定弹窗开放 devMac/Token/有效期/appName/TimeZone/My-Language 并预览请求；Token 有效期改按官方 expires_in 分钟制（默认 10080），帮助 79→80 条 |
-| v1.10.4 | 2026-11-25 | 0.3.5 / 1.10.4 | 按 `APP_API_DOC.md` 改为账号密码登录：新增本地公钥 RSA 加密，App mLogin 为推荐方式、SDK get-token 兼容；自动识别 expires_in 秒/分钟，密码不落盘 |
-| v1.10.5 | 2026-11-25 | 0.3.5 / 1.10.5 | 按用户要求把演示账号/密码预填到登录弹窗，可直接提交换取 Token；Token 写回绑定/上传配置并明确提示后续业务入口；帮助说明标注正式交付前移除预填值 |
-| **v1.10.6** | 2026-11-25 | **0.3.5 / 1.10.6** | 新增 `CloudSession` 统一持久化 Token 与云端配置；所有需要 Token 的模块改为 `CloudSession.snapshot()` 调用；新增「退出登录」按钮与帮助条目（80→81），整理 Token 调用点文档 |
+| **v1.10.3** | 2026-11-25 | **0.3.5 / 1.10.3** | 修复云端绑定异常的可配置性：新增官方 get-token 手动输入弹窗（凭证不落盘），绑定弹窗开放 devMac/Token/有效期/appName/TimeZone/My-Language 并预览请求；Token 有效期改按官方 expires_in 分钟制（默认 10080），帮助 79→80 条 |

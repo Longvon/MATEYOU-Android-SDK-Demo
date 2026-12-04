@@ -2,14 +2,14 @@
 
 | 项 | 值 |
 |---|---|
-| **文档版本** | v1.10.11（2026-11-25） |
-| **适用 SDK 版本** | v19-ring-sdk **0.3.9**（Android AAR + UTS 多端插件） |
-| **适用 Demo 版本** | v19-ring-demo **1.10.11**（versionCode 53） |
+| **文档版本** | v1.10.6（2026-11-25） |
+| **适用 SDK 版本** | v19-ring-sdk **0.3.5**（Android AAR + UTS 多端插件） |
+| **适用 Demo 版本** | v19-ring-demo **1.10.6**（versionCode 48） |
 | **适用固件** | 01.08.05（已验证） |
 | **适用平台** | 原生 Android（Kotlin），minSdk 29 / targetSdk 36 |
 | **文档性质** | 交付客户的一份文档看懂「SDK 交付了什么 → Demo 怎么接 → 怎么验证 → 已知边界」 |
 
-> 本文是**当前正式生产版入口总览**。历史版本文档（如 `SDK-Demo对接总览-v1.4.1.md`）按版本号归档，仅供追溯。所有版本号取自唯一真相源：SDK 取 `v19sdk/package.json`，Demo 取 `Android-SDK-Demo/version.json`。详细专项结论见 [正式版发布验证报告](正式版发布验证报告.md)。
+> 本文是**当前正式生产版入口总览**。历史版本文档（如 `SDK-Demo对接总览-v1.4.1.md`）按版本号归档，仅供追溯。所有版本号取自唯一真相源：SDK 取 `MATEYOU-SDK/package.json`，Demo 取 `MATEYOU-Android-SDK-Demo/version.json`。详细专项结论见 [正式版发布验证报告](../正式版发布验证报告.md)。
 
 ---
 
@@ -17,32 +17,32 @@
 
 | 组件 | 版本 | 交付物 / 真相源 |
 |---|---|---|
-| SDK（UTS 真相源 + 多端门面） | 0.3.9 | `v19sdk/package.json`、`v19sdk/CHANGELOG.md` |
-| Android AAR | 0.3.9 | `app/libs/v19-ring-sdk-0.3.9.aar`（Demo 内嵌）；SDK 侧 `.build/releases/` 同名产物 |
-| Demo App | 1.10.11 (53) | `Android-SDK-Demo/version.json`，APK `v19-ring-demo-1.10.11.apk` |
-| 帮助文档 | 随 SDK 0.3.9 同步 | `assets/help/ring_help.json`（82 条）、`docs/SDK开发帮助文档.md` |
+| SDK（UTS 真相源 + 多端门面） | 0.3.5 | `MATEYOU-SDK/package.json`、`MATEYOU-SDK/CHANGELOG.md` |
+| Android AAR | 0.3.5 | `app/libs/v19-ring-sdk-0.3.5.aar`（Demo 内嵌）；SDK 侧 `.build/releases/` 同名产物 |
+| Demo App | 1.10.6 (48) | `MATEYOU-Android-SDK-Demo/version.json`，APK `v19-ring-demo-1.10.6.apk` |
+| 帮助文档 | 随 SDK 0.3.5 同步 | `assets/help/ring_help.json`（81 条）、`docs/SDK开发帮助文档.md` |
 | 服务端睡眠查询代理 | 随包提供 | `server/sleep-query-server.cjs`（渠道密钥放业务后台，不下发 App） |
 
-**版本链**（完整记录见 `DEMO_CHANGELOG.md` 与 `v19sdk/CHANGELOG.md`）：
+**版本链**（完整记录见 `DEMO_CHANGELOG.md` 与 `MATEYOU-SDK/CHANGELOG.md`）：
 
 ```
 SDK  0.2.9(稳定性) ── 0.3.0(蓝牙四维优化) ── 0.3.1(拒绝帧/DIS) ── 0.3.2(14B历史头)
-     ── 0.3.3(历史分页) ── 0.3.4(完整帧头判断) ── 0.3.5(AAR补齐云端解绑/固件路径/系统配对) ── 0.3.6(历史数据读取上传) ── 0.3.7(云端错误提示) ── 0.3.8(历史帧长度字段) ── 0.3.9(自动分批与真机上传验证)
+     ── 0.3.3(历史分页) ── 0.3.4(完整帧头判断) ── 0.3.5(AAR补齐云端解绑/固件路径/系统配对)
 Demo 1.4.1 ── 1.5.x/1.6.x(连接/固件/帮助/UI) ── 1.7.0(睡眠云端)
      ── 1.8.0(OSA模块) ── 1.8.1(OSA四项) ── 1.9.0(四色图表/全屏)
-     ── 1.9.1(安全区修复) ── 1.9.2(新测量清旧数据) ── 1.9.3(OSA帮助补全) ── 1.9.4(全量测试UI一致性) ── 1.9.5(读取时间时区显示) ── 1.9.6(设备信息固件同源) ── 1.9.7(隐藏原始固件段) ── 1.9.8(首页串码与MAC同页) ── 1.9.9(串码来源纠正为广播名) ── 1.9.10(真机修复直连串码) ── 1.10.x(补齐SDK未暴露能力/云端设备管理) ── 1.10.3(云端绑定字段手填) ── 1.10.4(账号密码登录+本地RSA)      ── 1.10.5(演示账号密码预填直接提交) ── 1.10.6(统一Token会话+退出登录) ── 1.10.7(SDK历史数据读取上传) ── 1.10.8(云端错误提示) ── 1.10.9(历史帧长度字段) ── 1.10.10(自动分批与真机上传验证) ── 1.10.11(移除演示凭据并全面测试)
+     ── 1.9.1(安全区修复) ── 1.9.2(新测量清旧数据) ── 1.9.3(OSA帮助补全) ── 1.9.4(全量测试UI一致性) ── 1.9.5(读取时间时区显示) ── 1.9.6(设备信息固件同源) ── 1.9.7(隐藏原始固件段) ── 1.9.8(首页串码与MAC同页) ── 1.9.9(串码来源纠正为广播名) ── 1.9.10(真机修复直连串码) ── 1.10.x(补齐SDK未暴露能力/云端设备管理) ── 1.10.3(云端绑定字段手填) ── 1.10.4(账号密码登录+本地RSA) ── 1.10.5(演示账号密码预填直接提交) ── 1.10.6(统一Token会话+退出登录)
 ```
 
 ---
 
-## 2. SDK 交付了什么（0.3.9）
+## 2. SDK 交付了什么（0.3.5）
 
 ### 2.1 三层架构
 
 ```
 UTS 门面（真相源：utssdk/{interface,protocol,session,driver,cloud}）
    ├─ build:sources ──> 多端插件（Android / iOS / Harmony / JS）
-   └─ native/android ──> v19-ring-sdk-0.3.9.aar ──> 原生 App / 本 Demo
+   └─ native/android ──> v19-ring-sdk-0.3.5.aar ──> 原生 App / 本 Demo
 契约守护：npm run check:contract（四端导出/方法/命令一致 + v19app 插件一致）
 ```
 
@@ -62,7 +62,7 @@ UTS 门面（真相源：utssdk/{interface,protocol,session,driver,cloud}）
 | 连续数据 | 实时流、绿光流、OSA 持续监测（10h 自动关） | `startRealtime()`、`startOsaRealtime()` / `stopOsaRealtime()` |
 | 睡眠 | 睡眠原始基础数据读取，供 App 上传云端 | `sleepBaseFromContinuousHistory()` |
 | OSA | 独立进入/退出、模式历史、实时四字段（HR/SpO₂/运动量/PI） | `enterOsahs()` / `exitOsahs()`、`getModeHistory()` |
-| 云端（UTS/JS + Android AAR） | 设备绑定、固件路径、五类健康数据上传、Android 历史读取→上传编排 | `RingCloud` / `RingHistoryUploader`（睡眠查询仍在业务后台） |
+| 云端（UTS/JS 层） | 设备绑定、固件路径、基础数据/睡眠上传、睡眠查询 | `RingCloud`（原生 AAR 不含，仅 uni-app 插件） |
 
 ### 2.3 0.3.x 关键稳定性修复
 
@@ -72,19 +72,18 @@ UTS 门面（真相源：utssdk/{interface,protocol,session,driver,cloud}）
 4. **历史分页续取（0.3.3）**：真机一次历史读取只回一包时 SDK 自动重发同一命令，每页重置超时，上限 `count+3` 防死循环。
 5. **完整帧头判断（0.3.4）**：历史布局自动判断改为校验完整 `AA 61 / AA EB` 帧头，修复数据段含 `AA` 导致的误切分与 `PROTOCOL_ERROR`。
 6. **AAR 能力补齐（0.3.5）**：Android AAR 补齐 `RingCloud.unbindDevice()` / `getFirmwareDownloadPath()` 与 `RingSdk.removePairing()`；OTA 仅查升级包地址，DFU 烧录不在 SDK 内。
-7. **历史读取上传（0.3.6 起，0.3.9 真机验证）**：Android AAR 提供 `RingHistoryUploader`，支持睡眠基础/血氧/体温/运动/OSA 五类历史按官方接口上传；0.3.9 修正长度字段为 `b[5]`、超过 500 条自动分批，真机五类均返回 code=200；iOS/Harmony/UTS 本版仅版本同步。
 
 > 已知固件边界：`AA 73 00` 真机不回包；`AA 85 01` 单独发送不回 ACK（仅在 OSA 组合 `AA EE 00` 后确认）；`getCurrentMode`（`AA EC 00`）在固件 01.08.05 返回 4 字节 `AA EC 01 00`，SDK 按 3 字节解析会报 `INVALID_PACKET_LENGTH`——以上均由软复位/帮助说明兜底，不影响主流程。`fwRevStr` 来自云端设备列表，不是 BLE 命令返回值。
 
 ---
 
-## 3. Demo 怎么接（1.10.10）
+## 3. Demo 怎么接（1.10.6）
 
 ### 3.1 依赖与工程
 
 | 项 | 值 |
 |---|---|
-| 工程 | 原生 Android，`app/libs/v19-ring-sdk-0.3.9.aar` 直接引入 |
+| 工程 | 原生 Android，`app/libs/v19-ring-sdk-0.3.5.aar` 直接引入 |
 | 配置 | `app/src/main/assets/ring-config.json`（BLE UUID 与超时配置，须与真实戒指一致） |
 | 构建 | AGP 9.2.1 / Gradle 9.4.1 / JDK 21，minSdk 29 / targetSdk 36 |
 | 权限 | Android 12+ `BLUETOOTH_SCAN/CONNECT`；Android 11- 定位权限 + 定位开关 |
@@ -127,7 +126,7 @@ OSA  → startOsaRealtime()（AA EE 00 + AA 85 01）→ 四色实时曲线 → s
 
 ### 3.5 云端登录、绑定与 Token（1.10.6 统一会话）
 
-依据参考工程 `LongvonSDKAndroid/APP_API_DOC.md`、`LOGIN_API_DOC.md` 与 SDK 官方接口文档，云端顺序仍是「登录换 Token → 绑定设备 → 上传数据」。1.10.11 起账号与密码由使用方在弹窗中自行填写，App 不内置任何演示凭据；登录后 Token 通过 `CloudSession` 持久化：
+依据参考工程 `LongvonSDKAndroid/APP_API_DOC.md`、`LOGIN_API_DOC.md` 与 SDK 官方接口文档，云端顺序仍是「登录换 Token → 绑定设备 → 上传数据」。演示账号（账号 `13994265662`，密码不在文档重复）仍预填在登录输入框，打开弹窗即可直接提交；登录后 Token 通过 `CloudSession` 持久化：
 
 | 登录方式 | 默认地址 | appName | 说明 |
 |---|---|---|---|
@@ -136,14 +135,14 @@ OSA  → startOsaRealtime()（AA EE 00 + AA 85 01）→ 四色实时曲线 → s
 
 | 步骤 | UI 入口 | 手动输入 | 落盘策略 |
 |---|---|---|---|
-| 登录 | 08 云端设备管理 →「账号密码登录」 | 登录方式、登录地址、账号、密码、`accessKey`、`accessSecret`、`appName`、`tenantCode`、`TimeZone`、`My-Language`；账号/密码均需手动填写 | 只保存 `access_token`、换算后的有效期、`appName`、时区、语言；密码与渠道密钥不保存、不写日志 |
+| 登录 | 08 云端设备管理 →「账号密码登录」 | 登录方式、登录地址、账号、密码、`accessKey`、`accessSecret`、`appName`、`tenantCode`、`TimeZone`、`My-Language`；账号/密码已预填且可见、可修改 | 只保存 `access_token`、换算后的有效期、`appName`、时区、语言；密码与渠道密钥不保存、不写日志 |
 | 绑定戒指 | 08 云端设备管理 →「云端绑定戒指」 | `devMac`、用户 Token、Token 有效期（分钟）、API 地址、`appName`、`TimeZone`、`My-Language`，弹窗内显示实际请求预览 | 保存到睡眠云端配置，便于上传/查询复用 |
 
 要点：
 
-- 登录弹窗打开后需手动填写账号与密码，再点「登录并保存」换取 Token。Token 成功后自动写回睡眠配置与绑定/上传入口，可继续执行云端业务。
+- 登录弹窗打开后直接点「登录并保存」即可用预填账号/密码换取 Token；也可清空后输入其他账号。Token 成功后自动写回睡眠配置与绑定/上传入口，可继续执行云端业务。
 - 账号/密码在 App 本机用内置**公钥**做 `RSA/ECB/PKCS1Padding` + `Base64(NO_WRAP)`，私钥只在服务端；参考实现中“客户端内嵌私钥”的风险已规避。
-- 正式版不预置任何账号或密码；密码只保存在当前输入框，不写入日志或 `SharedPreferences`，关闭弹窗即丢弃。账号按参考源码正则限制为 1–50 位字母或数字。
+- 演示密码仅预置于 Demo 源码与输入框，不写入日志或 `SharedPreferences`；正式交付前应移除预填值。账号按参考源码正则限制为 1–50 位字母或数字。
 - `expires_in` 在两份文档中分别为秒（`604800`）和分钟（`10080`）：Demo 按数值自动识别（≥100000 视为秒并除以 60），统一保存为分钟，仍可在睡眠页/绑定弹窗手改。
 - 登录接口须由服务端加入**网关认证白名单**；登录地址与绑定/上传 API 地址分开配置，二者均要求 HTTPS。
 - 官方 `bindDevByMac` 的 Body **只有 `devMac`**；Token 决定用户。`appName` 需与获取 Token 时一致；`TimeZone` 使用 Java 时区 ID；`devMac` 默认取已连接设备但仍可手改为云端已录入的 MAC。
@@ -158,31 +157,16 @@ OSA  → startOsaRealtime()（AA EE 00 + AA 85 01）→ 四色实时曲线 → s
 | 云端绑定戒指 | 08 →「云端绑定戒指」 | `CloudSession.snapshot()` → `SleepCloudClient.bindDevice(mac)` |
 | 云端解绑戒指 | 08 →「云端解绑戒指」 | `CloudSession.snapshot()` → `SleepCloudClient.unbindDevice(mac)` |
 | 睡眠基础数据上传 | 06 →「上传睡眠基础数据」 | `CloudSession.snapshot()` → `SleepCloudClient.uploadBase(...)`（内部 `setUserToken`） |
-| 历史数据同步上传 | 08 →「历史数据同步上传」 | `CloudSession.snapshot()` → `RingCloud` + `RingHistoryUploader`（内部读取历史并上传） |
 | OTA 固件地址查询 | 08 →「OTA固件地址查询」 | `CloudSession.snapshot()` → `SleepCloudClient.queryFirmwarePath(...)` |
 | 退出登录 | 08 →「退出登录」 | `CloudSession.clearLogin()`；`token()` / `isLoggedIn()` 可判断会话状态 |
 
 会话字段：`token`、`tokenMinutes`、`appName`、`timeZone`、`language`、`apiBase`；非身份配置 `phone`、`gateway` 仍保留，方便下次登录复用。退出登录只清 Token 与有效期，**不解绑云端设备、不操作戒指、不清除系统蓝牙配对**。重新登录后其他模块自动从会话取到新 Token。
 
-### 3.7 历史数据同步上传（1.10.10 / SDK 0.3.9）
-
-SDK 0.3.6 起 Android AAR 提供 `RingHistoryUploader`：调用 `sync(kinds, progress, done)` 后，SDK 用 `RingSdk.request()` 串行读取戒指历史，转换成官方 API 字段，再通过 `RingCloud` 上传。0.3.9 修正真机历史帧长度字段 `b[5]`、超过 500 条自动顺序分批，并把 OSA 骨架校验错误改为明确编码。Demo 08 云端设备管理「历史数据同步上传」弹窗勾选类型后启动，结束时汇总成功/失败与记录数。
-
-| 勾选项 | 读取 | 上传 | 转换口径 |
-|---|---|---|---|
-| 睡眠基础数据 | `0x61 35` | `baseDataRecord/batchInsert` | 4 字节小端 → `type=4` / `dataValue` |
-| 血氧历史 | `0x61 02` | `dataSpo2Record/batchInsertNew` | 每样本 1 字节 → `mySpO2` |
-| 体温历史 | `0x61 21` | `dataCtmpRecord/batchInsertNew` | 每样本 1 字节 → `ctmp`；过滤 255，不做客户端换算 |
-| 步数/距离/卡路里 | `0x61 11` + `0x61 25` + `0x61 28` | `dataStepsCalorieRecord/batchInsertNew` | 2 字节小端；距离/卡路里 ÷100，三类长度必须一致 |
-| OSA 历史 | `0xEB 00` | `lookeeRecord/osaDataInsert` | 4 字节样本 → 包/明细两层；全 255 分段，仅保留 >4 条有效段 |
-
-约束：同步前需登录并确认云端设备归属；戒指保持连接。历史帧必须是 14 字节业务头布局（长度字段 `b[5]`），单批超过 500 条自动顺序分批；**上传成功后不自动删除戒指历史**，失败不自动重试。绑定接口返回“账号已绑定一个同样类型的设备”时继续上传，由数据接口判定归属；其他绑定失败直接终止。OSA 的 `0xEB` 字段投影来自参考 App，仍需厂商真机最终确认。iOS/Harmony/UTS 本版只同步版本号，不含该编排类。
-
 ---
 
 ## 4. 怎么验证（真机清单）
 
-环境：Android 10+ 真机 + 戒指（固件 01.08.05）；确认 `ring-config.json` 三个 UUID 与戒指一致。逐项结果见 [正式版发布验证报告](正式版发布验证报告.md)。
+环境：Android 10+ 真机 + 戒指（固件 01.08.05）；确认 `ring-config.json` 三个 UUID 与戒指一致。逐项结果见 [正式版发布验证报告](../正式版发布验证报告.md)。
 
 | # | 场景 | 预期 | 判据（日志/界面） |
 |---|---|---|---|
@@ -202,11 +186,10 @@ SDK 0.3.6 起 Android AAR 提供 `RingHistoryUploader`：调用 `sync(kinds, pro
 | 14 | OSA 全屏 / 窗口 | 切换往返正常、按钮可点 | 标题栏「窗口 / 全屏」 |
 | 15 | 睡眠上传 / 查询 | 上报成功、按日期返回报告 | 上传/查询弹窗 |
 | 16 | 中英文切换 | 全局文案同步，BLE 不断开 | 语言图标点击 |
-| 17 | 帮助「?」 | 82 条说明、SDK 签名 / 命令字节 | 帮助弹窗 |
-| 18 | 账号密码登录弹窗 | 账号/密码由用户手动填写，提交后 RSA 加密换取 Token；Token 持久化到 `CloudSession`；App 不内置演示凭据 | `[云端设备] 账号密码登录 …（密码不写日志）`；`登录成功：$masked`；日志提示 Token 已写回绑定/上传配置 |
+| 17 | 帮助「?」 | 81 条说明、SDK 签名 / 命令字节 | 帮助弹窗 |
+| 18 | 账号密码登录弹窗 | 演示账号/密码已预填，直接提交即可 RSA 加密换取 Token；Token 持久化到 `CloudSession` | `[云端设备] 账号密码登录 …（密码不写日志）`；`登录成功：$masked`；日志提示 Token 已写回绑定/上传配置 |
 | 19 | 云端绑定弹窗 | 手改字段后按预览发起请求；Token 从 `CloudSession.snapshot()` 读取 | `[云端设备] 绑定 … appName… TimeZone… tokenTTL…` |
 | 20 | 退出登录 | 确认后清空本机 Token 与有效期，其他云端模块不再持有 Token | `[云端设备] 已退出登录，本机 Token 已清除…`；重新打开绑定弹窗 Token 为空 |
-| 21 | 历史数据同步上传 | 勾选类型后串行读戒指历史并上传；逐项成功/失败汇总 | `[历史同步] 开始读取 …`；完成后汇总条数；失败项保留服务端 msg |
 
 直连快捷键（戒指不广播时）：冷启动 `am start -n com.longvon.android_sdk_demo/.MainActivity --es connect_mac <MAC>`（须先 force-stop 才触发 onCreate）。
 
@@ -214,11 +197,11 @@ SDK 0.3.6 起 Android AAR 提供 `RingHistoryUploader`：调用 `sync(kinds, pro
 
 ## 5. 文档索引（按主题查找）
 
-| 想了解 | SDK 侧（`v19sdk/docs/`） | Demo 侧（`Android-SDK-Demo/docs/`） |
+| 想了解 | SDK 侧（`MATEYOU-SDK/docs/`） | Demo 侧（`MATEYOU-Android-SDK-Demo/docs/`） |
 |---|---|---|
-| 总览与版本 | `CHANGELOG.md` | **本文**、[正式版发布验证报告](正式版发布验证报告.md)、[DEMO_CHANGELOG.md](DEMO_CHANGELOG.md) |
+| 总览与版本 | `CHANGELOG.md` | **本文**、[正式版发布验证报告](../正式版发布验证报告.md)、[DEMO_CHANGELOG.md](../DEMO_CHANGELOG.md) |
 | AAR 接入细节 | `Android-AAR对接文档.md`、`Android-SDK打包与第三方集成指南.md` | README.md 第一节 |
-| 全量 API | `SDK_API对外接口文档.md`、`SDK功能清单.md` | `SDK开发帮助文档.md`（82 条按钮） |
+| 全量 API | `SDK_API对外接口文档.md`、`SDK功能清单.md` | `SDK开发帮助文档.md`（81 条按钮） |
 | 打包发布 | `多端SDK打包与发布.md`、`uni-app-x SDK开发与交付流程.md` | README.md 第三/七节 |
 | 协议细节 | `PROTOCOL-NOTES.md`、`V08-固件协议.xlsx` | 帮助文档命令字节 |
 | 异常码 | `异常码.docx`（243–255，249=测量中） | 帮助文档 + 测量失败弹窗 |
@@ -236,14 +219,14 @@ SDK 0.3.6 起 Android AAR 提供 `RingHistoryUploader`：调用 `sync(kinds, pro
 
 | 产物 | 路径 |
 |---|---|
-| Demo APK | `.build/v19-ring-demo-1.10.11.apk`（由 `app/build/outputs/apk/debug/app-debug.apk` 归档） |
-| SDK AAR | `v19sdk/.build/releases/v19-ring-sdk-0.3.9.aar`（Demo 内嵌同名） |
+| Demo APK | `app/build/outputs/apk/debug/v19-ring-demo-1.10.6.apk` |
+| SDK AAR | `MATEYOU-SDK/.build/releases/v19-ring-sdk-0.3.5.aar`（Demo 内嵌同名） |
 | 服务端代理 | `server/sleep-query-server.cjs` |
 | 验证报告 | `docs/正式版发布验证报告.md` |
 
 **已知边界（发布时随包说明）**
 
-- 本版已移除预填演示账号/密码，登录凭据由使用方自行填写；App 不内置任何账号或密码。真实环境账号/密码、`accessKey`/`accessSecret`、设备 MAC 是否已在云端录入仍需客户提供，登录/绑定/上传端到端需在客户环境验证。
+- 本版预填用户提供的演示账号/密码，仅供真机联调；正式交付前须移除。真实环境账号/密码、`accessKey`/`accessSecret`、设备 MAC 是否已在云端录入仍需客户提供，登录/绑定/上传端到端需在客户环境验证。
 - 登录接口需服务端加入网关认证白名单；`expires_in` 单位在两份文档中不一致，Demo 已自动换算，但仍建议服务端最终明确单位。
 - 获取 Token 与云端绑定均要求 HTTPS 地址；官方文档示例中的 `http://api.longvon.com` 与 SDK 校验不一致，需由服务方确认实际域名/重定向后再联调。
 - `getCurrentMode`（`AA EC 00`）与当前固件 01.08.05 返回长度不符，帮助文档已标注暂不可用；不影响 OSA 持续监测主流程。
@@ -270,9 +253,4 @@ SDK 0.3.6 起 Android AAR 提供 `RingHistoryUploader`：调用 `sync(kinds, pro
 | v1.10.3 | 2026-11-25 | 0.3.5 / 1.10.3 | 修复云端绑定异常的可配置性：新增官方 get-token 手动输入弹窗（凭证不落盘），绑定弹窗开放 devMac/Token/有效期/appName/TimeZone/My-Language 并预览请求；Token 有效期改按官方 expires_in 分钟制（默认 10080），帮助 79→80 条 |
 | v1.10.4 | 2026-11-25 | 0.3.5 / 1.10.4 | 按 `APP_API_DOC.md` 改为账号密码登录：新增本地公钥 RSA 加密，App mLogin 为推荐方式、SDK get-token 兼容；自动识别 expires_in 秒/分钟，密码不落盘 |
 | v1.10.5 | 2026-11-25 | 0.3.5 / 1.10.5 | 按用户要求把演示账号/密码预填到登录弹窗，可直接提交换取 Token；Token 写回绑定/上传配置并明确提示后续业务入口；帮助说明标注正式交付前移除预填值 |
-| v1.10.6 | 2026-11-25 | 0.3.5 / 1.10.6 | 新增 `CloudSession` 统一持久化 Token 与云端配置；所有需要 Token 的模块改为 `CloudSession.snapshot()` 调用；新增「退出登录」按钮与帮助条目（80→81），整理 Token 调用点文档 |
-| v1.10.7 | 2026-11-25 | 0.3.6 / 1.10.7 | SDK 新增 `RingHistoryUploader`：读取戒指历史并按官方接口上传；Demo 增加可勾选的同步弹窗、逐项日志与汇总结果；帮助 81→82 条 |
-| v1.10.8 | 2026-11-25 | 0.3.7 / 1.10.8 | 云端错误透传 `msg`；“账号已绑定同类型设备”重复绑定提示不再阻断历史上传 |
-| v1.10.9 | 2026-11-25 | 0.3.8 / 1.10.9 | 历史帧长度字段修正为 `b[5]`；真机血氧/体温/运动上传成功，睡眠因 1440 条超过单批上限未上传 |
-| v1.10.10 | 2026-11-25 | 0.3.9 / 1.10.10 | 超过 500 条自动分批、OSA 校验错误明确化；真机五类历史同步完成，合计 1915 条，服务端均 code=200 |
-| **v1.10.11** | 2026-11-25 | **0.3.9 / 1.10.11** | 移除预填演示账号/密码，登录凭据改为使用方自行填写；全面测试通过并重新打包正式 APK |
+| **v1.10.6** | 2026-11-25 | **0.3.5 / 1.10.6** | 新增 `CloudSession` 统一持久化 Token 与云端配置；所有需要 Token 的模块改为 `CloudSession.snapshot()` 调用；新增「退出登录」按钮与帮助条目（80→81），整理 Token 调用点文档 |

@@ -692,7 +692,7 @@ App 内每个操作按钮旁的「?」图标读取的是 `app/src/main/assets/he
 - **返回/回包**：弹窗展示上传接口 batchInsert（type 固定 "4"，dataValue 高 8 位静息心率+低 24 位体动量）与报告接口 sleep-data 的字段说明。
 - **注意**：Demo 现在提供 0x35 → type=4 转换与上传能力，但不在本地推算深睡/浅睡时长。
 - **注意**：报告仍以云端 sleep-data 返回为准。
-- **建议**：完整云端接入见 v19sdk/docs/SDK_API对外接口文档.md 第 5 节与第 19 节。
+- **建议**：完整云端接入见 MATEYOU-SDK/docs/SDK_API对外接口文档.md 第 5 节与第 19 节。
 
 ### 上传睡眠基础数据
 
@@ -740,7 +740,7 @@ App 内每个操作按钮旁的「?」图标读取的是 `app/src/main/assets/he
 - **注意**：appName 是云端绑定与健康数据上传的多租户归属键，留空会被 SDK 以 INVALID_CLOUD_CONFIG: appName 拒绝，Demo 不再静默回退 MATEYOU。
 - **注意**：渠道组提供「获取渠道 Token」按钮，用填写的 username/password（RSA 加密）与可选 code/uuid 直接调用 §14 get-channel-token；成功回写到渠道 Token 输入框，只更新渠道 Token，不影响个人 Token。
 - **注意**：渠道组字段默认回显到「渠道数据获取」页；渠道 App 也可把已获取的渠道 Token 直接传给 SDK，无需在 Demo 内重新换取。
-- **注意**：渠道组首次打开会预填龙汾联调密钥（accessKey/accessSecret/渠道账号密码/RSA 公钥，来自 v19sdk/config/ring-channel.local.json，API 地址 https://api.longvon.com），便于测试服务器对接；一旦点保存或获取 Token，此后完全以你填写的值为准，预填值不再回退。生产环境严禁内置渠道密钥。
+- **注意**：渠道组首次打开会预填龙汾联调密钥（accessKey/accessSecret/渠道账号密码/RSA 公钥，来自 MATEYOU-SDK/config/ring-channel.local.json，API 地址 https://api.longvon.com），便于测试服务器对接；一旦点保存或获取 Token，此后完全以你填写的值为准，预填值不再回退。生产环境严禁内置渠道密钥。
 - **注意**：Demo 为联调把设置保存在本机 SharedPreferences；生产环境渠道密钥应放可信服务端，且任何凭证都不写日志。
 - **建议**：更换渠道或租户时先改这里，再重新登录获取新 Token，避免数据落到旧租户。
 - **建议**：用户唯一标识需与个人用户 Token 的 username 明文一致；渠道查询的 phonenumber 也使用该值。

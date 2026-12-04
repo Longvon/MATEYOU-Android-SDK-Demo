@@ -102,18 +102,18 @@ class VersionInfoDialog(context: Context) : Dialog(context, R.style.Theme_V19_Io
             append("说明：当前真机固件返回 AA73FE（errorCode=254），表示设备拒绝/未开启该命令，属于设备侧限制，非 SDK 解析错误，也不会超时断连。\n")
             append("此命令不等同云端固件版本 fwRevStr；被拒绝时请以 GATT DIS 0x2A28 或 AA 64 00 的版本为准。\n")
 
-            append("\n【戒指 · GATT DIS 版本字符串（SDK 0.2.7）】\n")
+            append("\n【戒指 · GATT DIS 版本字符串】\n")
             append("固件修订(0x2A26)：${info.disFirmware}\n")
             append("硬件修订(0x2A27)：${info.disHardware}\n")
             append("软件修订(0x2A28)：${info.disSoftware}\n")
             append("说明：直读 GATT 0x180A 标准特征，与 0x64 命令的 4 段整数来源不同，不可互相冒充。\n")
 
             append("\n【戒指 · 云端固件版本 fwRevStr】\n")
-            append("本 Demo 是 BLE 测试工具，不含云端登录与设备列表能力，无法读取 fwRevStr。\n")
+            append("本 Demo 的 BLE 测试视图不读取云端设备列表，无法读取 fwRevStr。\n")
             append("该字段来自 POST /api/system/sdk/devInfo/myDevList 的 data[].fwRevStr，用于上传请求 Header。\n")
 
             append("\n【SDK 版本】\n")
-            append("V19 Ring SDK：${info.sdkVersion.ifBlank { "未知" }}\n")
+            append("MATEYOU-SDK：${info.sdkVersion.ifBlank { "未知" }}\n")
             append("来源：SDK package.json，由帮助文档同步脚本写入运行时元数据。\n")
 
             append("\n【测试 Demo 版本】\n")

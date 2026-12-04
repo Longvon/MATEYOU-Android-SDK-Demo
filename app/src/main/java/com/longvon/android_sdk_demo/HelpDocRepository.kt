@@ -31,7 +31,7 @@ class HelpDocRepository(context: Context) {
 
     private val entries = LinkedHashMap<String, HelpEntry>()
 
-    /** SDK 版本号，同步脚本从 v19sdk/package.json 读取。 */
+    /** SDK 版本号，同步脚本从 MATEYOU-SDK/package.json 读取。 */
     var sdkVersion: String = ""
         private set
 

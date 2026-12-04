@@ -10,7 +10,7 @@
 | **适用平台** | 原生 Android（Kotlin / Java），minSdk 29 / targetSdk 36 |
 | **文档性质** | 一份文档看懂「SDK 交付了什么 → Demo 怎么接 → 怎么验证」 |
 
-> 本文是**入口总览**，按版本号归档；细节以SDK仓库 `v19sdk/docs/` 与 Demo `docs/` 下的专项文档为准。所有版本号取自唯一真相源：SDK 取 `v19sdk/package.json`，Demo 取 `Android-SDK-Demo/version.json`。版本随代码变更必须递增。
+> 本文是**入口总览**，按版本号归档；细节以SDK仓库 `MATEYOU-SDK/docs/` 与 Demo `docs/` 下的专项文档为准。所有版本号取自唯一真相源：SDK 取 `MATEYOU-SDK/package.json`，Demo 取 `MATEYOU-Android-SDK-Demo/version.json`。版本随代码变更必须递增。
 
 ---
 
@@ -18,12 +18,12 @@
 
 | 组件 | 版本 | 交付物 / 真相源 |
 |---|---|---|
-| SDK（仓库 + 插件 + 多端门面） | 0.2.9 | `v19sdk/package.json`、`CHANGELOG.md` |
+| SDK（仓库 + 插件 + 多端门面） | 0.2.9 | `MATEYOU-SDK/package.json`、`CHANGELOG.md` |
 | Android AAR | 0.2.9 | `v19-ring-sdk-0.2.9.aar`（SHA256 `edfb497c…9a0ebbad29b1ef`），已纳入 Demo `app/libs/` |
-| Demo App | 1.4.1 (13) | `Android-SDK-Demo/version.json`，APK 文件名 `v19-ring-demo-1.4.1.apk` |
+| Demo App | 1.4.1 (13) | `MATEYOU-Android-SDK-Demo/version.json`，APK 文件名 `v19-ring-demo-1.4.1.apk` |
 | 帮助文档 | 随 SDK 0.2.9 同步生成 | `assets/help/ring_help.json`（54 条），`docs/SDK开发帮助文档.md` |
 
-**历史版本链**（完整记录见 `docs/DEMO_CHANGELOG.md` 与 `v19sdk/CHANGELOG.md`）：
+**历史版本链**（完整记录见 `docs/DEMO_CHANGELOG.md` 与 `MATEYOU-SDK/CHANGELOG.md`）：
 
 ```
 SDK  0.2.6 ── 0.2.7(DIS直读/连接优先级) ── 0.2.8(纯UTS自动重连) ── 0.2.9(稳定性修复)
@@ -139,9 +139,9 @@ UTS 门面（真相源）──build:sources──> 多端插件（Android/iOS/H
 
 ## 5. 文档索引（按主题查找）
 
-| 想了解 | SDK 侧（`v19sdk/docs/`） | Demo 侧（`Android-SDK-Demo/docs/`） |
+| 想了解 | SDK 侧（`MATEYOU-SDK/docs/`） | Demo 侧（`MATEYOU-Android-SDK-Demo/docs/`） |
 |---|---|---|
-| 总览与版本 | **本文**、`CHANGELOG.md` | **本文**、[DEMO_CHANGELOG.md](DEMO_CHANGELOG.md) |
+| 总览与版本 | **本文**、`CHANGELOG.md` | **本文**、[DEMO_CHANGELOG.md](../DEMO_CHANGELOG.md) |
 | AAR 接入细节 | `Android-AAR对接文档.md`（以 0.2.9 为准） | README.md 第一节 |
 | 全量 API | `SDK_API对外接口文档.md`、`SDK功能清单.md` | `SDK开发帮助文档.md`（54 条按钮） |
 | 打包发布 | `Android-SDK打包与第三方集成指南.md`、`多端SDK打包与发布.md` | README.md 第三/七节 |
