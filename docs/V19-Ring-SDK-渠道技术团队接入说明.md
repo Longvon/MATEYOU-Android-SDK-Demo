@@ -1,24 +1,28 @@
 # V19 Ring SDK 渠道技术团队接入说明
 
-> 版本基线：SDK **v0.4.3** / Android Demo **v1.13.18 (78)** · 日期：2026-11-29
+> 版本基线：SDK **v0.4.7** / Android Demo **v1.13.57 (117)** · 更新：2026-12-04
 > 适用对象：渠道 App 的 Android / iOS / 鸿蒙 / uni-app x 开发、集成与测试团队
-> 本文档说明新版 SDK 的定位、相较上一代原生 SDK 的升级要点、平台能力边界，以及 Demo 与配套文档的查阅方式。
+> 本文档说明新版 SDK 的定位、相较上一代原生 SDK 的升级要点、平台能力边界，以及 Demo 与配套文档的查阅方式。逐项能力与调用以 SDK 仓库 `docs/SDK交付功能说明与调用清单.md`（0.4.7）为准。
+
+> **面向渠道的当前版本变更**：0.4.7 起 Android/iOS 原生 `RingCloud` 构造函数必填 `accessKey`/`accessSecret`（服务端 `/api/system/` 公共头，缺失报 `500 "AccessKey is required"`，凭证由宿主运行时外部注入、禁硬编码）；`0xEC` 兼容 3/4 字节帧并新增只读 `queryOsaMode()`；连接阶段 `CONNECTING` 只上报一次。`getUserToken()` 加密码参数仍待服务方确认，不在 0.4.7 正式契约内。
 
 ---
 
 ## 一、SDK 定位与交付形态
 
-V19 Ring SDK 是面向渠道合作伙伴的戒指 Bluetooth 接入 SDK，覆盖设备扫描连接、健康数据测量与历史同步、OSA 持续监测、云端认证上传等能力。协议依据 V08 固件协议，当前源码版本 **0.4.3**。
+V19 Ring SDK 是面向渠道合作伙伴的戒指 Bluetooth 接入 SDK，覆盖设备扫描连接、健康数据测量与历史同步、OSA 持续监测、云端认证上传等能力。协议依据 V08 固件协议，当前源码版本 **0.4.7**。
 
 新版最大的变化是架构收敛：协议、会话、传输、云端与历史同步统一到一份 UTS 源码，再生成各平台产物。相比上一代 Android、iOS 两套各自独立维护的原生库，跨端行为一致性与后续迭代效率显著提升。
 
 | 交付形态 | 平台 | 版本 | 当前状态 |
 | --- | --- | --- | --- |
-| Android Library 模块 / AAR | Android 8+（源码模块 minSdk 23） | 0.4.3 | 已编译归档，Demo 已接入并在真机走通主要链路 |
-| uni-app x UTS 插件 | Android / iOS / 鸿蒙 | 0.4.3 | 源码交付；Android / iOS 需制作自定义基座 |
-| 经典 uni-app JavaScript SDK | App（Vue 3） | 0.4.3 | 源码交付；与 UTS 插件共享协议与会话层 |
-| iOS Swift Package | iOS 13+ | 0.4.3 | 源码交付；需在 macOS / Xcode 自行构建与验证 |
-| 鸿蒙 ArkTS HAR | HarmonyOS NEXT | 0.4.3 | 源码交付；需在 DevEco Studio 构建与真机验证 |
+| Android Library 模块 / AAR | Android 8+（源码模块 minSdk 23） | 0.4.7 | 已编译归档，Demo 已接入并在真机走通主要链路 |
+| uni-app x UTS 插件 | Android / iOS / 鸿蒙 | 0.4.7 | 源码交付；Android / iOS 需制作自定义基座 |
+| 经典 uni-app JavaScript SDK | App（Vue 3） | 0.4.7 | 源码交付；与 UTS 插件共享协议与会话层 |
+| iOS Swift Package | iOS 13+ | 0.4.7（源码）/ 0.4.6（XCFramework） | 源码交付；XCFramework 需在 macOS / Xcode 自行构建 |
+| 鸿蒙 ArkTS HAR | HarmonyOS NEXT | 0.4.7 | 字节码 HAR 已产出；需在 DevEco Studio 构建与真机验证 |
+
+当前客户包统一入口：`v19sdk/dist/client-delivery-0.4.7/交付清单.md`。
 
 > **说明**：Android 侧已完成本机编译、契约门禁与真机联调；iOS 与鸿蒙侧目前为源码交付 + 静态检查，尚未完成平台构建与真机验收。渠道团队排期时请据此预留验证工作量。
 
@@ -90,7 +94,7 @@ OSA 逐秒实时流在四端同源实现，800ms 节流；历史同步由 `RingH
 
 ### Demo 用途与运行
 
-Android Demo 是 Kotlin 原生测试 App，集成 `v19-ring-sdk-0.4.3.aar`，用于真机验证 SDK 各模块能力，不是正式产品 App。首页常驻「会话控制」（权限 / Open 蓝牙 / 扫描 / 断开 / 重建 / 连接优先级）与设备列表，其余功能按六阶段调试流程分为 02–14 共 13 个模块卡片，点击进入二级页；每个按钮右侧的「?」可查看功能说明、SDK 签名与命令字节。
+Android Demo 是 Kotlin 原生测试 App，集成 `v19-ring-sdk-0.4.7.aar`，用于真机验证 SDK 各模块能力，不是正式产品 App。首页常驻「会话控制」（权限 / Open 蓝牙 / 扫描 / 断开 / 重建 / 连接优先级）与设备列表，其余功能按六阶段调试流程分为 02–14 共 13 个模块卡片，点击进入二级页；每个按钮右侧的「?」可查看功能说明、SDK 签名与命令字节。
 
 基本顺序：申请权限 → Open 蓝牙 → 扫描（有历史设备时优先直连）→ 自动或手动连接 → 进入模块卡片测试 → 底部数据面板查看回包与日志。
 
@@ -100,7 +104,9 @@ Android Demo 是 Kotlin 原生测试 App，集成 `v19-ring-sdk-0.4.3.aar`，用
 | --- | --- |
 | `README.md`（Demo 根目录） | 功能概览、运行步骤、模块导航、配置说明、日志窗口、真机联调关注点 |
 | `docs/SDK开发帮助文档.md` | 按模块列出每个按钮的功能、SDK 签名、命令字节、参数、回包与注意事项，与 App 内「?」内容一致 |
-| `docs/DEMO_CHANGELOG.md` | Demo 版本变更记录（当前 1.13.18） |
+| `docs/DEMO_CHANGELOG.md` | Demo 版本变更记录（当前 **1.13.57**） |
+| `docs/首次连接友好化说明.md` | 系统配对引导、系统已连接识别、`CONNECTING` 单次上报与真机复验 |
+| `docs/OSA按钮态改造说明.md` | OSA 页按设备真实模式决定开启/停止按钮可用性 |
 | `docs/SDK-Demo对接总览-v1.10.14.md` | SDK 与 Demo 的整体对接链路：架构、页面结构、扫描连接策略、Token 会话、历史上传；基于 SDK 0.3.12，作为链路基线阅读 |
 | `docs/真机全量测试报告-1.13.14.md` | 真机验证记录与已知问题归类 |
 | `docs/正式版发布验证报告.md` | 发布验证口径 |

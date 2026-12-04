@@ -1,8 +1,10 @@
 # 新版 SDK 差异与 Demo 文档导览
 
-> 整理时间：2026-11-29 · 对应 SDK **0.4.3** / Demo **1.13.18 (78)**
+> 更新：2026-12-04 · 对应 SDK **0.4.7** / Demo **1.13.57 (117)**
 > 本文是「读哪份文档」的入口：先讲新 SDK 与老原生 SDK 的区别，再给出 Demo 文档体系与推荐阅读顺序。
-> 详细逐项矩阵见 SDK 仓库 `v19sdk/docs/新旧SDK功能对比-三套源码梳理.md`。
+> 详细逐项矩阵见 SDK 仓库 `v19sdk/docs/新旧SDK功能对比-三套源码梳理.md`；**当前版本逐项能力以 `v19sdk/docs/SDK交付功能说明与调用清单.md`（0.4.7）为准**。
+>
+> 0.4.4→0.4.7 增量：拒绝帧/软复位/退避加固（0.4.4）、iOS 被动断连软失败（0.4.5）与 `0x5C` 长超时（0.4.6）、原生 `RingCloud` 渠道凭证必填 + `0xEC` 4 字节兼容 + `queryOsaMode()` + `CONNECTING` 上报去重（0.4.7）。Demo 侧对应改造见 `docs/首次连接友好化说明.md` 与 `docs/OSA按钮态改造说明.md`。
 
 ---
 
@@ -54,19 +56,22 @@
 - 连接后自动校时未编排：老 Android 连接后 1s 自动校时，新 SDK 需显式 `setTime()`。
 - 电量历史 `0x36` 只有通用路径，无老 iOS 式专用封装。
 - 原生 AAR 能力少于 UTS 插件：无 `collectBloodGlucose` 编排、PPG 聚合、`RingHistorySync`、`deviceNamePrefixes` 等，集成前先看能力边界。
-- 产物：Android AAR 已按 0.4.3 重编归档；iOS / Harmony / `dist/` 仍停留在旧版本，真机矩阵未全量复验。
+- 产物：Android AAR 已重编至 **0.4.7**（`v19sdk/.build/releases/v19-ring-sdk-0.4.7.aar`）并完成真机复验；iOS 0.4.6 XCFramework 已重编、0.4.7 源码包在 `v19sdk/dist/client-delivery-0.4.7/`；鸿蒙字节码 HAR 已产出。iOS/鸿蒙真机矩阵仍需相应工具链环境复验。
 
 ---
 
 ## 三、Demo 文档体系
 
-Demo 是 Kotlin 原生 Android App（`app/libs/v19-ring-sdk-0.4.3.aar`），定位是 SDK 功能验证工具，不是正式产品 App。文档分布如下：
+Demo 是 Kotlin 原生 Android App（`app/libs/v19-ring-sdk-0.4.7.aar`），定位是 SDK 功能验证工具，不是正式产品 App。文档分布如下：
 
 ### 入口文档
 | 文档 | 用途 |
 | --- | --- |
 | `README.md`（根目录） | **首选**。功能概览、目录结构、运行步骤、01–14 模块导航、双认证配置、按钮颜色、日志窗口、帮助文档维护流程、真机联调关注点、从 Demo 到正式 App 的建议。 |
-| `docs/DEMO_CHANGELOG.md` | 自动生成的版本变更记录，当前 1.13.18；由 `version.json` 驱动，勿手改。 |
+| `docs/DEMO_CHANGELOG.md` | 自动生成的版本变更记录，当前 **1.13.57**；由 `version.json` 驱动，勿手改。 |
+| `docs/SDK开发帮助文档.md` | 按按钮列出 SDK 调用/参数/回包/注意，与 App 内「?」一致，SDK 0.4.7。 |
+| `docs/首次连接友好化说明.md` | 系统配对引导、系统已连接识别、`CONNECTING` 单次上报与真机复验。 |
+| `docs/OSA按钮态改造说明.md` | 进入 OSA 页查询戒指真实模式并按结果启停按钮。 |
 | `version.json` | Demo 版本号唯一真相源；`app/build.gradle.kts` 构建时读取，不硬编码。 |
 
 ### 按主题查找
