@@ -1,6 +1,6 @@
 # MATEYOU SDK 开发帮助文档
 
-> 由 `scripts/sync-help-docs.cjs` 自动生成，SDK 版本 **0.4.7**。请勿手工编辑本文件；修改 `docs/help_entries.json` 后重新运行同步脚本。
+> 由 `scripts/sync-help-docs.cjs` 自动生成，SDK 版本 **0.4.8**。请勿手工编辑本文件；修改 `docs/help_entries.json` 后重新运行同步脚本。
 
 App 内每个操作按钮旁的「?」图标读取的是 `app/src/main/assets/help/ring_help.json`，内容由本脚本同步生成，与本文一致。
 

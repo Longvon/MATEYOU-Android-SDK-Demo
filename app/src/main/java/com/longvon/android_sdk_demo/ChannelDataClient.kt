@@ -23,7 +23,8 @@ import javax.net.ssl.HttpsURLConnection
  * 该链路返回的是服务端算法结果，不读取戒指、不上传原始数据。
  *
  * 安全提示：生产环境的渠道密钥必须放在可信后台；本客户端仅用于联调演示，
- * 凭证由页面输入，不写入 SharedPreferences、不写入日志。
+ * 不自行持久化凭证、不写入日志。Demo 为方便联调，页面凭证由 CloudSession 保存在
+ * 本机 SharedPreferences；生产集成必须移除该持久化并改为可信服务端注入。
  */
 class ChannelDataClient(private val config: ChannelConfig) {
 

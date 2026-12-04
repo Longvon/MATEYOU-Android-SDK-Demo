@@ -1,11 +1,62 @@
 {
   "schemaVersion": 1,
   "generatedBy": "scripts/bump-version.cjs",
-  "currentVersion": "1.13.57",
-  "currentCode": 117,
+  "currentVersion": "1.13.60",
+  "currentCode": 120,
   "releasedAt": "2026-12-04",
-  "sdkVersion": "0.4.7",
+  "sdkVersion": "0.4.8",
   "history": [
+    {
+      "versionName": "1.13.60",
+      "versionCode": 120,
+      "date": "2026-12-04",
+      "summary": "版本更新（patch）",
+      "summaryEn": "",
+      "changes": [
+        "移除Demo内置渠道联调凭证，改为设置页手工填入",
+        "源码不再含明文密钥"
+      ],
+      "changesEn": [
+        "Remove hardcoded channel credentials",
+        "input via settings, no plaintext in source"
+      ]
+    },
+    {
+      "versionName": "1.13.59",
+      "versionCode": 119,
+      "date": "2026-12-04",
+      "summary": "版本更新（patch）",
+      "summaryEn": "",
+      "changes": [
+        "修复native排队任务Promise挂起",
+        "修复主动连新设备失败后被重连回旧设备",
+        "修复进度转发竞态",
+        "同步SDK 0.4.8"
+      ],
+      "changesEn": [
+        "Fix queued-task Promise hang",
+        "fix reconnect-to-old-device",
+        "fix progress race",
+        "sync SDK 0.4.8"
+      ]
+    },
+    {
+      "versionName": "1.13.58",
+      "versionCode": 118,
+      "date": "2026-12-04",
+      "summary": "测试版：同步最新 AAR 并真机调试",
+      "summaryEn": "Test build: sync latest AAR and device debugging",
+      "changes": [
+        "重新构建 SDK AAR 0.4.7",
+        "App 名称 MATEYOU-T",
+        "命名与帮助文案同步"
+      ],
+      "changesEn": [
+        "Rebuild SDK AAR 0.4.7",
+        "App name MATEYOU-T",
+        "naming and help docs sync"
+      ]
+    },
     {
       "versionName": "1.13.57",
       "versionCode": 117,

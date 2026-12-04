@@ -1,0 +1,22 @@
+# Cross-platform line-ending policy (aligns with MATEYOU-SDK).
+# Default: no conversion, protecting binaries (AAR/APK/PNG).
+# Opt in to LF only for known text file types.
+* -text
+
+*.kt text eol=lf
+*.kts text eol=lf
+*.java text eol=lf
+*.xml text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.cjs text eol=lf
+*.js text eol=lf
+*.ts text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=lf
+*.properties text eol=lf
+*.gradle text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.txt text eol=lf

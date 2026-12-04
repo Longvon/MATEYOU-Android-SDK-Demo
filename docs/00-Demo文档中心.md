@@ -1,0 +1,70 @@
+# Demo 文档中心
+
+> **版本基线**：Demo 1.13.60（120） · SDK 0.4.8（2026-12-04）
+> 本次为稳定性修复版：native AAR 排队任务回调、连接目标守卫、Demo 进度转发竞态，详见 [10-代码审查报告](../../MATEYOU-SDK/docs/10-代码审查报告-2026-12-04.md)（跨仓库链接）。
+> **Demo 定位**：Kotlin 原生 Android App，用于验证 SDK 功能，**不是正式产品 App**。App 名 `MATEYOU-T`。
+> 回到 SDK 侧八维文档：[MATEYOU-SDK/docs/00-文档中心.md](../../MATEYOU-SDK/docs/00-文档中心.md)（跨仓库链接，仅在两个项目同级目录时有效）
+
+## 1. 入口文档
+
+| 文档 | 用途 |
+| --- | --- |
+| [13-零基础对接指南](../../MATEYOU-SDK/docs/13-零基础对接指南.md) | **零基础首选**：术语、环境准备、跑通 Demo、原生 Android/Node 后台逐步集成、错误排查（跨仓库链接） |
+| [README.md](../README.md) | 功能概览、目录结构、运行步骤、01–14 模块导航、双认证配置、帮助文档维护流程 |
+| [DEMO_CHANGELOG.md](DEMO_CHANGELOG.md) | 自动生成的版本变更记录，当前 1.13.60；由 `version.json` 驱动，勿手改 |
+| [SDK开发帮助文档.md](SDK开发帮助文档.md) | 按按钮列出 SDK 调用/参数/回包/注意事项，与 App 内「?」一致 |
+| [新版SDK差异与Demo文档导览.md](新版SDK差异与Demo文档导览.md) | 新 SDK 与老原生 SDK 的区别、文档导航与阅读顺序 |
+| [真机全量测试报告-1.13.60.md](真机全量测试报告-1.13.60.md) | **最新真机全量测试**（1.13.60 / SDK 0.4.8）：闭环报告 4 项复验全通过、wasReady 重连守卫、停止绿光流后自愈闭环、凭证零泄漏 |
+| [真机全量测试报告-1.13.58.md](真机全量测试报告-1.13.58.md) | 历史全量测试（1.13.58 / SDK 0.4.7 基线）：静态门禁、真机逐模块验证、已知限制与观察项 |
+| [12-质检问题优化闭环报告](../../MATEYOU-SDK/docs/12-质检问题优化闭环报告-2026-12-04.md) | 质检 6 项问题逐项优化结果、0.4.8 交付包重打、凭证移除、真机复验清单（跨仓库链接） |
+| [11-全面质检报告](../../MATEYOU-SDK/docs/11-全面质检报告-2026-12-04.md) | 六维度质检（代码/构建/产物/文档/配置/安全），0.4.8 修复闭环验证与风险清单（跨仓库链接） |
+| [09-代码自检报告](../../MATEYOU-SDK/docs/09-代码自检报告.md) | 跨仓库代码自检：16/16 门禁、已修问题、未决风险与文档同步清单（跨仓库链接） |
+| [正式版发布验证报告.md](正式版发布验证报告.md) | 发布口径的完整验证报告（历史基线） |
+
+## 2. 按主题查找
+
+| 我想… | 看哪份 |
+| --- | --- |
+| 查某个按钮的功能、SDK 签名、命令字节 | [SDK开发帮助文档.md](SDK开发帮助文档.md)；App 内按钮右侧「?」 |
+| 改按钮说明 | 改 `docs/help_entries.json`（人工维护源）→ 跑 `node scripts/sync-help-docs.cjs` → 用 `--check` 校验 |
+| 理解首次连接配对引导与系统已连接识别 | [首次连接友好化说明.md](首次连接友好化说明.md) |
+| 理解 OSA 页按钮按戒指真实模式启停 | [OSA按钮态改造说明.md](OSA按钮态改造说明.md) |
+| 了解 SDK 与 Demo 的整体链路（历史基线 0.3.12） | [archive/SDK-Demo对接总览-v1.10.14.md](archive/SDK-Demo对接总览-v1.10.14.md) |
+| 了解功能规划由来 | [App功能清单-三大类规划.md](App功能清单-三大类规划.md) |
+| 排查某能力何时引入 | `docs/archive/` 下各版本对接总览与 `DEMO_CHANGELOG.md` |
+| 找渠道技术团队接入说明 | [MATEYOU-SDK-渠道技术团队接入说明.md](MATEYOU-SDK-渠道技术团队接入说明.md) |
+
+## 3. SDK 侧配套文档（按维度）
+
+| 维度 | 文档 |
+| --- | --- |
+| 内容介绍 | `MATEYOU-SDK/docs/01-内容介绍.md` |
+| 功能清单与描述 | `MATEYOU-SDK/docs/02-功能清单与描述.md` |
+| 协议与对接方式列表 | `MATEYOU-SDK/docs/03-协议与功能对接方式列表.md` |
+| 样例 | `MATEYOU-SDK/docs/04-调用样例.md` |
+| 蓝牙端详细说明 | `MATEYOU-SDK/docs/05-详细说明-蓝牙端.md` |
+| 服务器端详细说明 | `MATEYOU-SDK/docs/06-详细说明-服务器端.md` |
+| 授权方式与调用举例 | `MATEYOU-SDK/docs/07-授权方式与调用举例.md` |
+| 多端接入方式 | `MATEYOU-SDK/docs/08-多端接入方式.md` |
+| Android AAR 集成 | `MATEYOU-SDK/docs/Android-AAR对接文档.md` |
+| 渠道 Key 配置 | `MATEYOU-SDK/docs/渠道Key配置与调用说明.md` |
+| 验证与发布 | `MATEYOU-SDK/docs/四端验证矩阵.md`、`VALIDATION.md`、`真机联调执行清单.md` |
+
+> 上述路径相对于 `D:\works\v19\MATEYOU-SDK\docs\`。两个项目同级存放时可直接跳转。
+
+## 4. 产物与验证状态
+
+| 项 | 值 |
+| --- | --- |
+| 最新 APK | `dist/android-demo/v19-ring-sdk-demo-1.13.60/v19-ring-sdk-demo-1.13.60.apk` |
+| 依赖 AAR | `app/libs/v19-ring-sdk-0.4.8.aar` |
+| AAR SHA256 | `7506cc89becbf8f18cd860ff89566fe4ebbfc89d5fbaeb40cc9c68ce71bbb700`（0.4.8） |
+| 真机证据 | 1.13.60 版本目录下 `device-home-1.13.60.png`、`device-verify-0.4.8-1.13.60.log`；详见 [真机全量测试报告-1.13.60](真机全量测试报告-1.13.60.md) |
+| 静态验证 | SDK 96 项、mock-app-flow 20/20、版本/帮助校验 PASS；`verify-gate` **16/16**；AAR/APK 已重编，详见 [10-代码审查报告](../../MATEYOU-SDK/docs/10-代码审查报告-2026-12-04.md) |
+
+## 5. 维护约定
+
+1. **版本号唯一真相源**：Demo 是 `version.json`，SDK 是 `package.json` + 插件 `package.json` + `build.gradle.kts` + `oh-package.json5`。用 `node scripts/bump-version.cjs --type patch --message "..."` 递增并同步产物。
+2. **帮助文档是生成物**：不要手改 `docs/SDK开发帮助文档.md` 或 `assets/help/ring_help.json`；改 `help_entries.json` 后跑同步脚本。
+3. **SDK 改动后**：跑 `npm run verify`（SDK 仓库）与 `node scripts/sync-help-docs.cjs --check`（Demo 仓库），确认签名与命令字节同步。
+4. **历史文档归档**：旧版对接总览放 `docs/archive/`，`docs/archive/README.md` 说明归档规则；相对链接修正后再提交。

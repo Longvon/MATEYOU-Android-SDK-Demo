@@ -43,8 +43,9 @@ class RingManager(context: Context) {
      * 重连编排完全在 SDK 内，App 无需也不应自行实现断连重连。 */
     var onReconnectState: ((String) -> Unit)? = null
 
-    // 当前正在等待进度的命令字（由 request 设置/清除）
-    private var progressCommand: Int? = null
+    // 正在等待进度的命令字集合。SDK 队列串行，但多个 request 可同时"在途"（一个执行+若干排队）；
+    // 旧的单值 progressCommand 会被先完成的无进度请求清空，导致后执行的请求收不到进度包。
+    private val progressCommands = mutableSetOf<Int>()
 
     // 实例持有：从 assets 读取配置（原生 SDK 不读 protocolProfile 字段）
     private var sdk: RingSdk = newSdk(context)
@@ -93,7 +94,7 @@ class RingManager(context: Context) {
             log(if (line.isEmpty()) "[包] ${p.kind}/${p.status} cmd=${hex(p.command)}" else "[包] $line")
             onPacket?.invoke(p)
             // 进度包只转发给 UI 进度条，不额外产生日志（日志输出保持不变）
-            if (p.command == progressCommand && isProgressPacket(p)) {
+            if (progressCommands.contains(p.command) && isProgressPacket(p)) {
                 onProgress?.invoke(p)
             }
         }
@@ -189,7 +190,7 @@ class RingManager(context: Context) {
 
     /** 真正的最终释放：Activity onDestroy 必须调用，避免GATT与回调持有旧Activity。 */
     fun release() {
-        progressCommand = null
+        progressCommands.clear()
         sdk.onDevice = null; sdk.onState = null; sdk.onError = null; sdk.onPacket = null; sdk.onLog = null; sdk.onOsaRealtimeEnd = null; sdk.onOsaRealtimeData = null; sdk.onReconnectState = null
         sdk.dispose()
         log("→ release()：SDK已最终释放")
@@ -212,8 +213,11 @@ class RingManager(context: Context) {
         onProgress: ((RingPacket) -> Unit)? = null
     ) {
         log("→ $label  ${RingProtocolHex.hex(bytes)}")
-        // 仅在调用方关心进度时开启进度包转发（第二字节为命令字）
-        if (onProgress != null && bytes.size >= 2) progressCommand = bytes[1]
+        // 仅在调用方关心进度时开启进度包转发（第二字节为命令字）。
+        // 按命令字登记为集合：多个测量请求可依次排队，任一请求完成只移除自己的命令字，
+        // 不再把其他仍在执行/排队的请求进度门控一并清掉。
+        val cmd = if (bytes.size >= 2) bytes[1] else null
+        if (onProgress != null && cmd != null) progressCommands.add(cmd)
         sdk.request(bytes) { packets, failure ->
             if (failure != null) {
                 log("✗ $label 失败: $failure")
@@ -229,7 +233,7 @@ class RingManager(context: Context) {
                     }
                 }
             }
-            progressCommand = null
+            if (cmd != null) progressCommands.remove(cmd)
             done?.invoke(packets, failure)
         }
     }

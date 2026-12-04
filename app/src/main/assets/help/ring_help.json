@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sdkVersion": "0.4.7",
+  "sdkVersion": "0.4.8",
   "generatedBy": "scripts/sync-help-docs.cjs",
   "sources": [
     "MATEYOU-SDK/native/android/src/main/kotlin/com/v19/ring/RingProtocol.kt",

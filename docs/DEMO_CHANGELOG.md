@@ -2,7 +2,41 @@
 
 > 由 `scripts/bump-version.cjs` 从 `version.json` 生成，请勿手工编辑。版本号唯一真相源：`version.json`。
 
-当前版本：**1.13.57 (117)** · 发布日期：2026-12-04 · 对应 SDK：**0.4.7**
+当前版本：**1.13.60 (120)** · 发布日期：2026-12-04 · 对应 SDK：**0.4.8**
+
+## 1.13.60 (120) — 2026-12-04
+
+- 版本更新（patch）
+
+- 移除Demo内置渠道联调凭证，改为设置页手工填入
+- 源码不再含明文密钥
+  - EN: Remove hardcoded channel credentials
+  - EN: input via settings, no plaintext in source
+
+## 1.13.59 (119) — 2026-12-04
+
+- 版本更新（patch）
+
+- 修复native排队任务Promise挂起
+- 修复主动连新设备失败后被重连回旧设备
+- 修复进度转发竞态
+- 同步SDK 0.4.8
+  - EN: Fix queued-task Promise hang
+  - EN: fix reconnect-to-old-device
+  - EN: fix progress race
+  - EN: sync SDK 0.4.8
+
+## 1.13.58 (118) — 2026-12-04
+
+- 测试版：同步最新 AAR 并真机调试
+- EN: Test build: sync latest AAR and device debugging
+
+- 重新构建 SDK AAR 0.4.7
+- App 名称 MATEYOU-T
+- 命名与帮助文案同步
+  - EN: Rebuild SDK AAR 0.4.7
+  - EN: App name MATEYOU-T
+  - EN: naming and help docs sync
 
 ## 1.13.57 (117) — 2026-12-04
 

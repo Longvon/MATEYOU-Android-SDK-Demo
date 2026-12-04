@@ -42,18 +42,19 @@ object CloudSession {
     private const val DEFAULT_TOKEN_MINUTES = 10080
 
     /**
-     * 渠道联调默认值：来自 MATEYOU-SDK/config/ring-channel.local.json（龙汾渠道）。
+     * 渠道接入默认值：仅保留非敏感的 API 地址。
      *
-     * 目的：让右上角齿轮「② 渠道用户认证」首次打开即带测试密钥，便于测试服务器对接；
-     * 用户可在设置里改成任意测试地址/密钥，保存后以下述 SharedPreferences 值为准。
-     * 注意：这些值只是 Demo 联调预填，生产 App 绝不可内置渠道密钥——必须由可信服务端保管。
+     * 安全约定（2026-12-04 质检整改）：Demo 源码不再内置任何渠道密钥/账号/密码。
+     * 联调时请在右上角齿轮「② 渠道用户认证」中手工填入 accessKey / accessSecret /
+     * 渠道账号 / 渠道密码（测试凭证见 MATEYOU-SDK/config/ring-channel.local.json，
+     * 该文件已 gitignore、不入库）；保存一次后由 SharedPreferences 记住，后续免填。
+     * 生产 App 必须由可信服务端下发凭证，绝不可内置或落盘明文密钥。
      */
     private const val DEFAULT_CHANNEL_API_BASE = "https://api.longvon.com"
-    private const val DEFAULT_CHANNEL_ACCESS_KEY = "e51e7bfacf65464dbb4f"
-    private const val DEFAULT_CHANNEL_ACCESS_SECRET =
-        "c3a9aa7412a2db4de378f17d0060434cca58ea29d09244dd40c957086eb23d97"
-    private const val DEFAULT_CHANNEL_USERNAME = "LONVONG_API"
-    private const val DEFAULT_CHANNEL_PASSWORD = "lf123lf"
+    private const val DEFAULT_CHANNEL_ACCESS_KEY = ""
+    private const val DEFAULT_CHANNEL_ACCESS_SECRET = ""
+    private const val DEFAULT_CHANNEL_USERNAME = ""
+    private const val DEFAULT_CHANNEL_PASSWORD = ""
 
     private lateinit var prefs: SharedPreferences
 
@@ -162,7 +163,7 @@ object CloudSession {
     fun userPassword(): String = string(KEY_USER_PASSWORD, "")
     fun queryGateway(): String = string(KEY_GATEWAY, "")
 
-    /** 渠道分组未被用户保存过时，密钥字段回退到联调默认值；保存后一律以用户值为准。 */
+    /** 渠道分组未被用户保存过时，密钥字段为空（需手工填入）；保存后一律以用户值为准。 */
     private fun channelString(key: String, defaultWhenUnsaved: String): String =
         if (prefs.getBoolean(KEY_CHANNEL_SAVED, false)) string(key, "")
         else string(key, defaultWhenUnsaved)
