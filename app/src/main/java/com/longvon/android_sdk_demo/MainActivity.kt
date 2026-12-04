@@ -2,6 +2,9 @@ package com.longvon.android_sdk_demo
 
 import android.Manifest
 import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothDevice
+import android.bluetooth.BluetoothManager
+import android.bluetooth.BluetoothProfile
 import android.app.AlertDialog
 import android.app.DatePickerDialog
 import android.content.BroadcastReceiver
@@ -269,8 +272,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var etChAccessSecret: EditText
     private lateinit var etChUser: EditText
     private lateinit var etChPassword: EditText
-    private lateinit var etChPublicKey: EditText
-    private lateinit var etChToken: EditText
     private lateinit var etChPhone: EditText
     private lateinit var etChTimeZone: EditText
     private lateinit var etChLanguage: EditText
@@ -318,8 +319,14 @@ class MainActivity : AppCompatActivity() {
      * 协议未定义 AC/DC，做成可切换由客户按固件实际口径自选。
      */
     private var greenSplitMode = 0
-    /** OSA持续监测会话：由SDK的startOsaRealtime开启，10小时到点自动关闭。 */
+    /**
+     * OSA 持续监测按钮态。进入 OSA 页且戒指连接时，先向戒指发 0xEC 查询设备真实模式再定：
+     * 查询成功以设备真实态为准（避免外部主机改写模式后按钮失准）；查询失败降级到 SDK 会话态。
+     * 由 SDK startOsaRealtime 开启，10 小时到点自动关闭。
+     */
     private var osaRealtimeOn = false
+    /** 设备真实 OSA 模式是否查询成功（true 表示 osaRealtimeOn 反映设备态；false 表示降级到会话态）。 */
+    private var osaDeviceModeKnown = false
     private var activeCommand: String? = null
     /** 清理类命令（stopMeasurement/断开重连）也占用串行位，避免与下一条测量并发。 */
     private var cleanupInFlight = false
@@ -1050,6 +1057,8 @@ class MainActivity : AppCompatActivity() {
                 runAsyncAction(btn, "开启OSA持续监测(10h)") { finish ->
                     manager.startOsaRealtime { err ->
                         osaRealtimeOn = err.isEmpty()
+                        // 开启成功即设备进入 OSA 模式，按钮态可视为设备真实态。
+                        if (err.isEmpty()) osaDeviceModeKnown = true
                         finish(err.isEmpty())
                     }
                 }
@@ -1057,7 +1066,10 @@ class MainActivity : AppCompatActivity() {
             command("停止OSA持续监测", streamKey = STREAM_OSA) { btn ->
                 runAsyncAction(btn, "停止OSA持续监测") { finish ->
                     manager.stopOsaRealtime { err ->
-                        if (err.isEmpty()) osaRealtimeOn = false
+                        if (err.isEmpty()) {
+                            osaRealtimeOn = false
+                            osaDeviceModeKnown = true
+                        }
                         finish(err.isEmpty())
                     }
                 }
@@ -1246,24 +1258,30 @@ class MainActivity : AppCompatActivity() {
     ) {
         if (!isAutoRetry) suppressAutoReconnectForScanSession = false
         manager.open { err ->
-            if (err.isEmpty()) manager.connect(mac) { connErr ->
-                appendLog("[连接验证] 连接结果：${if (connErr.isEmpty()) "成功" else connErr}")
-                if (connErr.isEmpty()) {
-                    connectedId = mac
-                    lastConnectTarget = mac
-                    rememberConnectedDevice(mac)
-                    tvDevice.text = "设备：已连接 ($mac)"
-                    ensureDeviceInList(mac)
-                    readBatteryAfterConnect()
-                    readVersionInfoAfterConnect()
-                    refreshUi()
-                    onResult?.invoke(true)
-                } else if (isAutoRetry) {
-                    // 自动重连失败（如蓝牙暂时关闭/戒指未就绪）：继续退避重试。
-                    scheduleAutoReconnect()
-                    onResult?.invoke(false)
-                } else {
-                    onResult?.invoke(false)
+            if (err.isEmpty()) {
+                if (systemConnectedRing(mac)) {
+                    appendLog("[连接验证] 系统蓝牙已连接该戒指；App 建立独立数据通道（非重复连接）")
+                }
+                manager.connect(mac) { connErr ->
+                    appendLog("[连接验证] 连接结果：${if (connErr.isEmpty()) "成功" else connErr}")
+                    if (connErr.isEmpty()) {
+                        connectedId = mac
+                        lastConnectTarget = mac
+                        rememberConnectedDevice(mac)
+                        tvDevice.text = "设备：已连接 ($mac)"
+                        ensureDeviceInList(mac)
+                        readBatteryAfterConnect()
+                        readVersionInfoAfterConnect()
+                        refreshUi()
+                        onResult?.invoke(true)
+                    } else if (isAutoRetry) {
+                        // 自动重连失败（如蓝牙暂时关闭/戒指未就绪）：继续退避重试。
+                        scheduleAutoReconnect()
+                        onResult?.invoke(false)
+                    } else {
+                        appendLog("[连接验证] 失败提示：${connectFailureHint(connErr)}")
+                        onResult?.invoke(false)
+                    }
                 }
             } else {
                 appendLog("[连接验证] open 失败：$err")
@@ -1477,14 +1495,70 @@ class MainActivity : AppCompatActivity() {
     }
 
     /**
+     * 系统层是否已连上这台戒指（系统蓝牙设置里的「已连接」）。
+     * 首次配对完成后系统常自行建立 GATT 连接；App 连接时只是各自独立的 GATT 客户端，
+     * 物理链路仍是同一条。提前识别并写进日志，避免把「系统已连接 + App 已连接」
+     * 误读成「戒指被连了两次」。
+     */
+    private fun systemConnectedRing(mac: String): Boolean {
+        if (!hasPermissions()) return false
+        return try {
+            val bm = getSystemService(Context.BLUETOOTH_SERVICE) as? BluetoothManager ?: return false
+            bm.getConnectedDevices(BluetoothProfile.GATT).any { it.address.equals(mac, ignoreCase = true) }
+        } catch (_: SecurityException) { false }
+    }
+
+    /**
+     * 首次连接且系统尚未配对时，先说明配对弹窗是系统行为，用户确认后再真正发起连接。
+     * 只弹一次（Preferences 持久化）；已配对设备与 adb 自动化直连路径直接继续。
+     */
+    private fun guideFirstPairIfNeeded(mac: String, after: () -> Unit) {
+        if (devicePrefs.getBoolean("first_pair_guide_shown", false)) { after(); return }
+        val unpaired = try {
+            BluetoothAdapter.getDefaultAdapter()?.getRemoteDevice(mac)?.bondState == BluetoothDevice.BOND_NONE
+        } catch (_: Exception) { false }
+        if (!unpaired) { after(); return }
+        devicePrefs.edit().putBoolean("first_pair_guide_shown", true).apply()
+        appendLog("[首次连接] 戒指尚未系统配对，提示用户在系统弹窗中点「配对」")
+        AlertDialog.Builder(this)
+            .setTitle("首次连接戒指")
+            .setMessage("手机会弹出系统蓝牙配对请求，请在弹窗中点「配对」。\n" +
+                "配对完成后 App 会自动接入戒指数据，无需再点一次连接。")
+            .setPositiveButton("知道了") { _, _ -> after() }
+            .setNegativeButton("取消") { _, _ -> appendLog("[首次连接] 用户取消，未发起连接") }
+            .setCancelable(false)
+            .show()
+    }
+
+    /** 连接失败时按首次配对场景给出可操作提示，避免用户盲目重试。 */
+    private fun connectFailureHint(err: String): String = when {
+        err.contains("DISCONNECTED:8") || err.contains("DISCONNECTED:133") ||
+            err.contains("CCCD_WRITE_FAILED") || err.contains("CONNECT_TIMEOUT") ->
+            "（若系统刚弹出配对请求，请先在弹窗中点「配对」后重试）"
+        else -> ""
+    }
+
+    /**
      * 连接扫描列表中的设备：若当前已连接其他设备，先断开再连接，实现设备切换。
-     * 切换期间抑制自动重连，避免断开瞬间被旧目标拉回。
+     * 首次连接先给配对引导（不打断既有连接），确认后再走真正的连接流程。
      */
     private fun connectScannedDevice(id: String, name: String) {
         if (connectedId == id) {
             toast("已连接：$name")
             return
         }
+        if (connecting) {
+            appendLog("[连接] 已有连接/扫描在途，忽略本次点击")
+            return
+        }
+        guideFirstPairIfNeeded(id) { connectScannedDeviceConfirmed(id, name) }
+    }
+
+    /**
+     * 真正发起连接：若当前已连接其他设备，先断开再连接，实现设备切换。
+     * 切换期间抑制自动重连，避免断开瞬间被旧目标拉回。
+     */
+    private fun connectScannedDeviceConfirmed(id: String, name: String) {
         manualDisconnect = true
         cancelAutoReconnect()
         // 切换戒指前清掉上一台的在途测量与结果展示，避免旧戒指的数据被误认为当前戒指的。
@@ -1514,12 +1588,16 @@ class MainActivity : AppCompatActivity() {
                     refreshDeviceButtons()
                     appendLog("[设备切换] 已切到 $name [$id]；当前连接的档案：${profileSummary(id)}")
                 } else {
-                    appendLog("✗ 连接失败：$err")
-                    toast("连接失败：$err")
+                    val hint = connectFailureHint(err)
+                    appendLog("✗ 连接失败：$err$hint")
+                    toast("连接失败：$err$hint")
                     mainHandler.postDelayed({ refreshUi() }, 1200L)
                 }
                 refreshUi()
             }
+        }
+        if (systemConnectedRing(id)) {
+            appendLog("[连接] 系统蓝牙已连接 $name [$id]；App 将建立独立数据通道（Android 每个 App 独立 GATT，非重复连接）")
         }
         connecting = true
         deviceButtons.values.forEach { applyButtonState(it, ButtonState.DISABLED) }
@@ -2729,6 +2807,8 @@ class MainActivity : AppCompatActivity() {
                 else -> false
             }
             val state = when {
+                // OSA 开启按钮：设备已处于 OSA 模式时必须真正禁用（STREAMING 仍可点会导致重复开启）。
+                entry.streamKey == STREAM_OSA && entry.label.startsWith("开启") && streamActive -> ButtonState.DISABLED
                 entry.streamKey != null && entry.label.startsWith("开启") && streamActive -> ButtonState.STREAMING
                 entry.streamKey != null && entry.label.startsWith("停止") && !streamActive -> ButtonState.DISABLED
                 connectedId == null || !hasPermissions() -> ButtonState.DISABLED
@@ -3246,9 +3326,9 @@ class MainActivity : AppCompatActivity() {
         if (!::etSleepPhone.isInitialized) return
         CloudSession.saveConfig(
             phone = etSleepPhone.text.toString(),
+            userPassword = CloudSession.userPassword(),
             token = etSleepToken.text.toString(),
             tokenMinutes = CloudSession.tokenMinutes().toString(),
-            appName = CloudSession.appName(),
             timeZone = etSleepTimeZone.text.toString(),
             language = languageValue(spSleepLanguage),
             gateway = etSleepGateway.text.toString(),
@@ -3294,19 +3374,21 @@ class MainActivity : AppCompatActivity() {
                 "① Personal user · SDK auth / device binding / health data upload"
             )
         )
-        val etAppName = cloudDialogInput(
-            container, L10n.t("渠道商标识 appName（必配）", "Tenant appName (required)"),
-            L10n.t("调试默认 MATEYOU；正式接入改为龙汾分配值", "Debug default MATEYOU; replace with your assigned value"),
-            settings.appName.ifBlank { DEBUG_APP_NAME }, InputType.TYPE_CLASS_TEXT
-        )
+        // appName 已从个人认证 UI 移除：get-token-sdk 不要求 appName（契约 2026-11-15）；
+        // 绑定/上传所需的租户归属标识由 Demo 内部固定（CloudSession.appName()），不在此展示。
         val etPhone = cloudDialogInput(
-            container, L10n.t("手机号 / 用户唯一标识", "Phone / user ID"),
+            container, L10n.t("用户唯一标识", "User ID"),
             L10n.t("调试默认 13994265662；对应 §3 的 username 明文", "Debug default 13994265662; plaintext username in §3"),
             settings.phonenumber.ifBlank { DEBUG_USER_ID }, InputType.TYPE_CLASS_TEXT
         )
+        val etUserPassword = cloudDialogInput(
+            container, L10n.t("密码（用户唯一标识）", "Password (for user ID)"),
+            L10n.t("与用户唯一标识一起换取 Token，本地 RSA 加密", "Used with user ID to get token; RSA-encrypted locally"),
+            CloudSession.userPassword(), InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+        )
         val etToken = cloudDialogInput(
             container, L10n.t("个人用户 Token", "Personal user token"),
-            L10n.t("§3 get-token 返回的 access_token，用于绑定/上传", "access_token from §3 get-token; used for bind/upload"),
+            L10n.t("§3 get-token-sdk 返回的 access_token，用于绑定/上传", "access_token from §3 get-token-sdk; used for bind/upload"),
             settings.userToken, InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
         )
         val etZone = cloudDialogInput(
@@ -3346,40 +3428,31 @@ class MainActivity : AppCompatActivity() {
             InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
         )
         val etChannelUser = cloudDialogInput(
-            container, L10n.t("渠道后台账号", "Channel account"),
+            container, L10n.t("渠道账号", "Channel account"),
             L10n.t("换取渠道 Token，将 RSA 加密", "RSA-encrypted for channel token"), CloudSession.channelUsername(),
             InputType.TYPE_CLASS_TEXT
         )
         val etChannelPassword = cloudDialogInput(
-            container, L10n.t("渠道后台密码", "Channel password"),
+            container, L10n.t("渠道密码", "Channel password"),
             L10n.t("本地联调保存；生产应放可信服务端", "Local demo only; production keeps it server-side"),
             CloudSession.channelPassword(), InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
         )
-        val etChannelCode = cloudDialogInput(
-            container, L10n.t("验证码 code（可选）", "Verification code (optional)"),
-            L10n.t("§14 选填；非空时服务端校验", "Optional per §14; verified by server when set"),
-            CloudSession.channelCode(), InputType.TYPE_CLASS_TEXT
-        )
-        val etChannelUuid = cloudDialogInput(
-            container, L10n.t("验证码标识 uuid（code 非空时必填）", "Verification uuid (required when code is set)"),
-            L10n.t("§14 验证码标识", "Verification id in §14"),
-            CloudSession.channelUuid(), InputType.TYPE_CLASS_TEXT
-        )
-        val etChannelPublicKey = cloudDialogInput(
-            container, L10n.t("RSA 公钥（Base64）", "RSA public key (Base64)"),
-            L10n.t("留空使用内置公钥", "Blank uses built-in key"),
-            CloudSession.channelRsaPublicKey().ifBlank { CloudRsa.builtInPublicKey() }, InputType.TYPE_CLASS_TEXT
-        )
-        val etChannelToken = cloudDialogInput(
-            container, L10n.t("渠道 Token（渠道 App 传入）", "Channel token (passed by channel App)"),
-            L10n.t("§14 get-channel-token 返回；仅用于结果查询", "From §14 get-channel-token; result queries only"),
-            CloudSession.channelToken(), InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
-        )
+        // 验证码 code/uuid 与 RSA 公钥输入框已移除（契约 2026-11-15）：
+        // 公钥按 §25 内置，渠道 Token 由账号/密码 + accessKey/accessSecret 登录后内存换取，不落盘不显示。
+        container.addView(TextView(this).apply {
+            text = L10n.t(
+                "渠道 Token 由「渠道账号 + 渠道密码 + accessKey/accessSecret」认证后自动获取，仅内存持有，不在此显示。",
+                "The channel token is acquired via channel account/password + accessKey/accessSecret and held in memory only."
+            )
+            textSize = 11f
+            setTextColor(ContextCompat.getColor(context, R.color.ios_secondary_label))
+            setPadding(0, 4, 0, 4)
+        })
 
-        // 设置内「获取渠道 Token」按钮：用上方账号/密码/code 直接换取，成功回写输入框并落盘。
-        // 与「保存」按钮分开：token 由接口返回，不接受用户手填覆盖；个人 Token 不受影响。
+        // 设置内「获取渠道 Token」按钮：用渠道账号/密码 + accessKey/accessSecret 换取，Token 仅内存持有。
+        // 验证码 code/uuid 与 RSA 公钥已移除，公钥按文档 §25 内置。
         val btnFetchChannelToken = Button(this).apply {
-            text = L10n.t("获取渠道 Token（username / password / code）", "Get channel token (username / password / code)")
+            text = L10n.t("获取渠道 Token（渠道账号 / 渠道密码）", "Get channel token (account / password)")
             isAllCaps = false
             textSize = 12f
             minHeight = dp(40)
@@ -3394,49 +3467,31 @@ class MainActivity : AppCompatActivity() {
             val accessSecret = etChannelAccessSecret.text.toString().trim()
             val user = etChannelUser.text.toString().trim()
             val password = etChannelPassword.text.toString().trim()
-            val code = etChannelCode.text.toString().trim()
-            val uuid = etChannelUuid.text.toString().trim()
-            val pub = etChannelPublicKey.text.toString().replace(Regex("\\s"), "")
             if (apiBase.isBlank() || accessKey.isBlank() || accessSecret.isBlank() ||
                 user.isBlank() || password.isBlank()) {
                 toast(L10n.t("请填写 API 地址、accessKey/accessSecret、渠道账号与密码", "Fill in API base, accessKey/secret, channel account and password"))
                 return@setOnClickListener
             }
-            if (code.isNotEmpty() && uuid.isBlank()) {
-                toast(L10n.t("填写验证码 code 时必须同时填写 uuid", "uuid is required when code is set"))
-                return@setOnClickListener
-            }
-            // 先落盘当前分组，保证换取成功前配置不丢；RSA 公钥留空时回退内置。
-            CloudSession.saveChannelConfig(
-                apiBase, accessKey, accessSecret, user, password,
-                pub.ifBlank { CloudRsa.builtInPublicKey() }, etChannelToken.text.toString(),
-                code, uuid
-            )
+            // 先落盘当前分组，保证换取成功前配置不丢；公钥内置，Token 不落盘。
+            CloudSession.saveChannelConfig(apiBase, accessKey, accessSecret, user, password)
             val cfg = ChannelDataClient.ChannelConfig(
                 apiBaseUrl = apiBase,
                 accessKey = accessKey,
                 accessSecret = accessSecret,
                 channelUsername = user,
                 channelPassword = password,
-                rsaPublicKey = pub.ifBlank { CloudRsa.builtInPublicKey() },
                 phoneNumber = CloudSession.phone(),
                 timeZone = CloudSession.timeZone(),
-                language = CloudSession.language(),
-                code = code,
-                uuid = uuid
+                language = CloudSession.language()
             )
             applyButtonState(btnFetchChannelToken, ButtonState.BUSY)
             val client = ChannelDataClient(cfg)
             client.login { ok, message ->
                 appendLog("[渠道·设置] $message")
                 if (ok) {
-                    val newToken = client.token()
-                    CloudSession.saveChannelToken(newToken)
-                    etChannelToken.setText(newToken)
                     channelClient = client
-                    syncChannelFieldsFromSession()
                     applyButtonState(btnFetchChannelToken, ButtonState.SUCCESS)
-                    toast(L10n.t("渠道 Token 已获取并回显，仅用于渠道查询", "Channel token acquired and shown; for channel queries only"))
+                    toast(L10n.t("渠道 Token 已获取（仅内存），用于渠道查询", "Channel token acquired in memory; for channel queries only"))
                 } else {
                     applyButtonState(btnFetchChannelToken, ButtonState.DANGER)
                     toast(L10n.t("获取失败：$message", "Failed: $message"))
@@ -3445,25 +3500,21 @@ class MainActivity : AppCompatActivity() {
         }
         container.addView(btnFetchChannelToken)
 
-        /** 保存两组配置；登录入口与「保存」按钮共用，保证未点保存也能用当前 appName 登录。 */
+        /** 保存两组配置；登录入口与「保存」按钮共用。appName 已内部固定，不再由 UI 配置。 */
         fun saveCommonConfig(): Boolean {
-            val appName = etAppName.text.toString().trim()
-            if (appName.isBlank() || appName.any(Char::isWhitespace)) {
-                toast(L10n.t("appName 必填且不能包含空格", "appName is required and cannot contain spaces"))
-                return false
-            }
             val zone = etZone.text.toString().trim().ifBlank { "Asia/Shanghai" }
             if (runCatching { ZoneId.of(zone) }.isFailure) {
                 toast(L10n.t("TimeZone 不是合法 Java 时区 ID", "TimeZone is not a valid Java zone ID"))
                 return false
             }
             val phone = etPhone.text.toString().trim()
+            val password = etUserPassword.text.toString()
             val token = etToken.text.toString().trim()
             val language = languageValue(spLang)
             val gateway = etGateway.text.toString().trim()
             // Token 有效期与上传 API 地址固定使用内部默认值，不进入 UI、不允许用户修改。
             CloudSession.saveConfig(
-                phone, token, CloudSession.tokenMinutes().toString(), appName,
+                phone, password, token, CloudSession.tokenMinutes().toString(),
                 zone, language, gateway, CloudSession.apiBase()
             )
             CloudSession.saveChannelConfig(
@@ -3471,15 +3522,11 @@ class MainActivity : AppCompatActivity() {
                 accessKey = etChannelAccessKey.text.toString(),
                 accessSecret = etChannelAccessSecret.text.toString(),
                 username = etChannelUser.text.toString(),
-                password = etChannelPassword.text.toString(),
-                rsaPublicKey = etChannelPublicKey.text.toString(),
-                token = etChannelToken.text.toString(),
-                code = etChannelCode.text.toString(),
-                uuid = etChannelUuid.text.toString()
+                password = etChannelPassword.text.toString()
             )
             syncSleepCloudFieldsFromSession()
             syncChannelFieldsFromSession()
-            appendLog("[配置] 已保存 · 个人Token与渠道Token分组隔离 · appName=$appName · TimeZone=$zone")
+            appendLog("[配置] 已保存 · 个人Token与渠道认证分组隔离 · TimeZone=$zone（appName 内部固定）")
             toast(L10n.t("配置已保存，下次打开自动显示", "Settings saved and will be shown next time"))
             return true
         }
@@ -3537,7 +3584,7 @@ class MainActivity : AppCompatActivity() {
         etSleepGateway.setText(CloudSession.queryGateway())
     }
 
-    /** 齿轮配置保存后，同步渠道页字段；渠道 Token 与个人 Token 分开刷新。 */
+    /** 齿轮配置保存后，同步渠道页字段；渠道 Token 仅内存持有，不再回显。 */
     private fun syncChannelFieldsFromSession() {
         if (!::etChApiBase.isInitialized) return
         etChApiBase.setText(CloudSession.channelApiBase())
@@ -3545,8 +3592,6 @@ class MainActivity : AppCompatActivity() {
         etChAccessSecret.setText(CloudSession.channelAccessSecret())
         etChUser.setText(CloudSession.channelUsername())
         etChPassword.setText(CloudSession.channelPassword())
-        etChPublicKey.setText(CloudSession.channelRsaPublicKey().ifBlank { CloudRsa.builtInPublicKey() })
-        etChToken.setText(CloudSession.channelToken())
         etChPhone.setText(CloudSession.phone().ifBlank { DEBUG_USER_ID })
         etChTimeZone.setText(CloudSession.timeZone())
         etChLanguage.setText(CloudSession.language())
@@ -3581,21 +3626,14 @@ class MainActivity : AppCompatActivity() {
             L10n.t("§14 渠道访问密钥", "Channel secret in §14"),
             CloudSession.channelAccessSecret(), InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD)
         etChUser = makeSleepEdit(container,
-            L10n.t("渠道后台账号", "Channel account"),
+            L10n.t("渠道账号", "Channel account"),
             L10n.t("换取渠道 Token 的账号（将 RSA 加密）", "Account for channel token (RSA encrypted)"),
             CloudSession.channelUsername(), InputType.TYPE_CLASS_TEXT)
         etChPassword = makeSleepEdit(container,
-            L10n.t("渠道后台密码", "Channel password"),
+            L10n.t("渠道密码", "Channel password"),
             L10n.t("换取渠道 Token，将 RSA 加密", "RSA-encrypted for channel token"),
             CloudSession.channelPassword(), InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD)
-        etChPublicKey = makeSleepEdit(container,
-            L10n.t("RSA 公钥(Base64)", "RSA public key (Base64)"),
-            L10n.t("渠道服务方公钥 SPKI；已预填内置渠道公钥", "SPKI from provider; built-in channel key pre-filled"),
-            CloudSession.channelRsaPublicKey().ifBlank { CloudRsa.builtInPublicKey() }, InputType.TYPE_CLASS_TEXT)
-        etChToken = makeSleepEdit(container,
-            L10n.t("渠道 Token（仅此模块使用）", "Channel token (this module only)"),
-            L10n.t("§14 返回或渠道 App 传入；个人上传不使用", "From §14 or passed by channel App; not used by uploads"),
-            CloudSession.channelToken(), InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD)
+        // RSA 公钥内置（文档 §25），渠道 Token 由登录后内存持有：两者均不再在 UI 展示。
         etChPhone = makeSleepEdit(container,
             L10n.t("用户唯一标识", "User ID"),
             L10n.t("与获取用户 Token 的 username 明文一致", "Same as the Token username"),
@@ -3714,36 +3752,27 @@ class MainActivity : AppCompatActivity() {
         ChannelDataClient.Kind.RRI -> listOf("rris", "devTime", "devTimezone", "stamp", "macAddress")
     }
 
-    /** 从输入框装配渠道参数。RSA 公钥留空时用内置公钥（兼容现有渠道）。 */
-    private fun channelConfig(): ChannelConfigLike {
-        val pub = etChPublicKey.text.toString().trim()
-        return ChannelConfigLike(
-            apiBaseUrl = etChApiBase.text.toString(),
-            accessKey = etChAccessKey.text.toString(),
-            accessSecret = etChAccessSecret.text.toString(),
-            channelUsername = etChUser.text.toString(),
-            channelPassword = etChPassword.text.toString(),
-            rsaPublicKey = pub,
-            phoneNumber = etChPhone.text.toString(),
-            timeZone = etChTimeZone.text.toString().ifBlank { "Asia/Shanghai" },
-            language = etChLanguage.text.toString().ifBlank { "zh" }
-        )
-    }
+    /** 从输入框装配渠道参数；公钥按文档 §25 内置，无验证码字段。 */
+    private fun channelConfig(): ChannelConfigLike = ChannelConfigLike(
+        apiBaseUrl = etChApiBase.text.toString(),
+        accessKey = etChAccessKey.text.toString(),
+        accessSecret = etChAccessSecret.text.toString(),
+        channelUsername = etChUser.text.toString(),
+        channelPassword = etChPassword.text.toString(),
+        phoneNumber = etChPhone.text.toString(),
+        timeZone = etChTimeZone.text.toString().ifBlank { "Asia/Shanghai" },
+        language = etChLanguage.text.toString().ifBlank { "zh" }
+    )
 
-    /** 把 UI 参数转成客户端配置；公钥留空时回退内置渠道公钥。 */
+    /** 把 UI 参数转成客户端配置；RSA 公钥内置于 CloudRsa，Token 由登录后内存持有。 */
     private data class ChannelConfigLike(
         val apiBaseUrl: String, val accessKey: String, val accessSecret: String,
-        val channelUsername: String, val channelPassword: String, val rsaPublicKey: String,
+        val channelUsername: String, val channelPassword: String,
         val phoneNumber: String, val timeZone: String, val language: String
     ) {
         fun toClientConfig(): ChannelDataClient.ChannelConfig = ChannelDataClient.ChannelConfig(
             apiBaseUrl, accessKey, accessSecret, channelUsername, channelPassword,
-            // 非空时去掉空白字符（Base64 可能分行）；留空回退内置渠道公钥。
-            rsaPublicKey.replace(Regex("\\s"), "").ifBlank { CloudRsa.builtInPublicKey() },
-            phoneNumber, timeZone, language,
-            // 验证码 code/uuid 统一取设置页的渠道分组，§14 code 非空时一并带上 uuid。
-            code = CloudSession.channelCode(),
-            uuid = CloudSession.channelUuid()
+            phoneNumber, timeZone, language
         )
     }
 
@@ -3759,10 +3788,8 @@ class MainActivity : AppCompatActivity() {
             channelClient!!.login { ok, message ->
                 appendLog("[渠道] $message")
                 if (ok) {
-                    val newToken = channelClient!!.token()
-                    CloudSession.saveChannelToken(newToken)
-                    etChToken.setText(newToken)
-                    val text = L10n.t("渠道 Token 已获取并仅用于渠道查询", "Channel token acquired for channel queries only")
+                    // Token 仅存 ChannelDataClient 内存，不落盘、不回显。
+                    val text = L10n.t("渠道 Token 已获取（仅内存）并用于渠道查询", "Channel token acquired in memory for channel queries")
                     setDockDetail(text)
                     toast(text)
                 } else {
@@ -3782,15 +3809,9 @@ class MainActivity : AppCompatActivity() {
             return
         }
         val client = channelClient ?: ChannelDataClient(cfg.toClientConfig()).also { channelClient = it }
-        // 渠道 Token 可来自设置页手填 / 渠道 App 传入，不必先在本页重新换取。
-        val passedToken = etChToken.text.toString().trim().ifBlank { CloudSession.channelToken() }
-        if (!client.hasValidToken() && passedToken.isNotBlank()) {
-            client.setToken(passedToken)
-            CloudSession.saveChannelToken(passedToken)
-            appendLog("[渠道] 使用设置/调用方传入的渠道 Token（不触碰个人 Token）")
-        }
+        // 渠道 Token 只能由「渠道账号 + 渠道密码 + accessKey/accessSecret」登录后内存换取，不再手填/落盘。
         if (!client.hasValidToken()) {
-            toast(L10n.t("请先获取或填写渠道 Token", "Get or enter a channel token first"))
+            toast(L10n.t("请先点击「获取渠道 Token」完成渠道认证", "Get the channel token first via channel auth"))
             return
         }
         val kind = ChannelDataClient.Kind.values()[spChKind.selectedItemPosition]
@@ -3840,14 +3861,10 @@ class MainActivity : AppCompatActivity() {
             return
         }
         val client = channelClient ?: ChannelDataClient(cfg.toClientConfig()).also { channelClient = it }
-        val passedToken = etChToken.text.toString().trim().ifBlank { CloudSession.channelToken() }
-        if (!client.hasValidToken() && passedToken.isNotBlank()) {
-            client.setToken(passedToken)
-            CloudSession.saveChannelToken(passedToken)
-        }
         if (!client.hasValidToken()) {
-            resultView.text = L10n.t("失败：请先获取或填写渠道 Token", "Failed: get/enter a channel token first")
-            toast(L10n.t("请先获取或填写渠道 Token", "Get or enter a channel token first"))
+            val msg = L10n.t("失败：请先完成渠道认证获取 Token", "Failed: complete channel auth first")
+            resultView.text = msg
+            toast(msg)
             return
         }
         val now = System.currentTimeMillis()
@@ -3939,8 +3956,6 @@ class MainActivity : AppCompatActivity() {
 
     private fun clearChannelToken() {
         channelClient?.clearToken()
-        CloudSession.saveChannelToken("")
-        if (::etChToken.isInitialized) etChToken.setText("")
         etChCursor.setText("")
         appendLog("[渠道] 已清空渠道 Token 与游标；个人用户 Token 不受影响")
         val text = L10n.t("渠道 Token 已清空，个人 Token 不受影响", "Channel token cleared; personal token unchanged")
@@ -3951,12 +3966,12 @@ class MainActivity : AppCompatActivity() {
     private fun showChannelDataGuide() {
         val body = L10n.t(
             "【两套认证互不混用】\n" +
-                "· ① 个人用户：POST /api/auth/get-token，用手机号/用户唯一标识 RSA 加密换取 Token，仅用于 SDK 绑定、设备绑定与健康数据上传。\n" +
-                "· ② 渠道用户：POST /api/auth/get-channel-token，用渠道后台账号/密码 RSA 加密换取 Token，仅用于查询平台健康数据结果。\n" +
-                "· 右上角齿轮「常用配置」已按这两套体系分组；本页所有字段默认读取设置中的渠道分组，渠道 App 也可直接把已获取的渠道 Token 传入 SDK。\n\n" +
+                "· ① 个人用户：POST /api/auth/get-token-sdk，用「用户唯一标识 + 密码」RSA 加密换取 Token，请求头带 accessKey/accessSecret 做渠道认证；仅用于 SDK 绑定、设备绑定与健康数据上传。\n" +
+                "· ② 渠道用户：POST /api/auth/get-channel-token，用「渠道账号 + 渠道密码」RSA 加密 + accessKey/accessSecret 换取 Token，仅用于查询平台健康数据结果。\n" +
+                "· 右上角齿轮「常用配置」已按这两套体系分组；验证码 code/uuid 与 RSA 公钥已移除（公钥按 §25 内置），渠道 Token 由登录后内存持有、不落盘不显示。\n\n" +
                 "【调用顺序】\n" +
-                "· ① 在设置中填渠道 API 地址、accessKey、accessSecret、渠道后台账号/密码、RSA 公钥与渠道 Token；本页字段自动回显，也可临时覆盖。\n" +
-                "· ② 选数据类型、填用户唯一标识（与获取个人 Token 的 username 明文一致）与时间，点「查询所选数据」。列表类用起始/结束时间（13 位毫秒，留空=近 7 天）；osa/sleep 用查询日期（留空=今天）。rri 查询区间上限 24 小时。\n\n" +
+                "· ① 在设置中填渠道 API 地址、accessKey、accessSecret、渠道账号/密码；本页字段自动回显，也可临时覆盖。\n" +
+                "· ② 点「获取渠道 Token」完成渠道认证（Token 仅内存），再选数据类型、填用户唯一标识（与获取个人 Token 的 username 明文一致）与时间，点「查询所选数据」。列表类用起始/结束时间（13 位毫秒，留空=近 7 天）；osa/sleep 用查询日期（留空=今天）。rri 查询区间上限 24 小时。\n\n" +
                 "【九类接口】\n" +
                 "心率 hr-data、体温 temp-data、血氧 spo2-data、步数 step-data、睡眠 sleep-data、压力 stress-data、OSA osa-data、体动量 momentum-one-minute-data、RRI rri-ten-minute-data。\n\n" +
                 "【游标】\n" +
@@ -3964,12 +3979,12 @@ class MainActivity : AppCompatActivity() {
                 "【安全】\n" +
                 "Demo 为联调把设置保存在本机，但任何 Token、密钥、账号密码都不写日志。生产环境必须把渠道凭证放在可信服务端，由宿主渠道 App 获取 Token 后传给 SDK。",
             "【Two independent auth scopes】\n" +
-                "· ① Personal user: POST /api/auth/get-token encrypts the phone/user ID to get a token used only for SDK auth, device binding and raw health-data upload.\n" +
-                "· ② Channel user: POST /api/auth/get-channel-token encrypts the channel account/password to get a token used only for platform health-data result queries.\n" +
-                "· The gear icon → Common settings groups these two scopes. This page defaults to the channel group; a channel App may also pass an already-acquired channel token into the SDK.\n\n" +
+                "· ① Personal user: POST /api/auth/get-token-sdk encrypts the user ID + password and sends accessKey/accessSecret as headers for channel auth; the token is only for SDK auth, device binding and raw health-data upload.\n" +
+                "· ② Channel user: POST /api/auth/get-channel-token encrypts the channel account/password plus accessKey/accessSecret; the token is only for platform health-data result queries.\n" +
+                "· The gear icon → Common settings groups these two scopes. Captcha code/uuid and the RSA public key are removed (key built in per §25); the channel token is held in memory after login, never stored or shown.\n\n" +
                 "【Flow】\n" +
-                "· ① Fill channel API base, accessKey/secret, channel account/password, RSA public key and channel token in settings; this page pre-fills them and allows temporary overrides.\n" +
-                "· ② Pick a dataset, enter the user ID (same plaintext as the personal Token username) and time, then tap Query. List datasets use start/end (13-digit ms, blank = last 7 days); osa/sleep use a date (blank = today). rri is capped at 24 hours.\n\n" +
+                "· ① Fill channel API base, accessKey/secret and channel account/password in settings; this page pre-fills them and allows temporary overrides.\n" +
+                "· ② Tap Get channel token to complete channel auth (memory only), then pick a dataset, enter the user ID (same plaintext as the personal Token username) and time, then tap Query. List datasets use start/end (13-digit ms, blank = last 7 days); osa/sleep use a date (blank = today). rri is capped at 24 hours.\n\n" +
                 "【Nine datasets】\n" +
                 "hr, temp, spo2, step, sleep, stress, osa, momentum-one-minute, rri-ten-minute.\n\n" +
                 "【Cursor】\n" +
@@ -4012,11 +4027,8 @@ class MainActivity : AppCompatActivity() {
             L10n.t("Bearer 后面的完整 token", "Full token after Bearer"),
             settings.userToken, InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
         )
-        val etApp = cloudDialogInput(
-            container, L10n.t("appName（与获取 Token 时一致）", "appName (same as token request)"),
-            L10n.t("龙汾分配的渠道标识（必配）", "Assigned tenant appName (required)"),
-            settings.appName, InputType.TYPE_CLASS_TEXT
-        )
+        // appName 不再由 UI 配置：SDK 业务接口的租户归属标识由 Demo 内部固定。
+        val effectiveAppName = settings.appName
         val etZone = cloudDialogInput(
             container, L10n.t("TimeZone（Java 时区 ID）", "TimeZone (Java zone ID)"),
             "Asia/Shanghai", settings.timeZone, InputType.TYPE_CLASS_TEXT
@@ -4068,10 +4080,6 @@ class MainActivity : AppCompatActivity() {
                     toast(L10n.t("请输入完整且无空格的用户 Token", "Enter a complete token without spaces"))
                     return@setOnClickListener
                 }
-                if (etApp.text.toString().trim().isBlank()) {
-                    toast(L10n.t("请先在右上角齿轮配置 appName", "Configure appName from the gear icon first"))
-                    return@setOnClickListener
-                }
                 val zone = etZone.text.toString().trim().ifBlank { "Asia/Shanghai" }
                 val validZone = runCatching { ZoneId.of(zone) }.isSuccess
                 if (!validZone) {
@@ -4080,17 +4088,17 @@ class MainActivity : AppCompatActivity() {
                 }
                 val edited = settings.copy(
                     userToken = token,
-                    appName = etApp.text.toString().trim(),
+                    appName = effectiveAppName,
                     timeZone = zone,
                     language = languageValue(spLang)
                 )
                 saveSleepCloudConfigFromUi()
-                CloudSession.saveLogin(token, settings.tokenMinutes, edited.appName, zone, edited.language, settings.apiBaseUrl)
+                CloudSession.saveLogin(token, settings.tokenMinutes, zone, edited.language, settings.apiBaseUrl)
                 etSleepToken.setText(token)
                 etSleepTimeZone.setText(zone)
                 spSleepLanguage.setSelection(if (edited.language == "en") 1 else 0)
                 dialog.dismiss()
-                appendLog("[云端设备] 绑定 $mac · appName=${edited.appName} · TimeZone=$zone")
+                appendLog("[云端设备] 绑定 $mac · appName=${effectiveAppName}（内部固定）· TimeZone=$zone")
                 SleepCloudClient(edited).bindDevice(mac) { ok, message ->
                     appendLog("[云端设备] $message")
                     profileOf(mac).bound = ok || profileOf(mac).bound
@@ -4169,7 +4177,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /** 账号密码登录：按参考 App 文档走 mLogin，同时保留 SDK get-token 兼容模式。 */
+    /** 获取用户 Token：POST /api/auth/get-token-sdk，用户唯一标识 + 密码 + accessKey/accessSecret 渠道认证。 */
     private fun showAccountLoginDialog() {
         // 正式版不内置任何账号/密码，凭据由用户在输入框中自行填写；不写日志/SharedPreferences。
         val settings = sleepCloudSettings()
@@ -4178,51 +4186,38 @@ class MainActivity : AppCompatActivity() {
             setPadding(dp(20), dp(8), dp(20), dp(4))
         }
         container.addView(TextView(this).apply {
-            text = L10n.t("登录方式", "Login mode")
+            text = L10n.t(
+                "个人用户认证：POST /api/auth/get-token-sdk，用户唯一标识 + 密码换取 Token；请求头带 accessKey/accessSecret 完成渠道认证。",
+                "Personal auth: POST /api/auth/get-token-sdk; user ID + password get a token, with accessKey/accessSecret headers for channel auth."
+            )
             textSize = 12f
             setTextColor(ContextCompat.getColor(context, R.color.ios_secondary_label))
             setPadding(0, 6, 0, 2)
         })
-        val modes = arrayOf(
-            L10n.t("App mLogin（账号密码，推荐）", "App mLogin (account/password, recommended)"),
-            L10n.t("SDK get-token（兼容）", "SDK get-token (compatible)")
-        )
-        val spinner = Spinner(this).apply {
-            adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_spinner_dropdown_item, modes)
-        }
-        container.addView(spinner)
 
         val etLoginUrl = cloudDialogInput(
-            container, L10n.t("登录地址（完整 URL）", "Login URL (full URL)"),
-            "https://admin.longvon.com/dev-api/auth/mLogin",
-            "https://admin.longvon.com/dev-api/auth/mLogin",
+            container, L10n.t("认证地址", "Auth URL"),
+            "https://api.longvon.com/api/auth/get-token-sdk",
+            "https://api.longvon.com/api/auth/get-token-sdk",
             InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
         )
         val etUser = cloudDialogInput(
-            container, L10n.t("账号", "Account"),
-            L10n.t("1–50 位字母或数字", "1-50 letters or digits"), "", InputType.TYPE_CLASS_TEXT
+            container, L10n.t("用户唯一标识", "User ID"),
+            L10n.t("与查询时的 username 明文一致", "Same plaintext as the query username"),
+            CloudSession.phone(), InputType.TYPE_CLASS_TEXT
         )
         val etPass = cloudDialogInput(
-            container, L10n.t("密码", "Password"),
+            container, L10n.t("密码（用户唯一标识）", "Password (for user ID)"),
             L10n.t("本地 RSA 加密后发送，不写日志", "RSA encrypted locally; never logged"),
-            "", InputType.TYPE_CLASS_TEXT
+            CloudSession.userPassword(), InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
         )
         val etKey = cloudDialogInput(
-            container, "accessKey", L10n.t("服务方分配，SDK 模式必填", "Issued by vendor; required for SDK mode"), "",
-            InputType.TYPE_CLASS_TEXT
+            container, "accessKey", L10n.t("渠道访问标识，必填", "Channel ID, required"),
+            CloudSession.channelAccessKey(), InputType.TYPE_CLASS_TEXT
         )
         val etSecret = cloudDialogInput(
-            container, "accessSecret", L10n.t("服务方分配，不保存", "Issued by vendor; not stored"), "",
-            InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
-        )
-        val etApp = cloudDialogInput(
-            container, "appName",
-            L10n.t("默认取右上角齿轮中的渠道商标识", "Defaults to the tenant appName in the gear settings"),
-            settings.appName, InputType.TYPE_CLASS_TEXT
-        )
-        val etTenant = cloudDialogInput(
-            container, "tenantCode", L10n.t("参考文档默认 LF", "Default LF in reference doc"),
-            "LF", InputType.TYPE_CLASS_TEXT
+            container, "accessSecret", L10n.t("渠道访问密钥，必填", "Channel secret, required"),
+            CloudSession.channelAccessSecret(), InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
         )
         val etZone = cloudDialogInput(
             container, L10n.t("TimeZone（Java 时区 ID）", "TimeZone (Java zone ID)"),
@@ -4231,28 +4226,18 @@ class MainActivity : AppCompatActivity() {
         val spLang = languageSpinner(container, settings.language)
         container.addView(TextView(this).apply {
             text = L10n.t(
-                "账号与密码由使用方自行填写，App 不内置任何演示凭据；在本机用内置公钥做 RSA/ECB/PKCS1Padding 加密后发送，私钥只在服务端。\n" +
-                    "密码只保存在当前输入框，不写入日志或偏好；关闭弹窗即丢弃。\n" +
-                    "expires_in 在两份文档中分别为秒/分钟：大于等于 100000 按秒换算，否则按分钟；绑定/上传 API 地址由 Demo 内部固定，不对外展示。",
-                "Account and password must be entered by the user; no demo credentials are bundled in the App. " +
-                    "They are encrypted locally with RSA/ECB/PKCS1Padding and the private key stays on the server.\n" +
-                    "The password lives only in the current input field, never in logs or preferences, and is discarded when the dialog closes.\n" +
-                    "expires_in is seconds in one doc and minutes in another: >=100000 is converted from seconds, " +
-                    "otherwise treated as minutes. Bind/upload API base is fixed internally and hidden from the UI."
+                "用户唯一标识与密码在本机用内置公钥做 RSA/ECB/PKCS1Padding 加密后发送，私钥只在服务端；不写入日志或偏好。\n" +
+                    "accessKey/accessSecret 作为请求头做渠道认证；本接口不再需要 appName、tenantCode、验证码。\n" +
+                    "expires_in 单位为分钟（10080 = 7 天）；绑定/上传 API 地址由 Demo 内部固定，不对外展示。",
+                "User ID and password are encrypted locally with RSA/ECB/PKCS1Padding; the private key stays on the server. " +
+                    "Never logged or persisted.\n" +
+                    "accessKey/accessSecret are sent as headers for channel auth; appName, tenantCode and captcha are no longer needed.\n" +
+                    "expires_in is in minutes (10080 = 7 days). Bind/upload API base is fixed internally and hidden from the UI."
             )
             textSize = 11f
             setTextColor(ContextCompat.getColor(context, R.color.ios_secondary_label))
             setPadding(0, dp(8), 0, 0)
         })
-
-        spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parent: AdapterView<*>?, view: android.view.View?, position: Int, id: Long) {
-                // appName 由右上角「常用配置」统一管理；切换登录模式只改地址，不再改写租户归属。
-                if (position == 0) etLoginUrl.setText("https://admin.longvon.com/dev-api/auth/mLogin")
-                else etLoginUrl.setText("https://api.longvon.com/api/auth/get-token")
-            }
-            override fun onNothingSelected(parent: AdapterView<*>?) = Unit
-        }
 
         val dialog = androidx.appcompat.app.AlertDialog.Builder(this)
             .setTitle(L10n.t("账号密码登录（手动字段）", "Account/password login (manual fields)"))
@@ -4268,8 +4253,8 @@ class MainActivity : AppCompatActivity() {
                     return@setOnClickListener
                 }
                 val user = etUser.text.toString().trim()
-                if (!Regex("^[A-Za-z0-9]{1,50}$").matches(user)) {
-                    toast(L10n.t("账号须为 1–50 位字母或数字", "Account must be 1-50 letters or digits"))
+                if (user.isEmpty()) {
+                    toast(L10n.t("请输入用户唯一标识", "Enter the user ID"))
                     return@setOnClickListener
                 }
                 val password = etPass.text.toString()
@@ -4277,9 +4262,10 @@ class MainActivity : AppCompatActivity() {
                     toast(L10n.t("请输入密码", "Enter the password"))
                     return@setOnClickListener
                 }
-                val app = etApp.text.toString().trim()
-                if (app.isBlank()) {
-                    toast(L10n.t("请先在右上角齿轮配置 appName", "Configure appName from the gear icon first"))
+                val key = etKey.text.toString().trim()
+                val secret = etSecret.text.toString().trim()
+                if (key.isBlank() || secret.isBlank()) {
+                    toast(L10n.t("请输入 accessKey 和 accessSecret", "Enter accessKey and accessSecret"))
                     return@setOnClickListener
                 }
                 val zone = etZone.text.toString().trim().ifBlank { "Asia/Shanghai" }
@@ -4287,23 +4273,20 @@ class MainActivity : AppCompatActivity() {
                     toast(L10n.t("TimeZone 不是合法 Java 时区 ID", "TimeZone is not a valid Java zone ID"))
                     return@setOnClickListener
                 }
-                val tenant = etTenant.text.toString().trim()
-                val key = etKey.text.toString()
-                val secret = etSecret.text.toString()
                 val language = languageValue(spLang)
                 dialog.dismiss()
-                appendLog("[云端设备] 账号密码登录 · $url · appName=$app · tenantCode=$tenant（密码不写日志）")
-                SleepCloudClient(settings).loginByPassword(
-                    url, user, password, key, secret, app, tenant, zone, language
+                appendLog("[云端设备] 获取用户 Token · $url · accessKey=$key（密码不写日志）")
+                SleepCloudClient(settings).getUserToken(
+                    url, user, password, key, secret, zone, language
                 ) { ok, message, minutes, detail ->
                     if (!ok) {
-                        appendLog("[云端设备] 登录失败：$message")
-                        toast(L10n.t("登录失败：$message", "Login failed: $message"))
-                        return@loginByPassword
+                        appendLog("[云端设备] 获取 Token 失败：$message")
+                        toast(L10n.t("获取 Token 失败：$message", "Failed to get token: $message"))
+                        return@getUserToken
                     }
                     val ttl = minutes ?: 10080
                     val masked = if (message.length <= 10) message else message.take(6) + "****" + message.takeLast(4)
-                    CloudSession.saveLogin(message, ttl, app, zone, language, settings.apiBaseUrl)
+                    CloudSession.saveLogin(message, ttl, zone, language, settings.apiBaseUrl)
                     if (::etSleepToken.isInitialized) etSleepToken.setText(message)
                     if (::etSleepTimeZone.isInitialized) etSleepTimeZone.setText(zone)
                     if (::spSleepLanguage.isInitialized) spSleepLanguage.setSelection(if (language == "en") 1 else 0)
@@ -5113,6 +5096,37 @@ class MainActivity : AppCompatActivity() {
         }
         showSdkInfo(sdkLabel)
         appendLog("[模块] ${L10n.t(m.zh, m.en)}")
+        // 进入 OSA 页且戒指连接时，先向戒指查真实 OSA 模式再定按钮可用性。
+        // 不用 isOsaRealtimeActive 作唯一判据：设备可能被其它主机改写模式、或 App 重启后会话丢失。
+        if (R.id.sectionOsa in m.sections) refreshOsaModeFromDevice()
+    }
+
+    /**
+     * 进入 OSA 页时读取设备真实模式并据以设置按钮态。
+     * 查询成功 → 以设备真实态为准；查询失败 → 降级到 SDK 会话态并如实记录，不把"查不到"当成"已关闭"。
+     */
+    private fun refreshOsaModeFromDevice() {
+        if (connectedId == null || !hasPermissions()) {
+            appendLog("[OSA] 未连接或无权限，跳过设备模式查询")
+            osaDeviceModeKnown = false
+            osaRealtimeOn = manager.osaSessionActive
+            refreshCommandButtons()
+            return
+        }
+        manager.queryOsaMode { on, error ->
+            runOnUiThread {
+                if (error == null && on != null) {
+                    osaDeviceModeKnown = true
+                    osaRealtimeOn = on
+                    appendLog("[OSA] 设备真实模式=${if (on) "开启" else "未开启"}，按钮已按设备态刷新")
+                } else {
+                    osaDeviceModeKnown = false
+                    osaRealtimeOn = manager.osaSessionActive
+                    appendLog("[OSA] 设备模式查询失败(${error ?: "无结果"})，已降级到 SDK 会话态=${osaRealtimeOn}")
+                }
+                refreshCommandButtons()
+            }
+        }
     }
 
     private fun backToDashboard() {
@@ -5135,9 +5149,11 @@ class MainActivity : AppCompatActivity() {
     /** 切换语言后原地刷新所有可见文案，不重建按钮引用。 */
     private fun applyLocalizedUi() {
         tvDashHeaderTitle.text = L10n.t("MATEYOU · 开发者工作台", "MATEYOU · Developer Workbench")
+        // SDK 版本从帮助文档资源（唯一真相源）动态读取，避免硬编码与发版版本脱节。
+        val sdkLabel = helpRepo.sdkVersion.ifBlank { versionInfo.sdkVersion }.ifBlank { "--" }
         tvDashSubtitle.text = L10n.t(
-            "SDK 0.4.3 · 六阶段调试流程 · 四端蓝牙开关 · 调用追踪",
-            "SDK 0.4.3 · six-stage debug flow · cross-platform Bluetooth switch · call tracing"
+            "SDK $sdkLabel · 六阶段调试流程 · 四端蓝牙开关 · 调用追踪",
+            "SDK $sdkLabel · six-stage debug flow · cross-platform Bluetooth switch · call tracing"
         )
         tvDashModulesLabel.text = L10n.t("调试流程 · 按阶段顺序操作", "DEBUG FLOW · follow stage order")
         tvDashHint.text = L10n.t(

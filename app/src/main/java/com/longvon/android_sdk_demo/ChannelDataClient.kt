@@ -27,21 +27,20 @@ import javax.net.ssl.HttpsURLConnection
  */
 class ChannelDataClient(private val config: ChannelConfig) {
 
-    /** 渠道参数：全部由页面输入，仅存活于本对象与 UI 输入框。 */
+    /**
+     * 渠道参数：全部由页面输入，仅存活于本对象与 UI 输入框。
+     * 2026-11-15 契约：RSA 公钥按文档 §25 内置（CloudRsa.builtInPublicKey()），
+     * 验证码 code/uuid 已移除；渠道 Token 由账号/密码 + accessKey/accessSecret 自动换取。
+     */
     data class ChannelConfig(
         val apiBaseUrl: String,
         val accessKey: String,
         val accessSecret: String,
         val channelUsername: String,
         val channelPassword: String,
-        val rsaPublicKey: String,
         val phoneNumber: String,
         val timeZone: String,
-        val language: String,
-        /** §14 可选验证码；非空时服务端校验，且必须同时带 uuid。 */
-        val code: String = "",
-        /** §14 验证码标识；仅 code 非空时必填。 */
-        val uuid: String = ""
+        val language: String
     )
 
     /** 九类查询的对外路径映射（文档 §12）。 */
@@ -96,34 +95,18 @@ class ChannelDataClient(private val config: ChannelConfig) {
     }
 
     /**
-     * 直接注入渠道 App 已获取到的渠道 Token。
-     *
-     * 渠道 App 通过 SDK 调用平台数据时，Token 由宿主 App 负责获取并传入；
-     * Demo 联调允许在设置中粘贴该 Token。有效期文档默认 10080 分钟。
+     * 渠道 Token 仅内存持有：由 [login] 用渠道账号/密码 + accessKey/accessSecret 换取。
+     * 不再接受外部手工注入或持久化，避免后台记录外泄。
      */
-    fun setToken(token: String, expiresInMinutes: Int = 10080) {
-        val value = token.trim()
-        channelToken = value
-        tokenExpiresAtMs = if (value.isBlank()) 0L
-                           else System.currentTimeMillis() + expiresInMinutes.coerceIn(1, 100800) * 60_000L
-    }
-
-    /** 换取渠道 Token。回调 (成功, 说明)。 */
     fun login(done: (Boolean, String) -> Unit) {
         executor.execute {
             try {
-                val encryptedUser = CloudRsa.encryptWithKey(config.channelUsername.trim(), config.rsaPublicKey)
-                val encryptedPass = CloudRsa.encryptWithKey(config.channelPassword, config.rsaPublicKey)
+                // 公钥按文档 §25 内置（客户端 SPKI）；账号/密码本地 RSA 加密，明文不落盘、不写日志。
+                val encryptedUser = CloudRsa.encrypt(config.channelUsername.trim())
+                val encryptedPass = CloudRsa.encrypt(config.channelPassword)
                 val body = JSONObject()
                     .put("username", encryptedUser)
                     .put("password", encryptedPass)
-                // 文档 §14：code 可选；非空时服务端校验，且必须同时带 uuid 验证码标识。
-                val code = config.code.trim()
-                val uuid = config.uuid.trim()
-                if (code.isNotEmpty()) {
-                    if (uuid.isEmpty()) throw ApiException("已填写验证码 code 时必须同时填写 uuid")
-                    body.put("code", code).put("uuid", uuid)
-                }
                 val reply = post("/api/auth/get-channel-token", body.toString(), auth = true, bearer = null)
                 val data = reply.optJSONObject("data")
                     ?: throw ApiException("换取渠道 Token 响应缺少 data")

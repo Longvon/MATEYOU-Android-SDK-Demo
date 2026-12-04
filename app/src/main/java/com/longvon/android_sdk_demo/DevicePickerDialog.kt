@@ -204,7 +204,7 @@ class DevicePickerDialog(
             setPadding(0, 0, 0, dp(4))
         })
         root.addView(TextView(context).apply {
-            text = "列出周围全部蓝牙设备（疑似戒指优先），点选一台连接"
+            text = "点选戒指连接；首次连接请在系统配对弹窗中点「配对」，App 会自动完成接入"
             textSize = 12f
             setTextColor(ContextCompat.getColor(context, R.color.ios_secondary_label))
             setPadding(0, 0, 0, dp(10))
@@ -264,7 +264,7 @@ class DevicePickerDialog(
         }
         sorted.forEach { row ->
             val item = TextView(context).apply {
-                val signal = if (row.connected) "已连接（无需广播）" else "${row.rssi} dBm"
+                val signal = if (row.connected) "系统已连接（点选后 App 接入数据）" else "${row.rssi} dBm"
                 // 疑似戒指标注「戒指」，其余标注「设备」，都允许点选连接。
                 val tag = if (row.ring) "戒指" else "设备"
                 text = "$tag  ${row.name}\n${row.address}   $signal"

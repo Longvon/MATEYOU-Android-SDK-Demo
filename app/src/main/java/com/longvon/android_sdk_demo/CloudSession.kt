@@ -13,6 +13,8 @@ import android.content.SharedPreferences
 object CloudSession {
     private const val PREF_NAME = "v19_sleep_cloud"
     private const val KEY_PHONE = "phone"
+    /** 用户唯一标识对应的密码：仅 Demo 联调落盘，生产 App 必须改用系统安全存储且不回显。 */
+    private const val KEY_USER_PASSWORD = "userPassword"
     private const val KEY_TOKEN = "token"
     private const val KEY_TOKEN_MINUTES = "tokenMinutes"
     private const val KEY_APP_NAME = "appName"
@@ -25,15 +27,15 @@ object CloudSession {
     private const val KEY_CHANNEL_ACCESS_SECRET = "channelAccessSecret"
     private const val KEY_CHANNEL_USERNAME = "channelUsername"
     private const val KEY_CHANNEL_PASSWORD = "channelPassword"
-    private const val KEY_CHANNEL_PUBLIC_KEY = "channelRsaPublicKey"
-    private const val KEY_CHANNEL_CODE = "channelCode"
-    private const val KEY_CHANNEL_UUID = "channelUuid"
-    private const val KEY_CHANNEL_TOKEN = "channelToken"
     /** 渠道分组是否已由用户保存过；未保存时用联调默认密钥预填，保存后完全以用户值为准。 */
     private const val KEY_CHANNEL_SAVED = "channelConfigSaved"
 
-    /** OEM 渠道标识无内置默认值：未配置必须报错，避免数据误落其他租户。 */
-    private const val DEFAULT_APP_NAME = ""
+    /**
+     * OEM 租户归属标识：个人认证（get-token-sdk）已不再使用 appName，
+     * 但 SDK 业务接口（绑定/上传）仍以其作为多租户防护必配键。
+     * Demo 内部固定该值，UI 不再展示/编辑；生产接入由宿主按其租户分配值改写。
+     */
+    private const val DEFAULT_APP_NAME = "MATEYOU"
     private const val DEFAULT_TIME_ZONE = "Asia/Shanghai"
     private const val DEFAULT_LANGUAGE = "zh"
     private const val DEFAULT_API_BASE = "https://api.longvon.com"
@@ -52,8 +54,6 @@ object CloudSession {
         "c3a9aa7412a2db4de378f17d0060434cca58ea29d09244dd40c957086eb23d97"
     private const val DEFAULT_CHANNEL_USERNAME = "LONVONG_API"
     private const val DEFAULT_CHANNEL_PASSWORD = "lf123lf"
-    private const val DEFAULT_CHANNEL_RSA_PUBLIC_KEY =
-        "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQD0HqdfmDi1F/uFe9KnHI9faQaOOes48GOO8TlcnGVV9kvmK35647N76sz9rc60qnJghhi3eXHxvvtEnr/sEmrXzItGRlnbaxT9My7XW+j+d17TMKXuN5YuSY6OBhMgv0x4PUi8c8uy1hPKICosuWl1RStkl0G7M5NokM95FAC4RQIDAQAB"
 
     private lateinit var prefs: SharedPreferences
 
@@ -72,21 +72,29 @@ object CloudSession {
     private fun string(key: String, default: String): String =
         prefs.getString(key, default)?.takeIf { it.isNotBlank() } ?: default
 
-    /** 睡眠页输入项统一落盘，避免各处直接读写 SharedPreferences。 */
+    /**
+     * 睡眠页输入项统一落盘，避免各处直接读写 SharedPreferences。
+     *
+     * 2026-11-15 契约：个人认证改用「用户唯一标识 + 密码」调用 get-token-sdk，
+     * 请求头带 accessKey/accessSecret 完成渠道认证，不再传 appName/tenantCode。
+     * appName 仅为 SDK 业务接口（绑定/上传）的租户归属标识，由 Demo 内部固定，UI 不展示。
+     */
     fun saveConfig(
         phone: String,
+        userPassword: String,
         token: String,
         tokenMinutes: String,
-        appName: String,
         timeZone: String,
         language: String,
         gateway: String,
         apiBase: String
     ) = edit {
         putString(KEY_PHONE, phone.trim())
+        // 密码仅用于 Demo 联调落盘；生产 App 必须改用系统安全存储且不回显。
+        putString(KEY_USER_PASSWORD, userPassword)
         putString(KEY_TOKEN, token.trim())
         putString(KEY_TOKEN_MINUTES, tokenMinutes.trim())
-        putString(KEY_APP_NAME, appName.trim())
+        putString(KEY_APP_NAME, DEFAULT_APP_NAME)
         putString(KEY_TIME_ZONE, timeZone.trim())
         putString(KEY_LANGUAGE, language.trim())
         putString(KEY_GATEWAY, gateway.trim())
@@ -96,49 +104,39 @@ object CloudSession {
     /**
      * 渠道用户认证配置，与个人用户 Token 完全隔离。
      *
-     * 渠道 App 通过 SDK 获取平台健康数据结果时使用这组字段：
-     * `/api/auth/get-channel-token` 换取渠道 Token，再携带 accessKey/accessSecret 查询九类结果。
-     * Demo 为方便联调把它保存在本机；生产集成应把渠道密钥放在可信服务端。
+     * 2026-11-15 契约：渠道 Token 由「渠道账号 + 渠道密码 + accessKey/accessSecret」
+     * 调用 `/api/auth/get-channel-token` 自动换取；验证码 code/uuid 与 RSA 公钥输入框均已移除
+     * （公钥按文档 §25 内置）。渠道 Token 只在内存持有，不落盘、不在 UI 显示。
+     * Demo 为方便联调把渠道账号/密码保存在本机；生产集成应把渠道密钥放在可信服务端。
      */
     fun saveChannelConfig(
         apiBase: String,
         accessKey: String,
         accessSecret: String,
         username: String,
-        password: String,
-        rsaPublicKey: String,
-        token: String,
-        code: String = "",
-        uuid: String = ""
+        password: String
     ) = edit {
         putString(KEY_CHANNEL_API_BASE, apiBase.trim())
         putString(KEY_CHANNEL_ACCESS_KEY, accessKey.trim())
         putString(KEY_CHANNEL_ACCESS_SECRET, accessSecret.trim())
         putString(KEY_CHANNEL_USERNAME, username.trim())
         putString(KEY_CHANNEL_PASSWORD, password.trim())
-        putString(KEY_CHANNEL_PUBLIC_KEY, rsaPublicKey.trim())
-        putString(KEY_CHANNEL_CODE, code.trim())
-        putString(KEY_CHANNEL_UUID, uuid.trim())
-        putString(KEY_CHANNEL_TOKEN, token.trim())
         putBoolean(KEY_CHANNEL_SAVED, true)
     }
 
-    /** 仅更新渠道 Token（换取成功后调用），不触碰个人用户 Token。 */
-    fun saveChannelToken(token: String) = edit { putString(KEY_CHANNEL_TOKEN, token.trim()) }
+    /** 渠道 Token 仅内存持有，不再持久化（换取成功后由调用方直接注入客户端）。 */
+    fun saveChannelToken(_token: String) = Unit
 
     /** 登录成功后调用：Token 立即持久化，其他云端模块可从 [snapshot] 直接取用。 */
     fun saveLogin(
         token: String,
         minutes: Int,
-        appName: String,
         timeZone: String,
         language: String,
         apiBase: String = ""
     ) = edit {
         putString(KEY_TOKEN, token.trim())
         putString(KEY_TOKEN_MINUTES, minutes.coerceIn(1, 100800).toString())
-        // appName 是租户归属必配键：不静默回退，留空时由 SDK 在绑定/上传时拒绝。
-        putString(KEY_APP_NAME, appName.trim())
         putString(KEY_TIME_ZONE, timeZone.trim().ifBlank { DEFAULT_TIME_ZONE })
         putString(KEY_LANGUAGE, language.trim().ifBlank { DEFAULT_LANGUAGE })
         if (apiBase.isNotBlank()) putString(KEY_API_BASE, apiBase.trim())
@@ -160,6 +158,8 @@ object CloudSession {
     /** 上传 API 地址由 Demo 内部固定：不读也不展示用户配置。 */
     fun apiBase(): String = DEFAULT_API_BASE
     fun phone(): String = string(KEY_PHONE, "")
+    /** 用户唯一标识对应的密码（Demo 联调用；生产应改用系统安全存储）。 */
+    fun userPassword(): String = string(KEY_USER_PASSWORD, "")
     fun queryGateway(): String = string(KEY_GATEWAY, "")
 
     /** 渠道分组未被用户保存过时，密钥字段回退到联调默认值；保存后一律以用户值为准。 */
@@ -172,10 +172,6 @@ object CloudSession {
     fun channelAccessSecret(): String = channelString(KEY_CHANNEL_ACCESS_SECRET, DEFAULT_CHANNEL_ACCESS_SECRET)
     fun channelUsername(): String = channelString(KEY_CHANNEL_USERNAME, DEFAULT_CHANNEL_USERNAME)
     fun channelPassword(): String = channelString(KEY_CHANNEL_PASSWORD, DEFAULT_CHANNEL_PASSWORD)
-    fun channelRsaPublicKey(): String = channelString(KEY_CHANNEL_PUBLIC_KEY, DEFAULT_CHANNEL_RSA_PUBLIC_KEY)
-    fun channelCode(): String = channelString(KEY_CHANNEL_CODE, "")
-    fun channelUuid(): String = channelString(KEY_CHANNEL_UUID, "")
-    fun channelToken(): String = channelString(KEY_CHANNEL_TOKEN, "")
 
     /** 供 SleepCloudClient / 云端设备管理调用的统一配置快照。 */
     fun snapshot(appVersion: String = ""): SleepCloudSettings = SleepCloudSettings(

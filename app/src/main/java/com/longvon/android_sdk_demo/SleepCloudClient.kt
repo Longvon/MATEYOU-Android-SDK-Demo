@@ -90,22 +90,19 @@ class SleepCloudClient(private val settings: SleepCloudSettings) {
     }
 
     /**
-     * 账号密码登录。
+     * 获取用户 Token（2026-11-15 契约：POST /api/auth/get-token-sdk）。
      *
-     * 依据 `APP_API_DOC.md` / `LOGIN_API_DOC.md`：
-     * - App 推荐 POST /dev-api/auth/mLogin（appName=MATEYOU，tenantCode=LF）；
-     * - SDK 兼容 POST /api/auth/get-token（appName=JM，密码字段可能被忽略）；
-     * - username/password 在客户端用公钥做 RSA/ECB/PKCS1Padding + Base64(NO_WRAP)，密码明文不落盘；
-     * - expires_in 在两份文档中分别为秒/分钟，这里按数值自动识别并统一返回分钟。
+     * - Body：`username` + `password`（用户唯一标识与密码，均用内置公钥 RSA/ECB/PKCS1Padding + Base64 加密）；
+     * - Header：`Content-Type` + **accessKey/accessSecret**（渠道认证）+ My-Language/TimeZone 等建议项；
+     * - 不再传 appName / tenantCode / code；用户不存在时服务端自动注册；
+     * - `expires_in` 单位为分钟（10080 = 7 天），这里按数值自动识别并统一返回分钟。
      */
-    fun loginByPassword(
+    fun getUserToken(
         loginUrl: String,
         username: String,
         password: String,
         accessKey: String,
         accessSecret: String,
-        appName: String,
-        tenantCode: String,
         timeZone: String,
         language: String,
         done: (Boolean, String, Int?, String) -> Unit
@@ -118,29 +115,27 @@ class SleepCloudClient(private val settings: SleepCloudSettings) {
                     throw IllegalArgumentException("登录地址必须以 https:// 开头")
                 }
                 if (username.isBlank() || password.isEmpty()) {
-                    throw IllegalArgumentException("请输入账号和密码")
+                    throw IllegalArgumentException("请输入用户唯一标识和密码")
                 }
-                if (!Regex("^[A-Za-z0-9]{1,50}$").matches(username.trim())) {
-                    throw IllegalArgumentException("账号须为 1–50 位字母或数字")
+                if (accessKey.isBlank() || accessSecret.isBlank()) {
+                    throw IllegalArgumentException("请输入 accessKey 和 accessSecret 进行渠道认证")
                 }
+                // 用户名与密码均 RSA 加密：明文只在内存、不写日志/偏好。
                 val body = JSONObject()
                     .put("username", CloudRsa.encrypt(username.trim()))
                     .put("password", CloudRsa.encrypt(password))
-                if (tenantCode.isNotBlank()) body.put("tenantCode", tenantCode.trim())
 
                 connection = URL(url).openConnection() as HttpsURLConnection
                 connection.apply {
                     requestMethod = "POST"; doOutput = true
                     connectTimeout = 15000; readTimeout = 30000
                     setRequestProperty("Content-Type", "application/json; charset=utf-8")
+                    // accessKey/accessSecret 是渠道认证凭证，get-token-sdk 必填。
+                    setRequestProperty("accessKey", accessKey.trim())
+                    setRequestProperty("accessSecret", accessSecret.trim())
                     setRequestProperty("My-Language", language.trim().ifBlank { "zh" })
                     setRequestProperty("system", "Android")
-                    setRequestProperty("devTime", System.currentTimeMillis().toString())
                     setRequestProperty("TimeZone", timeZone.trim().ifBlank { "Asia/Shanghai" })
-                    if (appName.isNotBlank()) setRequestProperty("appName", appName.trim())
-                    if (tenantCode.isNotBlank()) setRequestProperty("tenantCode", tenantCode.trim())
-                    if (accessKey.isNotBlank()) setRequestProperty("accessKey", accessKey.trim())
-                    if (accessSecret.isNotBlank()) setRequestProperty("accessSecret", accessSecret.trim())
                 }
                 connection.outputStream.use { it.write(body.toString().toByteArray(Charsets.UTF_8)) }
                 val status = connection.responseCode
@@ -169,7 +164,7 @@ class SleepCloudClient(private val settings: SleepCloudSettings) {
                 }
                 main.post { done(true, token, minutes, detail) }
             } catch (e: Exception) {
-                main.post { done(false, e.message ?: "账号密码登录失败", null, "") }
+                main.post { done(false, e.message ?: "获取用户 Token 失败", null, "") }
             } finally {
                 connection?.disconnect()
             }
@@ -221,7 +216,7 @@ class SleepCloudClient(private val settings: SleepCloudSettings) {
                     throw IllegalArgumentException("查询网关地址必须以 http:// 或 https:// 开头")
                 }
                 val phone = settings.phonenumber.trim()
-                if (phone.isEmpty()) throw IllegalArgumentException("请输入手机号/用户唯一标识")
+                if (phone.isEmpty()) throw IllegalArgumentException("请输入用户唯一标识")
 
                 val devTime = day.atStartOfDay(ZoneId.of(settings.timeZone.trim().ifBlank { "Asia/Shanghai" }))
                     .toInstant().toEpochMilli().toString()

@@ -274,6 +274,26 @@ class RingManager(context: Context) {
         }
     }
 
+    /**
+     * 只读查询戒指当前 OSA 模式（AA EC 00），返回设备真实态。
+     * 与 [readOsaRealtimeStatus] 的 SDK 会话态不同：设备可能被其它主机改写模式，
+     * 进入 OSA 页时应以本方法的设备真实态决定开启/停止按钮可用性。
+     * done: (true/false, null) 成功；(null, 错误文本) 表示拒绝/超时/无此字段。
+     */
+    fun queryOsaMode(done: (Boolean?, String?) -> Unit) {
+        sdk.queryOsaMode { on, error ->
+            if (error == null) {
+                log("← 设备 OSA 模式: ${if (on == true) "开启" else "未开启"}")
+            } else {
+                log("✗ 查询设备 OSA 模式失败: $error")
+            }
+            done(on, error)
+        }
+    }
+
+    /** SDK 会话态的 OSA 是否活跃（不等于设备真实模式；真实态请用 queryOsaMode）。 */
+    val osaSessionActive: Boolean get() = sdk.isOsaRealtimeActive
+
     /** 同步读取 OSA 持续监测状态与距离自动关闭的剩余时间。 */
     fun readOsaRealtimeStatus() {
         val active = sdk.isOsaRealtimeActive

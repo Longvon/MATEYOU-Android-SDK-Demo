@@ -514,14 +514,16 @@
       "section": "10 测量模式与场景",
       "title": "查询当前模式",
       "sdkMethod": "RingSdk.commands.getCurrentMode",
-      "intro": "读取戒指当前所处模式（普通/运动/OSA 等）。",
+      "intro": "读取戒指当前所处模式（普通/运动/OSA 等）。当前 SDK 提供语义化只读方法 queryOsaMode()，直接返回设备是否处于 OSA 模式。",
       "params": "无",
-      "response": "模式值。",
+      "response": "模式值（0=未开启、1=开启 OSAHS）；queryOsaMode() 返回 boolean。",
       "notes": [
-        "真机固件 01.08.05 实测：AA EC 00 返回 4 字节 AA EC 01 00，SDK 协议层按 3 字节当前模式帧解析，报 INVALID_PACKET_LENGTH；该命令在本固件上暂不可用，等待固件/SDK 对齐帧格式。"
+        "真机固件 01.08.05 应答 AA EC <mode> 00（4 字节），协议文档示例为 3 字节；当前 SDK 已放宽为 3/4 字节都接受，mode 取第 3 字节，第 4 字节语义未定义并保留原始帧。旧版本按 3 字节校验会报 INVALID_PACKET_LENGTH。",
+        "进入 OSA 页时 Demo 会调用 queryOsaMode() 查询设备真实模式，据此决定开启/停止按钮可用性；查询失败则降级到 SDK 会话态。"
       ],
       "tips": [
-        "当前固件下该命令不可作为模式判据；OSA 持续监测是否生效请以会话按钮与结束回调为准。"
+        "设备可能被其它主机改写模式，isOsaRealtimeActive 只反映本 SDK 会话，判断设备真实态请用 queryOsaMode()。",
+        "查询失败（拒绝/超时/无字段）时 queryOsaMode() 抛错，不会返回 false 冒充“已关闭”。"
       ]
     },
     {
@@ -625,7 +627,7 @@
       ],
       "tips": [
         "产品设计目标是用户超过 10 小时未手动关闭时戒指自行关闭。",
-        "按钮变为紫色表示会话进行中。"
+        "进入本页且戒指已连接时，Demo 先向戒指查询 OSA 模式：已开启则本按钮禁用、停止按钮可点；未开启则相反；查询失败降级到 SDK 会话态。"
       ]
     },
     {

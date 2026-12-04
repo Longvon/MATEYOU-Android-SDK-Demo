@@ -2,7 +2,48 @@
 
 > 由 `scripts/bump-version.cjs` 从 `version.json` 生成，请勿手工编辑。版本号唯一真相源：`version.json`。
 
-当前版本：**1.13.53 (113)** · 发布日期：2026-12-02 · 对应 SDK：**0.4.7**
+当前版本：**1.13.57 (117)** · 发布日期：2026-12-04 · 对应 SDK：**0.4.7**
+
+## 1.13.57 (117) — 2026-12-04
+
+- 测试版：重新打包并发布，首次连接友好化验证
+- EN: Test build: repackaged for release with friendly first-connection verification
+
+- 重新编译SDK AAR与Demo
+- CONNECTING单次上报
+- 首次连接配对引导
+  - EN: Rebuilt SDK AAR and Demo
+  - EN: single CONNECTING report
+  - EN: first-pair guidance
+
+## 1.13.56 (116) — 2026-12-04
+
+- 首次连接友好化：连接状态去重与配对引导
+- EN: Friendly first connection: dedupe CONNECTING and pair guidance
+
+- SDK去重CONNECTING状态上报
+- Demo首次配对引导与系统已连接识别
+  - EN: Dedupe CONNECTING state in SDK
+  - EN: first-pair guidance and system-connected detection in Demo
+
+## 1.13.55 (115) — 2026-12-03
+
+- 对齐渠道方认证口径：个人 get-token-sdk 增加密码，渠道认证字段与 Token 存储调整
+- EN: Align channel auth contract: add password to get-token-sdk, rename channel fields and keep channel token in memory
+
+- 个人认证改为用户唯一标识+密码换取 Token，Header 带 accessKey/accessSecret，移除 appName 输入框
+  - EN: Personal auth uses user ID plus password with channel headers
+  - EN: appName input removed
+
+## 1.13.54 (114) — 2026-12-03
+
+- 修正 Demo 版本号显示并产出可交付包
+- EN: Fix Demo version display and produce a deliverable package
+
+- 首页副标题硬编码 SDK 0.4.3 改为动态读取版本配置
+- 重新编译使 SDK 0.4.7 版本资源打包进 APK
+  - EN: Home subtitle hardcoded SDK 0.4.3 changed to dynamic version config
+  - EN: rebuild so SDK 0.4.7 version resource is packaged into the APK
 
 ## 1.13.53 (113) — 2026-12-02
 
