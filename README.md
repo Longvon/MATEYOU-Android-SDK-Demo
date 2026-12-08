@@ -3,6 +3,8 @@
 > **目录与命名**：本工程根目录为 `D:/works/v19/MATEYOU-Android-SDK-Demo`（旧名 `Android-SDK-Demo`），Gradle 项目名 `MATEYOU-Android-SDK-Demo`，打包后 App 显示名 `MATEYOU-T`（`applicationId` 仍为 `com.longvon.android_sdk_demo`，保证真机覆盖安装）。配套 SDK 工程为 `D:/works/v19/MATEYOU-SDK`（旧名 `v19sdk`）。下文及历史文档中的旧目录名均指同一工程；`v19-ring-sdk-*.aar` / `v19-ring-sdk-demo-*.apk` 为产物文件名，未随项目名改动。
 
 > **📚 文档入口**：[Demo 文档中心](docs/00-Demo文档中心.md) — Demo 文档索引与 SDK 八维文档导航。SDK 侧总入口见 [MATEYOU-SDK/docs/00-文档中心.md](../MATEYOU-SDK/docs/00-文档中心.md)。
+>
+> **🌐 对外文档（渠道集成方）**：[docs-external/README.md](docs-external/README.md) — Demo 使用指南、从 Demo 到正式 App、真机验证环境，提供[中文](docs-external/zh-CN/README.md)与[English](docs-external/en/README.md)双语版本。`docs/` 为内部维护文档，请勿直接分发给客户。
 
 一个基于 `v19-ring-sdk-0.4.8.aar` 的原生 Android 测试 App（当前版本 **1.13.60**），用来在真机上验证戒指 SDK 的全部主要能力。采用科技 / 医疗 / 健康管理风格：**首页常驻「会话控制」（权限 / Open / 扫描 / 断开 / 重建 / 连接优先级）与设备列表**，其余 13 个模块按六阶段调试流程（连接与准备 / 设备识别 / 实时采集 / 历史数据 / 设备控制 / 平台对接）以导航卡片呈现，编号 02–14 连续，点击进入二级页面；二级页支持右→左滑动返回首页，首页禁用滑动防误退。单次命令在底部数据面板显示字段详情与原始帧，连续数据（实时流 / OSA）显示动态折线图表；页面同时展示 SDK 调用路径与介绍，并支持中英文一键切换。连接后顶部显示电量与「戒指固件 / SDK / Demo」版本摘要，按钮按状态着色，日志仍在独立终端窗口。扫描按设备数量智能连接（1 台自动连、多台优先连最近用过的），手动点击设备自动切换。新增「版本管理」模块集中查看版本详情与历史；根目录 `version.json` 是版本号唯一真相源，每次更新必须递增版本并记录变更。
 

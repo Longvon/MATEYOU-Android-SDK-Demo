@@ -5,6 +5,8 @@
 > **Demo 定位**：Kotlin 原生 Android App，用于验证 SDK 功能，**不是正式产品 App**。App 名 `MATEYOU-T`。
 > 回到 SDK 侧八维文档：[MATEYOU-SDK/docs/00-文档中心.md](../../MATEYOU-SDK/docs/00-文档中心.md)（跨仓库链接，仅在两个项目同级目录时有效）
 
+> **🌐 对外文档入口**：面向渠道集成方的精简双语文档在 [`../docs-external/`](../docs-external/README.md)（[中文](../docs-external/zh-CN/README.md) / [English](../docs-external/en/README.md)）。本目录 `docs/` 是内部维护文档，**不对外分发**。
+
 ## 1. 入口文档
 
 | 文档 | 用途 |
