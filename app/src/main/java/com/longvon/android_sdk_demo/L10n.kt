@@ -88,6 +88,8 @@ object L10n {
         "开启绿光流 50Hz" to "Start Green Light 50Hz",
         "开启绿光流 100Hz" to "Start Green Light 100Hz",
         "停止绿光流" to "Stop Green Light",
+        "开启红光/红外光流" to "Start Red/IR Light",
+        "停止红光/红外光流" to "Stop Red/IR Light",
         "开启OSA持续监测(10h)" to "Start OSA Monitor (10h)",
         "停止OSA持续监测" to "Stop OSA Monitor",
         "OSA功能与SDK说明" to "OSA Features & SDK Notes",

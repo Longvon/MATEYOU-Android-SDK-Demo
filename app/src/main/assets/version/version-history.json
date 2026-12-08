@@ -1,11 +1,33 @@
 {
   "schemaVersion": 1,
   "generatedBy": "scripts/bump-version.cjs",
-  "currentVersion": "1.13.60",
-  "currentCode": 120,
-  "releasedAt": "2026-12-04",
-  "sdkVersion": "0.4.8",
+  "currentVersion": "1.13.62",
+  "currentCode": 122,
+  "releasedAt": "2026-12-08",
+  "sdkVersion": "0.5.0",
   "history": [
+    {
+      "versionName": "1.13.62",
+      "versionCode": 122,
+      "date": "2026-12-08",
+      "summary": "SDK 0.5.0 红光红外光真机调试版",
+      "summaryEn": "",
+      "changes": [
+        "集成SDK 0.5.0 AAR（027红光红外光协议+门面）"
+      ],
+      "changesEn": []
+    },
+    {
+      "versionName": "1.13.61",
+      "versionCode": 121,
+      "date": "2026-12-08",
+      "summary": "SDK 0.4.9 真机测试版",
+      "summaryEn": "",
+      "changes": [
+        "集成SDK 0.4.9二进制AAR（含026用户Token单方法）"
+      ],
+      "changesEn": []
+    },
     {
       "versionName": "1.13.60",
       "versionCode": 120,

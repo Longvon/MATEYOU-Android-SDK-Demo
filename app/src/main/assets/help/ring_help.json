@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sdkVersion": "0.4.8",
+  "sdkVersion": "0.5.0",
   "generatedBy": "scripts/sync-help-docs.cjs",
   "sources": [
     "MATEYOU-SDK/native/android/src/main/kotlin/com/v19/ring/RingProtocol.kt",
@@ -717,7 +717,7 @@
       ],
       "tips": [
         "数据量大，测试完请及时停止。",
-        "SDK 协议仅有绿光采集（0xDD），无红光流命令；0xDE 是解绑指令，不要当作红光测试。"
+        "红光/红外光流是 SDK 0.5.0 新增能力（0xDA，固件 01.08.06+），见下方独立词条。"
       ],
       "sdkMethod": "RingManager.startGreenLight",
       "sdkSignature": "RingManager.startGreenLight(hz: Int, done: (String) -> Unit)",
@@ -741,6 +741,46 @@
       "sdkMethod": "RingManager.stopGreenLight",
       "sdkSignature": "RingManager.stopGreenLight(done: (String) -> Unit)",
       "command": "",
+      "composedCommands": [],
+      "resolved": true
+    },
+    "开启红光/红外光流": {
+      "section": "06 数据流（持续回包）",
+      "title": "开启红光/红外光流",
+      "intro": "SDK 0.5.0 新增（SDK-API-2026-027）：开启红光/红外光原始流，命令 AA DA 00。仅固件 01.08.06 及以上支持。",
+      "params": "firmwareVersion：调用方从 getFirmwareVersion() 读取的固件版本；Demo 自动取已缓存版本或现场读取。低于 01.08.06 或版本串非法时 SDK 在写命令前直接拒绝，不向旧戒指写未知协议。",
+      "response": "onPacket 收到 kind='redInfraredLight' 的原始数据包，每包含多个 4 字节小端 u32 ADC 样本；数据面板显示累计样本数与前几个原始值。",
+      "notes": [
+        "截图返回的末字节 00/01 是 24 位 ADC 值的高位字节，不是红光/红外通道标志；SDK 按 u32 透传，不臆造双通道拆分。",
+        "通道语义、采样率与量纲固件侧未给出，样本值仅作原始 ADC 展示。",
+        "红光流占用会话互斥位，与绿光/血糖/普通请求互斥；开启期间其他命令返回 NOT_READY_OR_STREAM_ACTIVE。"
+      ],
+      "tips": [
+        "开启前 Demo 会核对固件版本，低于 01.08.06 会提示 FIRMWARE_TOO_OLD_FOR_RED_INFRARED。",
+        "数据量大，测试完请及时点「停止红光/红外光流」。"
+      ],
+      "sdkMethod": "RingManager.startRedInfraredLight",
+      "sdkSignature": "RingManager.startRedInfraredLight(firmwareVersion: String, done: (String) -> Unit)",
+      "command": "AA DA 00",
+      "composedCommands": [],
+      "resolved": true
+    },
+    "停止红光/红外光流": {
+      "section": "06 数据流（持续回包）",
+      "title": "停止红光/红外光流",
+      "intro": "关闭红光/红外光原始流，命令 AA D7 00。SDK 尽力下发停止命令后主动断开 GATT。",
+      "params": "无",
+      "response": "Demo 在停止成功后自动重连最近设备（复用绿光流的重连流程），随后可继续其他测量。",
+      "notes": [
+        "主动断连是 SDK 设计，停止后必须重连；不会触发 SDK 内建自愈。",
+        "不在原始流中搜索 AA/ACK，避免把真实采样值误识别为控制响应。"
+      ],
+      "tips": [
+        "若自动重连失败，可手动点击已连接设备重连。"
+      ],
+      "sdkMethod": "RingManager.stopRedInfraredLight",
+      "sdkSignature": "RingManager.stopRedInfraredLight(done: (String) -> Unit)",
+      "command": "AA D7 00",
       "composedCommands": [],
       "resolved": true
     },

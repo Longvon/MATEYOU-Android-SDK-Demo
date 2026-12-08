@@ -498,6 +498,27 @@ class RingManager(context: Context) {
         }
     }
 
+    /**
+     * SDK 0.5.0 新增（SDK-API-2026-027）：红光/红外光原始流 AA DA 00，固件需 ≥ 01.08.06。
+     * 固件版本由调用方从 getFirmwareVersion() 读取后传入；SDK 在写命令前校验，旧固件直接拒绝。
+     */
+    fun startRedInfraredLight(firmwareVersion: String, done: (String) -> Unit) {
+        log("→ 开启红光/红外光流（固件 $firmwareVersion，门槛 01.08.06）")
+        sdk.startRedInfraredLight(firmwareVersion) { err ->
+            log(if (err.isEmpty()) "✓ 红光/红外光流已开启，数据从 onPacket(kind=redInfraredLight).samples 读取"
+                else "✗ 红光/红外光流开启失败: $err")
+            done(err)
+        }
+    }
+
+    fun stopRedInfraredLight(done: (String) -> Unit) {
+        log("→ 停止红光/红外光流")
+        sdk.stopRedInfraredLight { err ->
+            log(if (err.isEmpty()) "✓ 红光/红外光流已停止（GATT 已断开，需重连）" else "✗ 停止红光/红外光流: $err")
+            done(err)
+        }
+    }
+
     // ---------------------------------------------------------------------
     // 工具方法
     // ---------------------------------------------------------------------

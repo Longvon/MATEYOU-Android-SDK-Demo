@@ -1,6 +1,6 @@
 # MATEYOU SDK 开发帮助文档
 
-> 由 `scripts/sync-help-docs.cjs` 自动生成，SDK 版本 **0.4.8**。请勿手工编辑本文件；修改 `docs/help_entries.json` 后重新运行同步脚本。
+> 由 `scripts/sync-help-docs.cjs` 自动生成，SDK 版本 **0.5.0**。请勿手工编辑本文件；修改 `docs/help_entries.json` 后重新运行同步脚本。
 
 App 内每个操作按钮旁的「?」图标读取的是 `app/src/main/assets/help/ring_help.json`，内容由本脚本同步生成，与本文一致。
 
@@ -463,7 +463,7 @@ App 内每个操作按钮旁的「?」图标读取的是 `app/src/main/assets/he
 - **注意**：绿光流占用会话互斥位，开启期间其他命令会返回 NOT_READY_OR_GREEN_STREAM_ACTIVE。
 - **注意**：100Hz 数据量比 50Hz 更大，图表按当前窗口最大值自适应纵轴。
 - **建议**：数据量大，测试完请及时停止。
-- **建议**：SDK 协议仅有绿光采集（0xDD），无红光流命令；0xDE 是解绑指令，不要当作红光测试。
+- **建议**：红光/红外光流是 SDK 0.5.0 新增能力（0xDA，固件 01.08.06+），见下方独立词条。
 
 ### 停止绿光流
 
@@ -475,6 +475,32 @@ App 内每个操作按钮旁的「?」图标读取的是 `app/src/main/assets/he
 - **注意**：主动断连是 SDK 设计（停止后需重新 connect），不会触发 SDK 内建自愈；Demo 层的自动重连只针对本 Demo 流程。
 - **注意**：渠道 App 集成时，需在自己的 stopGreenLight 回调里主动 connect，否则后续测量会 NOT_READY。
 - **建议**：若自动重连失败（如戒指暂时断电），可手动点击已连接设备重连。
+
+### 开启红光/红外光流
+
+- **按钮**：开启红光/红外光流
+- **SDK 调用**：`RingManager.startRedInfraredLight(firmwareVersion: String, done: (String) -> Unit)`
+- **命令**：`AA DA 00`
+- **功能**：SDK 0.5.0 新增（SDK-API-2026-027）：开启红光/红外光原始流，命令 AA DA 00。仅固件 01.08.06 及以上支持。
+- **参数**：firmwareVersion：调用方从 getFirmwareVersion() 读取的固件版本；Demo 自动取已缓存版本或现场读取。低于 01.08.06 或版本串非法时 SDK 在写命令前直接拒绝，不向旧戒指写未知协议。
+- **返回/回包**：onPacket 收到 kind='redInfraredLight' 的原始数据包，每包含多个 4 字节小端 u32 ADC 样本；数据面板显示累计样本数与前几个原始值。
+- **注意**：截图返回的末字节 00/01 是 24 位 ADC 值的高位字节，不是红光/红外通道标志；SDK 按 u32 透传，不臆造双通道拆分。
+- **注意**：通道语义、采样率与量纲固件侧未给出，样本值仅作原始 ADC 展示。
+- **注意**：红光流占用会话互斥位，与绿光/血糖/普通请求互斥；开启期间其他命令返回 NOT_READY_OR_STREAM_ACTIVE。
+- **建议**：开启前 Demo 会核对固件版本，低于 01.08.06 会提示 FIRMWARE_TOO_OLD_FOR_RED_INFRARED。
+- **建议**：数据量大，测试完请及时点「停止红光/红外光流」。
+
+### 停止红光/红外光流
+
+- **按钮**：停止红光/红外光流
+- **SDK 调用**：`RingManager.stopRedInfraredLight(done: (String) -> Unit)`
+- **命令**：`AA D7 00`
+- **功能**：关闭红光/红外光原始流，命令 AA D7 00。SDK 尽力下发停止命令后主动断开 GATT。
+- **参数**：无
+- **返回/回包**：Demo 在停止成功后自动重连最近设备（复用绿光流的重连流程），随后可继续其他测量。
+- **注意**：主动断连是 SDK 设计，停止后必须重连；不会触发 SDK 内建自愈。
+- **注意**：不在原始流中搜索 AA/ACK，避免把真实采样值误识别为控制响应。
+- **建议**：若自动重连失败，可手动点击已连接设备重连。
 
 ## 07 OSA持续监测（SDK独立能力）
 

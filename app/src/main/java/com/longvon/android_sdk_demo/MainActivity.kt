@@ -213,7 +213,7 @@ class MainActivity : AppCompatActivity() {
         ModuleDef("设备信息与版本", "Device & Versions", "04", "电量 · 固件 · 时间 · SDK 版本", "Battery, firmware, time, SDK versions", listOf(R.id.sectionBasic), false, group = ModuleGroup.IDENTIFY),
         // 03 实时采集
         ModuleDef("实时测量", "Spot Measurement", "05", "心率 · 血氧 · 体温 · 单次数据详情", "HR, SpO2, temperature, spot details", listOf(R.id.sectionRealtime), false, group = ModuleGroup.ACQUIRE),
-        ModuleDef("数据流", "Data Streams", "06", "实时流 · 绿光流 · 动态图表", "Realtime, green-light stream, live chart", listOf(R.id.sectionStream), true, group = ModuleGroup.ACQUIRE),
+        ModuleDef("数据流", "Data Streams", "06", "实时流 · 绿光流 · 红光/红外光 · 动态图表", "Realtime, green light, red/IR light, live chart", listOf(R.id.sectionStream), true, group = ModuleGroup.ACQUIRE),
         ModuleDef("OSA监测", "OSA Monitoring", "07", "持续监测 · 实时数据", "Continuous monitor, live data", listOf(R.id.sectionOsa), true, group = ModuleGroup.ACQUIRE),
         // 04 历史数据
         ModuleDef("活动与历史", "Activity & History", "08", "活动 · 心率/血氧/温度历史 · OSA", "Activity, history, OSA", listOf(R.id.sectionActivity), false, group = ModuleGroup.HISTORY),
@@ -312,6 +312,9 @@ class MainActivity : AppCompatActivity() {
     private var greenStreamOn = false
     /** 当前绿光流频率（25/50/100），仅用于数据面板标注。 */
     private var greenStreamHz = 50
+    /** SDK 0.5.0 红光/红外光裸流会话状态（固件 01.08.06+）。 */
+    private var redInfraredStreamOn = false
+    private var redInfraredSampleCount = 0L
     /**
      * 绿光 ADC 拆分口径（仅 Demo 展示层，不改 SDK samples 的 u32 契约）：
      * 0 = 原始 u32（协议 §2.42 口径）；1 = 小端高低16位（AC=低16有符号, DC=高16无符号）；
@@ -655,6 +658,18 @@ class MainActivity : AppCompatActivity() {
                             )
                         }
                     }
+                    tvDockDetail.text = lastDockDetail
+                }
+            }
+            // SDK 0.5.0 红光/红外光裸流：4字节小端u32样本，协议未给出通道语义，只展示原始值与计数。
+            if (packet.kind == "redInfraredLight" && packet.samples.isNotEmpty()) {
+                redInfraredSampleCount += packet.samples.size
+                val preview = packet.samples.take(4).joinToString(",")
+                if (currentModule >= 0 && modules[currentModule].stream) {
+                    lastDockDetail = L10n.t(
+                        "红光/红外光：累计 $redInfraredSampleCount 样本 · 本包 ${packet.samples.size} · u32 [$preview,…]（原始值，未拆通道）",
+                        "Red/IR: $redInfraredSampleCount samples total · ${packet.samples.size} in packet · u32 [$preview,...] (raw, no channel split)"
+                    )
                     tvDockDetail.text = lastDockDetail
                 }
             }
@@ -1041,6 +1056,46 @@ class MainActivity : AppCompatActivity() {
                             // SDK 停止绿光流会主动断开 GATT（三端一致的设计约束），且主动断连
                             // 不触发 SDK 内建重连 → Demo 必须主动重连，否则后续测量全部 NOT_READY。
                             reconnectAfterGreenStop()
+                        }
+                        finish(err.isEmpty())
+                    }
+                }
+            }
+            // SDK 0.5.0 新增（SDK-API-2026-027）：红光/红外光流，固件 01.08.06+。
+            // 固件版本取自已缓存的版本信息；未读取时先读一次，低版本由 SDK 门面在写命令前拒绝。
+            command("开启红光/红外光流", streamKey = STREAM_RED_INFRARED) { btn ->
+                runAsyncAction(btn, "开启红光/红外光流") { finish ->
+                    val cached = versionInfo.firmware
+                    val startStream = { version: String ->
+                        manager.startRedInfraredLight(version) { err ->
+                            redInfraredStreamOn = err.isEmpty()
+                            if (err.isEmpty()) { redInfraredSampleCount = 0; chartView.clear() }
+                            setDockDetail(if (err.isEmpty()) L10n.t(
+                                "红光/红外光流已开启（AA DA 00，固件 $version），样本持续输出到数据面板",
+                                "Red/IR stream started (AA DA 00, firmware $version); samples streaming to dock"
+                            ) else L10n.t("红光/红外光流开启失败：$err", "Red/IR stream start failed: $err"))
+                            finish(err.isEmpty())
+                        }
+                    }
+                    if (cached.isNotBlank() && !cached.startsWith("读取失败") && cached != "无数据" && cached != "未读取") {
+                        startStream(cached)
+                    } else {
+                        manager.getFirmwareVersion { info, failure ->
+                            val version = info?.version ?: ""
+                            if (version.isBlank()) {
+                                setDockDetail(L10n.t("固件版本读取失败：$failure，无法校验红光/红外光协议门槛", "Firmware read failed: $failure; cannot check Red/IR protocol gate"))
+                                finish(false)
+                            } else startStream(version)
+                        }
+                    }
+                }
+            }
+            command("停止红光/红外光流", streamKey = STREAM_RED_INFRARED) { btn ->
+                runAsyncAction(btn, "停止红光/红外光流") { finish ->
+                    manager.stopRedInfraredLight { err ->
+                        if (err.isEmpty()) {
+                            redInfraredStreamOn = false
+                            reconnectAfterGreenStop() // 红光流停止同样主动断连，复用既有重连流程。
                         }
                         finish(err.isEmpty())
                     }
@@ -1790,6 +1845,7 @@ class MainActivity : AppCompatActivity() {
                 lastConnectTarget = null
                 realtimeStreamOn = false
                 greenStreamOn = false
+                redInfraredStreamOn = false
                 osaRealtimeOn = false
                 tvDevice.text = "设备：已断开"
                 resetBatteryDisplay()
@@ -1811,6 +1867,7 @@ class MainActivity : AppCompatActivity() {
         bluetoothOpen = false
         realtimeStreamOn = false
         greenStreamOn = false
+        redInfraredStreamOn = false
         osaRealtimeOn = false
         activeCommand = null
         cleanupInFlight = false
@@ -2700,6 +2757,7 @@ class MainActivity : AppCompatActivity() {
                 // GATT断开后数据流必然停止，不能保留紫色「流已开启」假象。
                 realtimeStreamOn = false
                 greenStreamOn = false
+                redInfraredStreamOn = false
                 osaRealtimeOn = false
                 tvDevice.text = "设备：已断开"
                 resetBatteryDisplay()
@@ -2804,6 +2862,7 @@ class MainActivity : AppCompatActivity() {
                 STREAM_REALTIME -> realtimeStreamOn
                 STREAM_GREEN -> greenStreamOn
                 STREAM_OSA -> osaRealtimeOn
+                STREAM_RED_INFRARED -> redInfraredStreamOn
                 else -> false
             }
             val state = when {
@@ -5356,6 +5415,7 @@ class MainActivity : AppCompatActivity() {
         const val STREAM_REALTIME = "realtime"
         const val STREAM_GREEN = "green"
         const val STREAM_OSA = "osaRealtime"
+        const val STREAM_RED_INFRARED = "redInfrared"
 
         // 调试阶段固定值：仅用于常用配置首次打开时预填，仍以本机保存值为准且可修改。
         const val DEBUG_APP_NAME = "MATEYOU"
