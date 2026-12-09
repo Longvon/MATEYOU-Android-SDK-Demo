@@ -68,5 +68,5 @@ const on: boolean = await sdk.queryOsaMode()  // 拒绝/无字段时抛错
 
 ## 八、待办
 
-- 本次改动归入 Unreleased，与 SDK-API-2026-021（getUserToken 加密码）一起待服务方确认后统一发版，未单独升版本号。
+- 本次改动归入 Unreleased，与 SDK-API-2026-021（getUserToken 加密码）一起发版，未单独升版本号。SDK-API-2026-021 的字段口径已于 2026-12-09 由服务方书面确认（两字段必填、password 由 SDK 内置）。
 - iOS / Harmony 的 `queryOsaMode()` 由 UTS 转译覆盖（js_sdk、Harmony ArkTS 已生成）；iOS 原生 Swift 门面如需同能力需另行补（本机无 Xcode，未编译验证）。

@@ -4,7 +4,7 @@
 > 适用对象：渠道 App 的 Android / iOS / 鸿蒙 / uni-app x 开发、集成与测试团队
 > 本文档说明新版 SDK 的定位、相较上一代原生 SDK 的升级要点、平台能力边界，以及 Demo 与配套文档的查阅方式。逐项能力与调用以 SDK 仓库 `docs/SDK交付功能说明与调用清单.md`（0.4.7）为准。
 
-> **面向渠道的当前版本变更**：0.4.7 起 Android/iOS 原生 `RingCloud` 构造函数必填 `accessKey`/`accessSecret`（服务端 `/api/system/` 公共头，缺失报 `500 "AccessKey is required"`，凭证由宿主运行时外部注入、禁硬编码）；`0xEC` 兼容 3/4 字节帧并新增只读 `queryOsaMode()`；连接阶段 `CONNECTING` 只上报一次。`getUserToken()` 加密码参数仍待服务方确认，不在 0.4.7 正式契约内。
+> **面向渠道的当前版本变更**：0.4.7 起 Android/iOS 原生 `RingCloud` 构造函数必填 `accessKey`/`accessSecret`（服务端 `/api/system/` 公共头，缺失报 `500 "AccessKey is required"`，凭证由宿主运行时外部注入、禁硬编码）；`0xEC` 兼容 3/4 字节帧并新增只读 `queryOsaMode()`；连接阶段 `CONNECTING` 只上报一次。`getUserToken()` 的 `username` + `password` 双字段口径（SDK-API-2026-021/026）已于 2026-12-09 由服务方书面确认——两字段必填、缺一返回 401；密码由 SDK 内置、调用方不提供。该能力在 0.4.7 时为 Unreleased，自 2026-12-08 对外单方法形态落地。
 
 ---
 
