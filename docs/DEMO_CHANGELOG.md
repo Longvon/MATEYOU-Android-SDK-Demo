@@ -2,7 +2,27 @@
 
 > 由 `scripts/bump-version.cjs` 从 `version.json` 生成，请勿手工编辑。版本号唯一真相源：`version.json`。
 
-当前版本：**1.13.62 (122)** · 发布日期：2026-12-08 · 对应 SDK：**0.5.0**
+当前版本：**1.13.64 (124)** · 发布日期：2026-12-10 · 对应 SDK：**0.5.2**
+
+## 1.13.64 (124) — 2026-12-10
+
+- 集成SDK 0.5.2(Q6固件全0自动回退DIS)真机调试版
+- EN: Integrate SDK 0.5.2 (Q6 firmware all-zero auto fallback to DIS)
+
+- 集成 SDK 0.5.2 AAR（Q6：AA 64 00 固件段全0时自动回退 GATT DIS 0x2A26，source 标识来源）
+- 同步 SDK 0.5.1→0.5.2 patch 版本
+  - EN: Integrate SDK 0.5.2 AAR (Q6: auto fallback to GATT DIS 0x2A26 when 0x64 firmware segments all zero, source field marks origin)
+  - EN: Sync SDK version 0.5.1 to 0.5.2 (patch)
+
+## 1.13.63 (123) — 2026-12-10
+
+- 集成SDK 0.5.1(Q2 RRI单值校验收紧)真机调试版
+- EN: Integrate SDK 0.5.1 (Q2 RRI single-value validation)
+
+- 集成 SDK 0.5.1 AAR（Q2：baseDataRecord type=5 RRI 校验收紧为每样本单值整数，拒绝逗号串）
+- 同步 SDK 0.5.0→0.5.1 patch 版本
+  - EN: Integrate SDK 0.5.1 AAR (Q2: baseDataRecord type=5 RRI validation tightened to single integer per sample, comma-separated values rejected)
+  - EN: Sync SDK version 0.5.0 to 0.5.1 (patch)
 
 ## 1.13.62 (122) — 2026-12-08
 
