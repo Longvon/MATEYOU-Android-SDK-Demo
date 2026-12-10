@@ -1,24 +1,24 @@
 # 01 · Demo User Guide
 
-> Demo 1.13.62 (122) · [Index](README.md) · [中文](../zh-CN/01-demo-guide.md)
+> Demo 1.13.64 (124) · [Index](README.md) · [中文](../zh-CN/01-demo-guide.md)
 
 ## 1. What it is
 
-An Android reference App demonstrating SDK 0.5.0 integration. Each SDK capability is exposed as a clickable button, with command bytes, packets and call logs displayed live — useful for understanding call sequencing and troubleshooting.
+An Android reference App demonstrating SDK 0.5.2 integration. Each SDK capability is exposed as a clickable button, with command bytes, packets and call logs displayed live — useful for understanding call sequencing and troubleshooting.
 
 **It is not a production App**: credentials, UI and permission orchestration must be rewritten for your product — see [02 From Demo to Production](02-from-demo-to-production.md).
 
 ## 2. How to run
 
 1. Open the project in Android Studio (Gradle project `MATEYOU-Android-SDK-Demo`).
-2. Confirm `app/libs/v19-ring-sdk-0.5.0.aar` exists and `app/build.gradle.kts` references it via `implementation(files(...))`.
+2. Confirm `app/libs/v19-ring-sdk-0.5.2.aar` exists and `app/build.gradle.kts` references it via `implementation(files(...))`.
 3. Enable USB debugging and Bluetooth on the phone, connect it.
 4. Run the App and grant Bluetooth/location permissions (Android 12+ scan/connect; Android 6–11 location permission with services on).
 5. On the home page, tap "Scan / Connect Ring" and select the target ring.
 
 ## 3. Home status bar
 
-After connecting, the top shows: `Ring firmware: 01.08.06 · SDK 0.5.0 · Demo 1.13.62 (122)`.
+After connecting, the top shows: `Ring firmware: 01.08.06 · SDK 0.5.2 · Demo 1.13.64 (124)`.
 
 - Firmware comes from `AA 64 00` (may return all zeros on real devices); the SDK falls back to GATT DIS `0x2A26` for the version string.
 - Tap the status bar to view version details.
@@ -50,7 +50,7 @@ In the "06 Data Stream" module:
 ## 6. Log console & help
 
 - The log button at top-right opens an in-app terminal showing the full sequence of each SDK call (command hex, response, error code).
-- Help contains 83 button descriptions, synced with SDK 0.5.0, including `AA DA 00` / `AA D7 00` entries.
+- Help contains 83 button descriptions, synced with SDK 0.5.2, including `AA DA 00` / `AA D7 00` entries.
 - Chinese/English switch: the Demo sends the `My-Language` header (`zh` / `en` otherwise).
 
 ## 7. Reading the data panel

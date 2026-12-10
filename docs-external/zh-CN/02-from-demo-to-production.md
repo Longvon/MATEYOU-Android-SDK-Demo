@@ -1,6 +1,6 @@
 # 02 · 从 Demo 到正式 App
 
-> Demo 1.13.62 (122) · [返回索引](README.md) · [English](../en/02-from-demo-to-production.md)
+> Demo 1.13.64 (124) · [返回索引](README.md) · [English](../en/02-from-demo-to-production.md)
 
 Demo 用于理解调用时序，不能直接发布。本文列出哪些可复用、哪些必须替换。
 
@@ -40,7 +40,7 @@ Demo 用于理解调用时序，不能直接发布。本文列出哪些可复用
 你的 App
 ├── 业务层     登录会话、用户标识、业务流程页面
 ├── 适配层     RingManager（单实例封装 + 回调切主线程 + status 检查）
-├── SDK        v19-ring-sdk-0.5.0.aar（不修改源码）
+├── SDK        v19-ring-sdk-0.5.2.aar（不修改源码）
 └── 后台       server-sdk（渠道凭证持有 + 九类查询）
 ```
 

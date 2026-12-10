@@ -1,6 +1,6 @@
 # MATEYOU Android Demo 集成文档（中文）
 
-> Demo 1.13.62 (122) · SDK 0.5.0 · 更新：2026-12-08
+> Demo 1.13.64 (124) · SDK 0.5.2 · 更新：2026-12-10
 > 面向渠道集成方的公开文档。这个 Demo 是 SDK 的**可运行集成范例**，不是生产 App。
 > 语言切换：[English](../en/README.md)
 > SDK 文档在配套仓库 `MATEYOU-SDK/docs-external/`（跨仓库，不在此处链接）。
@@ -17,8 +17,8 @@
 
 | 项 | 值 |
 | --- | --- |
-| Demo | **1.13.62 (122)** |
-| SDK | **0.5.0**（AAR `app/libs/v19-ring-sdk-0.5.0.aar`） |
+| Demo | **1.13.64 (124)** |
+| SDK | **0.5.2**（AAR `app/libs/v19-ring-sdk-0.5.2.aar`） |
 | 应用包名 | `com.longvon.android_sdk_demo` |
 | 验证机型 | 华为 ALN-AL00，Android 12 |
 | 验证戒指固件 | 01.08.06 |

@@ -1,24 +1,24 @@
 # 01 · Demo 使用指南
 
-> Demo 1.13.62 (122) · [返回索引](README.md) · [English](../en/01-demo-guide.md)
+> Demo 1.13.64 (124) · [返回索引](README.md) · [English](../en/01-demo-guide.md)
 
 ## 1. 它是什么
 
-一个 Android 参考 App，演示如何集成 SDK 0.5.0。它把 SDK 的每项能力做成可点击按钮，并把命令字节、数据包与调用日志实时显示出来，便于集成方理解调用时序与排障。
+一个 Android 参考 App，演示如何集成 SDK 0.5.2。它把 SDK 的每项能力做成可点击按钮，并把命令字节、数据包与调用日志实时显示出来，便于集成方理解调用时序与排障。
 
 **它不是生产 App**：凭证、UI、权限编排都需按你的产品重写，见 [02 从 Demo 到正式 App](02-from-demo-to-production.md)。
 
 ## 2. 怎么跑
 
 1. 用 Android Studio 打开工程（Gradle 项目名 `MATEYOU-Android-SDK-Demo`）。
-2. 确认 `app/libs/v19-ring-sdk-0.5.0.aar` 存在，`app/build.gradle.kts` 通过 `implementation(files(...))` 引用。
+2. 确认 `app/libs/v19-ring-sdk-0.5.2.aar` 存在，`app/build.gradle.kts` 通过 `implementation(files(...))` 引用。
 3. 手机开启 USB 调试与蓝牙，连接电脑。
 4. 运行 App，授予蓝牙/位置权限（Android 12+ 扫描/连接权限；Android 6~11 定位权限且定位服务开启）。
 5. 首页点击「扫描/连接戒指」，从设备列表选择目标戒指。
 
 ## 3. 首页状态栏
 
-连接后顶部显示：`戒指固件：01.08.06 · SDK 0.5.0 · Demo 1.13.62 (122)`。
+连接后顶部显示：`戒指固件：01.08.06 · SDK 0.5.2 · Demo 1.13.64 (124)`。
 
 - 固件来自 `AA 64 00`（真机可能返回全 0），SDK 自动回退到 GATT DIS `0x2A26` 读取版本串。
 - 状态栏可点击查看版本详情。
@@ -50,7 +50,7 @@
 ## 6. 日志窗口与帮助
 
 - 右上角日志按钮打开应用内终端，显示每次 SDK 调用的完整时序（命令 hex、返回、错误码）。
-- 帮助文档共 83 条按钮说明，随 SDK 0.5.0 同步，含 `AA DA 00` / `AA D7 00` 词条。
+- 帮助文档共 83 条按钮说明，随 SDK 0.5.2 同步，含 `AA DA 00` / `AA D7 00` 词条。
 - 中英文切换：Demo 内置 `My-Language` 头（`zh` / 其余 `en`）。
 
 ## 7. 数据面板怎么读

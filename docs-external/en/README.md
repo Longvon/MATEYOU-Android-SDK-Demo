@@ -1,6 +1,6 @@
 # MATEYOU Android Demo Integration Documentation (English)
 
-> Demo 1.13.62 (122) · SDK 0.5.0 · Updated 2026-12-08
+> Demo 1.13.64 (124) · SDK 0.5.2 · Updated 2026-12-10
 > Public documentation for channel integrators. This Demo is a **runnable integration reference** for the SDK, not a production App.
 > Language switch: [中文](../zh-CN/README.md)
 > SDK documentation is in the companion repository `MATEYOU-SDK/docs-external/` (cross-repository, not linked here).
@@ -17,8 +17,8 @@
 
 | Item | Value |
 | --- | --- |
-| Demo | **1.13.62 (122)** |
-| SDK | **0.5.0** (AAR `app/libs/v19-ring-sdk-0.5.0.aar`) |
+| Demo | **1.13.64 (124)** |
+| SDK | **0.5.2** (AAR `app/libs/v19-ring-sdk-0.5.2.aar`) |
 | Application ID | `com.longvon.android_sdk_demo` |
 | Verified device | Huawei ALN-AL00, Android 12 |
 | Verified ring firmware | 01.08.06 |

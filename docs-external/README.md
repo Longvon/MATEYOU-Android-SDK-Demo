@@ -1,6 +1,6 @@
 # MATEYOU Android Demo · Integration Documentation
 
-> **Demo 1.13.62 (122)** · SDK 0.5.0 · Updated 2026-12-08
+> **Demo 1.13.64 (124)** · SDK 0.5.2 · Updated 2026-12-10
 > Public documentation for channel integrators. The Demo is a **runnable integration reference** for the SDK, not a production App.
 
 ## Choose a language / 选择语言
@@ -10,7 +10,7 @@
 
 ## What this Demo is
 
-An Android reference App demonstrating SDK 0.5.0 integration: scanning and connection, health measurements, green light / blood glucose / OSA / red-infrared streams, history sync, cloud authentication and upload, plus an in-app help system and log console.
+An Android reference App demonstrating SDK 0.5.2 integration: scanning and connection, health measurements, green light / blood glucose / OSA / red-infrared streams, history sync, cloud authentication and upload, plus an in-app help system and log console.
 
 | Document | Chinese | English |
 | --- | --- | --- |

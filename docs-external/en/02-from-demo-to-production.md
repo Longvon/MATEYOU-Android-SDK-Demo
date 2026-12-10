@@ -1,6 +1,6 @@
 # 02 · From Demo to Production
 
-> Demo 1.13.62 (122) · [Index](README.md) · [中文](../zh-CN/02-from-demo-to-production.md)
+> Demo 1.13.64 (124) · [Index](README.md) · [中文](../zh-CN/02-from-demo-to-production.md)
 
 The Demo explains call sequencing but must not be shipped as-is. This page lists what to reuse and what to replace.
 
@@ -40,7 +40,7 @@ The Demo explains call sequencing but must not be shipped as-is. This page lists
 Your App
 ├── Business layer   login session, user identity, business-flow pages
 ├── Adapter layer    RingManager (single instance + main-thread callbacks + status check)
-├── SDK              v19-ring-sdk-0.5.0.aar (do not modify source)
+├── SDK              v19-ring-sdk-0.5.2.aar (do not modify source)
 └── Backend          server-sdk (channel credentials + nine queries)
 ```
 

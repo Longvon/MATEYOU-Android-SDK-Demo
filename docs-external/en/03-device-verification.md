@@ -1,7 +1,7 @@
 # 03 · Device Verification Environment
 
-> Demo 1.13.62 (122) · [Index](README.md) · [中文](../zh-CN/03-device-verification.md)
-> Source: SDK 0.5.0 / Demo 1.13.62 device test report (2026-12-08). Only verified facts and known boundaries are listed — no overstated coverage.
+> Demo 1.13.64 (124) · [Index](README.md) · [中文](../zh-CN/03-device-verification.md)
+> Source: SDK 0.5.2 / Demo 1.13.64 device test report (2026-12-10). Only verified facts and known boundaries are listed — no overstated coverage.
 
 ## 1. Verification environment
 
@@ -9,15 +9,15 @@
 | --- | --- |
 | Phone | Huawei ALN-AL00, Android 12 |
 | Ring | MATEYOU smart ring (device identity redacted), firmware **01.08.06** |
-| SDK | 0.5.0 (AAR `v19-ring-sdk-0.5.0.aar`) |
-| Demo | 1.13.62 (122) |
+| SDK | 0.5.2 (AAR `v19-ring-sdk-0.5.2.aar`) |
+| Demo | 1.13.64 (124) |
 | Result | Red/infrared light full chain passed on device; 1 non-blocking race condition found |
 
 ## 2. Verified chains
 
 | Item | Status |
 | --- | --- |
-| SDK 0.5.0 AAR integration & install | ✅ Home shows `SDK 0.5.0 · Demo 1.13.62 (122)` |
+| SDK 0.5.2 AAR integration & install | ✅ Home shows `SDK 0.5.2 · Demo 1.13.64 (124)` |
 | Help documentation | ✅ 83 button descriptions, including `AA DA 00` / `AA D7 00` |
 | Six connection stages | ✅ Scan → connect → discover services → CCCD subscribe → ready |
 | Firmware read | ✅ `AA 64 00` returns all zeros, correctly falls back to GATT DIS `0x2A26=01.08.06` |
@@ -48,8 +48,8 @@
 
 | Combination | Note |
 | --- | --- |
-| SDK 0.5.0 + Demo 1.13.62 | Current delivery; red/infrared light verified on device |
+| SDK 0.5.2 + Demo 1.13.64 | Current delivery; red/infrared light verified on device |
 | SDK 0.4.9 + Demo 1.13.61 | Previous version; source baseline for red/infrared protocol |
 | SDK 0.4.8 + Demo 1.13.60 | Stability-fix version; six connection stages / OSA / green light verified on device |
 
-> Full verification records are in the repository-internal document `docs/真机测试报告-0.5.0-1.13.62.md` (internal maintenance document, not for external distribution).
+> Full verification records are in the repository-internal document `docs/真机调试-Q6固件回退-0.5.2-2026-12-10.md` (internal maintenance document, not for external distribution).
