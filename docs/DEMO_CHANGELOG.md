@@ -11,8 +11,10 @@
 
 - 集成 SDK 0.5.2 AAR（Q6：AA 64 00 固件段全0时自动回退 GATT DIS 0x2A26，source 标识来源）
 - 同步 SDK 0.5.1→0.5.2 patch 版本
+- 固件升级地址查询按服务方契约对齐：Header devMac + Body 仅 versionNum（不再传硬件版本）
   - EN: Integrate SDK 0.5.2 AAR (Q6: auto fallback to GATT DIS 0x2A26 when 0x64 firmware segments all zero, source field marks origin)
   - EN: Sync SDK version 0.5.1 to 0.5.2 (patch)
+  - EN: Firmware URL query aligned with vendor contract: devMac in Header, versionNum only in Body (no hardwareVersion)
 
 ## 1.13.63 (123) — 2026-12-10
 

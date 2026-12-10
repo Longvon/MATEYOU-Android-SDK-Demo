@@ -1,6 +1,6 @@
 # MATEYOU SDK 开发帮助文档
 
-> 由 `scripts/sync-help-docs.cjs` 自动生成，SDK 版本 **0.5.0**。请勿手工编辑本文件；修改 `docs/help_entries.json` 后重新运行同步脚本。
+> 由 `scripts/sync-help-docs.cjs` 自动生成，SDK 版本 **0.5.2**。请勿手工编辑本文件；修改 `docs/help_entries.json` 后重新运行同步脚本。
 
 App 内每个操作按钮旁的「?」图标读取的是 `app/src/main/assets/help/ring_help.json`，内容由本脚本同步生成，与本文一致。
 
@@ -841,9 +841,9 @@ App 内每个操作按钮旁的「?」图标读取的是 `app/src/main/assets/he
 ### OTA 固件升级包地址查询
 
 - **按钮**：OTA固件地址查询
-- **SDK 调用**：`RingCloud.getFirmwareDownloadPath()`
-- **功能**：渠道私有接口 POST /api/system/sdk/devInfo/firmware-update，查升级包 URL；官方文档未列，需向服务方确认。
-- **参数**：固件版本取首页已读取值，硬件版本传空串
+- **SDK 调用**：`RingCloud.getFirmwareDownloadPath(deviceMac, versionNum)`
+- **功能**：渠道私有接口 POST /api/system/sdk/devInfo/firmware-update，Header 带 devMac、Body 仅 versionNum，查升级包 URL；官方文档未列，需向服务方确认。
+- **参数**：devMac 取当前连接设备 MAC，versionNum 取首页已读取固件版本
 - **返回/回包**：Toast 显示升级包 URL 或“无可用升级包”。
 - **注意**：官方文档全文无 OTA/固件升级接口；固件为空表示无可用升级包。
 - **注意**：SDK 不内置 DFU 烧录；Demo 只显示查询到的 URL，不伪造升级成功。

@@ -4555,8 +4555,9 @@ class MainActivity : AppCompatActivity() {
             toast(L10n.t("请先读取戒指固件版本", "Read ring firmware version first"))
             return
         }
-        appendLog("[云端设备] 查询固件升级包路径 version=$version")
-        SleepCloudClient(sleepCloudSettings()).queryFirmwarePath(version, "") { ok, message ->
+        val mac = requireCloudMac() ?: return
+        appendLog("[云端设备] 查询固件升级包路径 version=$version devMac=$mac")
+        SleepCloudClient(sleepCloudSettings()).queryFirmwarePath(mac, version) { ok, message ->
             appendLog("[云端设备] $message")
             val text = if (ok) message else L10n.t("查询失败：$message", "Query failed: $message")
             setDockDetail(text)
@@ -4582,7 +4583,7 @@ class MainActivity : AppCompatActivity() {
                     "血氧/体温/步数/OSA 五类，见睡眠监测模块。\n\n" +
                     "【渠道私有接口（官方文档未列，需向服务方确认后再用）】\n" +
                     "· 云端解绑：POST /api/system/sdk/devInfo/removeDev（渠道 SDK 专有路径）。\n" +
-                    "· OTA 固件地址查询：POST /api/system/sdk/devInfo/firmware-update（渠道 SDK 专有路径）。\n" +
+                    "· OTA 固件地址查询：POST /api/system/sdk/devInfo/firmware-update（渠道 SDK 专有路径），Header 带 devMac、Body 仅 versionNum。\n" +
                     "官方文档全文未包含解绑与固件升级接口；这两个按钮仅演示渠道 SDK 的调用方式，" +
                     "不保证在官方环境可用。SDK 不内置 DFU 烧录，Demo 不伪造升级成功。\n\n" +
                     "【本地操作】\n" +

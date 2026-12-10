@@ -64,7 +64,7 @@
 | --- | --- |
 | 最新 APK | `app/build/outputs/apk/debug/app-debug.apk`（1.13.64 / versionCode 124，2026-12-10 构建） |
 | 依赖 AAR | `app/libs/v19-ring-sdk-0.5.2.aar` |
-| AAR SHA256 | `02b04128a7c561756bb92a55a284088c63556813d84ec1608a3499356dadd008`（0.5.2） |
+| AAR SHA256 | `f8600e36dc6c7a525c4ccea0e9c21beb0390fff7029c7c6f1cce334d0767f5d4`（0.5.2，固件地址契约对齐后重编） |
 | 真机证据 | Q6/Q2 真机调试报告（见上方文档中心链接）；历史 1.13.60 证据见 [真机全量测试报告-1.13.60](archive/真机全量测试报告-1.13.60.md) |
 | 静态验证 | SDK 96 项、mock-app-flow 20/20、版本/帮助校验 PASS；`verify-gate` **16/16**；AAR/APK 已重编，详见 [10-代码审查报告](../../MATEYOU-SDK/docs/10-代码审查报告-2026-12-04.md) |
 

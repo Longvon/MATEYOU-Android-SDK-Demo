@@ -171,10 +171,11 @@ class SleepCloudClient(private val settings: SleepCloudSettings) {
         }
     }
 
-    /** 固件升级包地址查询（纯查询，不下载/不烧录）。返回空 firmwareUrl 表示无可用升级包。 */
-    fun queryFirmwarePath(version: String, hardware: String, done: (Boolean, String) -> Unit) =
+    /** 固件升级包地址查询（纯查询，不下载/不烧录）。
+     * 服务方契约：Header devMac + Body 仅 versionNum；返回空 firmwareUrl 表示无可用升级包。 */
+    fun queryFirmwarePath(mac: String, version: String, done: (Boolean, String) -> Unit) =
         cloudDeviceAction("固件升级包查询", done) {
-            val reply = it.getFirmwareDownloadPath(version, hardware)
+            val reply = it.getFirmwareDownloadPath(mac, version)
             val url = reply.optJSONObject("data")?.optString("firmwareUrl", "") ?: ""
             if (url.isEmpty()) "FIRMWARE_PATH_EMPTY" else url
         }

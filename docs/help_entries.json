@@ -1133,9 +1133,9 @@
       "id": "OTA固件地址查询",
       "section": "13 云端设备管理",
       "title": "OTA 固件升级包地址查询",
-      "sdkMethod": "RingCloud.getFirmwareDownloadPath()",
-      "intro": "渠道私有接口 POST /api/system/sdk/devInfo/firmware-update，查升级包 URL；官方文档未列，需向服务方确认。",
-      "params": "固件版本取首页已读取值，硬件版本传空串",
+      "sdkMethod": "RingCloud.getFirmwareDownloadPath(deviceMac, versionNum)",
+      "intro": "渠道私有接口 POST /api/system/sdk/devInfo/firmware-update，Header 带 devMac、Body 仅 versionNum，查升级包 URL；官方文档未列，需向服务方确认。",
+      "params": "devMac 取当前连接设备 MAC，versionNum 取首页已读取固件版本",
       "response": "Toast 显示升级包 URL 或“无可用升级包”。",
       "notes": [
         "官方文档全文无 OTA/固件升级接口；固件为空表示无可用升级包。",

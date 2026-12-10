@@ -14,11 +14,13 @@
       "summaryEn": "Integrate SDK 0.5.2 (Q6 firmware all-zero auto fallback to DIS)",
       "changes": [
         "集成 SDK 0.5.2 AAR（Q6：AA 64 00 固件段全0时自动回退 GATT DIS 0x2A26，source 标识来源）",
-        "同步 SDK 0.5.1→0.5.2 patch 版本"
+        "同步 SDK 0.5.1→0.5.2 patch 版本",
+        "固件升级地址查询按服务方契约对齐：Header devMac + Body 仅 versionNum（不再传硬件版本）"
       ],
       "changesEn": [
         "Integrate SDK 0.5.2 AAR (Q6: auto fallback to GATT DIS 0x2A26 when 0x64 firmware segments all zero, source field marks origin)",
-        "Sync SDK version 0.5.1 to 0.5.2 (patch)"
+        "Sync SDK version 0.5.1 to 0.5.2 (patch)",
+        "Firmware URL query aligned with vendor contract: devMac in Header, versionNum only in Body (no hardwareVersion)"
       ]
     },
     {
