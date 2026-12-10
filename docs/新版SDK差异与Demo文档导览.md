@@ -3,7 +3,7 @@
 > 更新：2026-12-04 · 对应 SDK **0.4.7** / Demo **1.13.58 (118)**
 > 本文是「读哪份文档」的入口：先讲新 SDK 与老原生 SDK 的区别，再给出 Demo 文档体系与推荐阅读顺序。
 > **八维文档总入口**：[Demo 文档中心](00-Demo文档中心.md)；SDK 侧八维文档见 `MATEYOU-SDK/docs/00-文档中心.md`。
-> 详细逐项矩阵见 SDK 仓库 `MATEYOU-SDK/docs/新旧SDK功能对比-三套源码梳理.md`；**当前版本逐项能力以 `MATEYOU-SDK/docs/SDK交付功能说明与调用清单.md`（0.4.7）为准**。
+> 详细逐项矩阵见 SDK 仓库 `MATEYOU-SDK/docs/archive/archive/新旧SDK功能对比-三套源码梳理.md`；**当前版本逐项能力以 `MATEYOU-SDK/docs/SDK交付功能说明与调用清单.md`（0.4.7）为准**。
 >
 > 0.4.4→0.4.7 增量：拒绝帧/软复位/退避加固（0.4.4）、iOS 被动断连软失败（0.4.5）与 `0x5C` 长超时（0.4.6）、原生 `RingCloud` 渠道凭证必填 + `0xEC` 4 字节兼容 + `queryOsaMode()` + `CONNECTING` 上报去重（0.4.7）。Demo 侧对应改造见 `docs/首次连接友好化说明.md` 与 `docs/OSA按钮态改造说明.md`。
 
@@ -89,7 +89,7 @@ Demo 是 Kotlin 原生 Android App（`app/libs/v19-ring-sdk-0.4.7.aar`），定�
 ### SDK 侧配套文档（`D:\works\v19\MATEYOU-SDK\docs\`）
 | 文档 | 用途 |
 | --- | --- |
-| `新旧SDK功能对比-三套源码梳理.md` | 本文第二部分的完整版：逐功能域、逐命令码、BLE 机制、回调语义、OSA 专项对比。 |
+| `archive/新旧SDK功能对比-三套源码梳理.md` | 本文第二部分的完整版：逐功能域、逐命令码、BLE 机制、回调语义、OSA 专项对比。 |
 | `SDK_API对外接口文档.md` / `SDK功能清单.md` | 接口签名与能力清单（30 个门面方法、契约冻结导出）。 |
 | `Android-AAR对接文档.md` | 第三方 Android App 集成 AAR 的 API、配置、错误码与能力边界（含蓝牙开关门面命名差异）。 |
 | `iOS-SDK集成文档.md` | 第三方 iOS App 集成 Swift Package 的完整步骤与验收清单。 |
@@ -101,7 +101,7 @@ Demo 是 Kotlin 原生 Android App（`app/libs/v19-ring-sdk-0.4.7.aar`），定�
 
 ## 四、推荐阅读顺序
 
-1. **先看本文 §二** 了解差异全貌，需要逐项证据再跳 `新旧SDK功能对比-三套源码梳理.md`。
+1. **先看本文 §二** 了解差异全貌，需要逐项证据再跳 `archive/新旧SDK功能对比-三套源码梳理.md`。
 2. **跑起来 Demo**：根目录 `README.md` §三「怎么跑」+ §四「操作顺序」（01 常驻会话控制 → 自动连接 → 02–14 模块卡片）。
 3. **查具体按钮**：App 内「?」或 `docs/SDK开发帮助文档.md`；要改说明则编辑 `help_entries.json` 后跑同步脚本。
 4. **理解链路**：`SDK-Demo对接总览-v1.10.14.md`（Token/绑定/上传）与 `docs/archive/真机全量测试报告-1.13.14.md`（实测结论）。
